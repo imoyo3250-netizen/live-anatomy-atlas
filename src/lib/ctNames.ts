@@ -28,10 +28,17 @@ const REGION_NAMES: Partial<Record<ViewScope, string[]>> = {
   'pelvis-perineum': [...PELVIS, ...HIPS, 'Small bowel', ...both('iliopsoas'), ...GLUTEI],
   'back-spine': ['Spinal canal', 'Sacrum', ...both('deep back muscles'), 'Aorta', 'Inferior vena cava', ...both('kidney'), ...both('iliopsoas'), ...both('hip bone')],
 };
-/** The hand has no outlines of its own, and the knee and foot are not on the scan. */
+const KNEE = ['femur', 'tibia', 'patella', 'fibula'].flatMap(both);
+const FOOT = [
+  'talus', 'calcaneus', 'navicular', 'cuboid', 'medial cuneiform', 'intermediate cuneiform', 'lateral cuneiform',
+  'first metatarsal', 'second metatarsal', 'third metatarsal', 'fourth metatarsal', 'fifth metatarsal', 'toe bones', 'tibia', 'fibula',
+].flatMap(both);
+/** The hand has no outlines of its own. */
 const LIMB_NAMES: Record<string, string[]> = {
   'Upper limb': [...both('humerus'), ...both('scapula'), ...both('clavicle')],
   'Lower limb': LEG,
+  Knee: KNEE,
+  Foot: FOOT,
 };
 
 export function getCtNames(scope: ViewScope): string[] {

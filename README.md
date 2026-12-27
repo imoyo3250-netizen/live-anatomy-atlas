@@ -40,6 +40,7 @@ Production builds default to `base: '/live-anatomy-atlas/'` in `vite.config.ts` 
 - 3D models: **Z-Anatomy** (**CC BY-SA 4.0**), **BodyParts3D** (DBCLS; the kidneys **CC BY 4.0**) **OpenEar** (Sieber et al. 2019; the inner ears, ossicles and eardrums **CC BY 4.0**) and **Brain for Blender** (Anderson M. Winkler; the cerebral cortex and white matter **CC BY-SA 3.0**) — see `LICENSES/CREDITS.md`.
 - Female model: the male model reshaped, with parts from **BoneHub** (**CC BY 4.0**), the **Human Reference Atlas** (**CC BY 4.0**) and the **Pilsen pelvic model** (**MIT**) — see `LICENSES/CREDITS.md`.
 - CT scan and its outlines: **DEPICT-RH Multimodal-HC**, participant sub-044, Hinge et al., Scientific Data 2026 (**CC BY 4.0**).
+- CT of the knee and foot: the **Visible Human Female**, courtesy of the U.S. National Library of Medicine, under its [terms](https://www.nlm.nih.gov/databases/download/terms_and_conditions.html). The bone outlines are our own.
 - The code may be used commercially under either licence, and the models under their licences, as long as they are credited (see `LICENSES/CREDITS.md`).
 - Some parts of the model are the wrong size or missing: see [Known model issues](KNOWN_MODEL_ISSUES.md). Corrections are welcome. The parts we added or corrected are in [Changes to the model](MODEL_CHANGES.md).
 - For education only, not for clinical decision-making.

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import rawMeta from '../../public/ct/depict-044/meta.json';
 import { REGION_OPTIONS } from '../types/anatomy';
 import { findDeepestPoints, getCtNames, markCtSlice, shortCtName, type MarkLayout } from './ctNames';
-import { matchCtToFemale, type CtScan, type CtSlice } from './ctScan';
+import { getCtSource, matchCtToFemale, type CtScan, type CtSlice } from './ctScan';
 
 const meta = rawMeta as unknown as Parameters<typeof matchCtToFemale>[0];
 const his = meta as CtScan;
@@ -37,6 +37,7 @@ describe('names on the CT', () => {
   it('uses only names the scan has', () => {
     const known = new Set(his.labels.map((l) => l?.name));
     for (const { id } of REGION_OPTIONS) {
+      if (getCtSource(id) !== 'depict-044') continue; // ctLimbScans.test.ts covers those
       const names = getCtNames(id);
       expect(names.filter((n) => !known.has(n)), id).toEqual([]);
       expect(new Set(names).size, id).toBe(names.length);

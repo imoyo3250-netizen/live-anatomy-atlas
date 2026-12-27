@@ -25,6 +25,8 @@ interface CtPaneProps {
   onRetry: () => void;
   /** Structures to number in this region, the most important first. */
   names: string[];
+  /** The scan is of a woman who gave her body to science. */
+  isDonor?: boolean;
   /** Contrast shown. */
   ctWindow: CtWindow;
   onChangeWindow: (next: CtWindow) => void;
@@ -58,6 +60,7 @@ export const CtPane: React.FC<CtPaneProps> = ({
   failed,
   onRetry,
   names,
+  isDonor = false,
   ctWindow,
   onChangeWindow,
   axis,
@@ -430,7 +433,7 @@ export const CtPane: React.FC<CtPaneProps> = ({
         )}
         {/* With one line only, what to do next comes first, then a note on the outline, then the beta line */}
         <span className={`text-[11px] text-[#C9C1B2] ${isSmall && (hasMessage || !(main && note && outlineMode !== 'none')) ? 'hidden' : ''}`}>
-          {main && note && outlineMode !== 'none' ? note : 'A different person from the model'}
+          {main && note && outlineMode !== 'none' ? note : isDonor ? 'A female body donor, not the model' : 'A different person from the model'}
         </span>
         {scan && selectedName && selected.length === 0 && (
           <span className="text-[11px] text-[#C9C1B2]">{selectedName} is not outlined on this scan</span>

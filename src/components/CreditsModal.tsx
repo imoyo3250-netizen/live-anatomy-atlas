@@ -105,6 +105,14 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               the web, with outlines renamed and linked to the atlas. The outlines were drawn by software, not for teaching,
               and can be wrong.
             </p>
+            <p className="text-atlas-muted mt-1.5">
+              Knee and foot: the <strong>Visible Human Female</strong>, a woman who gave her body to science.{' '}
+              <a href="https://www.nlm.nih.gov/research/visible/visible_human.html" target="_blank" rel="noreferrer" className="underline">
+                Courtesy of the U.S. National Library of Medicine
+              </a>
+              , which has not endorsed this atlas and may hold newer data. Each leg was turned to stand like the model,
+              without stretching. The bone outlines are our own, made by software, and can be wrong.
+            </p>
           </div>
 
           <div>

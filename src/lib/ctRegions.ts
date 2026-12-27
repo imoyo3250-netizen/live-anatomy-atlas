@@ -20,22 +20,12 @@ const LIMBS: Record<string, CtRegion> = {
   'Lower limb': { start: IS_FEMALE ? 0.837 : 0.865, missing: 'This scan stops at mid-thigh.', goTo: 'Go to the hip' },
   // Its nerves and vessels reach up the arm, which puts the middle of the region above the wrist
   Hand: { start: IS_FEMALE ? 0.802 : 0.805 },
-  Knee: { missing: 'The knee is not on this scan.' },
-  Foot: { missing: 'The foot is not on this scan.' },
 };
 
 /** What the scan holds of a region, or null when it holds the middle of it. Heights only matter to axial slices. */
 export function getCtRegion(scope: ViewScope, axis: SliceAxis): CtRegion | null {
   const region = scope === 'head-neck' ? HEAD : scope === 'brain' ? BRAIN : LIMBS[getLimbView(scope)?.limb.label ?? ''];
   return region && (axis === 'axial' || region.start === undefined) ? region : null;
-}
-
-/** Regions wholly below the scan, which stops at mid-thigh. */
-const OFF_SCAN = new Set(['Knee', 'Foot']);
-
-/** Whether the scan shows any of the region. */
-export function isOnCt(scope: ViewScope): boolean {
-  return !OFF_SCAN.has(getLimbView(scope)?.limb.label ?? '');
 }
 
 interface CtFrame {
@@ -64,6 +54,18 @@ export const CT_FRAMES: Partial<Record<ViewScope, CtFrame>> = {
     front: { male: [[7, 0.1], [128, -0.103]], female: [[7, 0.098], [128, -0.105]] },
   },
 };
+
+/** The same for the scans of the knee and the foot, which are shown from edge to edge. */
+const LIMB_UP: Record<string, CtFrame['up']> = {
+  Knee: { male: [0.324, 0.558], female: [0.323, 0.564] },
+  Foot: { male: [-0.01, 0.139], female: [-0.005, 0.148] },
+};
+
+/** Lower and upper edge of the model beside a coronal or sagittal scan, in metres. */
+export function getCtHeights(scope: ViewScope): [number, number] | undefined {
+  const up = CT_FRAMES[scope]?.up ?? LIMB_UP[getLimbView(scope)?.limb.label ?? ''];
+  return up?.[IS_FEMALE ? 'female' : 'male'];
+}
 
 const REGION_WINDOWS: Partial<Record<ViewScope, CtWindow>> = { thorax: 'lung', 'back-spine': 'bone' };
 

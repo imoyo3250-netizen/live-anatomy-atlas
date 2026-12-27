@@ -48,14 +48,14 @@ import {
   resolveSelectionHighlights,
 } from './lib/anatomyGraph';
 import { SLICE_AXES } from './lib/sliceAxes';
-import { loadCtScan, getCtView, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, widenCtView, type CtLabel, type CtScan, type CtWindow } from './lib/ctScan';
+import { loadCtScan, getCtSource, getCtView, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, widenCtView, type CtLabel, type CtScan, type CtSource, type CtWindow } from './lib/ctScan';
 import { getSpineLevel, levelCaption, levelRange } from './lib/spineLevels';
 import { useMediaQuery } from './lib/useMediaQuery';
 import { useMusclesInKneeSlice, useRegionView } from './lib/useRegionView';
 import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
 import { getLimbView, isSameLimb, keepSide } from './lib/limbViews';
 import { getCtNames } from './lib/ctNames';
-import { getCtRegion, getStartWindow, isOnCt } from './lib/ctRegions';
+import { getCtRegion, getStartWindow } from './lib/ctRegions';
 import { getScopeForMeshes, type SearchResult } from './lib/search';
 import { CARRIED, IS_FEMALE, carryAcross } from './data/body';
 import { buildShareableUrl, parseViewFromUrl } from './lib/urlState';
@@ -231,7 +231,9 @@ export default function App() {
   useEffect(() => {
     if (!tucksLayers) setTuckedLayersOpen(false);
   }, [tucksLayers]);
-  const [wholeCtScan, setCtScan] = useState<CtScan | null>(null);
+  const ctSource = getCtSource(scope);
+  const [ctScans, setCtScans] = useState<Partial<Record<CtSource, CtScan>>>({});
+  const wholeCtScan = ctScans[ctSource] ?? null;
   const selectedMeshes = useMemo(() => new Set(selection.flatMap(getSelectionMeshes)), [selection]);
   const ctScan = useMemo(() => {
     const view = wholeCtScan && getCtView(wholeCtScan, scope);
@@ -598,14 +600,14 @@ export default function App() {
   useEffect(() => {
     if (!comparesCt || wholeCtScan || ctFailed) return;
     let wanted = true;
-    loadCtScan().then(
-      (scan) => wanted && setCtScan(scan),
+    loadCtScan(ctSource).then(
+      (scan) => wanted && setCtScans((prev) => ({ ...prev, [ctSource]: scan })),
       () => wanted && setCtFailed(true)
     );
     return () => {
       wanted = false;
     };
-  }, [comparesCt, wholeCtScan, ctFailed]);
+  }, [comparesCt, wholeCtScan, ctSource, ctFailed]);
 
   const sliceAxis = slice?.axis ?? 'axial';
   const sliceNormal = SLICE_AXES[sliceAxis].normal;
@@ -622,7 +624,7 @@ export default function App() {
       : null;
   const ctRegion = getCtRegion(scope, sliceAxis);
   const ctIndex =
-    ctScan && slicePosition !== null && isOnCt(scope)
+    ctScan && slicePosition !== null
       ? Math.round(toCtSlice(ctScan, sliceAxis, slicePosition))
       : -1;
   const handlePrint = () =>
@@ -1491,6 +1493,7 @@ export default function App() {
               failed={ctFailed}
               onRetry={() => setCtFailed(false)}
               names={ctNames}
+              isDonor={ctSource !== 'depict-044'}
               ctWindow={pickedWindow.window ?? getStartWindow(scope)}
               onChangeWindow={(window) => setPickedWindow({ region: ctRegionName, window })}
               axis={sliceAxis}

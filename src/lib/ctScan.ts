@@ -85,19 +85,33 @@ export function matchCtToFemale(meta: CtMeta): CtMeta {
   };
 }
 
-let loading: Promise<CtScan> | null = null;
+/** The main scan stops at mid-thigh, so the knee and the foot come from another person's. */
+export type CtSource = 'depict-044' | 'visible-human-female-knee' | 'visible-human-female-foot';
 
-/** Fetches the scan the first time it is wanted. A failed download can be tried again. */
-export function loadCtScan(): Promise<CtScan> {
-  loading ??= fetchScan().catch((error) => {
-    loading = null;
-    throw error;
-  });
-  return loading;
+export function getCtSource(scope: ViewScope): CtSource {
+  const limb = getLimbView(scope)?.limb.label;
+  return limb === 'Knee' ? 'visible-human-female-knee' : limb === 'Foot' ? 'visible-human-female-foot' : 'depict-044';
 }
 
-async function fetchScan(): Promise<CtScan> {
-  const base = `${import.meta.env.BASE_URL}ct/depict-044/`;
+const loading = new Map<CtSource, Promise<CtScan>>();
+
+/** Fetches a scan the first time it is wanted. A failed download can be tried again. */
+export function loadCtScan(source: CtSource): Promise<CtScan> {
+  let scan = loading.get(source);
+  if (!scan) {
+    scan = fetchScan(source).catch((error) => {
+      loading.delete(source);
+      throw error;
+    });
+    loading.set(source, scan);
+  }
+  return scan;
+}
+
+async function fetchScan(source: CtSource): Promise<CtScan> {
+  const base = `${import.meta.env.BASE_URL}ct/${source}/`;
+  // The knee and the foot come already matched to each body
+  const isMatched = source !== 'depict-044';
   const get = async (file: string) => {
     const response = await fetch(base + file);
     if (!response.ok) throw new Error(`${file}: ${response.status}`);
@@ -108,7 +122,7 @@ async function fetchScan(): Promise<CtScan> {
   );
   // Handled below; this only stops an early failure elsewhere from leaving it unhandled
   labelBytes.catch(() => {});
-  const meta = (await (await get('meta.json')).json()) as CtMeta;
+  const meta = (await (await get(isMatched ? `meta-${IS_FEMALE ? 'female' : 'male'}.json` : 'meta.json')).json()) as CtMeta;
   const [nx, ny, nz] = meta.size;
   const grey = new Uint8Array(nx * ny * nz);
   const perSheet = meta.cols * meta.rows;
@@ -135,7 +149,7 @@ async function fetchScan(): Promise<CtScan> {
   );
   const label = new Uint8Array(await labelBytes);
   if (label.length !== grey.length) throw new Error('labels.bin does not match the scan');
-  return { ...(IS_FEMALE ? matchCtToFemale(meta) : meta), grey, label };
+  return { ...(IS_FEMALE && !isMatched ? matchCtToFemale(meta) : meta), grey, label };
 }
 
 /** The scan framed and matched to the model for one region. */
@@ -143,8 +157,8 @@ export function getCtView(scan: CtScan, scope: ViewScope): CtScan {
   const limb = getLimbView(scope);
   let name = scope === 'head-neck' || scope === 'brain' ? 'head' : scope === 'whole-body' ? '' : 'trunk';
   if (limb) {
-    const part = { 'Upper limb': 'arm', Hand: 'hand' }[limb.limb.label] ?? 'leg';
-    name = limb.side === 'both' ? `${part}s` : `${part}-${limb.side}`;
+    const part = { 'Upper limb': 'arm', Hand: 'hand', Knee: 'knee', Foot: 'foot' }[limb.limb.label] ?? 'leg';
+    name = limb.side === 'both' ? (part === 'foot' ? 'feet' : `${part}s`) : `${part}-${limb.side}`;
   }
   const view = scan.views[name];
   // Beside an arm the spine says nothing about the level of the arm
