@@ -583,6 +583,19 @@ const SPINE_PART = /^(Vertebra |Intervertebral disc |Sacrum$|Coccyx$)/;
  */
 const TRUNK_SCOPES: readonly ViewScope[] = ['thorax', 'abdomen-pelvis', 'pelvis-perineum', 'back-spine'];
 /**
+ * A slice on its own shows every part it passes through in these regions, as the scan beside it does:
+ * a cut through the pelvis crosses the gluteal muscles, which belong to the lower limb.
+ */
+const WHOLE_CUT_SCOPES = new Set<ViewScope>([
+  ...TRUNK_SCOPES,
+  'head-neck',
+  'lower-limbs',
+  'left-lower-limb',
+  'right-lower-limb',
+]);
+/** Much of the space between parts here is air or fluid, so it is not coloured in as fat. */
+const SCOPES_WITHOUT_FAT = new Set<ViewScope>(['whole-body', 'head-neck', 'brain']);
+/**
  * Hidden around the heart unless selected, but still cut: its face stands for the heart wall in a
  * slice, as atlases draw the heart filling its sac.
  */
@@ -602,6 +615,8 @@ const LayerMeshBatch: React.FC<{
   showsWholeSpine: boolean;
   /** A slice is shown in a trunk region, so every trunk region's parts are shown. */
   slicesWholeTrunk: boolean;
+  /** Only the cut surface is seen, so parts filed under other regions are cut too. */
+  showsAllInCut: boolean;
   visible: boolean;
   opacity: number;
   cartilageVisible: boolean;
@@ -624,6 +639,7 @@ const LayerMeshBatch: React.FC<{
   scope,
   showsWholeSpine,
   slicesWholeTrunk,
+  showsAllInCut,
   visible,
   opacity,
   cartilageVisible,
@@ -732,6 +748,7 @@ const LayerMeshBatch: React.FC<{
       // Region isolation: when viewing a specific anatomical region, hide meshes outside that region
       if (
         scope !== 'whole-body' &&
+        !showsAllInCut &&
         !isMeshInScope(entry.originalName, scope) &&
         !(showsWholeSpine && SPINE_PART.test(entry.originalName)) &&
         !(slicesWholeTrunk && TRUNK_SCOPES.some((trunk) => isMeshInScope(entry.originalName, trunk)))
@@ -924,6 +941,7 @@ const LayerMeshBatch: React.FC<{
     scope,
     showsWholeSpine,
     slicesWholeTrunk,
+    showsAllInCut,
     visible,
     cartilageVisible,
     customOpacityMat,
@@ -1814,13 +1832,15 @@ const SliceSides: React.FC<{ slice: ActiveSlice; extent: SliceExtent }> = ({ sli
             const top = (slice.ct ? COMPARE_MARGIN : getSliceControlsHeight(size.width)) + 16;
             const x = ((point.x + 1) / 2) * size.width + (isLeft ? -18 : 18);
             const y = ((1 - point.y) / 2) * size.height;
+            // As on the scan beside it, which has them at its edges
+            if (slice.ct) return [isLeft ? 14 : size.width - 14, Math.max(top, y)];
             return [
               Math.min(size.width - padWidth - 16, Math.max(16, x)),
               Math.min(size.height - VIEW_BUTTONS_HEIGHT - 12, Math.max(top, y)),
             ];
           }}
         >
-          <span data-slice-side={letter} title={name} className="text-base font-medium text-atlas-muted">
+          <span data-slice-side={letter} title={name} className="rounded bg-atlas-panel/85 px-1 text-base font-medium text-atlas-muted">
             {letter}
           </span>
         </Html>
@@ -2065,6 +2085,15 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
   // Scrolling moves through a flat slice; with Ctrl or Cmd, and when pinching a trackpad, it zooms
   const viewRef = useRef<HTMLDivElement | null>(null);
   const isFlat = Boolean(slice?.flat && activeSlice);
+  const showsAllInCut = isFlat && WHOLE_CUT_SCOPES.has(scope);
+  // Without the muscles and bones there is no body wall to fill, and a thick slice shows what lies behind
+  const showsFat =
+    isFlat &&
+    activeSlice?.depth === 0 &&
+    !SCOPES_WITHOUT_FAT.has(scope) &&
+    visibleLayers.muscles &&
+    visibleLayers.bones &&
+    !(isolated && highlight.hasFocus && !quizVisual.active);
   const scrollHeight = useRef(0);
   if (activeSlice) scrollHeight.current = activeSlice.height;
   useEffect(() => {
@@ -2432,6 +2461,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
               scope={scope}
               showsWholeSpine={Boolean(slice?.ct) && TORSO_SCOPES.has(scope)}
               slicesWholeTrunk={Boolean(slice) && TRUNK_SCOPES.includes(scope)}
+              showsAllInCut={showsAllInCut}
               visible={visibleLayers[layer]}
               opacity={layerOpacity[layer]}
               cartilageVisible={visibleLayers.cartilage}
@@ -2489,6 +2519,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
                   scope={scope}
                   showsWholeSpine={Boolean(slice?.ct) && TORSO_SCOPES.has(scope)}
                   slicesWholeTrunk={Boolean(slice) && TRUNK_SCOPES.includes(scope)}
+              showsAllInCut={showsAllInCut}
                   visible={visibleLayers[layer]}
                   opacity={layerOpacity[layer]}
                   cartilageVisible={visibleLayers.cartilage}
@@ -2512,6 +2543,8 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
           <CrossSection
             slice={activeSlice}
             entries={allEntries}
+            showsFat={showsFat}
+            fadesFat={highlight.hasFocus && !quizVisual.active}
             onCentersChange={setSliceCenters}
             onSelectMesh={onSelectMesh}
             onHoverMesh={onHoverMesh}
@@ -2559,6 +2592,12 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
           onFpsUpdate={onFpsUpdate}
         />
       </Canvas>
+
+      {showsFat && !highlight.hasFocus && (
+        <p className="pointer-events-none absolute bottom-1.5 left-1.5 z-10 mr-1.5 rounded bg-atlas-panel/90 px-1.5 py-0.5 text-[10px] leading-snug text-atlas-muted">
+          Yellow fills gaps in the model. Most of this space is fat.
+        </p>
+      )}
 
       {/* On-screen clickable/holdable mouse navigation pad on the right side of the 3D viewport (desktop/tablet) */}
       <div

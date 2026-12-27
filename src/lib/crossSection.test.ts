@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { cutColour, cutPart, prepareForSlicing } from './crossSection';
+import { cutColour, cutPart, hasSpinalCanal, isFilledChannel, isHollow, prepareForSlicing } from './crossSection';
 
 /** An upright bar, 20 cm tall and open at both ends, marked as tendon below its middle. */
 function bar(marked: boolean) {
@@ -109,5 +109,37 @@ describe('cut-face colours', () => {
     for (const name of ['Inferior lobar bronchus', 'Thoracic aorta', 'Pleura', 'Mucosa of stomach', 'Gallbladder']) {
       expect(cutColour(name)).toBeNull();
     }
+  });
+});
+
+describe('the spaces inside parts', () => {
+  it('are found inside a wall with thickness', () => {
+    const wall = mergeGeometries([
+      new THREE.SphereGeometry(0.05, 24, 16),
+      new THREE.SphereGeometry(0.04, 24, 16).scale(-1, 1, 1),
+    ]);
+    const ring = cutPart(prepareForSlicing(wall, new THREE.Matrix4(), 'organs', 'Urinary bladder'), 'axial', 0.001)!;
+    expect(ring.cavities.length).toBeGreaterThan(0);
+    expect(ring.cavityArea).toBeCloseTo(Math.PI * 0.04 ** 2, 3);
+  });
+
+  it('are found inside a thin sheet, even where the cut runs through its opening', () => {
+    // A bowl, open at the top, cut upright
+    const bowl = new THREE.SphereGeometry(0.05, 24, 16, 0, Math.PI * 2, Math.PI / 3, (Math.PI * 2) / 3);
+    const half = cutPart(prepareForSlicing(bowl, new THREE.Matrix4(), 'organs', 'Stomach'), 'coronal', 0.001)!;
+    expect(half.closedLoops).toBe(0);
+    expect(half.fill).toHaveLength(0);
+    expect(half.cavityArea).toBeCloseTo(0.0063, 3);
+  });
+
+  it('are filled for bowel and vessels, not for bones', () => {
+    expect(isHollow('Stomach')).toBe(true);
+    expect(isHollow('Uterus')).toBe(true);
+    expect(isHollow('Kidney')).toBe(false);
+    expect(isFilledChannel('Ascending aorta', 'arteries')).toBe(true);
+    expect(isFilledChannel('Left ventricle', 'organs')).toBe(true);
+    expect(isFilledChannel('Femur', 'bones')).toBe(false);
+    expect(hasSpinalCanal('Vertebra L3')).toBe(true);
+    expect(hasSpinalCanal('Femur')).toBe(false);
   });
 });

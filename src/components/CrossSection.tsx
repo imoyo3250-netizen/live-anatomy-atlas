@@ -4,11 +4,17 @@ import { ThreeEvent, useFrame, useThree } from '@react-three/fiber';
 import {
   cutColour,
   cutPart,
+  hasOpenEnds,
+  hasSpinalCanal,
   isAirway,
+  isFilledChannel,
+  isHollow,
   prepareForSlicing,
   type PartCut,
   type SliceablePart,
 } from '../lib/crossSection';
+import { findFatArea, findLumen } from '../lib/cutFat';
+import { isMeshInScope } from '../lib/anatomyGraph';
 import { SLICE_AXES } from '../lib/sliceAxes';
 import type { LayerId, SliceAxis } from '../types/anatomy';
 
@@ -36,6 +42,10 @@ export interface SliceEntry {
 interface CrossSectionProps {
   slice: ActiveSlice;
   entries: SliceEntry[];
+  /** Colour in the gaps between parts as fat. */
+  showsFat: boolean;
+  /** Fade the fat, as the other parts fade around a selected one. */
+  fadesFat: boolean;
   onCentersChange: (centers: Map<string, THREE.Vector3>) => void;
   onSelectMesh: (originalName: string, baseName: string, additive: boolean) => void;
   onHoverMesh: (originalName: string | null) => void;
@@ -44,6 +54,19 @@ interface CrossSectionProps {
 
 const PAPER = new THREE.Color('#F3EEE4');
 const AIR = new THREE.Color('#2B2826');
+const FAT = new THREE.Color('#F0D68C');
+/** How far the fat is faded while something is selected. */
+const FADED_FAT = 0.7;
+/** How far the inside of a hollow organ is faded from the colour of its wall. */
+const LUMEN_FADE = 0.55;
+/**
+ * An upper limb part no nearer the midline than this, in metres, belongs to the arm hanging beside the
+ * trunk. So do its nerves and vessels, which can start at the neck and end in the hand.
+ */
+const ARM_OFFSET = 0.1;
+const LONG_LAYERS = new Set<LayerId>(['nerves', 'arteries', 'veins', 'lymphatics']);
+/** Fat stops at the top of this bone: the space inside the skull is not fat. */
+const HIGHEST_FAT = 'Atlas (C1)';
 const INK = new THREE.Color('#2A1F1A');
 
 /** Nudges the cut surface towards the camera, so the walls ending at the cut do not speckle through it. */
@@ -66,6 +89,8 @@ export function isOnKeptSide(slice: ActiveSlice, point: THREE.Vector3): boolean 
 export const CrossSection: React.FC<CrossSectionProps> = ({
   slice,
   entries,
+  showsFat,
+  fadesFat,
   onCentersChange,
   onSelectMesh,
   onHoverMesh,
@@ -82,7 +107,12 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
   const sliceRef = useRef(slice);
   sliceRef.current = slice;
 
-  const { fill, depth, outline } = useMemo(() => {
+  const showsFatRef = useRef(showsFat);
+  showsFatRef.current = showsFat;
+  const fadesFatRef = useRef(fadesFat);
+  fadesFatRef.current = fadesFat;
+
+  const { fill, depth, outline, fat } = useMemo(() => {
     const fillMaterial = new THREE.MeshBasicMaterial({
       vertexColors: true,
       side: THREE.DoubleSide,
@@ -101,23 +131,29 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     const lineMaterial = new THREE.LineBasicMaterial({ vertexColors: true, toneMapped: false, depthWrite: false });
     drawInFront(lineMaterial);
     const lineMesh = new THREE.LineSegments(new THREE.BufferGeometry(), lineMaterial);
+    // Painted first and never picked: it is not part of the model
+    const fatMesh = new THREE.Mesh(new THREE.BufferGeometry(), fillMaterial);
+    fatMesh.name = 'cross-section-fat';
+    fatMesh.renderOrder = 19;
+    fatMesh.raycast = () => {};
     fillMesh.name = 'cross-section-fill';
     fillMesh.renderOrder = 20;
     lineMesh.renderOrder = 21;
     depthMesh.renderOrder = 22;
     depthMesh.raycast = () => {};
     lineMesh.raycast = () => {};
-    for (const object of [fillMesh, depthMesh, lineMesh]) object.frustumCulled = false;
-    return { fill: fillMesh, depth: depthMesh, outline: lineMesh };
+    for (const object of [fatMesh, fillMesh, depthMesh, lineMesh]) object.frustumCulled = false;
+    return { fill: fillMesh, depth: depthMesh, outline: lineMesh, fat: fatMesh };
   }, []);
 
   useEffect(
     () => () => {
       fill.geometry.dispose();
       outline.geometry.dispose();
+      fat.geometry.dispose();
       for (const m of [fill.material, depth.material, outline.material]) (m as THREE.Material).dispose();
     },
-    [fill, depth, outline]
+    [fill, depth, outline, fat]
   );
 
   useEffect(() => {
@@ -146,6 +182,24 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     return out;
   }, [entries]);
 
+  const armMeshes = useMemo(
+    () =>
+      new Set(
+        entries
+          .filter(
+            (entry, i) =>
+              (LONG_LAYERS.has(entry.layer) || Math.max(boxes[i * 6], -boxes[i * 6 + 3]) > ARM_OFFSET) &&
+              isMeshInScope(entry.originalName, 'both-upper-limbs')
+          )
+          .map((entry) => entry.mesh)
+      ),
+    [entries, boxes]
+  );
+  const fatTop = useMemo(() => {
+    const i = entries.findIndex((entry) => entry.baseName === HIGHEST_FAT);
+    return i < 0 ? Infinity : boxes[i * 6 + 4];
+  }, [entries, boxes]);
+
   const prepared = useRef(new WeakMap<THREE.Mesh, SliceablePart>());
   const cuts = useRef<{ key: string; byMesh: Map<THREE.Mesh, PartCut | null> }>({ key: '', byMesh: new Map() });
   const lastLook = useRef<unknown[]>([]);
@@ -163,11 +217,12 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     backPlane.normal.copy(plane.normal).negate();
     backPlane.constant = keep * height + Math.max(shown ?? 0, 5e-5);
 
-    const key = `${axis}:${height}`;
+    const hasFat = showsFatRef.current;
+    const key = `${axis}:${height}:${hasFat}`;
     if (cuts.current.key !== key) cuts.current = { key, byMesh: new Map() };
 
     const crossing: SliceEntry[] = [];
-    const look: unknown[] = [key, keep];
+    const look: unknown[] = [key, keep, fatTop, fadesFatRef.current];
     for (let i = 0; i < entries.length; i++) {
       if (boxes[i * 6 + normal] > height || boxes[i * 6 + 3 + normal] < height) continue;
       const { mesh } = entries[i];
@@ -189,14 +244,20 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
           prepared.current.set(entry.mesh, part);
         }
         cut = cutPart(part, axis, height);
+        if (cut && hasFat && cut.fill.length > 0 && cut.cavities.length === 0 && hasOpenEnds(entry.baseName)) {
+          cut.cavities = findLumen(cut.fill);
+        }
         cuts.current.byMesh.set(entry.mesh, cut);
       }
       if (cut) parts.push({ entry, cut });
     }
+    const lumenOf = ({ entry, cut }: { entry: SliceEntry; cut: PartCut }) =>
+      hasFat && (isHollow(entry.baseName) || isFilledChannel(entry.baseName, entry.layer)) ? cut.cavities : [];
+    const sizeOf = (p: { entry: SliceEntry; cut: PartCut }) => p.cut.area + (lumenOf(p).length > 0 ? p.cut.cavityArea : 0);
     // Largest first: whatever lies inside a bigger part is painted over it
-    parts.sort((a, b) => b.cut.area - a.cut.area);
+    parts.sort((a, b) => sizeOf(b) - sizeOf(a));
 
-    const fillCount = parts.reduce((n, p) => n + p.cut.fill.length / 2, 0);
+    const fillCount = parts.reduce((n, p) => n + (p.cut.fill.length + lumenOf(p).length) / 2, 0);
     const lineCount = parts.reduce((n, p) => n + p.cut.lines.length / 2, 0);
     const positions = new Float32Array(fillCount * 3);
     const colors = new Float32Array(fillCount * 3);
@@ -205,6 +266,7 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     const level = height + keep * 2e-5;
     const color = new THREE.Color();
     const tendonColor = new THREE.Color();
+    const lumenColor = new THREE.Color();
     const ends: number[] = [];
     const owners: SliceEntry[] = [];
     const centers = new Map<string, THREE.Vector3>();
@@ -220,13 +282,21 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
       else color.copy(material.color);
       color.lerp(PAPER, 1 - strength);
       tendonColor.copy(material.userData.tendonColor ?? material.color).lerp(PAPER, 1 - strength);
+      const lumen = lumenOf({ entry, cut });
+      lumenColor.copy(color).lerp(PAPER, isHollow(entry.baseName) ? LUMEN_FADE : 0);
+      for (let i = 0; i < lumen.length; i += 2, f++) {
+        positions[f * 3 + normal] = level;
+        positions[f * 3 + u] = lumen[i];
+        positions[f * 3 + v] = lumen[i + 1];
+        lumenColor.toArray(colors, f * 3);
+      }
       for (let i = 0; i < cut.fill.length; i += 2, f++) {
         positions[f * 3 + normal] = level;
         positions[f * 3 + u] = cut.fill[i];
         positions[f * 3 + v] = cut.fill[i + 1];
         (cut.fillIsTendon[Math.floor(i / 6)] ? tendonColor : color).toArray(colors, f * 3);
       }
-      if (cut.fill.length > 0) {
+      if (cut.fill.length + lumen.length > 0) {
         ends.push(f / 3);
         owners.push(entry);
         color.lerp(INK, 0.55 * strength);
@@ -256,6 +326,31 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     depth.geometry = fillGeometry;
     outline.geometry = lineGeometry;
     fill.userData.parts = parts;
+
+    const isTooHigh = axis === 'axial' && height > fatTop;
+    // The arms get their own fat, or it would join them to the trunk they hang beside
+    const isArm = (p: { entry: SliceEntry }) => armMeshes.has(p.entry.mesh);
+    const fatArea =
+      hasFat && !isTooHigh
+        ? [parts.filter((p) => !isArm(p)), parts.filter(isArm)].flatMap((group) =>
+            findFatArea(group.map((p) => p.cut.fill), axis === 'axial' ? Infinity : fatTop)
+          )
+        : [];
+    const canals = fatArea.length > 0 ? parts.flatMap((p) => (hasSpinalCanal(p.entry.baseName) ? p.cut.cavities : [])) : [];
+    const behind = fatArea.concat(canals);
+    const fatColor = FAT.clone().lerp(PAPER, fadesFatRef.current ? FADED_FAT : 0);
+    const fatPositions = new Float32Array((behind.length / 2) * 3);
+    const fatColors = new Float32Array(fatPositions.length);
+    for (let i = 0; i < behind.length / 2; i++) {
+      fatPositions[i * 3 + normal] = level;
+      fatPositions[i * 3 + u] = behind[i * 2];
+      fatPositions[i * 3 + v] = behind[i * 2 + 1];
+      (i * 2 < fatArea.length ? fatColor : PAPER).toArray(fatColors, i * 3);
+    }
+    fat.geometry.dispose();
+    fat.geometry = new THREE.BufferGeometry();
+    fat.geometry.setAttribute('position', new THREE.BufferAttribute(fatPositions, 3));
+    fat.geometry.setAttribute('color', new THREE.BufferAttribute(fatColors, 3));
 
     const centersKey = `${key}|${parts.map((p) => p.entry.originalName).join()}`;
     if (centersKey !== lastCenters.current) {
@@ -307,6 +402,7 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
           document.body.style.cursor = 'auto';
         }}
       />
+      <primitive object={fat} />
       <primitive object={outline} />
       <primitive object={depth} />
     </>

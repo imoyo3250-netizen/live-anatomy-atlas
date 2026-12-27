@@ -19,7 +19,31 @@ const SOLID_CHAMBER_NAME = /^(Left|Right) (ventricle|atrium)$/;
  * inside it is filled, as the heart wall that atlases draw, and the chambers are painted on top.
  */
 const FILLED_SAC_NAME = /^Pericardium$/;
+/** Modelled as a wall round a space. In life the space holds food, gas, bile or urine. */
+const HOLLOW_NAME =
+  /^(Oesophagus|Stomach|Duodenum|Jejunum|Ileum|Caecum|Vermiform appendix|(Ascending|Transverse|Descending|Sigmoid) colon|Rectum|Anal canal|Gallbladder|Urinary bladder|Uterus|Vagina)$/;
+/** Bones with the spinal canal running through them. */
+const CANAL_NAME = /^(Vertebra |Atlas \(C1\)$|Axis \(C2\)$|Sacrum$)/;
 const AIRWAY_NAME = /bronchus\b|^Trachea$|^(Naso|Oro|Laryngo)pharynx$/;
+
+export function isHollow(baseName: string): boolean {
+  return HOLLOW_NAME.test(baseName);
+}
+
+/** Hollow parts whose wall has open ends. The small bowel is modelled solid, so it is not among them. */
+export function hasOpenEnds(baseName: string): boolean {
+  return (HOLLOW_NAME.test(baseName) && !/^(Jejunum|Ileum)$/.test(baseName)) || SOLID_CHAMBER_NAME.test(baseName);
+}
+
+/** Vessels, heart chambers and airways: what they hold is drawn in their own colour. */
+export function isFilledChannel(baseName: string, layer: LayerId): boolean {
+  return layer === 'arteries' || layer === 'veins' || HEART.test(baseName) || isAirway(baseName);
+}
+
+/** Holds the spinal cord and its coverings, so the space inside is not fat. */
+export function hasSpinalCanal(baseName: string): boolean {
+  return CANAL_NAME.test(baseName);
+}
 
 export function isAirway(baseName: string): boolean {
   return AIRWAY_NAME.test(baseName);
@@ -104,6 +128,9 @@ export interface SliceablePart {
 export interface PartCut {
   /** Triangles of the filled area, as flat (u, v) pairs. */
   fill: number[];
+  /** Triangles of the spaces the filled area encloses, in the same form. For a sheet, all it wraps round. */
+  cavities: number[];
+  cavityArea: number;
   /** Outline segments, as flat (u1, v1, u2, v2). */
   lines: number[];
   /** Which triangles of `fill` and segments of `lines` are tendon rather than muscle. */
@@ -364,6 +391,33 @@ function traceLoops(part: SliceablePart, axis: SliceAxis, height: number): Loop[
   return loops;
 }
 
+/** Joins open lines into closed ones, end to nearest end. */
+function closeLines(lines: THREE.Vector2[][]): THREE.Vector2[][] {
+  const left = [...lines];
+  const out: THREE.Vector2[][] = [];
+  while (left.length > 0) {
+    let line = left.pop()!;
+    for (;;) {
+      let best = line[line.length - 1].distanceTo(line[0]);
+      let next = -1;
+      let joined: THREE.Vector2[] = [];
+      left.forEach((other, i) => {
+        for (const from of [line, [...line].reverse()]) {
+          for (const to of [other, [...other].reverse()]) {
+            const gap = from[from.length - 1].distanceTo(to[0]);
+            if (gap < best) [best, next, joined] = [gap, i, from.concat(to)];
+          }
+        }
+      });
+      if (next < 0) break;
+      left.splice(next, 1);
+      line = joined;
+    }
+    out.push(line);
+  }
+  return out;
+}
+
 /** Cuts a part, filling solid areas and leaving cavities open. */
 export function cutPart(part: SliceablePart, axis: SliceAxis, height: number): PartCut | null {
   const loops = traceLoops(part, axis, height);
@@ -380,8 +434,16 @@ export function cutPart(part: SliceablePart, axis: SliceAxis, height: number): P
   }
 
   const fill: number[] = [];
+  const cavityFill: number[] = [];
   const fillIsTendon: boolean[] = [];
   let area = 0;
+  let cavityArea = 0;
+  const addCavity = (points: THREE.Vector2[]) => {
+    cavityArea += Math.abs(signedArea(points));
+    for (const face of THREE.ShapeUtils.triangulateShape(points, [])) {
+      for (const corner of face) cavityFill.push(points[corner].x, points[corner].y);
+    }
+  };
   let largest: Loop | null = null;
   if (!part.isSheet) {
     const solid = loops
@@ -413,8 +475,17 @@ export function cutPart(part: SliceablePart, axis: SliceAxis, height: number): P
         for (const corner of face) fill.push(all[corner].x, all[corner].y);
         fillIsTendon.push(outer.isTendon);
       }
+      for (const { points } of cavities) addCavity(points);
       area += outer.area - cavities.reduce((sum, c) => sum + c.area, 0);
       if (!largest || outer.area > largest.area) largest = outer;
+    }
+  }
+
+  if (part.isSheet) {
+    // Cut through its opening, a wall is an open line: joined end to end, it still shows what it holds
+    const closed = loops.filter((l) => l.closed).map((l) => l.points);
+    for (const points of closed.concat(closeLines(loops.filter((l) => !l.closed).map((l) => l.points)))) {
+      if (points.length > 2) addCavity(points);
     }
   }
 
@@ -422,6 +493,8 @@ export function cutPart(part: SliceablePart, axis: SliceAxis, height: number): P
   const center = label.reduce((sum, p) => sum.add(p), new THREE.Vector2()).divideScalar(label.length);
   return {
     fill,
+    cavities: cavityFill,
+    cavityArea,
     lines,
     fillIsTendon,
     lineIsTendon,
