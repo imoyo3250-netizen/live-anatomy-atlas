@@ -298,13 +298,13 @@ const RegionSvgDiagram: React.FC<{
 
   if (region === 'head-neck') {
     const hotspots: Hotspot[] = [
-      { id: 'optic-nerve', x: 170, y: 36, lbl: 'CN II Optic', lx: 184, ly: 40 },
-      { id: 'oculomotor-nerve', x: 170, y: 64, lbl: 'CN III', lx: 184, ly: 68 },
-      { id: 'trochlear-nerve', x: 170, y: 90, lbl: 'CN IV', lx: 184, ly: 94 },
-      { id: 'abducens-nerve', x: 170, y: 116, lbl: 'CN VI', lx: 184, ly: 120 },
-      { id: 'trigeminal-nerve', x: 170, y: 146, lbl: 'CN V (V1–V3)', lx: 184, ly: 150 },
-      { id: 'facial-nerve', x: 170, y: 178, lbl: 'CN VII Facial', lx: 184, ly: 182 },
-      { id: 'vestibulocochlear-nerve', x: 170, y: 206, lbl: 'CN VIII', lx: 184, ly: 210 },
+      { id: 'optic-nerve', x: 140, y: 36, lbl: 'CN II Optic', lx: 153, ly: 40 },
+      { id: 'oculomotor-nerve', x: 140, y: 64, lbl: 'CN III', lx: 153, ly: 68 },
+      { id: 'trochlear-nerve', x: 140, y: 90, lbl: 'CN IV', lx: 153, ly: 94 },
+      { id: 'abducens-nerve', x: 140, y: 116, lbl: 'CN VI', lx: 153, ly: 120 },
+      { id: 'trigeminal-nerve', x: 140, y: 146, lbl: 'CN V (V1–V3)', lx: 153, ly: 150 },
+      { id: 'facial-nerve', x: 140, y: 178, lbl: 'CN VII Facial', lx: 153, ly: 182 },
+      { id: 'vestibulocochlear-nerve', x: 140, y: 206, lbl: 'CN VIII', lx: 153, ly: 210 },
       { id: 'glossopharyngeal-nerve', x: 342, y: 64, lbl: 'CN IX', lx: 356, ly: 68 },
       { id: 'vagus-nerve', x: 342, y: 96, lbl: 'CN X Vagus', lx: 356, ly: 100 },
       { id: 'accessory-nerve', x: 342, y: 128, lbl: 'CN XI', lx: 356, ly: 132 },
@@ -320,41 +320,41 @@ const RegionSvgDiagram: React.FC<{
         aria-label="Interactive cranial nerves and skull base foramina diagram"
       >
         <g fontSize="11.5" fill="#5D574C" fontWeight="500">
-          <text x="12" y="16">Skull-base exit</text>
-          <text x="156" y="16">Anterior / Middle fossa</text>
+          <text x="5" y="16">Skull-base exit</text>
+          <text x="126" y="16">Anterior / Middle fossa</text>
           <text x="314" y="16">Posterior fossa / Neck</text>
         </g>
         {/* Foramina group boxes */}
         <g fill="#F6F1E5" stroke="#DDD5C4" strokeWidth="1">
-          <rect x="10" y="24" width="118" height="24" rx="4" />
-          <rect x="10" y="54" width="118" height="72" rx="4" />
-          <rect x="10" y="134" width="118" height="24" rx="4" />
-          <rect x="10" y="166" width="118" height="52" rx="4" />
+          <rect x="4" y="24" width="114" height="24" rx="4" />
+          <rect x="4" y="54" width="114" height="72" rx="4" />
+          <rect x="4" y="134" width="114" height="24" rx="4" />
+          <rect x="4" y="166" width="114" height="52" rx="4" />
         </g>
         <g fontSize="10.5" fill="#5D574C" fontWeight="500">
-          <text x="18" y="40">Optic canal</text>
-          <text x="18" y="76">Cavernous sinus</text>
-          <text x="18" y="92">&amp; Sup. orb. fissure</text>
-          <text x="18" y="150">SOF / Rot. / Ovale</text>
-          <text x="18" y="190">IAM &amp; Stylomastoid</text>
-          <text x="278" y="96" textAnchor="end">Jugular</text>
-          <text x="278" y="110" textAnchor="end">foramen</text>
-          <text x="278" y="176" textAnchor="end">Hypoglossal</text>
-          <text x="278" y="218" textAnchor="end">Carotid bed</text>
+          <text x="11" y="40">Optic canal</text>
+          <text x="11" y="76">Cavernous sinus</text>
+          <text x="11" y="92">&amp; Sup. orb. fissure</text>
+          <text x="11" y="150">SOF / Rot. / Ovale</text>
+          <text x="11" y="190">IAM &amp; Stylomastoid</text>
+          <text x="306" y="96" textAnchor="end">Jugular</text>
+          <text x="306" y="110" textAnchor="end">foramen</text>
+          <text x="306" y="176" textAnchor="end">Hypoglossal</text>
+          <text x="306" y="218" textAnchor="end">Carotid bed</text>
         </g>
         <g fill="none" strokeLinecap="round">
-          <path d="M 128 36 L 170 36" stroke={segStroke('cn-2')} strokeWidth={segWidth('cn-2')} />
-          <path d="M 128 64 L 170 64" stroke={segStroke('cn-3')} strokeWidth={segWidth('cn-3')} />
-          <path d="M 128 90 L 170 90" stroke={segStroke('cn-4')} strokeWidth={segWidth('cn-4')} />
-          <path d="M 128 116 L 170 116" stroke={segStroke('cn-6')} strokeWidth={segWidth('cn-6')} />
-          <path d="M 128 146 L 170 146" stroke={segStroke('cn-5')} strokeWidth={segWidth('cn-5')} />
-          <path d="M 128 178 L 170 178" stroke={segStroke('cn-7')} strokeWidth={segWidth('cn-7')} />
-          <path d="M 128 206 L 170 206" stroke={segStroke('cn-8')} strokeWidth={segWidth('cn-8')} />
-          <path d="M 286 96 L 342 64" stroke={segStroke('cn-9')} strokeWidth={segWidth('cn-9')} />
-          <path d="M 286 96 L 342 96" stroke={segStroke('cn-10')} strokeWidth={segWidth('cn-10')} />
-          <path d="M 286 96 L 342 128" stroke={segStroke('cn-11')} strokeWidth={segWidth('cn-11')} />
-          <path d="M 286 172 L 342 172" stroke={segStroke('cn-12')} strokeWidth={segWidth('cn-12')} />
-          <path d="M 286 214 L 342 214" stroke={segStroke('symp')} strokeWidth={segWidth('symp')} />
+          <path d="M 118 36 L 140 36" stroke={segStroke('cn-2')} strokeWidth={segWidth('cn-2')} />
+          <path d="M 118 64 L 140 64" stroke={segStroke('cn-3')} strokeWidth={segWidth('cn-3')} />
+          <path d="M 118 90 L 140 90" stroke={segStroke('cn-4')} strokeWidth={segWidth('cn-4')} />
+          <path d="M 118 116 L 140 116" stroke={segStroke('cn-6')} strokeWidth={segWidth('cn-6')} />
+          <path d="M 118 146 L 140 146" stroke={segStroke('cn-5')} strokeWidth={segWidth('cn-5')} />
+          <path d="M 118 178 L 140 178" stroke={segStroke('cn-7')} strokeWidth={segWidth('cn-7')} />
+          <path d="M 118 206 L 140 206" stroke={segStroke('cn-8')} strokeWidth={segWidth('cn-8')} />
+          <path d="M 312 96 L 342 64" stroke={segStroke('cn-9')} strokeWidth={segWidth('cn-9')} />
+          <path d="M 312 96 L 342 96" stroke={segStroke('cn-10')} strokeWidth={segWidth('cn-10')} />
+          <path d="M 312 96 L 342 128" stroke={segStroke('cn-11')} strokeWidth={segWidth('cn-11')} />
+          <path d="M 312 172 L 342 172" stroke={segStroke('cn-12')} strokeWidth={segWidth('cn-12')} />
+          <path d="M 312 214 L 342 214" stroke={segStroke('symp')} strokeWidth={segWidth('symp')} />
         </g>
         {renderHotspots(hotspots, activeNode?.id, onSelectLesion)}
       </svg>
