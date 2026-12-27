@@ -22,6 +22,9 @@ interface CtPaneProps {
   scan: CtScan | null;
   failed: boolean;
   onRetry: () => void;
+  /** Contrast shown. */
+  ctWindow: CtWindow;
+  onChangeWindow: (next: CtWindow) => void;
   axis: SliceAxis;
   /** Scan slice to show; may lie beyond either end of the scan. */
   index: number;
@@ -48,6 +51,8 @@ export const CtPane: React.FC<CtPaneProps> = ({
   scan,
   failed,
   onRetry,
+  ctWindow,
+  onChangeWindow,
   axis,
   index,
   selectedMeshes,
@@ -65,7 +70,6 @@ export const CtPane: React.FC<CtPaneProps> = ({
   const boxRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const [ctWindow, setCtWindow] = useState<CtWindow>('soft');
   const [outlineMode, setOutlineMode] = useState<OutlineMode>('selected');
   const [pointed, setPointed] = useState<{ label: number; x: number; y: number } | null>(null);
   const pressed = useRef<{ x: number; y: number } | null>(null);
@@ -239,7 +243,7 @@ export const CtPane: React.FC<CtPaneProps> = ({
           <select
             aria-label="Scan contrast"
             value={ctWindow}
-            onChange={(e) => setCtWindow(e.target.value as CtWindow)}
+            onChange={(e) => onChangeWindow(e.target.value as CtWindow)}
             className={select}
           >
             {Object.entries(CT_WINDOWS).map(([id, w]) => (

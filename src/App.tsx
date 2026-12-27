@@ -48,13 +48,13 @@ import {
   resolveSelectionHighlights,
 } from './lib/anatomyGraph';
 import { SLICE_AXES } from './lib/sliceAxes';
-import { loadCtScan, getCtView, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, type CtLabel, type CtScan } from './lib/ctScan';
+import { loadCtScan, getCtView, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, widenCtView, type CtLabel, type CtScan, type CtWindow } from './lib/ctScan';
 import { getSpineLevel, levelCaption, levelRange } from './lib/spineLevels';
 import { useMediaQuery } from './lib/useMediaQuery';
 import { useRegionView } from './lib/useRegionView';
 import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
 import { getLimbView, isSameLimb, keepSide } from './lib/limbViews';
-import { getCtRegion, isOnCt } from './lib/ctRegions';
+import { getCtRegion, getStartWindow, isOnCt } from './lib/ctRegions';
 import { getScopeForMeshes, type SearchResult } from './lib/search';
 import { CARRIED, IS_FEMALE, carryAcross } from './data/body';
 import { buildShareableUrl, parseViewFromUrl } from './lib/urlState';
@@ -230,7 +230,15 @@ export default function App() {
     if (!tucksLayers) setTuckedLayersOpen(false);
   }, [tucksLayers]);
   const [wholeCtScan, setCtScan] = useState<CtScan | null>(null);
-  const ctScan = useMemo(() => wholeCtScan && getCtView(wholeCtScan, scope), [wholeCtScan, scope]);
+  const selectedMeshes = useMemo(() => new Set(selection.flatMap(getSelectionMeshes)), [selection]);
+  const ctScan = useMemo(() => {
+    const view = wholeCtScan && getCtView(wholeCtScan, scope);
+    return view && widenCtView(view, findCtLabels(view, selectedMeshes));
+  }, [wholeCtScan, scope, selectedMeshes]);
+  /** The contrast picked by hand holds until another region opens; the other side of a limb is the same region. */
+  const ctRegionName = getLimbView(scope)?.limb.label ?? scope;
+  const [pickedWindow, setPickedWindow] = useState<{ region: string; window: CtWindow | null }>({ region: ctRegionName, window: null });
+  if (pickedWindow.region !== ctRegionName) setPickedWindow({ region: ctRegionName, window: null });
   const [ctFailed, setCtFailed] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
@@ -612,7 +620,6 @@ export default function App() {
     ctScan && slicePosition !== null && isOnCt(scope)
       ? Math.round(toCtSlice(ctScan, sliceAxis, slicePosition))
       : -1;
-  const selectedMeshes = useMemo(() => new Set(selection.flatMap(getSelectionMeshes)), [selection]);
   const handlePrint = () =>
     setPrintJob({
       parts: getShownPartsRef.current?.(selectedMeshes) ?? [],
@@ -1476,6 +1483,8 @@ export default function App() {
               scan={ctScan}
               failed={ctFailed}
               onRetry={() => setCtFailed(false)}
+              ctWindow={pickedWindow.window ?? getStartWindow(scope)}
+              onChangeWindow={(window) => setPickedWindow({ region: ctRegionName, window })}
               axis={sliceAxis}
               index={ctIndex}
               selectedMeshes={selectedMeshes}

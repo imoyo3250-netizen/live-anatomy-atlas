@@ -35,7 +35,8 @@ import {
 } from '../lib/anatomyGraph';
 import type { BodySide, CameraSnapshot, LayerId, SliceState, ViewFrom, ViewScope } from '../types/anatomy';
 import { getLimbView } from '../lib/limbViews';
-import { getCtRegion } from '../lib/ctRegions';
+import { CT_FRAMES, getCtRegion } from '../lib/ctRegions';
+import { IS_FEMALE } from '../data/body';
 import { pickLabelTarget } from '../lib/labelAnchor';
 import { attachmentMuscleName, getAttachmentKind } from '../data/attachments';
 import { bareBone, getLandmarks, isKeyLandmark, isSamePlace, landmarkKey, type Landmark } from '../data/landmarks';
@@ -1336,7 +1337,10 @@ const CameraRigAndPerf: React.FC<{
       .multiplyScalar(0.5)
       .setComponent(normal, cut.height);
     const width = extent.max[u] - extent.min[u];
-    const height = extent.max[v] - extent.min[v];
+    // Beside the scan, coronal and sagittal slices show the same stretch of the body as the scan
+    const frame = cut.ct && v === 1 ? CT_FRAMES[scope]?.up[IS_FEMALE ? 'female' : 'male'] : undefined;
+    if (frame) target.setComponent(v, (frame[0] + frame[1]) / 2);
+    const height = frame ? frame[1] - frame[0] : extent.max[v] - extent.min[v];
     const fov = camera instanceof THREE.PerspectiveCamera ? camera.fov : 36;
     const isNarrow = size.width < 600;
     const top = cut.ct ? COMPARE_MARGIN : getSliceControlsHeight(size.width);

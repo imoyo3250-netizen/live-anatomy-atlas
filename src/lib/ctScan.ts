@@ -1,5 +1,6 @@
 import { IS_FEMALE } from '../data/body';
 import type { SliceAxis, ViewScope } from '../types/anatomy';
+import { CT_FRAMES } from './ctRegions';
 import { getLimbView } from './limbViews';
 import femaleCt from './ctScan-female.json';
 
@@ -149,7 +150,32 @@ export function getCtView(scan: CtScan, scope: ViewScope): CtScan {
   }
   const view = scan.views[name];
   // Beside an arm the spine says nothing about the level of the arm
-  return view ? { ...scan, ...view, level: /^(arm|hand)/.test(name) ? [] : scan.level } : scan;
+  if (!view) return scan;
+  const frame = CT_FRAMES[scope];
+  const map = view.map ?? scan.map;
+  const front = frame?.front?.[IS_FEMALE ? 'female' : 'male'];
+  return {
+    ...scan,
+    crop: frame?.crop ?? view.crop,
+    map: front ? [map[0], front, map[2]] : map,
+    level: /^(arm|hand)/.test(name) ? [] : scan.level,
+  };
+}
+
+/** Widens the frame when little or nothing of an outline lies inside it, so a selected structure is never cut away. */
+export function widenCtView(scan: CtScan, labels: number[]): CtScan {
+  const MARGIN = 8;
+  const crop = scan.crop.map(([first, last], axis): [number, number] => {
+    let [low, high] = [first, last];
+    for (const { lo, hi } of labels.map((l) => scan.labels[l - 1]!)) {
+      const inside = Math.min(last, hi[axis]) - Math.max(first, lo[axis]);
+      if (inside >= Math.min(last - first, hi[axis] - lo[axis]) / 4) continue;
+      low = Math.max(0, Math.min(low, lo[axis] - MARGIN));
+      high = Math.min(scan.size[axis] - 1, Math.max(high, hi[axis] + MARGIN));
+    }
+    return [low, high];
+  });
+  return crop.some(([low, high], axis) => low < scan.crop[axis][0] || high > scan.crop[axis][1]) ? { ...scan, crop } : scan;
 }
 
 function interpolate(pairs: Array<[number, number]>, value: number): number {
