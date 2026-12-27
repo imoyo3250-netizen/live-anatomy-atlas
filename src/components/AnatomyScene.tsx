@@ -36,6 +36,7 @@ import { getLimbView } from '../lib/limbViews';
 import { getCtRegion } from '../lib/ctRegions';
 import { pickLabelTarget } from '../lib/labelAnchor';
 import { SLICE_AXES } from '../lib/sliceAxes';
+import { attachmentMuscleName, getAttachmentKind } from '../data/attachments';
 import { withOwnColour } from '../lib/ownColour';
 import { rootsParts } from '../lib/rootsWording';
 import { CrossSection, isOnKeptSide, type ActiveSlice } from './CrossSection';
@@ -934,6 +935,9 @@ const LayerMeshBatch: React.FC<{
   );
 };
 
+const attachmentKindOf = ({ userData: { muscleBase, boneParent, attachmentKind: kind } }: THREE.Object3D) =>
+  muscleBase && boneParent ? getAttachmentKind({ muscleBase, boneParent, kind }) : null;
+
 /**
  * Muscle attachment patches (`.ol` origins in crimson, `.el` insertions in cobalt)
  * rendered cleanly on the left upper-limb bones when the Attachments toggle is enabled.
@@ -960,7 +964,8 @@ const AttachmentsOverlay: React.FC<{
     rootGroup.traverse((obj) => {
       if (!(obj instanceof THREE.Mesh)) return;
       const orig = obj.userData?.originalName as string | undefined;
-      const kind = obj.userData?.attachmentKind as 'origin' | 'insertion' | undefined;
+      const kind = attachmentKindOf(obj);
+      obj.visible = kind !== null;
       const isMatch = !filterToMuscle || (orig ? matchingNames.has(orig) : false);
       if (isMatch) {
         obj.material = kind === 'insertion' ? materials.attachInsertion : materials.attachOrigin;
@@ -977,13 +982,14 @@ const AttachmentsOverlay: React.FC<{
       object={rootGroup}
       onPointerMove={(e: ThreeEvent<PointerEvent>) => {
         if (e.nativeEvent.buttons || !(e.object instanceof THREE.Mesh)) return;
+        const kind = attachmentKindOf(e.object);
+        if (kind === null) return;
         e.stopPropagation();
         const muscle = e.object.userData?.muscleBase as string | undefined;
-        const kind = e.object.userData?.attachmentKind as string | undefined;
         const bone = (e.object.userData?.boneParent as string | undefined)?.replace(/\.[lr]$/, '');
         if (muscle && kind) {
           const prefix = kind === 'origin' ? 'Origin' : 'Insertion';
-          onHoverAttachment(`${prefix}: ${muscle}${bone ? ` (on ${bone})` : ''}`);
+          onHoverAttachment(`${prefix}: ${attachmentMuscleName(muscle)}${bone ? ` (on ${bone})` : ''}`);
         }
       }}
       onPointerOut={() => onHoverAttachment(null)}

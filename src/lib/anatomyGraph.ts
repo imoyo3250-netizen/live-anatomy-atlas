@@ -9,6 +9,7 @@ import abdomenPelvisRaw from '../data/structures/abdomen-pelvis-structures.json'
 import brainSpineRaw from '../data/structures/brain-spine-structures.json';
 import maleManifest from '../data/generated/body-manifest.json';
 import femaleManifest from '../data/generated/female-manifest.json';
+import { getAttachmentKind } from '../data/attachments';
 import { IS_FEMALE } from '../data/body';
 import { HIDDEN_ON_HER, forFemaleBody } from '../data/femaleRecords';
 import { keepSide } from './limbViews';
@@ -400,6 +401,7 @@ export function getMatchingAttachmentBases(selectedStructureId: string | null): 
   ];
 
   for (const att of MANIFEST.attachments.items) {
+    if (!getAttachmentKind(att)) continue;
     const mb = att.muscleBase.toLowerCase();
     if (needles.some((n) => mb === n || mb.includes(n) || n.includes(mb))) {
       out.add(att.originalName);
