@@ -1025,6 +1025,8 @@ export default function App() {
         pins,
         seq: (prev?.seq ?? 0) + 1,
       }));
+      // The camera turns to wherever the pins show best, which is often none of the four views
+      setActiveViewPreset(null);
     } else if (currentQuestion.markedIds && currentQuestion.markedIds.length > 0 && !quizAttempt) {
       setFocusRequest((prev) => ({
         structureId: currentQuestion.markedIds![0],
