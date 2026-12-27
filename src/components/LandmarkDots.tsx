@@ -23,7 +23,7 @@ const COLOURS: Record<LandmarkDot['tone'], string> = {
 /** Pixels across: the part that can be tapped, a plain dot, and a numbered pin. */
 const TAP_SIZE = 34;
 const DOT_SIZE = 13;
-const PIN_SIZE = 28;
+const PIN_SIZE = 16;
 /** Plain dots closer together than this wait until the reader zooms in, or none of them could be tapped. */
 const MIN_GAP = 14;
 /** How deep a dot may sit behind the surface and still show, in metres. */
@@ -55,18 +55,18 @@ function getTexture(tone: LandmarkDot['tone'], number?: number): THREE.CanvasTex
   const middle = canvas.width / 2;
   const size = number !== undefined ? PIN_SIZE : tone === 'active' ? DOT_SIZE + 5 : DOT_SIZE;
   pen.beginPath();
-  pen.arc(middle, middle, (size * scale) / 2 - scale, 0, Math.PI * 2);
+  pen.arc(middle, middle, (size * scale) / 2 - (number !== undefined ? 0.6 : 1) * scale, 0, Math.PI * 2);
   pen.fillStyle = COLOURS[tone];
   pen.fill();
-  pen.lineWidth = 2 * scale;
+  pen.lineWidth = (number !== undefined ? 1.2 : 2) * scale;
   pen.strokeStyle = '#FFFFFF';
   pen.stroke();
   if (number !== undefined) {
     pen.fillStyle = '#FFFFFF';
-    pen.font = `700 ${15 * scale}px system-ui, sans-serif`;
+    pen.font = `700 ${8 * scale}px system-ui, sans-serif`;
     pen.textAlign = 'center';
     pen.textBaseline = 'middle';
-    pen.fillText(String(number), middle, middle + scale);
+    pen.fillText(String(number), middle, middle + scale / 2);
   }
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -74,13 +74,15 @@ function getTexture(tone: LandmarkDot['tone'], number?: number): THREE.CanvasTex
   return texture;
 }
 
-/** A dot wins over the bone it sits on, whichever of them the ray meets first. Hidden dots cannot be tapped. */
+/**
+ * A dot wins over the bone it sits on, and where the tap areas of several overlap, the one whose middle is nearest the tap.
+ * Hidden dots cannot be tapped.
+ */
 function raycastFirst(this: THREE.Sprite, raycaster: THREE.Raycaster, hits: THREE.Intersection[]) {
   if (!this.visible) return;
   const found: THREE.Intersection[] = [];
   THREE.Sprite.prototype.raycast.call(this, raycaster, found);
-  const isFar = this.material.opacity < 1;
-  for (const hit of found) hits.push({ ...hit, distance: hit.distance * (isFar ? 0.002 : 0.001) });
+  for (const hit of found) hits.push({ ...hit, distance: Math.hypot(hit.uv!.x - 0.5, hit.uv!.y - 0.5) * 0.001 });
 }
 
 /** Dots on the bones that keep their size on screen and hide when their side of the bone turns away. */
