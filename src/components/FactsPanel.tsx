@@ -911,7 +911,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
             </button>
             {showAttachments && ATTACHMENTS_MADE.items.some((item) => matchingAttachments.has(item.originalName)) && (
               <p className="mt-1.5 text-xs text-atlas-muted">
-                Some of these areas were made for this atlas and have not been checked by an anatomist.
+                Some of these areas were made for this atlas.
               </p>
             )}
           </div>

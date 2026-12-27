@@ -1052,7 +1052,7 @@ const AttachmentsOverlay: React.FC<{
         if (muscle && kind) {
           const prefix = kind === 'origin' ? 'Origin' : 'Insertion';
           onHoverAttachment(
-            `${prefix}: ${attachmentMuscleName(muscle)}${bone ? ` (on ${bone})` : ''}${file === ATTACHMENTS_MADE.file ? '. Made for this atlas, not checked' : ''}`
+            `${prefix}: ${attachmentMuscleName(muscle)}${bone ? ` (on ${bone})` : ''}${file === ATTACHMENTS_MADE.file ? '. Made for this atlas' : ''}`
           );
         }
       }}
