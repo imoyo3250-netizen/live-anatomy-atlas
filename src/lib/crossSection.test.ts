@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { cutColour, cutPart, hasSpinalCanal, isFilledChannel, isHollow, prepareForSlicing } from './crossSection';
+import { CLEAR_SPACES, cutColour, cutPart, holdsClearSpace, isFilledChannel, isHollow, prepareForSlicing } from './crossSection';
 
 /** An upright bar, 20 cm tall and open at both ends, marked as tendon below its middle. */
 function bar(marked: boolean) {
@@ -139,7 +139,38 @@ describe('the spaces inside parts', () => {
     expect(isFilledChannel('Ascending aorta', 'arteries')).toBe(true);
     expect(isFilledChannel('Left ventricle', 'organs')).toBe(true);
     expect(isFilledChannel('Femur', 'bones')).toBe(false);
-    expect(hasSpinalCanal('Vertebra L3')).toBe(true);
-    expect(hasSpinalCanal('Femur')).toBe(false);
+    expect(holdsClearSpace('Vertebra L3')).toBe(true);
+    expect(holdsClearSpace('Femur')).toBe(false);
+  });
+});
+
+describe('spaces that are not fat', () => {
+  const found = (name: string, layer: 'nerves' | 'organs' | 'bones' | 'ligaments', isBrain = false) =>
+    CLEAR_SPACES.map((space) => space.holds(name, layer, isBrain));
+
+  it('are what the bones around the brain enclose', () => {
+    for (const name of ['Frontal bone', 'Parietal bone', 'Occipital bone', 'Temporal bone', 'Sphenoid bone'])
+      expect(found(name, 'bones')).toEqual([true, false, false, false, false]);
+    expect(found('Zygomatic bone', 'bones')).toEqual([false, false, false, false, false]);
+  });
+
+  it('are found from the parts in them', () => {
+    expect(found('Pons', 'nerves', true)).toEqual([false, true, false, false, false]);
+    expect(found('White matter of spinal cord', 'nerves')).toEqual([false, false, true, false, false]);
+    expect(found('Thyroid cartilage', 'bones')).toEqual([false, false, false, true, false]);
+    expect(found('Tongue', 'organs')).toEqual([false, false, false, false, true]);
+    expect(found('Lower first molar tooth', 'bones')).toEqual([false, false, false, false, true]);
+  });
+
+  it('do not follow the nerves out of the skull, or into the thyroid gland', () => {
+    expect(found('Trigeminal nerve (V)', 'nerves', true)).toEqual([false, false, false, false, false]);
+    expect(found('Nucleus of abducens nerve', 'nerves', true)[1]).toBe(true);
+    expect(found('Thyroid gland', 'organs')).toEqual([false, false, false, false, false]);
+  });
+
+  it('include the nose and the sinuses', () => {
+    expect(holdsClearSpace('Mucosa of nasal cavity')).toBe(true);
+    expect(holdsClearSpace('Maxilla')).toBe(true);
+    expect(cutColour('Sinus of sphenoid bone')).toBe('#F3EEE4');
   });
 });

@@ -583,18 +583,41 @@ const SPINE_PART = /^(Vertebra |Intervertebral disc |Sacrum$|Coccyx$)/;
  */
 const TRUNK_SCOPES: readonly ViewScope[] = ['thorax', 'abdomen-pelvis', 'pelvis-perineum', 'back-spine'];
 /**
- * A slice on its own shows every part it passes through in these regions, as the scan beside it does:
- * a cut through the pelvis crosses the gluteal muscles, which belong to the lower limb.
+ * A slice on its own shows more than its region, as the scan beside it does: a cut through the pelvis
+ * crosses the gluteal muscles, which belong to the lower limb. In the trunk and head that is every part
+ * it passes through; in a small part of a limb, the rest of that limb. The upper limb stays as it is.
  */
-const WHOLE_CUT_SCOPES = new Set<ViewScope>([
-  ...TRUNK_SCOPES,
-  'head-neck',
-  'lower-limbs',
-  'left-lower-limb',
-  'right-lower-limb',
-]);
-/** Much of the space between parts here is air or fluid, so it is not coloured in as fat. */
-const SCOPES_WITHOUT_FAT = new Set<ViewScope>(['whole-body', 'head-neck', 'brain']);
+const CUT_SCOPES: Partial<Record<ViewScope, ViewScope>> = {
+  thorax: 'whole-body',
+  'abdomen-pelvis': 'whole-body',
+  'pelvis-perineum': 'whole-body',
+  'back-spine': 'whole-body',
+  'head-neck': 'whole-body',
+  brain: 'whole-body',
+  'lower-limbs': 'whole-body',
+  'left-lower-limb': 'whole-body',
+  'right-lower-limb': 'whole-body',
+  'left-hand': 'upper-limb',
+  'both-hands': 'both-upper-limbs',
+  'right-hand': 'right-upper-limb',
+  'left-knee': 'left-lower-limb',
+  'both-knees': 'lower-limbs',
+  'right-knee': 'right-lower-limb',
+  'left-foot': 'left-lower-limb',
+  'both-feet': 'lower-limbs',
+  'right-foot': 'right-lower-limb',
+};
+/**
+ * A flat slice of the hand or knee is framed on the parts at the joint. Its long bones, muscles, nerves
+ * and vessels run on to the hip or the neck. Sizes in metres.
+ */
+const JOINT_LAYERS = new Set<LayerId>(['bones', 'ligaments', 'cartilage']);
+const MAX_JOINT_PART = 0.2;
+const JOINT_MARGIN = 0.025;
+/** The head's gaps can only be told from fat by the brain and nerves in them. */
+const HEAD_SCOPES = new Set<ViewScope>(['whole-body', 'head-neck', 'brain']);
+/** Room for the skull and scalp, in metres, which lie outside the brain a slice is framed on. */
+const SKULL_MARGIN = 0.022;
 /**
  * Hidden around the heart unless selected, but still cut: its face stands for the heart wall in a
  * slice, as atlases draw the heart filling its sac.
@@ -615,8 +638,8 @@ const LayerMeshBatch: React.FC<{
   showsWholeSpine: boolean;
   /** A slice is shown in a trunk region, so every trunk region's parts are shown. */
   slicesWholeTrunk: boolean;
-  /** Only the cut surface is seen, so parts filed under other regions are cut too. */
-  showsAllInCut: boolean;
+  /** Only the cut surface is seen, so the parts of this wider region are cut too. */
+  cutScope: ViewScope;
   visible: boolean;
   opacity: number;
   cartilageVisible: boolean;
@@ -639,7 +662,7 @@ const LayerMeshBatch: React.FC<{
   scope,
   showsWholeSpine,
   slicesWholeTrunk,
-  showsAllInCut,
+  cutScope,
   visible,
   opacity,
   cartilageVisible,
@@ -748,8 +771,7 @@ const LayerMeshBatch: React.FC<{
       // Region isolation: when viewing a specific anatomical region, hide meshes outside that region
       if (
         scope !== 'whole-body' &&
-        !showsAllInCut &&
-        !isMeshInScope(entry.originalName, scope) &&
+        !isMeshInScope(entry.originalName, cutScope) &&
         !(showsWholeSpine && SPINE_PART.test(entry.originalName)) &&
         !(slicesWholeTrunk && TRUNK_SCOPES.some((trunk) => isMeshInScope(entry.originalName, trunk)))
       ) {
@@ -941,7 +963,7 @@ const LayerMeshBatch: React.FC<{
     scope,
     showsWholeSpine,
     slicesWholeTrunk,
-    showsAllInCut,
+    cutScope,
     visible,
     cartilageVisible,
     customOpacityMat,
@@ -1354,11 +1376,12 @@ const CameraRigAndPerf: React.FC<{
       .addVectors(new THREE.Vector3(...extent.min), new THREE.Vector3(...extent.max))
       .multiplyScalar(0.5)
       .setComponent(normal, cut.height);
-    const width = extent.max[u] - extent.min[u];
+    const room = scope === 'brain' ? SKULL_MARGIN * 2 : 0;
+    const width = extent.max[u] - extent.min[u] + room;
     // Beside the scan, coronal and sagittal slices show the same stretch of the body as the scan
     const frame = cut.ct && v === 1 ? CT_FRAMES[scope]?.up[IS_FEMALE ? 'female' : 'male'] : undefined;
     if (frame) target.setComponent(v, (frame[0] + frame[1]) / 2);
-    const height = frame ? frame[1] - frame[0] : extent.max[v] - extent.min[v];
+    const height = frame ? frame[1] - frame[0] : extent.max[v] - extent.min[v] + room;
     const fov = camera instanceof THREE.PerspectiveCamera ? camera.fov : 36;
     const isNarrow = size.width < 600;
     const top = cut.ct ? COMPARE_MARGIN : getSliceControlsHeight(size.width);
@@ -2041,9 +2064,11 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     if (!slice) return null;
     const total = new THREE.Box3();
     const box = new THREE.Box3();
+    const isSmallRegion = Boolean(slice.flat) && ['Hand', 'Knee'].includes(getLimbView(scope)?.limb.label ?? '');
     for (const e of allEntries) {
       if (!isMeshInScope(e.originalName, scope) || !e.geometry.boundingBox) continue;
       box.copy(e.geometry.boundingBox).applyMatrix4(e.matrixWorld);
+      if (isSmallRegion && (!JOINT_LAYERS.has(e.layer) || box.max.y - box.min.y > MAX_JOINT_PART)) continue;
       // Same guard as the region framing: ignore stray curves that leave the body
       if (box.max.x - box.min.x > 1.5 || box.max.y - box.min.y > 1.85 || box.max.z - box.min.z > 1.5) continue;
       if (box.min.y < -0.2 || box.max.y > 2.0) continue;
@@ -2051,6 +2076,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
       total.union(box);
     }
     if (total.isEmpty()) return null;
+    if (isSmallRegion) total.expandByScalar(JOINT_MARGIN);
     const start = total.getCenter(new THREE.Vector3());
     // Halfway between two arms or legs there is nothing to cut, so start on the left one
     if (getLimbView(scope)?.side === 'both') start.x = (start.x + total.max.x) / 2;
@@ -2062,7 +2088,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
       max: total.max.toArray() as [number, number, number],
       start: start.toArray() as [number, number, number],
     };
-  }, [Boolean(slice), Boolean(slice?.ct), allEntries, scope]);
+  }, [Boolean(slice), Boolean(slice?.flat), Boolean(slice?.ct), allEntries, scope]);
 
   useEffect(() => onSliceExtentChange(sliceExtent), [sliceExtent, onSliceExtentChange]);
 
@@ -2085,14 +2111,17 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
   // Scrolling moves through a flat slice; with Ctrl or Cmd, and when pinching a trackpad, it zooms
   const viewRef = useRef<HTMLDivElement | null>(null);
   const isFlat = Boolean(slice?.flat && activeSlice);
-  const showsAllInCut = isFlat && WHOLE_CUT_SCOPES.has(scope);
-  // Without the muscles and bones there is no body wall to fill, and a thick slice shows what lies behind
+  const cutScope = (isFlat && CUT_SCOPES[scope]) || scope;
+  // Fat stands for what is left once everything else is drawn. Without the muscles and bones there is no
+  // body wall to fill, a hidden or unloaded organ would leave a hole that is not fat, and a thick slice shows what lies behind
   const showsFat =
     isFlat &&
     activeSlice?.depth === 0 &&
-    !SCOPES_WITHOUT_FAT.has(scope) &&
+    percent >= 100 &&
     visibleLayers.muscles &&
     visibleLayers.bones &&
+    visibleLayers.organs &&
+    (visibleLayers.nerves || !HEAD_SCOPES.has(scope)) &&
     !(isolated && highlight.hasFocus && !quizVisual.active);
   const scrollHeight = useRef(0);
   if (activeSlice) scrollHeight.current = activeSlice.height;
@@ -2461,7 +2490,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
               scope={scope}
               showsWholeSpine={Boolean(slice?.ct) && TORSO_SCOPES.has(scope)}
               slicesWholeTrunk={Boolean(slice) && TRUNK_SCOPES.includes(scope)}
-              showsAllInCut={showsAllInCut}
+              cutScope={cutScope}
               visible={visibleLayers[layer]}
               opacity={layerOpacity[layer]}
               cartilageVisible={visibleLayers.cartilage}
@@ -2519,7 +2548,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
                   scope={scope}
                   showsWholeSpine={Boolean(slice?.ct) && TORSO_SCOPES.has(scope)}
                   slicesWholeTrunk={Boolean(slice) && TRUNK_SCOPES.includes(scope)}
-              showsAllInCut={showsAllInCut}
+              cutScope={cutScope}
                   visible={visibleLayers[layer]}
                   opacity={layerOpacity[layer]}
                   cartilageVisible={visibleLayers.cartilage}
@@ -2544,6 +2573,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
             slice={activeSlice}
             entries={allEntries}
             showsFat={showsFat}
+            fatFollowsVessels={getLimbView(scope)?.limb.label === 'Upper limb'}
             fadesFat={highlight.hasFocus && !quizVisual.active}
             onCentersChange={setSliceCenters}
             onSelectMesh={onSelectMesh}

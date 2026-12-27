@@ -2,18 +2,20 @@ import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { ThreeEvent, useFrame, useThree } from '@react-three/fiber';
 import {
+  CLEAR_SPACES,
   cutColour,
   cutPart,
   hasOpenEnds,
-  hasSpinalCanal,
+  holdsClearSpace,
   isAirway,
   isFilledChannel,
   isHollow,
   prepareForSlicing,
+  type ClearSpace,
   type PartCut,
   type SliceablePart,
 } from '../lib/crossSection';
-import { findFatArea, findLumen } from '../lib/cutFat';
+import { findFatArea, findLumen, findSpaceAround } from '../lib/cutFat';
 import { isMeshInScope } from '../lib/anatomyGraph';
 import { SLICE_AXES } from '../lib/sliceAxes';
 import type { LayerId, SliceAxis } from '../types/anatomy';
@@ -44,6 +46,8 @@ interface CrossSectionProps {
   entries: SliceEntry[];
   /** Colour in the gaps between parts as fat. */
   showsFat: boolean;
+  /** Fat also goes round vessels and nerves cut on their own, away from any other part. */
+  fatFollowsVessels?: boolean;
   /** Fade the fat, as the other parts fade around a selected one. */
   fadesFat: boolean;
   onCentersChange: (centers: Map<string, THREE.Vector3>) => void;
@@ -65,9 +69,14 @@ const LUMEN_FADE = 0.55;
  */
 const ARM_OFFSET = 0.1;
 const LONG_LAYERS = new Set<LayerId>(['nerves', 'arteries', 'veins', 'lymphatics']);
-/** Fat stops at the top of this bone: the space inside the skull is not fat. */
-const HIGHEST_FAT = 'Atlas (C1)';
 const INK = new THREE.Color('#2A1F1A');
+
+/** Outline segments as triangles with no width, for bone cut so thinly that nothing of it is filled. */
+function outlineAsArea(lines: number[]): number[] {
+  const out: number[] = [];
+  for (let i = 0; i < lines.length; i += 4) out.push(lines[i], lines[i + 1], lines[i + 2], lines[i + 3], lines[i + 2], lines[i + 3]);
+  return out;
+}
 
 /** Nudges the cut surface towards the camera, so the walls ending at the cut do not speckle through it. */
 function drawInFront(material: THREE.Material) {
@@ -90,6 +99,7 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
   slice,
   entries,
   showsFat,
+  fatFollowsVessels = false,
   fadesFat,
   onCentersChange,
   onSelectMesh,
@@ -171,6 +181,16 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     };
   }, [gl, plane, backPlane, hasBack, fill, setEvents, onUnhoverMesh]);
 
+  // With no depth to it a slice is only its cut surface, so the bodies of the parts are not drawn at all
+  const isThin = slice.depth === 0;
+  useEffect(() => {
+    if (!isThin) return;
+    for (const { mesh } of entries) mesh.layers.disable(0);
+    return () => {
+      for (const { mesh } of entries) mesh.layers.enable(0);
+    };
+  }, [entries, isThin]);
+
   const boxes = useMemo(() => {
     const out = new Float32Array(entries.length * 6);
     const box = new THREE.Box3();
@@ -195,13 +215,9 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
       ),
     [entries, boxes]
   );
-  const fatTop = useMemo(() => {
-    const i = entries.findIndex((entry) => entry.baseName === HIGHEST_FAT);
-    return i < 0 ? Infinity : boxes[i * 6 + 4];
-  }, [entries, boxes]);
-
   const prepared = useRef(new WeakMap<THREE.Mesh, SliceablePart>());
   const cuts = useRef<{ key: string; byMesh: Map<THREE.Mesh, PartCut | null> }>({ key: '', byMesh: new Map() });
+  const midlineCuts = useRef(new Map<ClearSpace, { entries: SliceEntry[]; fills: number[][] }>());
   const lastLook = useRef<unknown[]>([]);
   const lastCenters = useRef('');
   const facePart = useRef<{ ends: number[]; entries: SliceEntry[] }>({ ends: [], entries: [] });
@@ -222,7 +238,7 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     if (cuts.current.key !== key) cuts.current = { key, byMesh: new Map() };
 
     const crossing: SliceEntry[] = [];
-    const look: unknown[] = [key, keep, fatTop, fadesFatRef.current];
+    const look: unknown[] = [key, keep, fadesFatRef.current];
     for (let i = 0; i < entries.length; i++) {
       if (boxes[i * 6 + normal] > height || boxes[i * 6 + 3 + normal] < height) continue;
       const { mesh } = entries[i];
@@ -234,16 +250,19 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     if (look.length === previous.length && look.every((x, i) => x === previous[i])) return;
     lastLook.current = look;
 
+    const getPart = (entry: SliceEntry) => {
+      let part = prepared.current.get(entry.mesh);
+      if (!part) {
+        part = prepareForSlicing(entry.geometry, entry.matrixWorld, entry.layer, entry.baseName);
+        prepared.current.set(entry.mesh, part);
+      }
+      return part;
+    };
     const parts: Array<{ entry: SliceEntry; cut: PartCut }> = [];
     for (const entry of crossing) {
       let cut = cuts.current.byMesh.get(entry.mesh);
       if (cut === undefined) {
-        let part = prepared.current.get(entry.mesh);
-        if (!part) {
-          part = prepareForSlicing(entry.geometry, entry.matrixWorld, entry.layer, entry.baseName);
-          prepared.current.set(entry.mesh, part);
-        }
-        cut = cutPart(part, axis, height);
+        cut = cutPart(getPart(entry), axis, height);
         if (cut && hasFat && cut.fill.length > 0 && cut.cavities.length === 0 && hasOpenEnds(entry.baseName)) {
           cut.cavities = findLumen(cut.fill);
         }
@@ -327,17 +346,44 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     outline.geometry = lineGeometry;
     fill.userData.parts = parts;
 
-    const isTooHigh = axis === 'axial' && height > fatTop;
     // The arms get their own fat, or it would join them to the trunk they hang beside
     const isArm = (p: { entry: SliceEntry }) => armMeshes.has(p.entry.mesh);
-    const fatArea =
-      hasFat && !isTooHigh
-        ? [parts.filter((p) => !isArm(p)), parts.filter(isArm)].flatMap((group) =>
-            findFatArea(group.map((p) => p.cut.fill), axis === 'axial' ? Infinity : fatTop)
+    const fatArea = hasFat
+      ? [parts.filter((p) => !isArm(p)), parts.filter(isArm)].flatMap((group) =>
+          findFatArea(
+            group.map((p) => p.cut.fill),
+            group.filter((p) => fatFollowsVessels || !LONG_LAYERS.has(p.entry.layer)).map((p) => p.cut.fill)
           )
-        : [];
-    const canals = fatArea.length > 0 ? parts.flatMap((p) => (hasSpinalCanal(p.entry.baseName) ? p.cut.cavities : [])) : [];
-    const behind = fatArea.concat(canals);
+        )
+      : [];
+    const clear: number[] = [];
+    if (fatArea.length > 0) {
+      const walls = parts.filter((p) => p.entry.layer === 'bones' || p.entry.layer === 'cartilage').flatMap((p) => [
+        p.cut.fill,
+        outlineAsArea(p.cut.lines),
+      ]);
+      for (const clearSpace of CLEAR_SPACES) {
+        const { holds, bridge, margin, midline } = clearSpace;
+        const isHolder = (entry: SliceEntry) =>
+          holds(entry.baseName, entry.layer, isMeshInScope(entry.originalName, 'brain'));
+        const holders = parts.filter((p) => isHolder(p.entry)).map((p) => p.cut.fill);
+        if (midline && axis === 'sagittal' && Math.abs(height) < midline.within) {
+          let found = midlineCuts.current.get(clearSpace);
+          if (found?.entries !== entries) {
+            const fills = entries
+              .filter((entry) => isHolder(entry))
+              .flatMap((entry) => midline.at.map((at) => cutPart(getPart(entry), axis, at)?.fill ?? []));
+            found = { entries, fills };
+            midlineCuts.current.set(clearSpace, found);
+          }
+          holders.push(...found.fills);
+        }
+        const space = findSpaceAround(holders, margin > 0 ? walls : [], bridge, margin);
+        for (const value of space) clear.push(value);
+      }
+      for (const { entry, cut } of parts) if (holdsClearSpace(entry.baseName)) for (const value of cut.cavities) clear.push(value);
+    }
+    const behind = fatArea.concat(clear);
     const fatColor = FAT.clone().lerp(PAPER, fadesFatRef.current ? FADED_FAT : 0);
     const fatPositions = new Float32Array((behind.length / 2) * 3);
     const fatColors = new Float32Array(fatPositions.length);

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { useRegionView } from './useRegionView';
+import { useMusclesInKneeSlice, useRegionView } from './useRegionView';
 
 const start = (...args: Parameters<typeof useRegionView>) => {
   const { result } = renderHook(() => useRegionView(...args));
@@ -79,5 +79,42 @@ describe('muscles in the Knee view', () => {
   it('keep the layers named in a shared link', () => {
     const all = start('whole-body').view().visibleLayers;
     expect(start('left-knee', all).muscles()).toBe(true);
+  });
+});
+
+describe('muscles in a slice through the knee', () => {
+  const start = () => {
+    const { result, rerender } = renderHook(
+      ({ isSliced }) => {
+        const view = useRegionView('whole-body');
+        useMusclesInKneeSlice(isSliced, view);
+        return view;
+      },
+      { initialProps: { isSliced: false } }
+    );
+    return {
+      muscles: () => result.current.visibleLayers.muscles,
+      slice: (isSliced: boolean) => rerender({ isSliced }),
+      open: (r: Parameters<typeof result.current.openRegion>[0]) => act(() => result.current.openRegion(r)),
+    };
+  };
+
+  it('show while it is open and hide again in 3D', () => {
+    const v = start();
+    v.open('left-knee');
+    expect(v.muscles()).toBe(false);
+    v.slice(true);
+    expect(v.muscles()).toBe(true);
+    v.slice(false);
+    expect(v.muscles()).toBe(false);
+  });
+
+  it('show when the knee is opened with a slice already on, and stay on after leaving it', () => {
+    const v = start();
+    v.slice(true);
+    v.open('left-knee');
+    expect(v.muscles()).toBe(true);
+    v.open('thorax');
+    expect(v.muscles()).toBe(true);
   });
 });

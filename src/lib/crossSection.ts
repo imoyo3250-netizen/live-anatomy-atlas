@@ -22,8 +22,59 @@ const FILLED_SAC_NAME = /^Pericardium$/;
 /** Modelled as a wall round a space. In life the space holds food, gas, bile or urine. */
 const HOLLOW_NAME =
   /^(Oesophagus|Stomach|Duodenum|Jejunum|Ileum|Caecum|Vermiform appendix|(Ascending|Transverse|Descending|Sigmoid) colon|Rectum|Anal canal|Gallbladder|Urinary bladder|Uterus|Vagina)$/;
-/** Bones with the spinal canal running through them. */
-const CANAL_NAME = /^(Vertebra |Atlas \(C1\)$|Axis \(C2\)$|Sacrum$)/;
+/** Bones with a space in them that is not fat: the spinal canal, or an air sinus. */
+const BONE_SPACE_NAME =
+  /^(Vertebra |Atlas \(C1\)$|Axis \(C2\)$|(Sacrum|Maxilla|Frontal bone|Sphenoid bone|Ethmoid bone|Temporal bone)$)/;
+/** The air sinuses the model has as solid shapes. */
+const SINUS_NAME = /^(Sinus of (frontal|sphenoid) bone|(Anterior|Middle|Posterior) cells of ethmoid bone)$/;
+/** Lines the nose, so all it wraps round is air. */
+const NOSE_NAME = /^Mucosa of nasal cavity$/;
+
+/**
+ * Spaces in the head and neck that hold air or fluid, found from the parts that lie in or around them.
+ * `bridge` is half the widest gap between those parts, and `margin` how far beyond them the space runs.
+ * A side-on cut near the midline can miss the parts altogether, passing between the halves of the brain,
+ * so within `midline.within` of it their outline is taken from the cuts `midline.at` instead.
+ */
+export interface ClearSpace {
+  holds: (baseName: string, layer: LayerId, isBrain: boolean) => boolean;
+  bridge: number;
+  margin: number;
+  midline?: { within: number; at: number[] };
+}
+
+export const CLEAR_SPACES: ClearSpace[] = [
+  // Whatever the bones around the brain enclose, also where the cut misses the brain itself
+  { holds: (name) => /^(Frontal|Parietal|Occipital|Temporal|Sphenoid) bone/.test(name), bridge: 0.008, margin: 0 },
+  // Inside the skull. The nerves leave it, and the ear lies in its wall
+  {
+    holds: (name, layer, isBrain) =>
+      isBrain && layer === 'nerves' && !/nerve|cochlea$|^Vestibule|Tympanic/i.test(name.replace(/^(Nucleus|Accessory nucleus|Motor nucleus|Posterior nucleus) of .+/, 'Nucleus')),
+    bridge: 0.02,
+    margin: 0.014,
+    midline: { within: 0.014, at: [-0.014, 0.014] },
+  },
+  // Around the spinal cord
+  {
+    holds: (name) => /spinal cord$|^Spinal dura$|^Cauda equina$|^Medulla oblongata$/.test(name),
+    bridge: 0.012,
+    margin: 0.008,
+    midline: { within: 0.011, at: [-0.003, 0, 0.003] },
+  },
+  // The voice box
+  {
+    holds: (name) =>
+      /^((Thyroid|Cricoid|Arytenoid|Corniculate) cartilage|Epiglottis|(Vocal|Vestibular) (fold|ligament)|Quadrangular membrane|Conus elasticus|Laryngopharynx)$/.test(name),
+    bridge: 0.014,
+    margin: 0,
+  },
+  // The mouth
+  {
+    holds: (name) => /^(Tongue|Gingiva|Soft palate|Uvula of palate|Oropharynx|(Upper|Lower) .*(canine|molar|premolar|incisor)( tooth)?)$/.test(name),
+    bridge: 0.012,
+    margin: 0,
+  },
+];
 const AIRWAY_NAME = /bronchus\b|^Trachea$|^(Naso|Oro|Laryngo)pharynx$/;
 
 export function isHollow(baseName: string): boolean {
@@ -40,9 +91,9 @@ export function isFilledChannel(baseName: string, layer: LayerId): boolean {
   return layer === 'arteries' || layer === 'veins' || HEART.test(baseName) || isAirway(baseName);
 }
 
-/** Holds the spinal cord and its coverings, so the space inside is not fat. */
-export function hasSpinalCanal(baseName: string): boolean {
-  return CANAL_NAME.test(baseName);
+/** The space inside is air or fluid, not fat. */
+export function holdsClearSpace(baseName: string): boolean {
+  return BONE_SPACE_NAME.test(baseName) || NOSE_NAME.test(baseName);
 }
 
 export function isAirway(baseName: string): boolean {
@@ -64,6 +115,8 @@ const KIDNEY = /^Kidney$/;
 const SUPRARENAL = /^Suprarenal gland$/;
 
 const CUT_COLOURS: Array<[RegExp, string]> = [
+  // Air, so left as blank as the page
+  [SINUS_NAME, '#F3EEE4'],
   [LUNG, '#E9BDB6'],
   [HEART, '#8E3B36'],
   [LIVER, '#6E3B2A'],

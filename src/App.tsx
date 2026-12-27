@@ -51,7 +51,7 @@ import { SLICE_AXES } from './lib/sliceAxes';
 import { loadCtScan, getCtView, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, widenCtView, type CtLabel, type CtScan, type CtWindow } from './lib/ctScan';
 import { getSpineLevel, levelCaption, levelRange } from './lib/spineLevels';
 import { useMediaQuery } from './lib/useMediaQuery';
-import { useRegionView } from './lib/useRegionView';
+import { useMusclesInKneeSlice, useRegionView } from './lib/useRegionView';
 import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
 import { getLimbView, isSameLimb, keepSide } from './lib/limbViews';
 import { getCtNames } from './lib/ctNames';
@@ -218,6 +218,7 @@ export default function App() {
   const [slice, setSlice] = useState<SliceState | null>(initialUrlState.slice ?? null);
   /** The flat slice is always seen straight on, so there is nothing to turn. */
   const showsFlatSlice = Boolean(slice?.flat) && activeTab !== 'quiz';
+  useMusclesInKneeSlice(showsFlatSlice, { scope, visibleLayers, setVisibleLayers });
   const [sliceExtent, setSliceExtent] = useState<SliceExtent | null>(null);
   /** The scan sits beside the flat slice, with one set of controls for both. */
   const comparesCt = Boolean(slice?.ct) && activeTab !== 'quiz';

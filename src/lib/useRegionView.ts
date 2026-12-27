@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { LayerId, ViewScope } from '../types/anatomy';
 import { isSameLimb } from './limbViews';
 
@@ -71,4 +71,22 @@ export function useRegionView(initialScope: ViewScope, initialLayers?: LayerVisi
 
   // setScope stays private: changing region without moveToScope would leave the muscles hidden
   return { scope, visibleLayers, setVisibleLayers, moveToScope, openRegion, resetLayers };
+}
+
+/** A slice through the knee is empty without its muscles, so they show while one is open. */
+export function useMusclesInKneeSlice(
+  isSliced: boolean,
+  { scope, visibleLayers, setVisibleLayers }: Pick<ReturnType<typeof useRegionView>, 'scope' | 'visibleLayers' | 'setVisibleLayers'>
+) {
+  const latest = useRef({ scope, hasMuscles: visibleLayers.muscles });
+  latest.current = { scope, hasMuscles: visibleLayers.muscles };
+  const isKneeSliced = isSliced && isKneeScope(scope);
+  useEffect(() => {
+    if (!isKneeSliced || latest.current.hasMuscles) return;
+    setVisibleLayers((prev) => ({ ...prev, muscles: true }));
+    return () => {
+      // On the way out of the knee they stay on
+      if (isKneeScope(latest.current.scope)) setVisibleLayers((prev) => ({ ...prev, muscles: false }));
+    };
+  }, [isKneeSliced, setVisibleLayers]);
 }

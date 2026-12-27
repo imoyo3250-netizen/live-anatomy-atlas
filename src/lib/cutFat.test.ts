@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findFatArea, findLumen } from './cutFat';
+import { findFatArea, findLumen, findSpaceAround } from './cutFat';
 
 const box = (u: number, v: number, w: number, h: number) => [u, v, u + w, v, u + w, v + h, u, v, u + w, v + h, u, v + h];
 
@@ -32,10 +32,16 @@ describe('the fat drawn behind a cut', () => {
     expect(covers(area, 0.1, 0.025)).toBe(false);
   });
 
-  it('stops at the height it is given', () => {
-    const area = findFatArea(walls, 0.05);
-    expect(covers(area, 0, 0.04)).toBe(true);
-    expect(covers(area, 0, 0.06)).toBe(false);
+  it('leaves the space around a part clear up to a wall, and no further', () => {
+    // A brain 8 cm across, 8 mm from a skull 6 mm thick on the left and with no skull on the right.
+    // The skull has a joint 3 mm wide in it
+    const skull = [box(-0.014, -0.05, 0.006, 0.09), box(-0.014, 0.043, 0.006, 0.09)];
+    const space = findSpaceAround([box(0, 0, 0.08, 0.08)], skull, 0.03, 0.022);
+    expect(covers(space, 0.04, 0.04)).toBe(true);
+    expect(covers(space, -0.004, 0.04)).toBe(true);
+    expect(covers(space, -0.018, 0.04)).toBe(false);
+    expect(covers(space, 0.09, 0.04)).toBe(true);
+    expect(covers(space, 0.11, 0.04)).toBe(false);
   });
 
   it('finds the inside of a tube cut through its open end', () => {
@@ -45,6 +51,15 @@ describe('the fat drawn behind a cut', () => {
     expect(covers(lumen, 0.07, 0.024)).toBe(true);
     expect(covers(lumen, 0.07, 0.06)).toBe(false);
     expect(covers(lumen, 0.17, 0.024)).toBe(false);
+  });
+
+  it('leaves out vessels cut on their own', () => {
+    const muscle = box(0, 0, 0.05, 0.05);
+    const near = box(0.06, 0.02, 0.004, 0.004);
+    const far = box(0.2, 0.02, 0.004, 0.004);
+    const area = findFatArea([muscle, near, far], [muscle]);
+    expect(covers(area, 0.062, 0.022)).toBe(true);
+    expect(covers(area, 0.202, 0.022)).toBe(false);
   });
 
   it('is nothing when nothing is cut', () => {
