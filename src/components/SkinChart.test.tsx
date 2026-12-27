@@ -47,6 +47,17 @@ describe.each(Object.entries(SKIN_CHARTS))('skin data of %s', (region, chart) =>
       for (const key of ['roots', 'nerves'] as const) for (const id of Object.keys(v[key])) expect(chart[key].some((a) => a.id === id), id).toBe(true);
   });
 
+  it('leaves no scrap of one area behind another', () => {
+    for (const [view, v] of Object.entries(chart.shapes))
+      for (const key of ['roots', 'nerves'] as const)
+        for (const [id, d] of Object.entries(v[key]))
+          for (const piece of d!.split('M').slice(1)) {
+            const at = piece.replace('Z', '').split('L').map((p) => p.split(' ').map(Number));
+            const [w, h] = [0, 1].map((i) => Math.max(...at.map((p) => p[i])) - Math.min(...at.map((p) => p[i])));
+            expect(w * h, `${view} ${id}`).toBeGreaterThan(60);
+          }
+  });
+
   it('opens an injury that numbs the patch that was tapped', () => {
     for (const a of [...chart.roots, ...chart.nerves]) if (a.lesionId) expect(chart.numb[a.lesionId].areas, a.id).toContain(a.id);
   });
@@ -82,11 +93,6 @@ describe.each(Object.entries(SKIN_CHARTS))('skin data of %s', (region, chart) =>
 });
 
 describe('skin chart', () => {
-  it('draws each arm root as one piece, with no scrap left under another', () => {
-    for (const v of Object.values(SKIN_CHARTS['upper-limb']!.shapes))
-      for (const [id, d] of Object.entries(v.roots)) expect(d!.match(/M/g), id).toHaveLength(1);
-  });
-
   it('starts with every root in colour and nothing lit', () => {
     render(<StrictMode><Panel /></StrictMode>);
     expect(lit()).toEqual([]);
