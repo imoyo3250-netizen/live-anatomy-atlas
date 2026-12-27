@@ -510,7 +510,7 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
     onSelectLesion(id);
   };
   const skinChart = SKIN_CHARTS[region];
-  const quizzing = !!skinChart && skinMode === 'quiz';
+  const quizzing = !!skinChart?.cases.length && skinMode === 'quiz';
 
   if (!activeNode) return null;
 

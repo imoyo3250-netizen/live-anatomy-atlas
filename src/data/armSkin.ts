@@ -69,7 +69,7 @@ const NUMB: Record<string, NumbSkin> = {
 };
 
 export const ARM_SKIN: LimbSkin = {
-  limb: 'arm',
+  title: 'left arm',
   views: [
     { id: 'back', name: 'Back', viewBox: '32 24 152 536' },
     { id: 'front', name: 'Front', viewBox: '32 24 152 536' },

@@ -48,13 +48,16 @@ function Limb({
     return by === 'root' ? '#E8A33A' : `url(#${stripes})`;
   };
   const shapes = chart.shapes[view]!;
+  const { viewBox } = chart.views.find((v) => v.id === view)!;
+  // A wider drawing is shown smaller, so its letters start bigger
+  const rootLetters = Math.max(12, Number(viewBox.split(' ')[2]) / 13);
   const areas = (by === 'root' ? chart.roots : chart.nerves)
     .map((a) => ({ ...a, d: (by === 'root' ? shapes.roots : shapes.nerves)[a.id], title: `${a.name}: ${a.skin}` }))
     .filter((a) => a.d);
   return (
     <figure className="min-w-[110px] flex-1 m-0">
       <figcaption className="text-center text-xs font-medium text-atlas-muted">{heading}</figcaption>
-      <svg viewBox={chart.views.find((v) => v.id === view)!.viewBox} className="mx-auto block w-full overflow-visible max-w-[150px] h-auto select-none" role="group" aria-label={`Left ${chart.limb}, ${heading}`}>
+      <svg viewBox={viewBox} className="mx-auto block w-full overflow-visible max-w-[150px] h-auto select-none" role="group" aria-label={`${chart.title[0].toUpperCase()}${chart.title.slice(1)}, ${heading}`}>
         <defs>
           <pattern id={stripes} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="6" height="6" fill="#F3C9C4" />
@@ -100,6 +103,7 @@ function Limb({
             <path key={`${a.id}-fill`} d={a.d} fill={fill(a)} />
           ))}
           <path d={shapes.outline} fill="none" stroke="#3D382F" strokeWidth="1.4" strokeLinejoin="round" />
+          {shapes.marks && <path d={shapes.marks} fill="none" stroke="#3D382F" strokeWidth="1.2" strokeLinecap="round" />}
           {areas.map((a) => {
             const at = a.label[view];
             if (!at) return null;
@@ -110,7 +114,7 @@ function Limb({
                 x={at[0]}
                 y={at[1] + 4}
                 textAnchor="middle"
-                fontSize={by === 'root' ? 12 : 9}
+                fontSize={by === 'root' ? rootLetters : 9}
                 fontWeight={strong ? 700 : 500}
                 fill={strong ? '#1E1C18' : '#7A7263'}
                 {...(by === 'nerve' && { stroke: '#FBF9F4', strokeWidth: 2.4, paintOrder: 'stroke', strokeLinejoin: 'round' as const })}
@@ -233,15 +237,13 @@ function RootOrNerveQuiz({ chart }: { chart: LimbSkin }) {
   );
 }
 
-const naturalMode = (skin: NumbSkin | null): 'root' | 'nerve' => skin?.by ?? 'nerve';
-
-/** A limb's skin chart, under its nerve map: what a cut makes numb, and which cut numbs a patch. */
+/** The skin chart under a nerve map: what a cut makes numb, and which cut numbs a patch. */
 export function SkinChart({
   chart,
   lesionId,
   defaultLesionId,
   picks,
-  mode,
+  mode: chosenMode,
   onChangeMode,
   onSelectLesion,
 }: {
@@ -254,6 +256,9 @@ export function SkinChart({
   onChangeMode: (mode: SkinChartMode) => void;
   onSelectLesion: (lesionId: string) => void;
 }) {
+  // The panel keeps the view from one region to the next, but the trunk has only the one
+  const mode = chart.nerves.length ? chosenMode : 'root';
+  const naturalMode = (skin: NumbSkin | null) => (chart.nerves.length ? skin?.by ?? 'nerve' : 'root');
   // An area with no injury on the map (C4, S3, sural) is lit here only; null lights the injury's skin
   const [extra, setExtra] = useState<string | null>(null);
   // Until something is chosen the whole map shows in colour
@@ -303,14 +308,14 @@ export function SkinChart({
   return (
     <section aria-label="Skin chart" className="rounded-lg border border-atlas-border bg-atlas-panel p-3.5 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-base font-serif font-semibold text-atlas-ink">Skin chart, left {chart.limb}</h3>
+        <h3 className="text-base font-serif font-semibold text-atlas-ink">Skin chart, {chart.title}</h3>
         {!chart.checked && (
           <span className="rounded border border-atlas-ochre/60 bg-atlas-panel px-1.5 py-0.5 text-[11px] font-medium text-atlas-ochreLink">
             Not yet checked by a doctor
           </span>
         )}
       </div>
-      <div className="flex rounded-md border border-atlas-border bg-atlas-panelSoft p-0.5" role="group" aria-label="Skin chart view">
+      {chart.nerves.length > 0 && <div className="flex rounded-md border border-atlas-border bg-atlas-panelSoft p-0.5" role="group" aria-label="Skin chart view">
         {MODES.map(([id, name]) => (
           <button
             key={id}
@@ -325,7 +330,7 @@ export function SkinChart({
             {name}
           </button>
         ))}
-      </div>
+      </div>}
 
       {(mode === 'root' || mode === 'nerve') && (
         <>
@@ -334,7 +339,7 @@ export function SkinChart({
           </div>
           <div className="space-y-1.5 text-xs leading-relaxed text-atlas-muted" aria-live="polite">
             {!lit ? (
-              <p>Tap a patch of skin to see its {by}, or cut a nerve in the diagram above to see what goes numb.</p>
+              <p>{chart.hint ?? `Tap a patch of skin to see its ${by}, or cut a nerve in the diagram above to see what goes numb.`}</p>
             ) : (
               <>
                 {extraArea ? (
@@ -374,7 +379,7 @@ export function SkinChart({
               </select>
             </label>
           </div>
-          <div className="flex justify-center gap-1.5" role="group" aria-label={`Side of the ${chart.limb}`}>
+          <div className="flex justify-center gap-1.5" role="group" aria-label="Side shown">
             {chart.views.map((v) => (
               <button key={v.id} type="button" aria-pressed={compareView === v.id} onClick={() => setCompareView(v.id)} className={`rounded-md border px-3 py-1 text-xs font-medium ${compareView === v.id ? 'border-atlas-ochre bg-atlas-panelSoft text-atlas-ink' : 'border-atlas-border text-atlas-muted'}`}>
                 {v.name}

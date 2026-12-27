@@ -26,6 +26,8 @@ describe.each(Object.entries(SKIN_CHARTS))('skin data of %s', (region, chart) =>
   it('says what every injury makes numb, with areas the chart can draw', () => {
     for (const n of getLesionNodesForRegion(region as CuratedRegionId)) {
       const skin = chart.numb[n.id];
+      // The trunk's chart answers only the injuries that follow whole roots
+      if (!skin && !chart.nerves.length) continue;
       expect(skin, n.id).toBeDefined();
       const key = skin.by === 'root' ? 'roots' : 'nerves';
       for (const a of skin.areas) {
@@ -58,6 +60,7 @@ describe.each(Object.entries(SKIN_CHARTS))('skin data of %s', (region, chart) =>
 
   it('is not called checked while anything on it is a draft', () => {
     const roots = ROOT_INJURY_NODES.filter((n) => chart.numb[n.id]);
+    if (!roots.length) return;
     expect(chart.checked).toBe([...roots, ...chart.cases].every((x) => x.status === 'reviewed'));
   });
 
@@ -149,6 +152,26 @@ describe('skin chart', () => {
     expect(lit()).toEqual(['S1']);
     fireEvent.click(pill('Tibial'));
     expect(lit()).toEqual(['S1', 'lat-plantar', 'med-plantar', 'tibial-heel']);
+  });
+
+  it('shows the trunk by root only, lights the saddle for cauda equina and names a tapped band', () => {
+    render(<Panel region="back-spine" start="spine-brown-sequard" />);
+    expect(lit()).toEqual([]);
+    expect(screen.queryByRole('button', { name: 'Quiz' })).toBeNull();
+    fireEvent.click(patch('T10'));
+    expect(lit()).toEqual(['T10']);
+    expect(screen.getByText(/Level of the umbilicus/, { selector: 'p' })).toBeTruthy();
+    fireEvent.click(pill(getRegionalLesionById('spine-cauda-equina')!.shortLabel));
+    expect(lit()).toEqual(['S2', 'S3', 'S4', 'S4-5', 'S5']);
+  });
+
+  it('keeps the findings on the trunk when the panel was left on the quiz', () => {
+    const props = { onChangeRegion: () => undefined, onSelectLesion: () => undefined, onInspectStructure: () => undefined };
+    const { rerender } = render(<NerveMapPanel region="lower-limbs" selectedLesionId="common-fibular-nerve" {...props} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Quiz' }));
+    rerender(<NerveMapPanel region="thorax" selectedLesionId="intercostal-nerves" {...props} />);
+    expect(screen.getByText('Clinical findings')).toBeTruthy();
+    expect(lit()).toHaveLength(10);
   });
 
   it('runs the leg quiz with its own cases', () => {

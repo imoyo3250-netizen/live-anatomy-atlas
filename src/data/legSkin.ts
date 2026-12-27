@@ -61,7 +61,7 @@ const NUMB: Record<string, NumbSkin> = {
 const LEG_VIEW = '44 2 128 574';
 
 export const LEG_SKIN: LimbSkin = {
-  limb: 'leg',
+  title: 'left leg',
   views: [
     { id: 'back', name: 'Back', viewBox: LEG_VIEW },
     { id: 'front', name: 'Front', viewBox: LEG_VIEW },
