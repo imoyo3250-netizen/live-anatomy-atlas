@@ -28,7 +28,8 @@ const root = (
   directNerveRecordIds: [],
   motorSummary: `${r.movement} is weak. Other roots share these muscles, so they are rarely fully paralysed.`,
   clinicalPicture: r.reflex,
-  status: 'draft',
+  // Medically checked by a doctor, 27 December 2026.
+  status: 'reviewed',
 });
 
 const NECK = 'Usually a prolapsed disc or wear-and-tear narrowing in the neck';

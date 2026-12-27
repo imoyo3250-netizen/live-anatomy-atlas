@@ -66,6 +66,7 @@ export interface NerveArea {
   label: Partial<Record<ArmView, [number, number]>>;
 }
 
+/** Areas medically checked by a doctor, 27 December 2026. */
 export const NERVE_AREAS: NerveArea[] = [
   { id: 'supraclavicular', name: 'Supraclavicular nerves (C3, C4)', short: 'Supraclav.', skin: 'Top of the shoulder.', color: '#D9D2C3', label: { front: [90, 46], back: [126, 46] } },
   { id: 'axillary', name: 'Axillary nerve', short: 'Axillary', skin: 'The "regimental badge" patch over the lower deltoid.', color: '#E3A857', lesionId: 'axillary-nerve', label: { front: [126, 116], back: [90, 116] } },

@@ -13,7 +13,7 @@ describe('sources of the checked facts', () => {
   it('links every source to a page', () => {
     expect(checked.length).toBeGreaterThan(1400);
     for (const f of checked) for (const s of splitSources([f.source])) expect(links[s], `${f.id}: ${s}`).toMatch(/^https?:\/\//);
-    for (const n of [...BRACHIAL_PLEXUS_NODES, ...ALL_LESION_NODES].filter((x) => x.status === 'draft')) for (const s of splitSources([n.source])) expect(links[s], `${n.id}: ${s}`).toBeDefined();
+    for (const n of [...BRACHIAL_PLEXUS_NODES, ...ALL_LESION_NODES].filter((x) => x.status === 'draft' || x.id.startsWith('root-'))) for (const s of splitSources([n.source])) expect(links[s], `${n.id}: ${s}`).toBeDefined();
   });
 
   it('does not call an AI source check a review', () => {

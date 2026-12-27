@@ -143,14 +143,6 @@ function Arm({
 
 const litFor = (lesionId: string): ReadonlyArray<string> => numbSkinFor(lesionId)?.areas ?? [];
 
-function Unchecked() {
-  return (
-    <span className="rounded border border-atlas-ochre/60 bg-atlas-panel px-1.5 py-0.5 text-[11px] font-medium text-atlas-ochreLink">
-      Not yet checked by a doctor
-    </span>
-  );
-}
-
 function CompareFacts({ rootId, nerveId }: { rootId: string; nerveId: string }) {
   const [r, n] = [getRegionalLesionById(rootId), getRegionalLesionById(nerveId)];
   if (!r || !n) return null;
@@ -327,10 +319,7 @@ export function SkinChart({
 
   return (
     <section aria-label="Skin chart" className="rounded-lg border border-atlas-border bg-atlas-panel p-3.5 space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-base font-serif font-semibold text-atlas-ink">Skin chart, left arm</h3>
-        <Unchecked />
-      </div>
+      <h3 className="text-base font-serif font-semibold text-atlas-ink">Skin chart, left arm</h3>
       <div className="flex rounded-md border border-atlas-border bg-atlas-panelSoft p-0.5" role="group" aria-label="Skin chart view">
         {MODES.map(([id, name]) => (
           <button
