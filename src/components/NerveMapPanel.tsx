@@ -18,7 +18,7 @@ import { CURATED_REGIONS, type CuratedRegionId } from '../types/anatomy';
 interface NerveMapPanelProps {
   region: CuratedRegionId;
   selectedLesionId: string;
-  /** Show the selected injury nowhere: a quiz case is waiting for its answer. */
+  /** Show the selected injury nowhere: a quiz case is waiting, or the skin tapped has no nerve here. */
   unlit: boolean;
   onChangeUnlit: (unlit: boolean) => void;
   onChangeRegion: (region: CuratedRegionId) => void;
@@ -603,8 +603,8 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
         />
       )}
 
-      {/* Clinical Findings Card, put away during the quiz so it gives no answers */}
-      {!quizzing && <div className="rounded-lg border border-atlas-ochre/45 bg-atlas-panelSoft/70 p-3.5 space-y-3 text-xs">
+      {/* Clinical Findings Card, put away during the quiz so it gives no answers, and while nothing is lit */}
+      {!quizzing && !unlit && <div className="rounded-lg border border-atlas-ochre/45 bg-atlas-panelSoft/70 p-3.5 space-y-3 text-xs">
         <div className="space-y-1">
           <div className="flex items-center justify-between gap-2">
             <span className="font-semibold text-atlas-artery uppercase tracking-wider">

@@ -125,6 +125,8 @@ describe('skin chart', () => {
     fireEvent.click(screen.getByRole('button', { name: 'By root' }));
     fireEvent.click(patch('T2'));
     expect(lit()).toEqual(['T2']);
+    expect(screen.queryByRole('heading', { name: /Ulnar nerve/ })).toBeNull();
+    fireEvent.click(screen.getByText('Show all areas'));
     expect(screen.getByRole('heading', { name: /Ulnar nerve/ })).toBeTruthy();
   });
 
@@ -152,6 +154,25 @@ describe('skin chart', () => {
     expect(screen.getByText('You got 7 of 8 right.')).toBeTruthy();
   });
 
+  it('puts the chosen nerve away for a patch that has none on the map, and brings it back', () => {
+    render(<StrictMode><Panel region="lower-limbs" start="common-fibular-nerve" /></StrictMode>);
+    fireEvent.click(pill('Tibial'));
+    const on = () => pill('Tibial').getAttribute('aria-pressed') === 'true' && !!screen.queryByText('Clinical findings');
+    expect(on()).toBe(true);
+    fireEvent.click(patch('sural'));
+    expect(lit()).toEqual(['sural']);
+    expect(pill('Tibial').getAttribute('aria-pressed')).toBe('false');
+    expect(screen.queryByText('Clinical findings')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Show all areas' }));
+    expect(on()).toBe(true);
+    fireEvent.click(patch('sural'));
+    fireEvent.click(pill('Tibial'));
+    expect(on()).toBe(true);
+    fireEvent.click(patch('sural'));
+    fireEvent.click(screen.getByRole('button', { name: 'Compare' }));
+    expect(on()).toBe(true);
+  });
+
   it('starts each quiz case with no nerve lit on the map, and lights it again on leaving', () => {
     render(<StrictMode><Panel /></StrictMode>);
     const pressed = () => screen.queryAllByRole('button', { pressed: true }).map((b) => b.textContent);
@@ -177,6 +198,8 @@ describe('skin chart', () => {
     expect(lit()).toEqual(['lat-plantar', 'med-plantar', 'tibial', 'tibial-heel']);
     fireEvent.click(patch('sural'));
     expect(lit()).toEqual(['sural']);
+    expect(screen.queryByRole('heading', { name: /Tibial nerve/ })).toBeNull();
+    fireEvent.click(screen.getByText('Show all areas'));
     expect(screen.getByRole('heading', { name: /Tibial nerve/ })).toBeTruthy();
     fireEvent.click(pill('S1'));
     expect(lit()).toEqual(['S1']);

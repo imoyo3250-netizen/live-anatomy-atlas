@@ -261,7 +261,7 @@ export default function App() {
   // Multi-region Nerve Map state (all 5 body regions)
   const [nerveMapRegion, setNerveMapRegion] = useState<CuratedRegionId>('upper-limb');
   const [selectedLesionId, setSelectedLesionId] = useState<string>('musculocutaneous-nerve');
-  // The nerve map's own quiz starts each case with nothing lit, until a nerve is picked
+  // Nothing is lit as a case of the map's own quiz starts, or for skin whose nerve is not on the map
   const [nerveMapUnlit, setNerveMapUnlit] = useState(false);
 
   // Multi-region Quiz state (all 5 regions + 4 modes + structure-type filters)

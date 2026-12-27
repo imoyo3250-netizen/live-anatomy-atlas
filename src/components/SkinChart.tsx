@@ -260,7 +260,7 @@ export function SkinChart({
   picks: number;
   mode: SkinChartMode;
   onChangeMode: (mode: SkinChartMode) => void;
-  /** True as each quiz case starts, false on leaving the quiz. Must be stable. */
+  /** True as each quiz case starts and for an area with no nerve on the map, then false. Must be stable. */
   onChangeUnlit: (unlit: boolean) => void;
   onSelectLesion: (lesionId: string) => void;
 }) {
@@ -297,6 +297,14 @@ export function SkinChart({
     onChangeMode(naturalMode(numbSkinFor(lesionId)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesionId, picks]);
+
+  // Such an area has no nerve on the map, so the one chosen before must not look like its answer
+  const extraShown = extra !== null && (mode === 'root' || mode === 'nerve');
+  useEffect(() => {
+    if (!extraShown) return;
+    onChangeUnlit(true);
+    return () => onChangeUnlit(false);
+  }, [extraShown, onChangeUnlit]);
 
   const skin = numbSkinFor(lesionId);
   const node = getRegionalLesionById(lesionId);
