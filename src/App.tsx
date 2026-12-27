@@ -261,6 +261,8 @@ export default function App() {
   // Multi-region Nerve Map state (all 5 body regions)
   const [nerveMapRegion, setNerveMapRegion] = useState<CuratedRegionId>('upper-limb');
   const [selectedLesionId, setSelectedLesionId] = useState<string>('musculocutaneous-nerve');
+  // The nerve map's own quiz starts each case with nothing lit, until a nerve is picked
+  const [nerveMapUnlit, setNerveMapUnlit] = useState(false);
 
   // Multi-region Quiz state (all 5 regions + 4 modes + structure-type filters)
   const initialProgress = useMemo(() => loadProgress(), []);
@@ -337,10 +339,10 @@ export default function App() {
 
   const highlight = useMemo(() => {
     if (activeTab === 'nerve-map') {
-      return resolveRegionalLesionHighlights(selectedLesionId);
+      return nerveMapUnlit ? resolveSelectionHighlights([]) : resolveRegionalLesionHighlights(selectedLesionId);
     }
     return resolveSelectionHighlights(selection);
-  }, [activeTab, selectedLesionId, selection]);
+  }, [activeTab, nerveMapUnlit, selectedLesionId, selection]);
 
   /** The pins of a landmark question, on the side of the body being shown. */
   const quizPins = useMemo(() => {
@@ -696,6 +698,7 @@ export default function App() {
         if (mapped) {
           setNerveMapRegion(mapped.region);
           setSelectedLesionId(mapped.lesionId);
+          setNerveMapUnlit(false);
           return;
         }
       }
@@ -973,6 +976,7 @@ export default function App() {
       const targetRegion = node?.region ?? nerveMapRegion;
       setNerveMapRegion(targetRegion);
       setSelectedLesionId(lesionId);
+      setNerveMapUnlit(false);
       const nextScope = keepSide(targetRegion, scope);
       if (scope !== nextScope) {
         moveToScope(nextScope);
@@ -1577,6 +1581,8 @@ export default function App() {
                 <NerveMapPanel
                   region={nerveMapRegion}
                   selectedLesionId={selectedLesionId}
+                  unlit={nerveMapUnlit}
+                  onChangeUnlit={setNerveMapUnlit}
                   onChangeRegion={handleChangeNerveMapRegion}
                   onSelectLesion={handleSelectLesion}
                   onInspectStructure={(id) => selectStructureById(id, true)}
@@ -1684,6 +1690,8 @@ export default function App() {
               <NerveMapPanel
                 region={nerveMapRegion}
                 selectedLesionId={selectedLesionId}
+                unlit={nerveMapUnlit}
+                onChangeUnlit={setNerveMapUnlit}
                 onChangeRegion={handleChangeNerveMapRegion}
                 onSelectLesion={handleSelectLesion}
                 onInspectStructure={(id) => selectStructureById(id, true)}

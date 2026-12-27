@@ -157,12 +157,17 @@ function CompareFacts({ rootId, nerveId }: { rootId: string; nerveId: string }) 
   );
 }
 
-function RootOrNerveQuiz({ chart }: { chart: LimbSkin }) {
+function RootOrNerveQuiz({ chart, onChangeUnlit }: { chart: LimbSkin; onChangeUnlit: (unlit: boolean) => void }) {
   const cases = chart.cases;
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [right, setRight] = useState(0);
   const done = index >= cases.length;
+  // Every case starts with nothing lit, as a lit nerve could be one of its choices
+  useEffect(() => {
+    onChangeUnlit(true);
+    return () => onChangeUnlit(false);
+  }, [index, onChangeUnlit]);
   const restart = () => {
     setIndex(0);
     setPicked(null);
@@ -245,6 +250,7 @@ export function SkinChart({
   picks,
   mode: chosenMode,
   onChangeMode,
+  onChangeUnlit,
   onSelectLesion,
 }: {
   chart: LimbSkin;
@@ -254,6 +260,8 @@ export function SkinChart({
   picks: number;
   mode: SkinChartMode;
   onChangeMode: (mode: SkinChartMode) => void;
+  /** True as each quiz case starts, false on leaving the quiz. Must be stable. */
+  onChangeUnlit: (unlit: boolean) => void;
   onSelectLesion: (lesionId: string) => void;
 }) {
   // The panel keeps the view from one region to the next, but the trunk has only the one
@@ -410,7 +418,7 @@ export function SkinChart({
         </>
       )}
 
-      {mode === 'quiz' && <RootOrNerveQuiz chart={chart} />}
+      {mode === 'quiz' && <RootOrNerveQuiz chart={chart} onChangeUnlit={onChangeUnlit} />}
 
       <details className="text-xs text-atlas-muted">
         <summary className="cursor-pointer font-medium">Where the areas come from</summary>

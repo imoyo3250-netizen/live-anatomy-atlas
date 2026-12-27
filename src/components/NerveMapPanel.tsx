@@ -18,6 +18,9 @@ import { CURATED_REGIONS, type CuratedRegionId } from '../types/anatomy';
 interface NerveMapPanelProps {
   region: CuratedRegionId;
   selectedLesionId: string;
+  /** Show the selected injury nowhere: a quiz case is waiting for its answer. */
+  unlit: boolean;
+  onChangeUnlit: (unlit: boolean) => void;
   onChangeRegion: (region: CuratedRegionId) => void;
   onSelectLesion: (lesionId: string) => void;
   onInspectStructure: (structureId: string) => void;
@@ -40,7 +43,7 @@ const rootHotspots = (nodes: RootInjuryNode[], ys: number[]): Hotspot[] =>
 
 function renderHotspots(
   points: Hotspot[],
-  activeId: string,
+  activeId: string | undefined,
   onSelectLesion: (id: string) => void
 ) {
   const activePt = points.find((p) => p.id === activeId);
@@ -96,10 +99,11 @@ function renderHotspots(
 
 const RegionSvgDiagram: React.FC<{
   region: CuratedRegionId;
-  activeNode: RegionalLesionNode;
+  /** Null while nothing is lit, as in the quiz. */
+  activeNode: RegionalLesionNode | null;
   onSelectLesion: (id: string) => void;
 }> = ({ region, activeNode, onSelectLesion }) => {
-  const activeSegs = useMemo(() => new Set(activeNode.activeSegments), [activeNode]);
+  const activeSegs = useMemo(() => new Set(activeNode?.activeSegments), [activeNode]);
   const segStroke = (key: string) => (activeSegs.has(key) ? '#C98508' : '#C8C0B0');
   const segWidth = (key: string) => (activeSegs.has(key) ? 3.2 : 1.7);
 
@@ -194,7 +198,7 @@ const RegionSvgDiagram: React.FC<{
             </text>
           ))}
         </g>
-        {renderHotspots(hotspots, activeNode.id, onSelectLesion)}
+        {renderHotspots(hotspots, activeNode?.id, onSelectLesion)}
       </svg>
     );
   }
@@ -287,7 +291,7 @@ const RegionSvgDiagram: React.FC<{
             </text>
           ))}
         </g>
-        {renderHotspots(hotspots, activeNode.id, onSelectLesion)}
+        {renderHotspots(hotspots, activeNode?.id, onSelectLesion)}
       </svg>
     );
   }
@@ -352,7 +356,7 @@ const RegionSvgDiagram: React.FC<{
           <path d="M 286 172 L 342 172" stroke={segStroke('cn-12')} strokeWidth={segWidth('cn-12')} />
           <path d="M 286 214 L 342 214" stroke={segStroke('symp')} strokeWidth={segWidth('symp')} />
         </g>
-        {renderHotspots(hotspots, activeNode.id, onSelectLesion)}
+        {renderHotspots(hotspots, activeNode?.id, onSelectLesion)}
       </svg>
     );
   }
@@ -395,7 +399,7 @@ const RegionSvgDiagram: React.FC<{
           <path d="M 68 150 L 220 150" stroke={segStroke('th-ic')} strokeWidth={segWidth('th-ic')} />
           <path d="M 68 198 L 220 198" stroke={segStroke('th-symp')} strokeWidth={segWidth('th-symp')} />
         </g>
-        {renderHotspots(hotspots, activeNode.id, onSelectLesion)}
+        {renderHotspots(hotspots, activeNode?.id, onSelectLesion)}
       </svg>
     );
   }
@@ -431,7 +435,7 @@ const RegionSvgDiagram: React.FC<{
           <path d="M 118 150 L 214 150" stroke={segStroke('sp-stt')} strokeWidth={segWidth('sp-stt')} />
           <path d="M 118 198 L 214 198" stroke={segStroke('sp-cauda')} strokeWidth={segWidth('sp-cauda')} />
         </g>
-        {renderHotspots(hotspots, activeNode.id, onSelectLesion)}
+        {renderHotspots(hotspots, activeNode?.id, onSelectLesion)}
       </svg>
     );
   }
@@ -469,7 +473,7 @@ const RegionSvgDiagram: React.FC<{
         <path d="M 62 168 L 222 168" stroke={segStroke('ab-pud')} strokeWidth={segWidth('ab-pud')} />
         <path d="M 76 208 L 222 208" stroke={segStroke('ab-cauda')} strokeWidth={segWidth('ab-cauda')} />
       </g>
-      {renderHotspots(hotspots, activeNode.id, onSelectLesion)}
+      {renderHotspots(hotspots, activeNode?.id, onSelectLesion)}
     </svg>
   );
 };
@@ -477,6 +481,8 @@ const RegionSvgDiagram: React.FC<{
 export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
   region,
   selectedLesionId,
+  unlit,
+  onChangeUnlit,
   onChangeRegion,
   onSelectLesion,
   onInspectStructure,
@@ -556,7 +562,7 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
       <div className="rounded-lg border border-atlas-border bg-atlas-paper/75 p-2.5 overflow-x-auto">
         <RegionSvgDiagram
           region={region}
-          activeNode={activeNode}
+          activeNode={unlit ? null : activeNode}
           onSelectLesion={selectLesion}
         />
       </div>
@@ -564,7 +570,7 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
       {/* Quick lesion selector pills */}
       <div className="flex flex-wrap gap-1.5">
         {pillNodes.map((node) => {
-          const on = node.id === activeNode.id;
+          const on = !unlit && node.id === activeNode.id;
           return (
             <button
               key={node.id}
@@ -592,6 +598,7 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
           picks={picks}
           mode={skinMode}
           onChangeMode={setSkinMode}
+          onChangeUnlit={onChangeUnlit}
           onSelectLesion={selectLesion}
         />
       )}

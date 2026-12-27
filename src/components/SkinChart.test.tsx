@@ -16,7 +16,12 @@ afterEach(cleanup);
 
 function Panel({ start = 'musculocutaneous-nerve', region = 'upper-limb' }: { start?: string; region?: CuratedRegionId }) {
   const [id, setId] = useState(start);
-  return <NerveMapPanel region={region} selectedLesionId={id} onChangeRegion={() => undefined} onSelectLesion={setId} onInspectStructure={() => undefined} />;
+  const [unlit, setUnlit] = useState(false);
+  const select = (next: string) => {
+    setId(next);
+    setUnlit(false);
+  };
+  return <NerveMapPanel region={region} selectedLesionId={id} unlit={unlit} onChangeUnlit={setUnlit} onChangeRegion={() => undefined} onSelectLesion={select} onInspectStructure={() => undefined} />;
 }
 const lit = () => [...new Set([...document.querySelectorAll('[data-lit]')].map((e) => e.getAttribute('data-area')))].sort();
 const pill = (name: string) => screen.getAllByRole('button', { name }).find((b) => b.tagName === 'BUTTON')!;
@@ -136,6 +141,23 @@ describe('skin chart', () => {
     expect(screen.getByText('You got 7 of 8 right.')).toBeTruthy();
   });
 
+  it('starts each quiz case with no nerve lit on the map, and lights it again on leaving', () => {
+    render(<StrictMode><Panel /></StrictMode>);
+    const pressed = () => screen.queryAllByRole('button', { pressed: true }).map((b) => b.textContent);
+    expect(pressed()).toEqual(['Musculocutaneous', 'By root']);
+    fireEvent.click(screen.getByRole('button', { name: 'Quiz' }));
+    expect(pressed()).toEqual(['Quiz']);
+    fireEvent.click(pill('Ulnar'));
+    expect(pressed()).toEqual(['Ulnar', 'Quiz']);
+    const { answer } = ARM_CASES[0];
+    fireEvent.click(screen.getByRole('button', { name: `${getRegionalLesionById(answer)!.shortLabel} ${answer.startsWith('root-') ? 'root' : 'nerve'}` }));
+    fireEvent.click(screen.getByRole('button', { name: 'Next case' }));
+    expect(pressed()).toEqual(['Quiz']);
+    fireEvent.click(screen.getByRole('button', { name: 'By nerve' }));
+    expect(pressed().slice(0, 2)).toEqual(['Ulnar', 'By nerve']);
+    expect(lit()).toEqual(['ulnar-dorsal', 'ulnar-palm']);
+  });
+
   it('works on the leg: all in colour, sole included, then a cut, a tap and the comparison', () => {
     render(<Panel region="lower-limbs" start="common-fibular-nerve" />);
     expect(lit()).toEqual([]);
@@ -166,7 +188,7 @@ describe('skin chart', () => {
   });
 
   it('keeps the findings on the trunk when the panel was left on the quiz', () => {
-    const props = { onChangeRegion: () => undefined, onSelectLesion: () => undefined, onInspectStructure: () => undefined };
+    const props = { unlit: false, onChangeUnlit: () => undefined, onChangeRegion: () => undefined, onSelectLesion: () => undefined, onInspectStructure: () => undefined };
     const { rerender } = render(<NerveMapPanel region="lower-limbs" selectedLesionId="common-fibular-nerve" {...props} />);
     fireEvent.click(screen.getByRole('button', { name: 'Quiz' }));
     rerender(<NerveMapPanel region="thorax" selectedLesionId="intercostal-nerves" {...props} />);
