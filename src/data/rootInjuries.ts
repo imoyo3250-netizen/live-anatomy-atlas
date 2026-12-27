@@ -91,6 +91,7 @@ const LEG_SKIN_MAP = 'Moore, Clinically Oriented Anatomy, lower limb dermatomes 
 const LEG_MOVES = 'Moore, Clinically Oriented Anatomy, lower limb myotomes (shown in a University of Basrah lecture, slide 36)';
 const LEG_DISC = 'Disc prolapse and the root below, University of Basrah lecture, slide 38';
 
+/** Medically checked by a doctor, 27 December 2026. */
 export const LEG_ROOT_NODES: RootInjuryNode[] = [
   root({
     root: 'L2',
@@ -99,7 +100,7 @@ export const LEG_ROOT_NODES: RootInjuryNode[] = [
     sensoryDeficit: 'Upper front and outer side of the thigh.',
     reflex: 'No tendon jerk tests L2.',
     testMuscleIds: ['iliopsoas'],
-    status: 'draft',
+    status: 'reviewed',
     source: `${LEG_SKIN_MAP}; ${LEG_MOVES}; ${MOTOR}; ${LEG_DISC}`,
   }),
   root({
@@ -109,7 +110,7 @@ export const LEG_ROOT_NODES: RootInjuryNode[] = [
     sensoryDeficit: 'Lower front of the thigh, and the knee.',
     reflex: 'Weaker knee jerk (L3, L4).',
     testMuscleIds: ['quadriceps-femoris'],
-    status: 'draft',
+    status: 'reviewed',
     source: `${LEG_SKIN_MAP}; ${LEG_MOVES}; ${MOTOR}; ${LEG_DISC}`,
   }),
   root({
@@ -119,7 +120,7 @@ export const LEG_ROOT_NODES: RootInjuryNode[] = [
     sensoryDeficit: 'Inner side of the lower leg, down to the inner ankle.',
     reflex: 'Weaker knee jerk (L3, L4).',
     testMuscleIds: ['tibialis-anterior', 'tibialis-posterior'],
-    status: 'draft',
+    status: 'reviewed',
     source: `${LEG_SKIN_MAP}; ${LEG_MOVES}; ${MOTOR}; ${LEG_DISC}`,
   }),
   root({
@@ -129,7 +130,7 @@ export const LEG_ROOT_NODES: RootInjuryNode[] = [
     sensoryDeficit: 'Outer side of the lower leg, top of the foot, and the big toe.',
     reflex: 'No tendon jerk tests L5.',
     testMuscleIds: ['extensor-hallucis-longus'],
-    status: 'draft',
+    status: 'reviewed',
     source: `${LEG_SKIN_MAP}; ${LEG_MOVES}; ${MOTOR}; ${LEG_DISC}`,
   }),
   root({
@@ -139,7 +140,7 @@ export const LEG_ROOT_NODES: RootInjuryNode[] = [
     sensoryDeficit: 'Outer side of the foot, little toe, heel and most of the sole.',
     reflex: 'Weaker ankle jerk (S1, S2).',
     testMuscleIds: ['gastrocnemius', 'soleus'],
-    status: 'draft',
+    status: 'reviewed',
     source: `${LEG_SKIN_MAP}; ${LEG_MOVES}; ${MOTOR}; ${LEG_DISC}`,
   }),
 ];

@@ -5,7 +5,7 @@ import { LEG_CASES } from './rootOrNerve';
 /**
  * The leg's skin chart. The root areas follow exam teaching (the simpler of the two maps in the Moore-based
  * lecture). The shapes are drawn by scripts/make_leg_skin_chart.py.
- * Areas medically checked by a doctor, 27 December 2026.
+ * Areas and notes medically checked by a doctor, 27 December 2026.
  */
 const ROOT_AREAS: SkinArea[] = [
   { id: 'L1', name: 'L1 root', short: 'L1', skin: 'Groin, just below the inguinal ligament.', color: '#C9BFA6', label: { front: [84, 89] } },
@@ -79,5 +79,5 @@ export const LEG_SKIN: LimbSkin = {
     'Root areas follow the simpler of the two maps in a lecture based on Moore. Skin areas overlap and vary between people, so the borders are approximate.',
   sources:
     'Moore, Clinically Oriented Anatomy, lower limb dermatomes (University of Basrah lecture based on it, slide 35); Neural injury of the lower limb, Mustansiriyah University lecture; Lower Limb Sensation, Cutaneous Nerve Supply, TeachMeAnatomy',
-  checked: false,
+  checked: true,
 };

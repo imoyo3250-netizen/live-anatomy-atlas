@@ -82,6 +82,7 @@ export const ARM_CASES: RootOrNerveCase[] = [
   },
 ];
 
+/** Medically checked by a doctor, 27 December 2026. */
 export const LEG_CASES: RootOrNerveCase[] = [
   {
     id: 'ron-l5',
@@ -89,7 +90,7 @@ export const LEG_CASES: RootOrNerveCase[] = [
     options: ['common-fibular-nerve', 'root-l5', 'superior-gluteal-nerve'],
     answer: 'root-l5',
     why: 'Hip abduction is weak as well, so the damage is higher than the common fibular nerve. The superior gluteal nerve alone makes no skin numb.',
-    status: 'draft',
+    status: 'reviewed',
   },
   {
     id: 'ron-fibular',
@@ -97,7 +98,7 @@ export const LEG_CASES: RootOrNerveCase[] = [
     options: ['deep-fibular-nerve', 'root-l5', 'common-fibular-nerve'],
     answer: 'common-fibular-nerve',
     why: 'Weak eversion and a numb top of the foot rule out the deep fibular nerve alone. Normal hip abduction points away from L5.',
-    status: 'draft',
+    status: 'reviewed',
   },
   {
     id: 'ron-s1',
@@ -106,7 +107,7 @@ export const LEG_CASES: RootOrNerveCase[] = [
     answer: 'root-s1',
     view: 'sole',
     why: 'The tibial nerve would make the whole sole numb, big toe side included. The common fibular nerve leaves the ankle jerk normal.',
-    status: 'draft',
+    status: 'reviewed',
   },
   {
     id: 'ron-tibial',
@@ -115,7 +116,7 @@ export const LEG_CASES: RootOrNerveCase[] = [
     answer: 'tibial-nerve',
     view: 'sole',
     why: 'The whole sole is one nerve but two roots: L5 has the big toe side and S1 the rest. L5 would also make the top of the foot numb.',
-    status: 'draft',
+    status: 'reviewed',
   },
   {
     id: 'ron-l4',
@@ -123,7 +124,7 @@ export const LEG_CASES: RootOrNerveCase[] = [
     options: ['saphenous-nerve', 'root-l4', 'femoral-nerve'],
     answer: 'root-l4',
     why: 'The saphenous nerve only supplies skin, so strength and jerks stay normal. The femoral nerve would make the front of the thigh numb too, and does not move the foot.',
-    status: 'draft',
+    status: 'reviewed',
   },
   {
     id: 'ron-femoral',
@@ -131,7 +132,7 @@ export const LEG_CASES: RootOrNerveCase[] = [
     options: ['femoral-nerve', 'root-l3', 'root-l4'],
     answer: 'femoral-nerve',
     why: 'The numb skin runs from the thigh to the foot. L3 stops at the knee and L4 starts below it, so one root cannot explain it.',
-    status: 'draft',
+    status: 'reviewed',
   },
   {
     id: 'ron-lfcn',
@@ -139,7 +140,7 @@ export const LEG_CASES: RootOrNerveCase[] = [
     options: ['root-l2', 'femoral-nerve', 'lateral-femoral-cutaneous-nerve'],
     answer: 'lateral-femoral-cutaneous-nerve',
     why: 'The lateral femoral cutaneous nerve only supplies skin. L2 would weaken hip flexion, and the femoral nerve would weaken the knee and its jerk.',
-    status: 'draft',
+    status: 'reviewed',
   },
   {
     id: 'ron-l3',
@@ -147,6 +148,6 @@ export const LEG_CASES: RootOrNerveCase[] = [
     options: ['femoral-nerve', 'obturator-nerve', 'root-l3'],
     answer: 'root-l3',
     why: 'The femoral nerve would also make the inner lower leg numb, through the saphenous nerve. The obturator nerve weakens hip adduction, not the knee.',
-    status: 'draft',
+    status: 'reviewed',
   },
 ];
