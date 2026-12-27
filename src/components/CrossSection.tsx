@@ -10,12 +10,13 @@ import {
   isAirway,
   isFilledChannel,
   isHollow,
+  JOINED_HOLLOWS,
   prepareForSlicing,
   type ClearSpace,
   type PartCut,
   type SliceablePart,
 } from '../lib/crossSection';
-import { findFatArea, findLumen, findSpaceAround } from '../lib/cutFat';
+import { findFatArea, findJoinedLumen, findLumen, findSpaceAround } from '../lib/cutFat';
 import { isMeshInScope } from '../lib/anatomyGraph';
 import { SLICE_AXES } from '../lib/sliceAxes';
 import type { LayerId, SliceAxis } from '../types/anatomy';
@@ -217,7 +218,7 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
   );
   const prepared = useRef(new WeakMap<THREE.Mesh, SliceablePart>());
   const cuts = useRef<{ key: string; byMesh: Map<THREE.Mesh, PartCut | null> }>({ key: '', byMesh: new Map() });
-  const midlineCuts = useRef(new Map<ClearSpace, { entries: SliceEntry[]; fills: number[][] }>());
+  const midlineCuts = useRef(new Map<ClearSpace, { entries: SliceEntry[]; middle: number; fills: number[][] | null }>());
   const lastLook = useRef<unknown[]>([]);
   const lastCenters = useRef('');
   const facePart = useRef<{ ends: number[]; entries: SliceEntry[] }>({ ends: [], entries: [] });
@@ -258,6 +259,14 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
       }
       return part;
     };
+    const colourOf = (entry: SliceEntry) => {
+      const material = entry.mesh.material as THREE.MeshStandardMaterial;
+      const own = material.userData.plainColour ? cutColour(entry.baseName) : null;
+      return {
+        color: isAirway(entry.baseName) ? AIR : own ? new THREE.Color(own) : material.color,
+        strength: material.transparent ? material.opacity : 1,
+      };
+    };
     const parts: Array<{ entry: SliceEntry; cut: PartCut }> = [];
     for (const entry of crossing) {
       let cut = cuts.current.byMesh.get(entry.mesh);
@@ -294,12 +303,8 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
 
     for (const { entry, cut } of parts) {
       const material = entry.mesh.material as THREE.MeshStandardMaterial;
-      const strength = material.transparent ? material.opacity : 1;
-      const own = material.userData.plainColour ? cutColour(entry.baseName) : null;
-      if (isAirway(entry.baseName)) color.copy(AIR);
-      else if (own) color.set(own);
-      else color.copy(material.color);
-      color.lerp(PAPER, 1 - strength);
+      const { color: plain, strength } = colourOf(entry);
+      color.copy(plain).lerp(PAPER, 1 - strength);
       tendonColor.copy(material.userData.tendonColor ?? material.color).lerp(PAPER, 1 - strength);
       const lumen = lumenOf({ entry, cut });
       lumenColor.copy(color).lerp(PAPER, isHollow(entry.baseName) ? LUMEN_FADE : 0);
@@ -366,32 +371,67 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
         const { holds, bridge, margin, midline } = clearSpace;
         const isHolder = (entry: SliceEntry) =>
           holds(entry.baseName, entry.layer, isMeshInScope(entry.originalName, 'brain'));
-        const holders = parts.filter((p) => isHolder(p.entry)).map((p) => p.cut.fill);
-        if (midline && axis === 'sagittal' && Math.abs(height) < midline.within) {
+        // A lining or an open passage is only an outline, so what it wraps round counts instead
+        const shapesOf = (entry: SliceEntry, cut: PartCut) => [
+          cut.fill,
+          ...(holdsClearSpace(entry.baseName) ? [cut.cavities] : []),
+          ...(isAirway(entry.baseName) ? [outlineAsArea(cut.lines)] : []),
+        ];
+        const holders = parts.filter((p) => isHolder(p.entry)).flatMap((p) => shapesOf(p.entry, p.cut));
+        if (midline && axis === 'sagittal') {
           let found = midlineCuts.current.get(clearSpace);
           if (found?.entries !== entries) {
-            const fills = entries
-              .filter((entry) => isHolder(entry))
-              .flatMap((entry) => midline.at.map((at) => cutPart(getPart(entry), axis, at)?.fill ?? []));
-            found = { entries, fills };
+            let from = Infinity;
+            let to = -Infinity;
+            entries.forEach((entry, i) => {
+              if (!isHolder(entry)) return;
+              from = Math.min(from, boxes[i * 6]);
+              to = Math.max(to, boxes[i * 6 + 3]);
+            });
+            found = { entries, middle: (from + to) / 2, fills: null };
             midlineCuts.current.set(clearSpace, found);
           }
-          holders.push(...found.fills);
+          if (Math.abs(height - found.middle) < midline.within) {
+            const { middle } = found;
+            found.fills ??= entries.filter(isHolder).flatMap((entry) =>
+              midline.at.flatMap((at) => {
+                const cut = cutPart(getPart(entry), axis, middle + at);
+                return cut ? shapesOf(entry, cut) : [];
+              })
+            );
+            holders.push(...found.fills);
+          }
         }
         const space = findSpaceAround(holders, margin > 0 ? walls : [], bridge, margin);
         for (const value of space) clear.push(value);
       }
       for (const { entry, cut } of parts) if (holdsClearSpace(entry.baseName)) for (const value of cut.cavities) clear.push(value);
     }
-    const behind = fatArea.concat(clear);
+    const joined: Array<{ area: number[]; color: THREE.Color }> = [];
+    if (fatArea.length > 0) {
+      for (const organ of JOINED_HOLLOWS) {
+        const lengths = parts.filter((p) => organ.test(p.entry.baseName) && p.cut.fill.length > 0);
+        if (lengths.length < 2) continue;
+        const { color: tint, strength } = colourOf(lengths[0].entry);
+        joined.push({
+          area: findJoinedLumen(lengths.map((p) => p.cut.fill)),
+          color: tint.clone().lerp(PAPER, 1 - strength).lerp(PAPER, LUMEN_FADE),
+        });
+      }
+    }
     const fatColor = FAT.clone().lerp(PAPER, fadesFatRef.current ? FADED_FAT : 0);
+    const areas = [{ area: fatArea, color: fatColor }, { area: clear, color: PAPER }, ...joined];
+    const behind = areas.flatMap(({ area }) => area);
     const fatPositions = new Float32Array((behind.length / 2) * 3);
     const fatColors = new Float32Array(fatPositions.length);
     for (let i = 0; i < behind.length / 2; i++) {
       fatPositions[i * 3 + normal] = level;
       fatPositions[i * 3 + u] = behind[i * 2];
       fatPositions[i * 3 + v] = behind[i * 2 + 1];
-      (i * 2 < fatArea.length ? fatColor : PAPER).toArray(fatColors, i * 3);
+    }
+    let painted = 0;
+    for (const { area, color: tint } of areas) {
+      for (let i = 0; i < area.length; i += 2) tint.toArray(fatColors, painted++ * 3);
     }
     fat.geometry.dispose();
     fat.geometry = new THREE.BufferGeometry();

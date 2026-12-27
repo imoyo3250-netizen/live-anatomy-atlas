@@ -150,22 +150,23 @@ describe('spaces that are not fat', () => {
 
   it('are what the bones around the brain enclose', () => {
     for (const name of ['Frontal bone', 'Parietal bone', 'Occipital bone', 'Temporal bone', 'Sphenoid bone'])
-      expect(found(name, 'bones')).toEqual([true, false, false, false, false]);
-    expect(found('Zygomatic bone', 'bones')).toEqual([false, false, false, false, false]);
+      expect(found(name, 'bones')).toEqual([true, false, false, false, false, false]);
+    expect(found('Zygomatic bone', 'bones')).toEqual([false, false, false, false, false, false]);
   });
 
   it('are found from the parts in them', () => {
-    expect(found('Pons', 'nerves', true)).toEqual([false, true, false, false, false]);
-    expect(found('White matter of spinal cord', 'nerves')).toEqual([false, false, true, false, false]);
-    expect(found('Thyroid cartilage', 'bones')).toEqual([false, false, false, true, false]);
-    expect(found('Tongue', 'organs')).toEqual([false, false, false, false, true]);
-    expect(found('Lower first molar tooth', 'bones')).toEqual([false, false, false, false, true]);
+    expect(found('Pons', 'nerves', true)).toEqual([false, true, false, false, false, false]);
+    expect(found('White matter of spinal cord', 'nerves')).toEqual([false, false, true, false, false, false]);
+    expect(found('Thyroid cartilage', 'bones')).toEqual([false, false, false, false, true, false]);
+    expect(found('Mucosa of nasal cavity', 'organs')).toEqual([false, false, false, true, false, false]);
+    expect(found('Tongue', 'organs')).toEqual([false, false, false, false, false, true]);
+    expect(found('Lower first molar tooth', 'bones')).toEqual([false, false, false, false, false, true]);
   });
 
   it('do not follow the nerves out of the skull, or into the thyroid gland', () => {
-    expect(found('Trigeminal nerve (V)', 'nerves', true)).toEqual([false, false, false, false, false]);
+    expect(found('Trigeminal nerve (V)', 'nerves', true)).toEqual([false, false, false, false, false, false]);
     expect(found('Nucleus of abducens nerve', 'nerves', true)[1]).toBe(true);
-    expect(found('Thyroid gland', 'organs')).toEqual([false, false, false, false, false]);
+    expect(found('Thyroid gland', 'organs')).toEqual([false, false, false, false, false, false]);
   });
 
   it('include the nose and the sinuses', () => {

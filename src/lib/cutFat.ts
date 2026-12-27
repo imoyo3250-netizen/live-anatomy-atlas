@@ -83,6 +83,14 @@ export function findLumen(wall: number[]): number[] {
   return findEnclosedArea([wall], OPEN_END, 0);
 }
 
+/** Gaps this wide, twice over, are the join between two lengths of one organ. */
+const JOIN = 0.006;
+
+/** What several lengths of one hollow organ hold between them, where the cut runs along a join. */
+export function findJoinedLumen(walls: number[][]): number[] {
+  return findEnclosedArea(walls, JOIN, 0);
+}
+
 /**
  * The space some parts lie in: between them, and up to `margin` around them, but never through a wall.
  * For the fluid around the brain, say, which the skull holds in.

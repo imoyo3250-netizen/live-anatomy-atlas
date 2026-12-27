@@ -22,6 +22,11 @@ const FILLED_SAC_NAME = /^Pericardium$/;
 /** Modelled as a wall round a space. In life the space holds food, gas, bile or urine. */
 const HOLLOW_NAME =
   /^(Oesophagus|Stomach|Duodenum|Jejunum|Ileum|Caecum|Vermiform appendix|(Ascending|Transverse|Descending|Sigmoid) colon|Rectum|Anal canal|Gallbladder|Urinary bladder|Uterus|Vagina)$/;
+/** Organs modelled in lengths that open into each other, so what they hold runs across the joins. */
+export const JOINED_HOLLOWS = [
+  /^(Caecum|(Ascending|Transverse|Descending|Sigmoid) colon|Rectum|Anal canal)$/,
+  /^(Oesophagus|Stomach|Duodenum)$/,
+];
 /** Bones with a space in them that is not fat: the spinal canal, or an air sinus. */
 const BONE_SPACE_NAME =
   /^(Vertebra |Atlas \(C1\)$|Axis \(C2\)$|(Sacrum|Maxilla|Frontal bone|Sphenoid bone|Ethmoid bone|Temporal bone)$)/;
@@ -34,7 +39,8 @@ const NOSE_NAME = /^Mucosa of nasal cavity$/;
  * Spaces in the head and neck that hold air or fluid, found from the parts that lie in or around them.
  * `bridge` is half the widest gap between those parts, and `margin` how far beyond them the space runs.
  * A side-on cut near the midline can miss the parts altogether, passing between the halves of the brain,
- * so within `midline.within` of it their outline is taken from the cuts `midline.at` instead.
+ * so within `midline.within` of it their outline is taken from the cuts `midline.at` as well. Both are
+ * measured from the middle of the parts: the female body stands about 1 cm to the side of the male.
  */
 export interface ClearSpace {
   holds: (baseName: string, layer: LayerId, isBrain: boolean) => boolean;
@@ -60,6 +66,13 @@ export const CLEAR_SPACES: ClearSpace[] = [
     bridge: 0.012,
     margin: 0.008,
     midline: { within: 0.011, at: [-0.003, 0, 0.003] },
+  },
+  // The nose, from beside the septum back to the throat
+  {
+    holds: (name) => NOSE_NAME.test(name) || name === 'Nasopharynx',
+    bridge: 0.016,
+    margin: 0,
+    midline: { within: 0.008, at: [-0.008, -0.005, 0.005, 0.008] },
   },
   // The voice box
   {
