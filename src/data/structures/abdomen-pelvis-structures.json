@@ -11,9 +11,9 @@
       {
         "field": "landmarks",
         "text": "L1 = transpyloric plane (conus medullaris ends at L1/L2 in adults); L4 = intercristal (Tuffier's) line joining the iliac crests — standard landmark for lumbar puncture at L3/L4 or L4/L5 below the spinal cord.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen & back: lumbar spine)",
+        "source": "Pancreas - Duct System, Vasculature & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Back, Lumbar Spine; StatPearls: Anatomy, Back, Spinal Meninges; StatPearls: Overview on Ordering and Evaluation of Laboratory Tests",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -30,9 +30,9 @@
       {
         "field": "surgical_notes",
         "text": "Open-book pelvic ring fractures disrupt the presacral venous plexus and branches of the [[internal-iliac-artery|internal iliac artery]], causing life-threatening retroperitoneal haemorrhage managed initially with a pelvic binder over the greater trochanters.",
-        "source": "Last's Anatomy, 12th ed. (Pelvis: osteology)",
+        "source": "StatPearls: Pelvic Trauma; StatPearls: EMS Pelvic Binders; StatPearls: Pelvic Ring Injuries",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -48,25 +48,25 @@
         "relation": "supplied_by",
         "target": "inferior-epigastric-artery",
         "note": "Anastomoses with the superior epigastric artery behind rectus abdominis",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: anterior abdominal wall)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Epigastric Artery",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "landmarks",
         "text": "Enclosed in the rectus sheath: above the arcuate line (midway between umbilicus and pubis) the internal oblique aponeurosis splits around rectus; BELOW the arcuate line all three flat aponeuroses pass ANTERIORLY, leaving only transversalis fascia posteriorly.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: anterior abdominal wall)",
+        "source": "Anterolateral Abdominal Wall - Muscles & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis, Rectus Sheath",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Innervated segmentally by T7–T12 thoracoabdominal nerves; midline laparotomy enters through the avascular linea alba. Lateral border = linea semilunaris (site of Spigelian hernia).",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: anterior abdominal wall)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis, Rectus Sheath; StatPearls: Anatomy, Anterolateral Abdominal Wall Nerves; StatPearls: Surgical Access Incisions; Anterolateral Abdominal Wall - Muscles & 3D Model (TeachMeAnatomy); StatPearls: Spigelian Hernia",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -82,9 +82,9 @@
       {
         "field": "surgical_notes",
         "text": "Fibres run inferomedially ('hands in pockets'); its rolled lower aponeurotic border forms the inguinal ligament (ASIS to pubic tubercle) and the anterior wall + superficial ring of the inguinal canal.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: inguinal canal)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Anterolateral Abdominal Wall; StatPearls: Anatomy, Abdomen and Pelvis: Inguinal Ligament (Crural Ligament. Poupart Ligament); Inguinal Canal - Boundaries, Contents & 3D Model (TeachMeAnatomy); StatPearls: Open Inguinal Hernia Repair",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -100,9 +100,9 @@
       {
         "field": "surgical_notes",
         "text": "Arching lower fibres join [[transversus-abdominis|transversus abdominis]] to form the roof of the inguinal canal and the conjoint tendon (falx inguinalis), and contribute cremasteric muscle/fascia to the spermatic cord.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: inguinal canal)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal); StatPearls: Anatomy, Abdomen and Pelvis: Conjoint Tendon (Inguinal Aponeurotic Falx); StatPearls: Anatomy, Abdomen and Pelvis, Scrotum; StatPearls: Anatomy, Abdomen and Pelvis: Testes",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -118,9 +118,9 @@
       {
         "field": "surgical_notes",
         "text": "Deepest flat abdominal wall muscle; the neurovascular plane (T7–T12, [[iliohypogastric-nerve|iliohypogastric]], and [[ilioinguinal-nerve|ilioinguinal]] nerves) runs immediately superficial to it (target plane for TAP blocks).",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: anterior abdominal wall)",
+        "source": "Anterolateral Abdominal Wall - Muscles & 3D Model (TeachMeAnatomy); StatPearls: Transversus Abdominis Plane Block (TAP Block); StatPearls: Anatomy, Anterolateral Abdominal Wall Nerves",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -137,20 +137,20 @@
         "relation": "innervated_by",
         "target": "pudendal-nerve",
         "roots": ["S2", "S3", "S4"],
-        "extent": "main",
-        "note": "External anal sphincter via inferior rectal branch of pudendal nerve; levator ani via S3–S4 + pudendal",
-        "source": "Gray's Anatomy, 42nd ed. (Pelvis: pelvic floor)",
+        "extent": "partial",
+        "note": "External anal sphincter: pudendal nerve via its inferior rectal branch. Levator ani: mainly the nerve to levator ani (S3, S4), with a contribution from the pudendal nerve",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Levator Ani Muscle; StatPearls: Anatomy, Abdomen and Pelvis: Anal Triangle; StatPearls: Anatomy, Abdomen and Pelvis, Pudendal Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "surgical_notes",
         "text": "Puborectalis sling maintains the anorectal angle (~90°) for faecal continence; levator ani separates the pelvic cavity from the ischioanal fossa below.",
-        "source": "Last's Anatomy, 12th ed. (Pelvis: perineum)",
+        "source": "StatPearls: Fecal Incontinence; Pelvic Floor - Structure, Function & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis: Ischioanal Fossa; Defecography: II. Contribution to the diagnosis of defecation disorders. (Gastrointest Radiol 1984, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -203,16 +203,16 @@
       {
         "field": "roots",
         "text": "L1 (lumbar plexus); runs in the TAP plane between [[internal-oblique|internal oblique]] and [[transversus-abdominis|transversus abdominis]] to supply suprapubic skin and lower abdominal wall muscles.",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: nerves)",
+        "source": "StatPearls: Anatomy, Anterolateral Abdominal Wall Nerves; StatPearls: Anatomy, Abdomen and Pelvis: Anterolateral Abdominal Wall; StatPearls: Anatomy, Abdomen and Pelvis, Posterior Abdominal Wall Nerves; StatPearls: Transversus Abdominis Plane Block (TAP Block)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "At risk during Pfannenstiel incisions and open appendicectomy (gridiron/Lanz incision) or mesh fixation in inguinal hernia repair.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: inguinal region)",
+        "source": "StatPearls: Anatomy, Anterolateral Abdominal Wall Nerves; StatPearls: Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal); [The ilioinguinal and iliohypogastric nerves. The anatomic bases in preventing postoperative neuropathies after appendectomy, inguinal herniorraphy, caesareans]. (Mali Med 2008, PubMed abstract); The possibility of nervus ilioinguinalis and nervus iliohypogastricus injury in lower abdominal incisions and effects on hernia formation. (J Surg Res 2002, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -228,16 +228,16 @@
       {
         "field": "roots",
         "text": "L1 (lumbar plexus); enters the inguinal canal through [[internal-oblique|internal oblique]] (NOT via the deep ring) and exits through the superficial ring on the anterior surface of the spermatic cord.",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: inguinal canal)",
+        "source": "StatPearls: Anatomy, Anterolateral Abdominal Wall Nerves; StatPearls: Open Inguinal Hernia Repair; StatPearls: Ilioinguinal Neuralgia",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
-        "text": "Most frequently injured nerve during open Lichtenstein inguinal hernia repair, causing burning paraesthesia or numbness over the upper medial thigh, root of penis, and anterior scrotum/labium majus.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: inguinal canal)",
+        "text": "The nerve most at risk of entrapment in open inguinal hernia repair, causing burning pain or altered sensation over the upper medial thigh, root of penis, and anterior scrotum/labium majus.",
+        "source": "StatPearls: Ilioinguinal Neuralgia; Effect of Ilioinguinal Neurectomy on Chronic Pain following Herniorrhaphy (PMC3860626, full text)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -253,9 +253,9 @@
       {
         "field": "roots",
         "text": "L1, L2; pierces the anterior surface of psoas major. Genital branch enters the deep inguinal ring to supply cremaster (efferent limb of the cremasteric reflex) and scrotal skin; femoral branch supplies skin over the femoral triangle.",
-        "source": "Gray's Anatomy, 42nd ed. (Posterior abdominal wall: nerves)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Genitofemoral Nerve; StatPearls: Genitofemoral Neuralgia; StatPearls: Anatomy, Abdomen and Pelvis, Posterior Abdominal Wall Nerves",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -270,17 +270,17 @@
     "details": [
       {
         "field": "roots",
-        "text": "S2, S3, S4 ('keeps the pelvic floor off the floor'); exits greater sciatic foramen below piriformis, hooks around the ischial spine / sacrospinous ligament (landmark for pudendal nerve block), and enters the lesser sciatic foramen into Alcock's (pudendal) canal.",
-        "source": "Gray's Anatomy, 42nd ed. (Pelvis & perineum: pudendal nerve)",
+        "text": "S2, S3, S4 ('keeps the poo off the floor'); exits greater sciatic foramen below piriformis, hooks around the ischial spine / sacrospinous ligament (landmark for pudendal nerve block), and enters the lesser sciatic foramen into Alcock's (pudendal) canal.",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis, Pudendal Nerve; Pudendal Nerve - Anatomical Course, Functions & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
         "text": "Supplies somatic sensation to the perineum and anal canal BELOW the dentate line, plus motor to [[levator-ani|external anal sphincter]] and external urethral sphincter (injury causes faecal/urinary incontinence and perineal numbness).",
-        "source": "Last's Anatomy, 12th ed. (Pelvis: perineum)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis, Pudendal Nerve; Pudendal Nerve - Anatomical Course, Functions & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -296,9 +296,9 @@
       {
         "field": "surgical_notes",
         "text": "Bundle of L2–Co1 nerve roots descending inside the lumbar thecal sac below the conus medullaris (L1/L2). Central L4/L5 or L5/S1 disc prolapse causes cauda equina syndrome: bilateral sciatica, saddle anaesthesia (S2–S4), painless urinary retention, and reduced anal tone (neurosurgical emergency).",
-        "source": "Last's Anatomy, 12th ed. (Back: spinal cord)",
+        "source": "StatPearls: Anatomy, Back, Lumbar Spine; StatPearls: Anatomy, Back, Cauda Equina; StatPearls: Cauda Equina and Conus Medullaris Syndromes; Body mass index has an impact on preoperative symptoms but not clinical outcome in acute cauda equina syndrome. (Sci Rep 2021, PubMed abstract); Evaluation and management of cauda equina syndrome in the emergency department. (Am J Emerg Med 2020, PubMed abstract); StatPearls: Physiology, Spinal Cord",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -314,16 +314,16 @@
       {
         "field": "landmarks",
         "text": "Enters abdomen at T12, gives unpaired anterior branches at T12 ([[coeliac-trunk|coeliac trunk]]), L1 ([[superior-mesenteric-artery|SMA]]), and L3 ([[inferior-mesenteric-artery|IMA]]), paired [[renal-arteries|renal arteries]] at L1/L2, and bifurcates into [[common-iliac-artery|common iliac arteries]] at L4 (umbilicus level).",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: posterior wall)",
+        "source": "Aorta - Ascending Aorta, Aortic Arch & 3D Model (TeachMeAnatomy); Superior Mesenteric Artery - Position, Branches & 3D Model (TeachMeAnatomy); StatPearls: Doppler Abdominal Aorta Assessment, Protocols, and Interpretation",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
-        "text": "Over 90% of abdominal aortic aneurysms (AAA) are infrarenal (below L1/L2 renal arteries); rupture typically occurs retroperitoneally on the left, or rarely into the 3rd part of the [[duodenum|duodenum]] (aortoenteric fistula).",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: vessels)",
+        "text": "About 90% of abdominal aortic aneurysms (AAA) are infrarenal (below the renal arteries); rupture is most likely on the left posterolateral wall, into the retroperitoneum, or rarely into the 3rd part of the [[duodenum|duodenum]] (aortoenteric fistula).",
+        "source": "Merck Manual: Abdominal aortic aneurysms; Anaesthesia for open aneurysm repair (2011); StatPearls: Abdominal Aortic Repair; Primary aortoenteric fistula in the Emergency Department. (J Emerg Med 2001, PubMed abstract); StatPearls: Abdominal Aortic Aneurysm Imaging (StatPearls); Ruptured abdominal aortic aneurysm: a surgical emergency with many clinical presentations (PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -340,18 +340,18 @@
         "relation": "continuation_of",
         "target": "abdominal-aorta",
         "note": "Arises anteriorly at T12/L1",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: coeliac trunk)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Celiac Trunk; Anatomical variants of the celiac trunk. (Morphologie 2021, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "branches",
         "text": "Supplies foregut derivatives via three branches: left gastric, splenic, and common [[hepatic-artery|hepatic]] arteries. The gastroduodenal artery runs directly posterior to the 1st part of the [[duodenum|duodenum]] (classic source of massive haemorrhage from posterior duodenal ulcers).",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: foregut vessels)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Celiac Trunk; StatPearls: Biliopancreatic Diversion With Duodenal Switch; StatPearls: Physiology, Small Bowel; StatPearls: Anatomy, Abdomen and Pelvis: Arteries",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -368,18 +368,18 @@
         "relation": "continuation_of",
         "target": "abdominal-aorta",
         "note": "Arises anteriorly at L1 behind the neck of the pancreas",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: SMA)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Superior Mesenteric Artery; Pancreas - Duct System, Vasculature & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "territory",
-        "text": "Supplies midgut from the 2nd part of [[duodenum|duodenum]] to the distal third of the [[colon|transverse colon]] (via jejunal/ileal, ileocolic, right colic, and middle colic branches). Crosses anterior to the left renal vein and 3rd part of duodenum ('nutcracker' / SMA syndrome).",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: midgut vessels)",
+        "text": "Supplies midgut from the 2nd part of [[duodenum|duodenum]] to the proximal two thirds of the [[colon|transverse colon]] (via jejunal/ileal, ileocolic, right colic, and middle colic branches). Crosses anterior to the left renal vein and 3rd part of duodenum ('nutcracker' / SMA syndrome).",
+        "source": "Superior Mesenteric Artery - Position, Branches & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis: Inferior Mesenteric Artery; StatPearls: Anatomy, Abdomen and Pelvis: Superior Mesenteric Artery; StatPearls: Superior Mesenteric Artery Syndrome",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -396,18 +396,18 @@
         "relation": "continuation_of",
         "target": "abdominal-aorta",
         "note": "Arises anteriorly at L3",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: IMA)",
+        "source": "Aorta - Ascending Aorta, Aortic Arch & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "surgical_notes",
-        "text": "Supplies hindgut from the splenic flexure (Griffith's watershed point between SMA & IMA — highest risk of ischaemic colitis) to the upper rectum via left colic, sigmoid, and superior rectal arteries; linked to the SMA by the marginal artery of Drummond.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: hindgut vessels)",
+        "text": "Supplies hindgut from the distal third of the transverse colon to the upper rectum via left colic, sigmoid, and superior rectal arteries; linked to the SMA by the marginal artery of Drummond. The splenic flexure (Griffith's point) is the watershed between SMA and IMA and is prone to ischaemic colitis.",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Inferior Mesenteric Artery; StatPearls: Bowel Ischemia",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -423,18 +423,18 @@
         "relation": "continuation_of",
         "target": "abdominal-aorta",
         "note": "Arise laterally at L1/L2 just below the SMA",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: renal vessels)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis, Renal Artery",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "landmarks",
         "text": "The right renal artery is LONGER and passes posterior to the [[inferior-vena-cava|IVC]]; conversely, the left renal vein is LONGER (preferred in live-donor nephrectomy) and passes anterior to the [[abdominal-aorta|aorta]] below the [[superior-mesenteric-artery|SMA]].",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: posterior wall)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Kidneys; StatPearls: Anatomy, Abdomen and Pelvis, Renal Veins",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -449,19 +449,19 @@
       {
         "relation": "continuation_of",
         "target": "abdominal-aorta",
-        "note": "Bifurcates at L4; external iliac becomes femoral artery at the inguinal ligament",
-        "source": "Gray's Anatomy, 42nd ed. (Pelvis: iliac vessels)",
+        "note": "The aorta divides into the common iliac arteries at L4. Each common iliac divides in front of the sacroiliac joint, and the external iliac becomes the femoral artery at the inguinal ligament",
+        "source": "Aorta - Ascending Aorta, Aortic Arch & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis: External Iliac Arteries",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "landmarks",
         "text": "The [[ureter|ureter]] crosses anterior to the bifurcation of the common iliac artery at the pelvic brim (key surgical landmark to avoid ureteric injury during colorectal/pelvic surgery).",
-        "source": "Last's Anatomy, 12th ed. (Pelvis: vessels)",
+        "source": "Ureters - Anatomical Course, Neurovascular Supply & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis Ureter",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -476,18 +476,18 @@
       {
         "relation": "continuation_of",
         "target": "common-iliac-artery",
-        "source": "Gray's Anatomy, 42nd ed. (Pelvis: iliac vessels)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: External Iliac Arteries",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "branches",
         "text": "Gives off the [[inferior-epigastric-artery|inferior epigastric artery]] and deep circumflex iliac artery just above the inguinal ligament before continuing as the [[femoral-artery|femoral artery]].",
-        "source": "Last's Anatomy, 12th ed. (Pelvis: vessels)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: External Iliac Arteries; StatPearls: Anatomy, Abdomen and Pelvis: Anterolateral Abdominal Wall",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -502,18 +502,18 @@
       {
         "relation": "continuation_of",
         "target": "common-iliac-artery",
-        "source": "Gray's Anatomy, 42nd ed. (Pelvis: iliac vessels)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: External Iliac Arteries; Arteries of the Pelvis - Internal Iliac, Pudendal & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "branches",
-        "text": "Supplies pelvic viscera, perineum (via internal pudendal artery), and gluteal region (via superior/inferior gluteal and obturator arteries); emergency ligation/embolisation controls intractable obstetric or pelvic fracture haemorrhage.",
-        "source": "Last's Anatomy, 12th ed. (Pelvis: vessels)",
+        "text": "Supplies pelvic viscera, perineum (via internal pudendal artery), gluteal region (via superior/inferior gluteal arteries) and medial thigh (via obturator artery); emergency ligation/embolisation controls intractable obstetric or pelvic fracture haemorrhage.",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Internal Iliac Arteries; StatPearls: Pelvic Ring Injuries",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -528,18 +528,18 @@
       {
         "relation": "continuation_of",
         "target": "external-iliac-artery",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: inguinal region)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: External Iliac Arteries",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "surgical_notes",
         "text": "Forms the lateral border of Hesselbach's triangle (bounded by inferior epigastric artery, lateral border of [[rectus-abdominis|rectus abdominis]], and inguinal ligament): DIRECT inguinal hernias protrude MEDIAL to these vessels, whereas INDIRECT hernias emerge LATERAL to them through the deep inguinal ring.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: inguinal canal)",
+        "source": "StatPearls: Inguinal Hernia (Archived); Inguinal (Hesselbach's) Triangle - Borders & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -556,16 +556,16 @@
       {
         "field": "course",
         "text": "Formed at L5 behind the right common iliac artery by union of the common iliac veins; ascends to the RIGHT of the [[abdominal-aorta|abdominal aorta]], receives renal, right gonadal, and hepatic veins, and pierces the central tendon of the [[diaphragm|diaphragm]] at T8.",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: IVC)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Inferior Vena Cava",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
-        "text": "The left testicular vein drains at 90° into the left renal vein (whereas the right drains directly into the IVC), explaining why >90% of varicoceles are left-sided (and why a sudden new left varicocele in an older man prompts renal imaging).",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: posterior wall)",
+        "text": "The left testicular vein drains at 90° into the left renal vein (whereas the right drains directly into the IVC), explaining why 80–90% of varicoceles are left-sided (and why a sudden new left varicocele in an older man prompts renal imaging).",
+        "source": "Risk factors associated with varicocele: a narrative review. (Transl Androl Urol 2025, PubMed abstract); StatPearls: Anatomy, Abdomen and Pelvis: Testes; StatPearls: Varicocele; Renal cell carcinoma in a horseshoe kidney presenting as an acute, left sided varicocele. (Int Urol Nephrol 2007, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -581,18 +581,18 @@
         "relation": "drains_to",
         "target": "inferior-vena-cava",
         "note": "Unites with internal iliac vein to form the common iliac vein",
-        "source": "Gray's Anatomy, 42nd ed. (Pelvis: veins)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Veins; StatPearls: Anatomy, Abdomen and Pelvis: Inferior Vena Cava",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "course",
         "text": "Continuation of the [[femoral-vein|femoral vein]] superior to the inguinal ligament.",
-        "source": "Gray's Anatomy, 42nd ed. (Pelvis: veins)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Veins",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -609,16 +609,16 @@
       {
         "field": "course",
         "text": "Formed behind the neck of the [[pancreas|pancreas]] (L1/L2) by union of the splenic vein and superior mesenteric vein; ascends posteriorly in the free edge of the lesser omentum (portal triad: [[bile-duct|bile duct]] right-anterior, hepatic artery left-anterior, portal vein posterior) and provides ~75% of [[liver|liver]] blood flow.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: portal system)",
+        "source": "Gray's Anatomy, 1918 (near p. 681); Pancreas - Duct System, Vasculature & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis, Portal Venous System (Hepatic Portal System); StatPearls: Anatomy, Abdomen and Pelvis: Hepatoduodenal Ligament",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
-        "text": "Portal hypertension opens four classic portosystemic anastomoses: lower [[oesophagus|oesophagus]] (varices), anorectal junction, paraumbilical veins (caput medusae), and retroperitoneal bare area.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: portal system)",
+        "text": "Portal hypertension opens four classic portosystemic anastomoses: lower [[oesophagus|oesophagus]] (varices), anorectal junction, paraumbilical veins (caput medusae), and retroperitoneal veins.",
+        "source": "Abdominal Veins - Portal, Systemic Drainage & 3D Model (TeachMeAnatomy); StatPearls: Portal Hypertension; StatPearls: Anatomy, Abdomen and Pelvis: Falciform Ligament",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -635,9 +635,9 @@
       {
         "field": "territory",
         "text": "Superficial inguinal nodes drain the lower limb, perineum, scrotum, and anal canal BELOW the dentate line (NOTE: the [[testis|testis]] drains to PARA-AORTIC nodes at L1/L2, NOT inguinal nodes!). Deep inguinal Cloquet's node sits inside the femoral canal.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen & pelvis: lymphatics)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Inguinal Lymph Node; StatPearls: Anatomy, Abdomen and Pelvis: Bones (Ilium, Ischium, and Pubis); TeachMeAnatomy: The Testes and Epididymis; StatPearls: Anatomy, Abdomen and Pelvis: Femoral Sheath",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -653,25 +653,25 @@
         "relation": "supplied_by",
         "target": "coeliac-trunk",
         "note": "Via tortuous splenic artery running along the upper border of the pancreas",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: spleen)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis, Spleen; Spleen - Position, Structure & 3D Model (TeachMeAnatomy); StatPearls: Splenic Trauma",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "landmarks",
         "text": "Lies deep to left ribs 9–11 ('odd numbers 1×3×5 inches, 7 oz, ribs 9–11'); its hilum contains the tail of the [[pancreas|pancreas]] inside the splenorenal ligament (at risk of pancreatic fistula during splenectomy).",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: spleen)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis, Spleen; Spleen - Position, Structure & 3D Model (TeachMeAnatomy); Postoperative Pancreatic Fistula Following Traumatic Splenectomy: A Morbid and Costly Complication. (J Surg Res 2022, PubMed abstract); Spleen - AMBOSS",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Most commonly injured solid organ in blunt abdominal trauma; post-splenectomy patients require vaccination against encapsulated organisms (S. pneumoniae, N. meningitidis, H. influenzae type b).",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: spleen)",
+        "source": "Delayed Spleen Rupture After Trauma. (Cureus 2026, PubMed abstract); StatPearls: Splenic Trauma",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -697,18 +697,18 @@
         "relation": "supplied_by",
         "target": "coeliac-trunk",
         "note": "Dual blood supply: ~75% hepatic portal vein + ~25% proper hepatic artery",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: liver)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Liver",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "surgical_notes",
         "text": "Divided functionally along Cantlie's line ([[gallbladder|gallbladder]] fossa to [[inferior-vena-cava|IVC]]) into 8 Couinaud segments; Segment I (caudate lobe) has autonomous venous drainage directly into the IVC and hypertrophies in Budd–Chiari syndrome. Pringle's manoeuvre compresses the free edge of the lesser omentum to arrest hepatic bleeding.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: liver)",
+        "source": "StatPearls: Percutaneous Radiofrequency Ablation of Liver Tumors; James Cantlie's early messages for hepatic surgeons: how the concept of pre-operative portal vein occlusion was defined. (HPB (Oxford) 2010, PubMed abstract); StatPearls: Budd-Chiari Syndrome; StatPearls: Anatomy, Abdomen and Pelvis, Portal Venous System (Hepatic Portal System)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -723,10 +723,10 @@
     "details": [
       {
         "field": "surgical_notes",
-        "text": "Fundus meets the abdominal wall at the tip of the 9th right costal cartilage (lateral border of rectus — Murphy's sign). Supplied by the [[cystic-artery|cystic artery]] (usually from the right [[hepatic-artery|hepatic artery]]) located inside Calot's hepatocystic triangle ([[cystic-duct|cystic duct]], [[hepatic-ducts|common hepatic duct]], inferior border of [[liver|liver]]).",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: biliary tract)",
+        "text": "Fundus meets the abdominal wall at the tip of the 9th right costal cartilage (lateral border of rectus). Supplied by the [[cystic-artery|cystic artery]] (usually from the right [[hepatic-artery|hepatic artery]]) located inside Calot's hepatocystic triangle ([[cystic-duct|cystic duct]], [[hepatic-ducts|common hepatic duct]], inferior border of [[liver|liver]]).",
+        "source": "Gray's Anatomy, 1918 (near p. 1192); Calot's Triangle - Borders, Contents & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis: Gallbladder; Gallbladder - Kenhub",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -743,9 +743,9 @@
       {
         "field": "course",
         "text": "Descends in the right-anterior edge of the hepatoduodenal ligament (portal triad), passes behind the 1st part of the [[duodenum|duodenum]] and through the head of the [[pancreas|pancreas]], and opens with the main pancreatic duct at the ampulla of Vater in the 2nd part of duodenum.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: biliary tract)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Hepatoduodenal Ligament; Gray's Anatomy, 1918 (near p. 1192); StatPearls: Biliary Obstruction; StatPearls: Anatomy, Abdomen and Pelvis: Biliary Ducts",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -761,24 +761,24 @@
     "details": [
       {
         "field": "course",
-        "text": "The right and left hepatic ducts leave the [[liver|liver]] and join to form the common hepatic duct, about 3 cm long and 6 mm wide in adults. The [[cystic-duct|cystic duct]] then joins it to form the [[bile-duct|common bile duct]].",
-        "source": "Wikipedia: Common hepatic duct",
+        "text": "The right and left hepatic ducts leave the [[liver|liver]] and join to form the common hepatic duct, about 1 to 4 cm long and 4 mm wide. The [[cystic-duct|cystic duct]] then joins it to form the [[bile-duct|common bile duct]].",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Biliary Ducts; StatPearls: Bile Duct Repair",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "The common hepatic duct is the medial border of Calot's triangle.",
-        "source": "Wikipedia: Cystohepatic triangle",
+        "source": "Calot's Triangle - Borders, Contents & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Mirizzi's syndrome: a gallstone stuck in the [[cystic-duct|cystic duct]] or the neck of the [[gallbladder|gallbladder]] presses on the common hepatic duct and causes obstructive jaundice.",
-        "source": "Wikipedia: Mirizzi's syndrome",
+        "source": "Mirizzi syndrome. (HPB Surg 1988, PubMed abstract); StatPearls: Mirizzi Syndrome",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -793,38 +793,38 @@
     "details": [
       {
         "field": "course",
-        "text": "Joins the [[gallbladder|gallbladder]] to the [[hepatic-ducts|common hepatic duct]], forming the [[bile-duct|common bile duct]]. Usually 2–3 cm long and 2–3 mm wide, with spiral folds in its lining.",
-        "source": "Wikipedia: Cystic duct",
+        "text": "Joins the [[gallbladder|gallbladder]] to the [[hepatic-ducts|common hepatic duct]], forming the [[bile-duct|common bile duct]]. Usually 2–4 cm long and 1–5 mm wide, with spiral folds in its lining.",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Biliary Ducts; Variations in extra-hepatic biliary tree morphology and morphometry: a narrative review of literature with focus on cystohepatic triangle | Priya | Folia Morphologica; Gray's Anatomy, 1918 (near p. 1192); Cystic duct and Heister's \"valves\". (Clin Anat 2005, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "Calot's (hepatocystic) triangle lies between the cystic duct, the [[hepatic-ducts|common hepatic duct]] and the lower surface of the [[liver|liver]]. In Calot's own description the upper border was the cystic artery. It usually holds the cystic artery and the cystic lymph node (Lund's), and sometimes the right hepatic artery or an accessory duct.",
-        "source": "Wikipedia: Cystohepatic triangle",
+        "source": "Calot's Triangle - Borders, Contents & 3D Model (TeachMeAnatomy); Intraoperative Variations of Cystic Artery and Duct in Laparoscopic Cholecystectomy: A Systematic Review With Meta-Analysis. (ANZ J Surg 2026, PubMed abstract); Accessory right hepatic artery and aberrant bile duct in the hepatocystic triangle: a rare case with clinical implications. (Folia Morphol (Warsz) 2022, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "In cholecystectomy, clip and cut the cystic duct and artery only once the critical view of safety is reached: (1) Calot's triangle is cleared of fat and fibrous tissue, (2) the lower third of the gallbladder is freed from the liver, and (3) two and only two structures enter the gallbladder.",
-        "source": "Wikipedia: Cholecystectomy; Frontiers in Surgery 2025;12 (doi:10.3389/fsurg.2025.1661510)",
+        "source": "StatPearls: Laparoscopic Cholecystectomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
-        "text": "Major bile duct injury most often comes from misidentifying structures, such as taking the [[bile-duct|common bile duct]] for the cystic duct. Reported in 0.3–0.5% of laparoscopic and 0.1–0.2% of open cholecystectomies.",
-        "source": "Ann Hepatobiliary Pancreat Surg 2023;27(2):201–210; Wikipedia: Cholecystectomy",
+        "text": "Major bile duct injury most often comes from misidentifying structures, such as taking the [[bile-duct|common bile duct]] for the cystic duct. Reported in 0.3–0.7% of laparoscopic and 0.1–0.2% of open cholecystectomies.",
+        "source": "StatPearls: Bile Duct Injury; StatPearls: Bile Duct Repair; Iatrogenic bile duct injuries: management of ten patients. (J Egypt Soc Parasitol 2008, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
-        "text": "Length ranges from 0.5 to 9 cm. It may spiral around the common hepatic duct before joining it.",
-        "source": "Wikipedia: Cystic duct",
+        "text": "Usually 2 to 4 cm long, but can be shorter or longer. It may spiral around the common hepatic duct before joining it.",
+        "source": "[Parallel and spiral anomalies of the cystic duct]. (Arkh Anat Gistol Embriol 1983, PubMed abstract); Anatomical variations of cystic artery, cystic duct, and gall bladder (PMC10406088, full text); Anatomical Variations of Cystic Ducts in Magnetic Resonance Cholangiopancreatography and Clinical Implications (PMC4897729, full text)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -840,18 +840,18 @@
         "relation": "supplied_by",
         "target": "coeliac-trunk",
         "note": "Rich arcades along lesser curvature (left/right gastric) and greater curvature (left/right gastro-omental)",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: stomach)",
+        "source": "Stomach Anatomy - Regions, Curvatures & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "surgical_notes",
         "text": "Posterior stomach bed (across the lesser sac) includes the [[pancreas|pancreas]], splenic artery, left suprarenal gland, and transverse mesocolon; vagal trunks supply acid secretion (anterior vagus = left, posterior vagus = right).",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: stomach)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Stomach; StatPearls: Physiology, Stomach",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -867,9 +867,9 @@
       {
         "field": "surgical_notes",
         "text": "25 cm C-shaped loop framing the head of the [[pancreas|pancreas]]; retroperitoneal EXCEPT the proximal 2 cm of D1 (duodenal cap). Anterior D1 ulcer perforates freely into the peritoneal cavity; posterior D1 ulcer erodes the gastroduodenal artery. D2 receives the [[bile-duct|bile duct]] (foregut/midgut junction). Kocher's manoeuvre mobilises D2.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: duodenum)",
+        "source": "Small Intestine - Duodenum, Jejunum, Ileum & 3D Model (TeachMeAnatomy); StatPearls: Physiology, Small Bowel; Perforated duodenal ulcer and pneumomediastinum. (Radiology 1977, PubMed abstract); StatPearls: Duodenal Trauma; StatPearls: Anatomy, Abdomen and Pelvis, Small Intestine",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -885,16 +885,16 @@
       {
         "field": "landmarks",
         "text": "Retroperitoneal across L1/L2 (except the tail in the splenorenal ligament); the [[hepatic-portal-vein|portal vein]] forms directly behind its neck, and the [[superior-mesenteric-artery|SMA]]/SMV pass over its uncinate process.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: pancreas)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis, Pancreas; Pancreas - Duct System, Vasculature & 3D Model (TeachMeAnatomy); Spleen - Position, Structure & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Carcinoma of the pancreatic head compresses the intrapancreatic [[bile-duct|common bile duct]], causing painless obstructive jaundice with a palpable gallbladder (Courvoisier's law); treated by Whipple's pancreaticoduodenectomy.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: pancreas)",
+        "source": "StatPearls: Pancreatic Cancer; StatPearls: Periampullary Tumors",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -911,18 +911,18 @@
         "relation": "supplied_by",
         "target": "superior-mesenteric-artery",
         "note": "Via appendicular end-artery (branch of ileocolic artery in the mesoappendix)",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: caecum & appendix)",
+        "source": "Appendix - Position, Blood Supply & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis: Appendix",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "surgical_notes",
         "text": "Base consistently lies at the convergence of the 3 taeniae coli at McBurney's point (one-third of the way from right ASIS to umbilicus); most common tip position is retrocaecal (~65%). Early visceral pain is referred to T10 (umbilicus) before localising to RIF parietal peritoneum.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: caecum and appendix)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Appendix; Appendix - Position, Blood Supply & 3D Model (TeachMeAnatomy); Position and susceptibility to inflammation of vermiform appendix in Accra, Ghana. (East Afr Med J 2006, PubMed abstract); StatPearls: Appendicitis",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -937,27 +937,27 @@
       {
         "relation": "supplied_by",
         "target": "superior-mesenteric-artery",
-        "note": "Caecum to distal 1/3 transverse colon (midgut)",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: large intestine)",
+        "note": "Caecum to the proximal two thirds of the transverse colon (midgut)",
+        "source": "Superior Mesenteric Artery - Position, Branches & 3D Model (TeachMeAnatomy); StatPearls: Colonoscopy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "supplied_by",
         "target": "inferior-mesenteric-artery",
-        "note": "Splenic flexure to upper rectum (hindgut)",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: large intestine)",
+        "note": "Distal third of the transverse colon to upper rectum (hindgut)",
+        "source": "Inferior Mesenteric Artery - Position, Branches & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis: Inferior Mesenteric Artery",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "landmarks",
         "text": "Distinguished from small bowel by taeniae coli, haustra, and appendices epiploicae; ascending and descending colon are secondarily retroperitoneal while transverse and sigmoid colon have mesenteries (sigmoid colon is the most common site of colonic volvulus).",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: large intestine)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Large Intestine; Colon - Segments, Blood Supply & 3D Model (TeachMeAnatomy); StatPearls: Volvulus",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -972,10 +972,10 @@
     "details": [
       {
         "field": "surgical_notes",
-        "text": "25 cm retroperitoneal muscular tube descending on psoas major (tips of L2–L5 transverse processes), crossing anterior to the [[common-iliac-artery|common iliac bifurcation]] (and under the uterine artery / vas deferens — 'water under the bridge'). Three sites of calculus impaction: PUJ, pelvic brim, and VUJ.",
-        "source": "Last's Anatomy, 12th ed. (Abdomen & pelvis: urinary tract)",
+        "text": "25 cm retroperitoneal muscular tube descending on psoas major (tips of the lumbar transverse processes), crossing anterior to the [[common-iliac-artery|common iliac bifurcation]] (and under the uterine artery / vas deferens — 'water under the bridge'). Three sites of calculus impaction: PUJ, pelvic brim, and VUJ.",
+        "source": "Ureters - Anatomical Course, Neurovascular Supply & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis Ureter; StatPearls: Ureterolithiasis; Ureter - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -992,9 +992,9 @@
       {
         "field": "surgical_notes",
         "text": "When full, the extraperitoneal dome rises above the pubic symphysis, allowing suprapubic catheter insertion 2 cm above the symphysis without entering the peritoneal cavity. Detrusor contraction is parasympathetic (pelvic splanchnic nerves S2–S4).",
-        "source": "Last's Anatomy, 12th ed. (Pelvis: urinary bladder)",
+        "source": "StatPearls: Suprapubic Aspiration; StatPearls: Anatomy, Abdomen and Pelvis: Bladder; Urinary Bladder - Structure, Function & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1010,9 +1010,9 @@
       {
         "field": "surgical_notes",
         "text": "Surrounds the prostatic urethra directly anterior to the rectum (separated by Denonvilliers' fascia): BPH arises in the transitional zone causing obstructive LUTS, whereas ~75% of prostate carcinomas arise in the posterior peripheral zone (palpable on DRE).",
-        "source": "Last's Anatomy, 12th ed. (Pelvis: male genital organs)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis, Prostate; StatPearls: Benign Prostatic Hyperplasia; Prostate Gland - Structure, Vasculature & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1029,9 +1029,9 @@
       {
         "field": "surgical_notes",
         "text": "Embryologically retroperitoneal (L2): testicular arteries arise from the [[abdominal-aorta|abdominal aorta]], left vein drains to left renal vein, and lymphatics drain to PARA-AORTIC nodes (NOT inguinal nodes, so never perform a trans-scrotal biopsy for suspected testicular cancer!).",
-        "source": "Last's Anatomy, 12th ed. (Abdomen & pelvis: testis)",
+        "source": "Aorta - Ascending Aorta, Aortic Arch & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis: Testes; StatPearls: Anatomy, Abdomen and Pelvis: Bones (Ilium, Ischium, and Pubis); StatPearls: Testicular Cancer; TeachMeAnatomy: The Testes and Epididymis",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1048,25 +1048,25 @@
         "relation": "supplied_by",
         "target": "renal-arteries",
         "note": "Segmental end-arteries (no intrarenal arterial anastomoses) with avascular Brodel's line laterally",
-        "source": "Gray's Anatomy, 42nd ed. (Abdomen: kidneys)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Kidneys; Anatomical Variations of Upper Segmental Renal Artery and Clinical Significance. (J Clin Diagn Res 2015, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "landmarks",
         "text": "Retroperitoneal across T12–L3 (right kidney sits ~1–2 cm lower due to the [[liver|liver]]); renal hilum relations anterior to posterior = Vein, Artery, Pelvis ('VAP') at L1 (transpyloric plane).",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: posterior wall)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Kidneys; Gray's Anatomy, 1918 (near p. 1320); Kidneys - Position, Structure & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis, Renal Artery; Anatomical planes: are we teaching accurate surface anatomy? (Clin Anat 2012, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Enclosed by fibrous capsule, perinephric fat, and Gerota's renal fascia (open inferiorly). Posteriorly both kidneys relate to the diaphragm, psoas major, quadratus lumborum, and 12th rib (11th rib on left — risk of pneumothorax in loin approaches).",
-        "source": "Last's Anatomy, 12th ed. (Abdomen: kidneys)",
+        "source": "Kidneys - Position, Structure & 3D Model (TeachMeAnatomy); Gray's Anatomy, 1918 (near p. 1215); StatPearls: Anatomy, Abdomen and Pelvis: Kidneys; Safety and efficacy of supracostal access in percutaneous renal surgery. (J Endourol 2008, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1089,30 +1089,30 @@
       {
         "field": "origin",
         "text": "Back of the pubis.",
-        "source": "Wikipedia: Levator ani; Rectum",
+        "source": "Pelvic Floor - Structure, Function & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Midline sling behind the rectum.",
-        "source": "Wikipedia: Levator ani; Rectum",
+        "source": "Pelvic Floor - Structure, Function & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis: Levator Ani Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Forms the sling around the bowel at the anorectal ring. Resting tone helps hold stool in, and it relaxes for defecation.",
-        "source": "Wikipedia: Levator ani; Rectum",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Levator Ani Muscle; Rectum - Position, Neurovascular Supply & 3D Model (TeachMeAnatomy); StatPearls: Pelvic Floor Dysfunction",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "S3 and S4.",
-        "source": "Wikipedia: Levator ani; Rectum",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Levator Ani Muscle; Pelvic Floor - Structure, Function & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1130,30 +1130,30 @@
       {
         "field": "origin",
         "text": "Pubic symphysis and pubic crest.",
-        "source": "Wikipedia: Pyramidalis muscle",
+        "source": "Anterolateral Abdominal Wall - Muscles & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Linea alba.",
-        "source": "Wikipedia: Pyramidalis muscle",
+        "source": "Anterolateral Abdominal Wall - Muscles & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Tenses the linea alba.",
-        "source": "Wikipedia: Pyramidalis muscle",
+        "source": "Anterolateral Abdominal Wall - Muscles & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Subcostal nerve (T12)",
-        "source": "Wikipedia: Pyramidalis muscle",
+        "source": "Anterolateral Abdominal Wall - Muscles & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1171,30 +1171,30 @@
       {
         "field": "origin",
         "text": "Back of the iliac crest.",
-        "source": "Wikipedia: Quadratus lumborum muscle",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis, Posterior Abdominal Wall Nerves",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Lower border of the 12th rib and L1 to L4.",
-        "source": "Wikipedia: Quadratus lumborum muscle",
+        "source": "Posterior Abdominal Wall - Muscles, Fascia & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis, Quadratus Lumborum",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
-        "text": "One side bends the spine sideways; both sides together pull down the ribs.",
-        "source": "Wikipedia: Quadratus lumborum muscle",
+        "text": "One side bends the spine sideways; both sides together fix the 12th rib and draw it down during breathing in.",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis, Posterior Abdominal Wall Nerves; Gray's Anatomy, 1918 (near p. 420)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "T12 and L1 to L4.",
-        "source": "Wikipedia: Quadratus lumborum muscle",
+        "source": "Posterior Abdominal Wall - Muscles, Fascia & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1216,9 +1216,9 @@
       {
         "field": "landmarks",
         "text": "Runs from the anterior superior iliac spine to the pubic tubercle and forms the floor of the inguinal canal. Its midpoint is the landmark for the [[femoral-nerve|femoral nerve]].",
-        "source": "Wikipedia: Inguinal ligament",
+        "source": "Femoral nerve anatomy (2018); StatPearls: Anatomy, Abdomen and Pelvis: Inguinal Ligament (Crural Ligament. Poupart Ligament); Inguinal Canal - Boundaries, Contents & 3D Model (TeachMeAnatomy); Femoral nerve - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1236,16 +1236,16 @@
       {
         "field": "attachments",
         "text": "A thin triangle from the edge of the sacrum and coccyx to the ischial spine, covering coccygeus.",
-        "source": "Wikipedia: Sacrospinous ligament",
+        "source": "Gray's Anatomy, 1918 (near p. 309); StatPearls: Anatomy, Abdomen and Pelvis: Ligaments",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "The pudendal vessels and [[pudendal-nerve|pudendal nerve]] pass behind it, close to the ischial spine.",
-        "source": "Wikipedia: Sacrospinous ligament",
+        "source": "Gray's Anatomy, 1918 (near p. 309); StatPearls: Anatomy, Abdomen and Pelvis, Pudendal Nerve; StatPearls: Anatomy, Abdomen and Pelvis: Internal Iliac Arteries",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1263,9 +1263,9 @@
       {
         "field": "attachments",
         "text": "Runs from the sacrum, coccyx and posterior superior iliac spine to the ischial tuberosity. With the [[sacrospinous-ligament|sacrospinous ligament]] it limits tilting of the sacrum.",
-        "source": "Wikipedia: Sacrotuberous ligament; Sacroiliac joint",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Ligaments; StatPearls: Anatomy, Abdomen and Pelvis, Sacroiliac Joint",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1284,10 +1284,10 @@
     "details": [
       {
         "field": "attachments",
-        "text": "They hold the sacrum to the ilium at a joint that carries the whole weight of the upper body. The anterior ligament is thin; the interosseous ligaments are so strong that the pelvis may break before they tear.",
-        "source": "Wikipedia: Sacroiliac joint",
+        "text": "They hold the sacrum to the ilium at a joint that passes the weight of the upper body to the lower limbs. The anterior ligament is thin; the interosseous ligament is the strongest in the body.",
+        "source": "Sacroiliac Joint - Surfaces, Ligaments & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis, Sacroiliac Joint; Effects of manipulations of oblique pulling on the biomechanics of the sacroiliac joint (PMC9869564, full text)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1305,9 +1305,9 @@
       {
         "field": "attachments",
         "text": "A strong band from the transverse process of L5 to the iliac crest, steadying the joint between L5 and the sacrum.",
-        "source": "Wikipedia: Iliolumbar ligament",
+        "source": "StatPearls: Lumbar Spine Imaging; StatPearls: Anatomy, Abdomen and Pelvis: Ligaments; StatPearls: Anatomy, Bony Pelvis and Lower Limb: Pelvic Joints",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1330,17 +1330,17 @@
     "details": [
       {
         "field": "articulations",
-        "text": "A fibrocartilage joint between the two pubic bones that moves about 2 mm. The superior and inferior pubic ligaments give it most of its stability.",
-        "source": "Wikipedia: Pubic symphysis",
+        "text": "A fibrocartilage joint between the two pubic bones that moves about 2 mm. The disc and the superior and inferior pubic ligaments are its main stabilisers.",
+        "source": "StatPearls: Anatomy, Bony Pelvis and Lower Limb: Pelvic Joints; Mobility of the pubic symphysis. In vivo measurements with an electromechanic method and a roentgen stereophotogrammetric method. (Clin Orthop Relat Res 1984, PubMed abstract); Gray's Anatomy, 1918 (near p. 310); Superior pubic ligament - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
-        "text": "It lies in front of and below the [[urinary-bladder|bladder]].",
-        "source": "Wikipedia: Pubic symphysis",
+        "text": "It lies in front of the [[urinary-bladder|bladder]].",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Bladder",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1358,9 +1358,9 @@
       {
         "field": "landmarks",
         "text": "Almost closes the obturator foramen, leaving a canal at the top for the obturator vessels and [[obturator-nerve|nerve]]. Both obturator muscles attach to it.",
-        "source": "Wikipedia: Obturator membrane",
+        "source": "Gray's Anatomy, 1918 (near p. 474); StatPearls: Anatomy, Abdomen and Pelvis: Bones (Ilium, Ischium, and Pubis)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1378,16 +1378,16 @@
       {
         "field": "articulations",
         "text": "The Y-shaped growth plate where the ilium, ischium and pubis meet in the hip socket. It closes at a bone age of about 12 in girls and 14 in boys.",
-        "source": "Wikipedia: Triradiate cartilage",
+        "source": "Gray's Anatomy, 1918 (near p. 237); Skeletal age assessment from the olecranon for idiopathic scoliosis at Risser grade 0. (J Bone Joint Surg Am 2007, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Used as a landmark on pelvic X-rays when looking for developmental dysplasia of the hip.",
-        "source": "Wikipedia: Triradiate cartilage",
+        "source": "StatPearls: Developmental Dysplasia of the Hip",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1405,9 +1405,9 @@
       {
         "field": "articulations",
         "text": "A slightly movable joint between the sacrum and the coccyx. It often fuses in old age.",
-        "source": "Wikipedia: Sacrococcygeal symphysis",
+        "source": "Gray's Anatomy, 1918 (near p. 310); StatPearls: Anatomy, Bony Pelvis and Lower Limb: Pelvic Joints",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1425,9 +1425,9 @@
       {
         "field": "landmarks",
         "text": "A thickening of the obturator fascia. The iliococcygeus part of [[levator-ani|levator ani]] arises from its back part.",
-        "source": "Wikipedia: Levator ani",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Levator Ani Muscle; Pelvic Floor - Structure, Function & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1448,23 +1448,23 @@
       {
         "field": "landmarks",
         "text": "The pouch where the large intestine begins, low on the right side. The [[ileum|ileum]] enters it at the ileocaecal valve and the [[appendix|appendix]] opens from it.",
-        "source": "Wikipedia: Cecum; Ileum",
+        "source": "Cecum - Position, Vasculature & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis: Appendix",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "At colonoscopy, the ileocaecal valve and the opening of the appendix show that the caecum has been reached.",
-        "source": "Wikipedia: Ileocecal valve",
+        "source": "StatPearls: Colonoscopy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
         "text": "Usually covered by peritoneum, unlike the ascending [[colon|colon]].",
-        "source": "Wikipedia: Cecum",
+        "source": "Cecum - Position, Vasculature & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1482,23 +1482,23 @@
       {
         "field": "landmarks",
         "text": "The last part of the small intestine, about 2 to 4 m long, hung from the mesentery. Compared with the [[jejunum|jejunum]] it is narrower and thinner-walled, with many Peyer's patches.",
-        "source": "Wikipedia: Ileum",
+        "source": "Gray's Anatomy, 1918 (near p. 1166); StatPearls: Anatomy, Abdomen and Pelvis, Small Intestine",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Absorbs vitamin B12 and bile salts.",
-        "source": "Wikipedia: Ileum",
+        "source": "StatPearls: Physiology, Small Bowel",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
         "text": "Meckel's diverticulum is a small pouch in about 2% of people, usually within 60 to 100 cm of the ileocaecal valve.",
-        "source": "Wikipedia: Meckel's diverticulum",
+        "source": "StatPearls: Meckel Diverticulum; The diagnostic and treatment values of double-balloon enteroscopy in children's Meckel's diverticular bleeding. (Medicine (Baltimore) 2021, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1516,9 +1516,9 @@
       {
         "field": "landmarks",
         "text": "The middle part of the small intestine, about two-fifths of its length, which is 6 to 7 m after death and about 3 m in life. It follows the [[duodenum|duodenum]] and leads into the [[ileum|ileum]].",
-        "source": "Wikipedia: Jejunum; Small intestine; Ileum",
+        "source": "Gray's Anatomy, 1918 (near p. 1166); https://anatomyatlases.org/AnatomicVariants/OrganSystem/Text/SmallIntestine.shtml; StatPearls: Anatomy, Abdomen and Pelvis, Small Intestine; Small Intestine - Duodenum, Jejunum, Ileum & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1536,23 +1536,23 @@
       {
         "field": "landmarks",
         "text": "About 12 cm long. It begins at S3 (some sources say the sacral promontory) and ends at the puborectalis sling.",
-        "source": "Wikipedia: Rectum",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis, Rectum; StatPearls: Rectum Foreign Body Removal",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "blood_supply",
         "text": "The superior rectal artery, which continues the [[inferior-mesenteric-artery|inferior mesenteric artery]], supplies the top two thirds.",
-        "source": "Wikipedia: Rectum",
+        "source": "https://www.elsevier.com/resources/anatomy/cardiovascular-system/arteries/superior-anorectal-artery/21120; Rectum - Position, Neurovascular Supply & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "In rectal cancer surgery the rectum is removed inside its envelope of fat, vessels and lymph nodes (total mesorectal excision), which spares the hypogastric nerves.",
-        "source": "Wikipedia: Total mesorectal excision",
+        "source": "StatPearls: Rectal Cancer; StatPearls: Rectal Cancer Microsurgery",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1570,32 +1570,32 @@
         "relation": "drains_to",
         "target": "inguinal-nodes",
         "note": "Superficial inguinal nodes, from below the pectinate line",
-        "source": "Wikipedia: Large intestine",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Anal Canal",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "landmarks",
         "text": "About 2.5 to 4 cm long, from the puborectalis sling to the anus. An inner involuntary and an outer voluntary sphincter keep it closed.",
-        "source": "Wikipedia: Anal canal",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Anal Canal",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "blood_supply",
         "text": "Above the pectinate line: superior rectal artery. Below it: inferior rectal artery.",
-        "source": "Wikipedia: Anal canal",
+        "source": "Anal Canal - Structure, Arterial Supply & 3D Model (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
         "text": "Internal haemorrhoids arise above the pectinate line, external ones below it.",
-        "source": "Wikipedia: Hemorrhoid",
+        "source": "StatPearls: External Hemorrhoid",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1613,16 +1613,16 @@
       {
         "field": "attachments",
         "text": "From the horn (cornu) of the sacrum to the horn of the coccyx, on each side.",
-        "source": "Wikipedia: Sacrococcygeal symphysis",
+        "source": "Coccyx - Structure, Attachments & 3D Model (TeachMeAnatomy); Gray's Anatomy, 1918 (near p. 310)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "The horns of the sacrum lie at the sides of the sacral hiatus. A needle through the hiatus reaches the epidural space for a caudal block.",
-        "source": "Wikipedia: Sacrum; Caudal anaesthesia",
+        "source": "StatPearls: Caudal Anesthesia",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1640,23 +1640,23 @@
       {
         "field": "attachments",
         "text": "A thick band of iliac and psoas fascia from the back of the [[inguinal-ligament|inguinal ligament]] to the iliopubic eminence of the [[hip-bone-pelvis|hip bone]].",
-        "source": "Wikipedia: Iliopectineal arch",
+        "source": "Gray's Anatomy, 1918 (near p. 465)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "Divides the space under the inguinal ligament. The muscular part is lateral, with [[iliopsoas|iliopsoas]] and the [[femoral-nerve|femoral nerve]]. The vascular part is medial.",
-        "source": "Wikipedia: Iliopectineal arch; Muscular lacuna; Vascular lacuna; Femoral nerve",
+        "source": "Gray's Anatomy, 1918 (near p. 465)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Sometimes cut to free a trapped femoral nerve.",
-        "source": "Wikipedia: Iliopectineal arch",
+        "source": "Surgical correction of proximal femoral nerve entrapment. (Surg Neurol 1997, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1684,30 +1684,30 @@
       {
         "field": "course",
         "text": "The common hepatic artery leaves the [[coeliac-trunk|coeliac trunk]] and runs to the right. After it gives off the gastroduodenal artery it is called the proper hepatic artery, which goes up in the lesser omentum to the [[liver|liver]] and divides into right and left branches.",
-        "source": "Wikipedia: Hepatic artery proper; Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "source": "Coeliac Trunk - Branches, Anastomoses & 3D Model (TeachMeAnatomy); StatPearls: Biliopancreatic Diversion With Duodenal Switch",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "In the lesser omentum the [[bile-duct|bile duct]] lies to the right of the artery and the [[hepatic-portal-vein|portal vein]] lies behind both.",
-        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "source": "Gray's Anatomy, 1918 (near p. 1192); StatPearls: Anatomy, Abdomen and Pelvis, Portal Venous System (Hepatic Portal System)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
         "text": "In a study of 60 cadavers, the right hepatic artery passed behind the [[hepatic-ducts|common hepatic duct]] in 71.6% and in front of it in 8.3%. It came from another artery instead (replaced) in 18.3%.",
-        "source": "Dandekar et al., Anat Res Int 2015;2015:412595",
+        "source": "Right Hepatic Artery: A Cadaver Investigation and Its Clinical Significance. (Anat Res Int 2015, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Pringle's manoeuvre compresses the artery, bile duct and portal vein together in the hepatoduodenal ligament.",
-        "source": "Wikipedia: Hepatoduodenal ligament",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis, Posterior Abdominal Wall Arteries",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1728,30 +1728,30 @@
       {
         "field": "origin",
         "text": "Usually a branch of the right [[hepatic-artery|hepatic artery]] (86% in a meta-analysis).",
-        "source": "Triantafyllou et al., Ann Anat 2025;257:152343",
+        "source": "Surgical anatomy of the cystic artery: A systematic review with meta-analysis. (Ann Anat 2025, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "course",
         "text": "Runs to the neck of the [[gallbladder|gallbladder]], most often through Calot's triangle (84%) and above and medial to the [[cystic-duct|cystic duct]] (78%). It then divides into a superficial and a deep branch.",
-        "source": "Triantafyllou et al., Ann Anat 2025;257:152343; Wikipedia: Cystic artery",
+        "source": "Surgical anatomy of the cystic artery: A systematic review with meta-analysis. (Ann Anat 2025, PubMed abstract); Gray's Anatomy, 1918 (near p. 603); Hepatocellular Carcinoma Supplied by the Inferior Phrenic Artery or Cystic Artery: Anatomic and Technical Considerations. (Radiographics 2023, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
         "text": "Single in 89% of people. In a review it crossed in front of the common hepatic duct in 17.9% and ran below the cystic duct in 4.9%.",
-        "source": "Triantafyllou et al., Ann Anat 2025;257:152343; Andall et al., Surg Radiol Anat 2016;38(5):529–539",
+        "source": "Surgical anatomy of the cystic artery: A systematic review with meta-analysis. (Ann Anat 2025, PubMed abstract); The clinical anatomy of cystic artery variations: a review of over 9800 cases. (Surg Radiol Anat 2016, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Found and tied or clipped when the gallbladder is removed.",
-        "source": "Wikipedia: Cystic artery",
+        "source": "StatPearls: Laparoscopic Cholecystectomy; StatPearls: Open Cholecystectomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   }

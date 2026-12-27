@@ -12,16 +12,16 @@
       {
         "field": "landmarks",
         "text": "The sternal angle (angle of Louis, manubriosternal joint) marks the T4/T5 intervertebral disc, 2nd costal cartilage, beginning and end of the [[aortic-arch|aortic arch]], bifurcation of the [[trachea|trachea]] (carina), and entry of the [[azygos-vein|azygos vein]] into the [[superior-vena-cava|SVC]].",
-        "source": "Last's Anatomy, 12th ed. (Thorax: thoracic wall)",
+        "source": "StatPearls: Anatomy, Angle of Louis; Sternum (TeachMeAnatomy); StatPearls: Anatomy, Thorax, Heart Great Vessels; Superior Mediastinum (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Median sternotomy provides full access to the heart and great vessels; the [[internal-thoracic-artery|internal thoracic arteries]] run 1–2 cm lateral to the sternal border.",
-        "source": "Last's Anatomy, 12th ed. (Thorax: thoracic wall)",
+        "source": "StatPearls: Anatomy, Thorax, Sternum; StatPearls: Anatomy, Thorax, Internal Mammary (Internal Thoracic) Arteries",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -37,16 +37,16 @@
       {
         "field": "landmarks",
         "text": "Broad, flat, sharply curved rib with the scalene tubercle ([[scalenus-anterior|scalenus anterior]] insertion) separating the anterior groove for the subclavian vein from the posterior groove for the subclavian artery and lower trunk (C8–T1) of the brachial plexus.",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: ribs)",
+        "source": "Gray's Anatomy, 1918 (near p. 123)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
-        "text": "First rib fracture requires extreme high-energy force and mandates CT angiography to exclude aortic arch or subclavian vascular injury.",
-        "source": "Last's Anatomy, 12th ed. (Thorax: osteology)",
+        "text": "First rib fracture may indicate a high-energy injury and should prompt careful evaluation for vascular injury, including to the subclavian artery.",
+        "source": "StatPearls: Rib Fracture; StatPearls: Subclavian Artery Trauma",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -62,16 +62,16 @@
       {
         "field": "landmarks",
         "text": "Three major openings ('I Ate 10 Eggs At 12'): T8 caval opening in central tendon (IVC + right phrenic nerve), T10 oesophageal hiatus in right crus ([[oesophagus|oesophagus]] + [[vagus-nerve|vagal]] trunks), T12 aortic hiatus posterior to median arcuate ligament ([[abdominal-aorta|aorta]], thoracic duct, [[azygos-vein|azygos vein]]).",
-        "source": "Last's Anatomy, 12th ed. (Thorax: diaphragm)",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Diaphragm (Archived); Diaphragm (TeachMeAnatomy); StatPearls: Anatomy, Thorax: Diaphragm",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
-        "text": "Motor innervation is strictly from the phrenic nerves (C3, C4, C5 — 'keeps the diaphragm alive'); central diaphragmatic irritation refers pain to the C4 shoulder tip (Kehr's sign).",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: diaphragm)",
+        "text": "Motor innervation is strictly from the phrenic nerves (C3, C4, C5 — 'keeps the diaphragm alive'); central diaphragmatic irritation refers pain to the C4 shoulder tip (Kehr's sign is left shoulder pain from blood under the left hemidiaphragm, as in splenic injury).",
+        "source": "Diaphragm (TeachMeAnatomy); StatPearls: Anatomy, Abdomen and Pelvis: Diaphragm (Archived); StatPearls: Physiology, Pleural Fluid; StatPearls: Acute Abdomen",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -88,18 +88,18 @@
         "target": "intercostal-nerves",
         "roots": ["T1–T11"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: intercostal spaces)",
+        "source": "StatPearls: Anatomy, Thorax, Intercostal Nerves",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "surgical_notes",
         "text": "The neurovascular bundle (Vein, Artery, Nerve from superior to inferior — VAN) runs in the subcostal groove between the internal and innermost intercostal layers. Insert chest drains directly ABOVE the upper border of the rib inside the safe triangle (5th intercostal space, mid-axillary line).",
-        "source": "Last's Anatomy, 12th ed. (Thorax: thoracic wall)",
+        "source": "Ribs (TeachMeAnatomy); StatPearls: Anatomy, Thorax, Intercostal Nerves; StatPearls: Care of a Chest Tube",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -115,16 +115,16 @@
       {
         "field": "course",
         "text": "Anterior rami of T1–T11 running in the neurovascular plane between internal and innermost intercostal muscles (VAN: nerve is lowest and most exposed in the subcostal groove); T7–T11 continue anteriorly to supply the abdominal wall muscles.",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: intercostal nerves)",
+        "source": "StatPearls: Anatomy, Thorax, Intercostal Nerves",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
-        "text": "Key dermatomes: T4 = nipple line, T6 = xiphoid process, T10 = umbilicus, T12/L1 = inguinal ligament.",
-        "source": "Last's Anatomy, 12th ed. (Thorax: thoracic wall)",
+        "text": "Key dermatomes: T4 = nipple line, T6 = xiphoid process, T10 = umbilicus, T12 = just above the inguinal ligament, L1 = inguinal ligament (groin crease).",
+        "source": "StatPearls: Anatomy, Abdomen and Pelvis: Abdomen; StatPearls: Thoracic Discogenic Syndrome; StatPearls: Anatomy, Abdomen and Pelvis, Posterior Abdominal Wall Nerves",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -141,16 +141,16 @@
       {
         "field": "branches",
         "text": "Arch begins and ends at T4/T5, giving off (1) brachiocephalic trunk, (2) left [[common-carotid-artery|common carotid artery]], and (3) left subclavian artery.",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: great vessels)",
+        "source": "StatPearls: Traumatic Aortic Injuries; StatPearls: Anatomy, Thorax, Heart Great Vessels; StatPearls: Anatomy, Angle of Louis",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "The aortic isthmus (just distal to the left subclavian artery at the ligamentum arteriosum) is the classic site of traumatic aortic transection in rapid deceleration injuries; the left [[recurrent-laryngeal-nerve|recurrent laryngeal nerve]] hooks directly underneath the arch here.",
-        "source": "Last's Anatomy, 12th ed. (Thorax: superior mediastinum)",
+        "source": "StatPearls: Traumatic Aortic Injuries; StatPearls: Anatomy, Head and Neck, Larynx Recurrent Laryngeal Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -162,23 +162,21 @@
     "synonyms": ["LAD", "anterior interventricular artery", "circumflex artery"],
     "region": "thorax",
     "meshes": ["Left coronary artery", "Anterior interventricular artery", "Circumflex artery of heart"],
-    "facts": [
-      {
-        "relation": "continuation_of",
-        "target": "aortic-arch",
-        "note": "Arises from the left posterior aortic sinus immediately above the aortic valve",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: coronary circulation)",
-        "status": "draft",
-        "reviewed_by": null
-      }
-    ],
+    "facts": [],
     "details": [
       {
         "field": "territory",
         "text": "Divides into the anterior interventricular (LAD) artery (anterior [[left-ventricle|left ventricle]], anterior 2/3 of interventricular septum, apex) and circumflex artery (lateral/posterior left ventricle). LAD is the most commonly occluded vessel in myocardial infarction.",
-        "source": "Last's Anatomy, 12th ed. (Thorax: heart)",
+        "source": "StatPearls: Anatomy, Thorax, Heart Left Anterior Descending (LAD) Artery; StatPearls: Anatomy, Thorax, Heart Anomalous Left Coronary Artery; StatPearls: Anatomy, Thorax, Heart Coronary Arteries (Archived); StatPearls: Lateral Wall Myocardial Infarction (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
+      },
+      {
+        "field": "course",
+        "text": "Arises from the left aortic sinus of the ascending aorta, immediately above the aortic valve.",
+        "source": "StatPearls: Anatomy, Thorax, Cardiac Muscle; StatPearls: Anatomy, Thorax, Heart Left Anterior Descending (LAD) Artery; Coronary Circulation (TeachMeAnatomy)",
+        "status": "draft",
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -190,23 +188,21 @@
     "synonyms": ["RCA"],
     "region": "thorax",
     "meshes": ["Right coronary artery", "Right inferolateral branch of right coronary artery"],
-    "facts": [
-      {
-        "relation": "continuation_of",
-        "target": "aortic-arch",
-        "note": "Arises from the anterior aortic sinus",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: coronary circulation)",
-        "status": "draft",
-        "reviewed_by": null
-      }
-    ],
+    "facts": [],
     "details": [
       {
         "field": "territory",
         "text": "Supplies the [[right-atrium|right atrium]], [[right-ventricle|right ventricle]], SA node (~60%), AV node (~80–90%), and in right-dominant hearts (~85%) gives off the posterior interventricular (PDA) artery supplying the inferior wall and posterior 1/3 of the septum.",
-        "source": "Last's Anatomy, 12th ed. (Thorax: heart)",
+        "source": "StatPearls: Anatomy, Thorax, Heart; StatPearls: Junctional Rhythm; StatPearls: Pacemaker Insertion; StatPearls: Anatomy, Thorax, Cardiac Muscle; Coronary Circulation (TeachMeAnatomy); StatPearls: Anatomy, Thorax, Heart Coronary Arteries (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
+      },
+      {
+        "field": "course",
+        "text": "Arises from the anterior (right) aortic sinus of the ascending aorta.",
+        "source": "StatPearls: Coronary Arteriovenous Fistula; StatPearls: Anatomy, Thorax, Heart Coronary Arteries (Archived)",
+        "status": "draft",
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -222,9 +218,9 @@
       {
         "field": "course",
         "text": "Arises from the [[right-ventricle|right ventricle]], passes posteriorly beneath the [[aortic-arch|aortic arch]] (tethered by the ligamentum arteriosum), and divides into right and left pulmonary arteries carrying deoxygenated blood to the lungs.",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: great vessels)",
+        "source": "Great Vessels of the Heart (TeachMeAnatomy); StatPearls: Anatomy, Thorax, Heart Pulmonary Arteries; Gray's Anatomy, 1918 (near p. 545)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -241,9 +237,9 @@
       {
         "field": "surgical_notes",
         "text": "Arises from the first part of the subclavian artery and descends 1–2 cm lateral to the [[sternum|sternum]] before bifurcating at the 6th intercostal space into superior epigastric and musculophrenic arteries. The left internal mammary artery (LIMA) is the gold-standard conduit for LAD grafting in CABG (>90% 10-year patency).",
-        "source": "Last's Anatomy, 12th ed. (Thorax: thoracic wall)",
+        "source": "StatPearls: Coronary Artery Bypass Graft; StatPearls: Anatomy, Thorax, Internal Mammary (Internal Thoracic) Arteries; StatPearls: Internal Mammary Artery Bypass; StatPearls: Coronary Artery Surgery",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -260,16 +256,16 @@
       {
         "field": "course",
         "text": "Formed behind the right 1st costal cartilage by union of the right and left brachiocephalic veins; receives the [[azygos-vein|azygos vein]] posteriorly at T4 and enters the [[right-atrium|right atrium]] at the 3rd costal cartilage.",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: superior mediastinum)",
+        "source": "Superior Vena Cava (TeachMeAnatomy); StatPearls: Anatomy, Thorax, Superior Vena Cava",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Compression by right lung or mediastinal malignancy produces SVC obstruction (facial plethora, non-pulsatile raised JVP, Pemberton's sign). Optimal central venous catheter tip sits at the cavoatrial junction.",
-        "source": "Last's Anatomy, 12th ed. (Thorax: great veins)",
+        "source": "StatPearls: Superior Vena Cava Syndrome; StatPearls: Lung Cancer; Superior vena cava obstruction | Scottish Palliative Care Guidelines; Physical Findings; StatPearls: Small Cell Lung Cancer; StatPearls: Peripherally Inserted Central Catheter (PICC) Line Placement",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -285,18 +281,18 @@
         "relation": "drains_to",
         "target": "superior-vena-cava",
         "note": "Arches over the root of the right lung at T4 to enter the posterior SVC",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: posterior mediastinum)",
+        "source": "StatPearls: Anatomy, Angle of Louis; Superior Vena Cava (TeachMeAnatomy); StatPearls: Anatomy, Thorax, Superior Vena Cava",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "surgical_notes",
         "text": "Forms a crucial cavocaval collateral shunt between the [[inferior-vena-cava|IVC]] and [[superior-vena-cava|SVC]] and receives lower oesophageal venous drainage (portal-systemic anastomosis site for oesophageal varices).",
-        "source": "Last's Anatomy, 12th ed. (Thorax: posterior mediastinum)",
+        "source": "StatPearls: Anatomy, Thorax, Azygos Veins; Oesophagus (TeachMeAnatomy); StatPearls: Esophageal Varices",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -312,44 +308,44 @@
       {
         "field": "territory",
         "text": "Drains most of the lymph in the body. The right side of the head, neck and thorax and the right arm drain to the [[right-lymphatic-duct|right lymphatic duct]] instead.",
-        "source": "Wikipedia: Thoracic duct; Right lymphatic duct",
+        "source": "StatPearls: Anatomy, Thorax, Thoracic Duct",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "course",
         "text": "Begins in the upper abdomen (sources give T12 or L2) and enters the chest through the aortic hiatus of the [[diaphragm|diaphragm]]. Climbs behind the [[oesophagus|oesophagus]], with the [[azygos-vein|azygos vein]] on its right and the [[aortic-arch|thoracic aorta]] on its left, and crosses to the left at about T5.",
-        "source": "Wikipedia: Thoracic duct; The thoracic duct, theodora.com (older anatomy text)",
+        "source": "StatPearls: Anatomy, Lymphatic System; StatPearls: Anatomy, Thorax, Thoracic Duct; StatPearls: Chylothorax",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "In the neck it passes behind the left [[common-carotid-artery|common carotid artery]], [[vagus-nerve|vagus nerve]] and [[internal-jugular-vein|internal jugular vein]], and in front of the phrenic nerve and [[scalenus-anterior|scalenus anterior]]. It usually ends where the left subclavian and internal jugular veins meet, guarded by valves.",
-        "source": "Wikipedia: Thoracic duct; The thoracic duct, theodora.com (older anatomy text)",
+        "source": "StatPearls: Anatomy, Thorax, Thoracic Duct; Gray's Anatomy, 1918 (near p. 690)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
         "text": "A leak into the chest is a chylothorax. Injury above T5 gives a left chylothorax and injury below T5 a right one. Pleural fluid triglycerides above 110 mg/dL confirm it.",
-        "source": "Wikipedia: Chylothorax",
+        "source": "StatPearls: Thoracic Duct Leak; StatPearls: Chylothorax; StatPearls: Anatomy, Thorax, Thoracic Duct",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
-        "text": "At risk in [[oesophagus|oesophageal]] surgery: chylothorax is reported after 0–11% of oesophagectomies for cancer. Options for a leak include tying off (ligating) or embolising the duct.",
-        "source": "Ip et al., Ann Esophagus 2019;2:13; Wikipedia: Chylothorax",
+        "text": "At risk in [[oesophagus|oesophageal]] surgery: chylothorax is reported after about 1–9% of oesophagectomies. Options for a leak include tying off (ligating) or embolising the duct.",
+        "source": "StatPearls: Anatomy, Thorax, Thoracic Duct; StatPearls: Thoracic Duct Leak; Near infra-red fluorescence identification of the thoracic duct to prevent chyle leaks during oesophagectomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
         "text": "The textbook course is found in only about half of people.",
-        "source": "Wikipedia: Thoracic duct",
+        "source": "StatPearls: Anatomy, Thorax, Thoracic Duct",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -365,9 +361,9 @@
       {
         "field": "course",
         "text": "Lies in the posterior atrioventricular groove and drains most myocardial venous blood directly into the [[right-atrium|right atrium]] between the IVC opening and tricuspid orifice.",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: heart)",
+        "source": "StatPearls: Anatomy, Thorax, Heart Veins; Coronary Circulation (TeachMeAnatomy); Chambers of the Heart (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -383,9 +379,9 @@
       {
         "field": "territory",
         "text": "Tracheobronchial (carinal / Station 7) and paratracheal nodes are key staging stations in lung cancer (EBUS / mediastinoscopy); parasternal nodes along the [[internal-thoracic-artery|internal thoracic artery]] receive medial breast drainage.",
-        "source": "Last's Anatomy, 12th ed. (Thorax: lymphatics)",
+        "source": "StatPearls: Lung Cancer; StatPearls: Mediastinoscopy; StatPearls: Endobronchial Ultrasound; StatPearls: Anatomy, Lymph Nodes; StatPearls: Anatomy, Abdomen and Pelvis: Epigastric Artery",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -401,9 +397,9 @@
       {
         "field": "landmarks",
         "text": "Forms the right cardiac border on CXR; receives [[superior-vena-cava|SVC]], [[inferior-vena-cava|IVC]], and [[coronary-sinus|coronary sinus]]; contains the sinoatrial (SA) node at the upper crista terminalis and the atrioventricular (AV) node in the triangle of Koch.",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: heart)",
+        "source": "Heart Anatomy (TeachMeAnatomy); Right Atrium | Complete Anatomy; StatPearls: Anatomy, Thorax, Heart",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -419,9 +415,9 @@
       {
         "field": "surgical_notes",
         "text": "Forms the majority of the anterior (sternocostal) surface of the heart — making it the chamber MOST frequently injured in penetrating anterior chest trauma.",
-        "source": "Last's Anatomy, 12th ed. (Thorax: heart)",
+        "source": "Heart Anatomy (TeachMeAnatomy); Chambers of the Heart (TeachMeAnatomy); StatPearls: Cardiac Trauma; StatPearls: Mediastinal Trauma",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -437,9 +433,9 @@
       {
         "field": "surgical_notes",
         "text": "Forms the posterior base of the heart directly anterior to the [[oesophagus|oesophagus]] (enlargement in mitral stenosis indents the oesophagus on barium swallow and can compress the left recurrent laryngeal nerve — Ortner's syndrome); receives 4 pulmonary veins.",
-        "source": "Last's Anatomy, 12th ed. (Thorax: heart)",
+        "source": "Heart Anatomy (TeachMeAnatomy); StatPearls: Esophageal Ulcer; StatPearls: Mitral Stenosis; StatPearls: Pill-Induced Esophagitis; StatPearls: Cardiogenic Pulmonary Edema (Archived); Chambers of the Heart (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -454,18 +450,18 @@
       {
         "relation": "supplied_by",
         "target": "left-coronary-artery",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: heart)",
+        "source": "StatPearls: Anatomy, Thorax, Heart Coronary Arteries (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "landmarks",
         "text": "Wall is ~3× thicker than the right ventricle; forms the left cardiac border and apex beat (5th intercostal space, mid-clavicular line).",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: heart)",
+        "source": "Wall of Right Ventricle | Complete Anatomy; Chambers of the Heart (TeachMeAnatomy); StatPearls: Cardiac Examination",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -481,16 +477,16 @@
       {
         "field": "landmarks",
         "text": "Extends from C6 (lower border of cricoid) to T4/T5 (carina at the sternal angle); supported by 16–20 C-shaped hyaline cartilage rings with posterior trachealis muscle.",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: trachea & bronchi)",
+        "source": "StatPearls: Anatomy, Head and Neck, Trachea; Tracheobronchial Tree (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "The right main bronchus is wider, shorter (~2.5 cm), and more vertical than the left (~5 cm), so aspirated foreign bodies and over-inserted endotracheal tubes preferentially enter the right main bronchus.",
-        "source": "Last's Anatomy, 12th ed. (Thorax: trachea)",
+        "source": "Gray's Anatomy, 1918 (near p. 1084); StatPearls: Single-Lung Ventilation (Archived); StatPearls: Anatomy, Head and Neck, Trachea; StatPearls: Endotracheal Intubation Techniques",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -506,16 +502,16 @@
       {
         "field": "landmarks",
         "text": "Three lobes (superior, middle, inferior) separated by the oblique and horizontal fissures, and 10 bronchopulmonary segments. At the hilum, the eparterial upper-lobe bronchus lies superior to the pulmonary artery.",
-        "source": "Gray's Anatomy, 42nd ed. (Thorax: lungs)",
+        "source": "Lungs (TeachMeAnatomy); StatPearls: Anatomy, Thorax, Lungs; StatPearls: Tracheal Bronchus",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "borders",
         "text": "Its inner surface is hollowed by its neighbours: a hollow for the [[pericardium|pericardium]], shallower than on the left, an arched groove for the [[azygos-vein|azygos vein]] just above the hilum, and grooves for the [[superior-vena-cava|superior vena cava]] and brachiocephalic vessels above it.",
-        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "source": "Gray's Anatomy, 1918 (near p. 1090)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -531,16 +527,16 @@
       {
         "field": "landmarks",
         "text": "Two lobes (superior with cardiac notch & lingula; inferior) separated by the oblique fissure alone. Pleural reflection descends 2 ribs below the lung edge (ribs 6–8 mid-clavicular, 8–10 mid-axillary, 10–12 paravertebral).",
-        "source": "Last's Anatomy, 12th ed. (Thorax: lungs and pleura)",
+        "source": "StatPearls: Anatomy, Thorax, Lungs; Pleura; Costal pleural reflection - GPnotebook",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "borders",
         "text": "Its inner surface is hollowed by its neighbours: a deep hollow for the [[pericardium|pericardium]], a curved groove for the [[aortic-arch|aortic arch]] just above the hilum, one for the left [[subclavian-artery|subclavian artery]] running up towards the apex, and one for the descending aorta behind the hilum.",
-        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "source": "Gray's Anatomy, 1918 (near p. 1090)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -557,16 +553,16 @@
       {
         "field": "landmarks",
         "text": "25 cm muscular tube from C6 (cricopharyngeus, 15 cm from incisors) through the T10 diaphragmatic hiatus to T11 (gastro-oesophageal junction, 40 cm from incisors). Three anatomical constrictions: cricopharyngeus (15 cm), aortic arch / left main bronchus (25 cm), diaphragmatic hiatus (38–40 cm).",
-        "source": "Last's Anatomy, 12th ed. (Thorax: oesophagus)",
+        "source": "Oesophageal strictures at endoscopy (2015); Endoscopic landmarks in 207 adults (2019); Oesophagus (TeachMeAnatomy); StatPearls: Esophageal Perforation and Tears; StatPearls: Esophagogastroduodenoscopy (EGD)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Lacks a serosal layer (explaining rapid local tumour spread and higher anastomotic leak risk); lower third venous drainage forms a major portal-systemic anastomosis (left gastric → portal vs azygos → systemic).",
-        "source": "Last's Anatomy, 12th ed. (Thorax: oesophagus)",
+        "source": "StatPearls: Esophageal Reconstruction; StatPearls: Caustic Ingestions; Oesophagus (TeachMeAnatomy); Purse-indigitation mechanical anastomosis vs. traditional mechanical anastomosis undergoing McKeown esophagectomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -584,32 +580,32 @@
         "relation": "innervated_by",
         "target": "intercostal-nerves",
         "note": "Intercostal nerves",
-        "source": "Wikipedia: Transversus thoracis muscle",
+        "source": "Gray's Anatomy, 1918 (near p. 403)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Lower sternum, xiphoid process and nearby costal cartilages.",
-        "source": "Wikipedia: Transversus thoracis muscle",
+        "source": "Gray's Anatomy, 1918 (near p. 403)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Costal cartilages 2 to 6.",
-        "source": "Wikipedia: Transversus thoracis muscle",
+        "source": "Gray's Anatomy, 1918 (near p. 403)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Pulls down the ribs.",
-        "source": "Wikipedia: Transversus thoracis muscle",
+        "source": "StatPearls: Anatomy, Thorax, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -629,9 +625,9 @@
       {
         "field": "articulations",
         "text": "They join the ribs to the thoracic vertebrae and allow only slight gliding. The eleventh and twelfth ribs have no costotransverse joint.",
-        "source": "Wikipedia: Costovertebral joints; Costotransverse joint",
+        "source": "Ribs (TeachMeAnatomy); Gray's Anatomy, 1918 (near p. 299)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -652,30 +648,30 @@
       {
         "field": "landmarks",
         "text": "A tough fibrous sac around the heart, lined by a thin double serous layer. It blends with the walls of the great vessels, the centre of the [[diaphragm|diaphragm]] and the back of the [[sternum|sternum]].",
-        "source": "Wikipedia: Pericardium",
+        "source": "Pericardium (TeachMeAnatomy); StatPearls: Anatomy, Thorax, Pericardium",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "contents",
         "text": "Normally holds 15 to 50 mL of fluid.",
-        "source": "Wikipedia: Pericardiocentesis",
+        "source": "StatPearls: Cardiac Tamponade",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
-        "text": "Cardiac tamponade: as little as 200 mL that builds up quickly can stop the heart filling. Beck's triad is low blood pressure, swollen neck veins and quiet heart sounds.",
-        "source": "Wikipedia: Cardiac tamponade",
+        "text": "Cardiac tamponade: as little as 100 mL that builds up quickly can stop the heart filling. Beck's triad is low blood pressure, swollen neck veins and quiet heart sounds.",
+        "source": "StatPearls: Pericardial Effusion; StatPearls: Pericardiocentesis; StatPearls: Cardiac Tamponade",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Fluid can be drained with a needle (pericardiocentesis). The phrenic nerves run down either side of the sac.",
-        "source": "Wikipedia: Pericardium",
+        "source": "StatPearls: Cardiac Tamponade; StatPearls: Anatomy, Thorax, Phrenic Nerves",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -700,23 +696,23 @@
       {
         "field": "landmarks",
         "text": "Two leaflets between the [[left-atrium|left atrium]] and [[left-ventricle|left ventricle]]. The anterior is attached to about a third of the ring but covers about two thirds of the opening.",
-        "source": "Wikipedia: Mitral valve",
+        "source": "StatPearls: Anatomy, Thorax, Mitral Valve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "contents",
         "text": "Cords tie the leaflets to two papillary muscles, anterolateral and posteromedial.",
-        "source": "Wikipedia: Papillary muscle",
+        "source": "StatPearls: Mitral Regurgitation",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
         "text": "The posteromedial papillary muscle ruptures more often, because it has only one blood supply. Rupture after a heart attack causes sudden mitral regurgitation.",
-        "source": "Wikipedia: Papillary muscle; Mitral regurgitation",
+        "source": "StatPearls: Papillary Muscle Rupture; StatPearls: Posterior Myocardial Infarction",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -739,16 +735,16 @@
       {
         "field": "landmarks",
         "text": "The external membrane replaces the external [[intercostal-muscles|intercostal muscle]] in front, between the costal cartilages, and reaches the [[sternum|sternum]].",
-        "source": "Wikipedia: External intercostal membrane; External intercostal muscles",
+        "source": "Gray's Anatomy, 1918 (near p. 403)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "The internal membrane replaces the internal intercostal muscle behind, from the angles of the ribs to the vertebral column.",
-        "source": "Wikipedia: Internal intercostal muscles",
+        "source": "Gray's Anatomy, 1918 (near p. 403)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -774,37 +770,37 @@
       {
         "field": "landmarks",
         "text": "Usually three leaflets between the [[right-atrium|right atrium]] and [[right-ventricle|right ventricle]]: anterior, posterior (inferior) and septal. Valves with two or four also occur.",
-        "source": "Wikipedia: Tricuspid valve",
+        "source": "Valves of the Heart (TeachMeAnatomy); StatPearls: Tricuspid Regurgitation",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "contents",
         "text": "Cords tie the leaflets to three papillary muscles: anterior, posterior and septal.",
-        "source": "Wikipedia: Tricuspid valve; Papillary muscle",
+        "source": "StatPearls: Anatomy, Thorax, Heart Papillary Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
         "text": "Regurgitation is most often caused by a stretched right ventricle, from left heart failure or pulmonary hypertension. Severe cases lead to ascites and swollen legs.",
-        "source": "Wikipedia: Tricuspid regurgitation",
+        "source": "StatPearls: Tricuspid Regurgitation",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "clinical_tests",
         "text": "Regurgitation gives a pansystolic murmur at the lower left sternal border and giant waves in the jugular pulse.",
-        "source": "Wikipedia: Tricuspid regurgitation",
+        "source": "StatPearls: Right Ventricular Myocardial Infarction; StatPearls: Tricuspid Regurgitation; StatPearls: Physiology, Jugular Venous Pulsation",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Endocarditis here is linked to injecting drugs, most often with Staphylococcus aureus.",
-        "source": "Wikipedia: Tricuspid valve",
+        "source": "StatPearls: Tricuspid Valve Endocarditis",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   }

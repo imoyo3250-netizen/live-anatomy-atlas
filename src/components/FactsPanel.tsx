@@ -34,11 +34,12 @@ import {
 } from '../types/anatomy';
 import { getMrcsStarters } from '../data/mrcsStarters';
 import { IS_FEMALE } from '../data/body';
-import { NERVE_NOTE_SHOWN } from '../data/femaleRecords';
+import { NERVE_NOTE_SHOWN, SHARED_NERVE_NOTE_SHOWN } from '../data/femaleRecords';
 import femaleSources from '../data/generated/female-sources.json';
 import { RichText } from './RichText';
 import { rootsParts } from '../lib/rootsWording';
 import { SelectionBar } from './SelectionBar';
+import { SourceList, splitSources } from './SourceList';
 
 interface FactsPanelProps {
   scope: ViewScope;
@@ -766,9 +767,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
       : [];
   const uniqueSameNervePeers = Array.from(new Map(sameNervePeers.map((p) => [p.id, p])).values());
 
-  const uniqueSources = Array.from(
-    new Set([...rec.facts.map((f) => f.source), ...rec.details.map((d) => d.source)])
-  );
+  const uniqueSources = splitSources([...rec.facts.map((f) => f.source), ...rec.details.map((d) => d.source)]);
 
   const regionName = REGION_LABELS.get(rec.region) ?? rec.region;
 
@@ -877,7 +876,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
                     {formatExtentLabel(fact.extent)}
                   </span>
                 )}
-                {IS_FEMALE && NERVE_NOTE_SHOWN.has(rec.id) && fact.note && (
+                {(SHARED_NERVE_NOTE_SHOWN.has(rec.id) || (IS_FEMALE && NERVE_NOTE_SHOWN.has(rec.id))) && fact.note && (
                   <span className="basis-full text-atlas-muted">{fact.note}.</span>
                 )}
               </span>
@@ -1158,11 +1157,9 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
         </div>
 
         {showSources && (
-          <ul className="rounded-lg border border-atlas-border bg-atlas-panelSoft/70 p-2.5 space-y-1 text-xs text-atlas-muted list-disc pl-5">
-            {uniqueSources.map((src) => (
-              <li key={src}>{src}</li>
-            ))}
-          </ul>
+          <div className="rounded-lg border border-atlas-border bg-atlas-panelSoft/70 p-2.5 text-xs text-atlas-muted">
+            <SourceList sources={uniqueSources} />
+          </div>
         )}
       </div>
     </div>

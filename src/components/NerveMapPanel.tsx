@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { BookOpen, ChevronDown, Info } from 'lucide-react';
+import { SourceList } from './SourceList';
 import {
   getAffectedMusclesForRegionalLesion,
   getLesionNodesForRegion,
@@ -614,9 +615,9 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
           </div>
         )}
 
-        <div className="pt-2 border-t border-atlas-border/70 flex items-center gap-1.5 text-atlas-muted">
-          <BookOpen className="w-3.5 h-3.5 shrink-0" />
-          <span className="truncate">{activeNode.source}</span>
+        <div className="pt-2 border-t border-atlas-border/70 flex items-start gap-1.5 text-atlas-muted">
+          <BookOpen className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+          <SourceList sources={[activeNode.source]} />
         </div>
       </div>
     </div>

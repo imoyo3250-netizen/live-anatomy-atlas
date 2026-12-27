@@ -18,9 +18,9 @@
         "roots": ["C5", "C6", "C7"],
         "extent": "main",
         "note": "Supplies clavicular head and upper sternocostal fibres",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Hand Compartments; Kenhub, lateral pectoral nerve; Innervation of the human sternoclavicular joint, Clinical Anatomy, 2025 (abstract, PubMed 39141520); Anatomical Variations of the Pectoralis Major Muscle, 2019",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "innervated_by",
@@ -28,49 +28,49 @@
         "roots": ["C8", "T1"],
         "extent": "partial",
         "note": "Pierces pectoralis minor to supply lower sternocostal fibres",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: muscles)",
+        "source": "StatPearls: Anatomy, Thorax, Medial Pectoral Nerves; StatPearls: Anatomy, Shoulder and Upper Limb, Hand Compartments",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "supplied_by",
         "target": "axillary-artery",
         "note": "Pectoral branch of thoracoacromial trunk",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: vessels)",
+        "source": "StatPearls: Anatomy, Thorax, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "origin_on",
         "target": "clavicle",
         "note": "Medial half of anterior clavicle (plus sternum & costal cartilages 1–6)",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: muscles)",
+        "source": "StatPearls: Anatomy, Thorax, Pectoralis Major Major; StatPearls: Anatomy, Shoulder and Upper Limb, Hand Compartments",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "humerus",
         "note": "Lateral lip of intertubercular sulcus (bilaminar tendon)",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: muscles)",
+        "source": "StatPearls: Anatomy, Thorax, Pectoralis Major Major; Pectoralis Major Tear, Radsource",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Powerful adductor and medial rotator of the [[humerus|humerus]]; clavicular head flexes the arm; sternocostal head extends the flexed arm.",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: muscles)",
+        "source": "StatPearls: Anatomy, Thorax, Pectoralis Major Major; TeachMeAnatomy, pectoral region",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Forms the anterior axillary fold and medial border of the deltopectoral groove (containing [[cephalic-vein|cephalic vein]]). Pectoralis major myocutaneous flap is based on the pectoral branch of the thoracoacromial artery.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: pectoral region)",
+        "source": "Gray's Anatomy, 1918 (near p. 1328); StatPearls: Anatomy, Shoulder and Upper Limb, Deltoid Muscle; Pectoralis Major Flap, Atlas of Otolaryngology, Head and Neck Operative Surgery",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -88,40 +88,40 @@
         "target": "medial-pectoral-nerve",
         "roots": ["C8", "T1"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "scapula",
         "note": "Medial border and upper surface of coracoid process",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Pectoral Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Anterior surfaces of ribs 3–5 near their costal cartilages.",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Pectoral Muscles; Gray's Anatomy, 1918 (near p. 437)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Protracts and depresses the [[scapula|scapula]]; stabilises it against the thoracic wall.",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles; StatPearls: Anatomy, Shoulder and Upper Limb, Pectoral Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Key surgical landmark dividing both the [[axillary-artery|axillary artery]] (1st/2nd/3rd parts) and axillary lymph nodes into [[axillary-nodes-level-1|Level I]] (lateral), [[axillary-nodes-level-2|Level II]] (deep), and [[axillary-nodes-level-3|Level III]] (medial).",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: axilla)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Axillary Artery; StatPearls: Breast Cancer Surgery",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -139,26 +139,26 @@
         "target": "subclavian-nerve",
         "roots": ["C5", "C6"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles; Master Muscle List, Loyola University Chicago (LUMEN) (subc)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "clavicle",
         "note": "Subclavian groove on inferior surface of clavicle",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Pectoral Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Anchors and depresses the [[clavicle|clavicle]] and cushions the underlying [[subclavian-vein|subclavian vein]] and brachial plexus in clavicular fractures.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: pectoral region)",
+        "source": "TeachMeAnatomy, pectoral region; StatPearls: Anatomy, Shoulder and Upper Limb, Pectoral Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -176,40 +176,40 @@
         "target": "long-thoracic-nerve",
         "roots": ["C5", "C6", "C7"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Pectoral Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "scapula",
         "note": "Costal surface of medial border and inferior angle of scapula",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: muscles)",
+        "source": "TeachMeAnatomy, pectoral region; StatPearls: Anatomy, Thorax, Serratus Anterior Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Outer surfaces of the upper 8 (or 9) ribs along the lateral thoracic wall.",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: muscles)",
+        "source": "StatPearls: Anatomy, Thorax, Serratus Anterior Muscles; StatPearls: Anatomy, Thorax, Ribs",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Protracts the [[scapula|scapula]], holds it flush against the chest wall, and rotates the glenoid upward to enable arm abduction above 90°.",
-        "source": "Gray's Anatomy, 42nd ed. (Pectoral region: muscles)",
+        "source": "TeachMeAnatomy, pectoral region",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Paralysis from [[long-thoracic-nerve|long thoracic nerve]] injury produces classic medial winging of the scapula.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: axilla)",
+        "source": "StatPearls: Winging of the Scapula",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -230,32 +230,32 @@
         "relation": "insertion_on",
         "target": "scapula",
         "note": "Acromion and spine of scapula (plus lateral third of clavicle)",
-        "source": "Gray's Anatomy, 42nd ed. (Back & shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Back, Trapezius",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Superior nuchal line, external occipital protuberance, ligamentum nuchae, and spinous processes C7–T12.",
-        "source": "Gray's Anatomy, 42nd ed. (Back & shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Hand Compartments; StatPearls: Anatomy, Back, Trapezius",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Motor supply is the spinal accessory nerve (CN XI; proprioception C3–C4). Upper fibres elevate, middle retract, lower depress, and upper + lower rotate the [[scapula|scapula]] upward for overhead abduction.",
-        "source": "Gray's Anatomy, 42nd ed. (Back & shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Back, Trapezius; Master Muscle List, Loyola University Chicago (LUMEN) (trap)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "CN XI is at risk during posterior triangle lymph node biopsy or neck dissection — causes shoulder droop and lateral scapular winging.",
-        "source": "Last's Anatomy, 12th ed. (Neck & upper limb)",
+        "source": "StatPearls: Winging of the Scapula; StatPearls: Anatomy, Back, Trapezius",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -273,33 +273,33 @@
         "target": "thoracodorsal-nerve",
         "roots": ["C6", "C7", "C8"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Back & shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Back, Latissimus Dorsi; Kenhub, latissimus dorsi muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "humerus",
         "note": "Floor of intertubercular sulcus ('a lady between two majors')",
-        "source": "Gray's Anatomy, 42nd ed. (Back & shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Back, Latissimus Dorsi; Kenhub, latissimus dorsi muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Extends, adducts, and medially rotates the [[humerus|humerus]] (climbing / swimming stroke).",
-        "source": "Gray's Anatomy, 42nd ed. (Back & shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Back, Latissimus Dorsi; Kenhub, latissimus dorsi muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Workhorse reconstructive flap (breast, chest wall, head & neck) based on the thoracodorsal neurovascular pedicle; forms the posterior axillary fold with [[teres-major|teres major]].",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: axilla)",
+        "source": "StatPearls: Anatomy, Back, Latissimus Dorsi; Kenhub, latissimus dorsi muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -316,28 +316,28 @@
         "relation": "innervated_by",
         "target": "dorsal-scapular-nerve",
         "roots": ["C5"],
-        "extent": "main",
-        "note": "Also receives direct C3–C4 cervical plexus branches",
-        "source": "Gray's Anatomy, 42nd ed. (Back & shoulder: muscles)",
+        "extent": "partial",
+        "note": "Also supplied directly by C3–C4 cervical plexus branches (the share varies)",
+        "source": "Kenhub, levator scapulae muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Dorsal Scapular Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "scapula",
         "note": "Superior angle and upper medial border of scapula",
-        "source": "Gray's Anatomy, 42nd ed. (Back & shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Dorsal Scapular Nerve; StatPearls: Anatomy, Head and Neck, Levator Scapulae Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Elevates the [[scapula|scapula]] and tilts the glenoid cavity inferiorly.",
-        "source": "Gray's Anatomy, 42nd ed. (Back & shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Head and Neck, Levator Scapulae Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -355,26 +355,26 @@
         "target": "dorsal-scapular-nerve",
         "roots": ["C5"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Back & shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Back, Rhomboid Muscles; StatPearls: Anatomy, Shoulder and Upper Limb, Dorsal Scapular Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "scapula",
         "note": "Medial border of scapula from spine to inferior angle",
-        "source": "Gray's Anatomy, 42nd ed. (Back & shoulder: muscles)",
+        "source": "TeachMeAnatomy, extrinsic",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Retract and elevate the [[scapula|scapula]] and rotate the glenoid downward.",
-        "source": "Gray's Anatomy, 42nd ed. (Back & shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Back, Rhomboid Muscles; StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -396,49 +396,49 @@
         "target": "axillary-nerve",
         "roots": ["C5", "C6"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Deltoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "origin_on",
         "target": "clavicle",
         "note": "Lateral third of anterior border of clavicle",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Deltoid Muscle; Gray's Anatomy, 1918 (near p. 200)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "origin_on",
         "target": "scapula",
         "note": "Acromion and spine of scapula",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Deltoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "humerus",
         "note": "Deltoid tuberosity of humerus",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Deltoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Primary abductor of the arm from 15° to 90° (acromial fibres); anterior fibres flex and medially rotate; posterior fibres extend and laterally rotate.",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: muscles)",
+        "source": "TeachMeAnatomy, intrinsic; StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
-        "text": "The [[axillary-nerve|axillary nerve]] runs horizontally ~5 cm distal to the lateral acromial border on the deep surface of deltoid; do not extend deltoid-splitting incisions beyond this safe zone.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder)",
+        "text": "The [[axillary-nerve|axillary nerve]] runs horizontally on the deep surface of deltoid, on average ~5–6 cm distal to the acromion but sometimes only 4.5 cm, and closer when the arm is abducted; the traditional 5 cm deltoid split may be too long, and ~4 cm is safer.",
+        "source": "A contribution to the calculation of a safe deltoid split, Int J Shoulder Surg, 2008; A contribution to the calculation of a safe deltoid split, Int J Shoulder Surg, 2008 (abstract, PubMed 20300314); Anatomical Study of Axillary Nerve for The Safety Deltoid Split Approach, Katakansetsu, 2010",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -456,41 +456,41 @@
         "target": "suprascapular-nerve",
         "roots": ["C5", "C6"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Arm Supraspinatus Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "origin_on",
         "target": "scapula",
         "note": "Supraspinous fossa of scapula",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Arm Supraspinatus Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "humerus",
         "note": "Superior facet of greater tubercle of humerus",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Arm Supraspinatus Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Initiates the first 15° of glenohumeral abduction and compresses the humeral head into the glenoid cavity.",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "TeachMeAnatomy, intrinsic",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Most frequently torn rotator cuff tendon (hypovascular critical zone ~1 cm proximal to greater tubercle insertion); impinges under the coracoacromial arch causing painful arc (60°–120°).",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Arm Supraspinatus Muscle; StatPearls: Rotator Cuff Tendonitis; TeachMeAnatomy, intrinsic; StatPearls: Anatomy, Rotator Cuff",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -508,34 +508,34 @@
         "target": "suprascapular-nerve",
         "roots": ["C5", "C6"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Infraspinatus Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "origin_on",
         "target": "scapula",
         "note": "Infraspinous fossa of scapula",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Infraspinatus Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "humerus",
         "note": "Middle facet of greater tubercle of humerus",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Infraspinatus Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Principal lateral (external) rotator of the glenohumeral joint and posterior cuff stabiliser.",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "StatPearls: Shoulder Arthrogram; Kenhub, infraspinatus muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Infraspinatus Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -553,34 +553,34 @@
         "target": "axillary-nerve",
         "roots": ["C5", "C6"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Teres Minor Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "origin_on",
         "target": "scapula",
         "note": "Upper two-thirds of lateral border of scapula",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "Gray's Anatomy, 1918 (near p. 440)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "humerus",
         "note": "Inferior facet of greater tubercle of humerus",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Infraspinatus Muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Laterally rotates the [[humerus|humerus]] and forms the superior boundary of the quadrangular space (transmitting [[axillary-nerve|axillary nerve]]).",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Teres Minor Muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Deltoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -597,11 +597,11 @@
         "relation": "innervated_by",
         "target": "superior-subscapular-nerve",
         "roots": ["C5", "C6"],
-        "extent": "main",
+        "extent": "partial",
         "note": "Supplies upper portion",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "StatPearls: Anatomy, Head and Neck: Brachial Plexus; StatPearls: Anatomy, Shoulder and Upper Limb, Subscapularis Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "innervated_by",
@@ -609,34 +609,34 @@
         "roots": ["C5", "C6"],
         "extent": "partial",
         "note": "Supplies lower portion",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "StatPearls: Anatomy, Head and Neck: Brachial Plexus; StatPearls: Anatomy, Head and Neck: Cervical Nerves",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "origin_on",
         "target": "scapula",
         "note": "Subscapular fossa (anterior surface of scapula)",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Subscapularis Muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "humerus",
         "note": "Lesser tubercle of humerus",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: rotator cuff)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Subscapularis Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Primary medial (internal) rotator of the [[humerus|humerus]] and major anterior dynamic stabiliser of the shoulder (tested with Gerber's lift-off / belly-press test).",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Subscapularis Muscle; StatPearls: Comprehensive Shoulder Evaluation Strategies",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -654,34 +654,34 @@
         "target": "inferior-subscapular-nerve",
         "roots": ["C5", "C6"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Hand Compartments; Master Muscle List, Loyola University Chicago (LUMEN) (tmj)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "origin_on",
         "target": "scapula",
         "note": "Inferior angle of dorsal scapula",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Teres Major Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "humerus",
         "note": "Medial lip of intertubercular sulcus",
-        "source": "Gray's Anatomy, 42nd ed. (Shoulder: muscles)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Teres Major Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Adducts and medially rotates the [[humerus|humerus]] (NOT a rotator cuff muscle). Its lower border marks the anatomical transition from [[axillary-artery|axillary]] to [[brachial-artery|brachial artery]].",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder and axilla)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Teres Major Muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Hand Compartments",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -699,70 +699,70 @@
         "target": "musculocutaneous-nerve",
         "roots": ["C5", "C6"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Biceps Muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "supplied_by",
         "target": "brachial-artery",
         "note": "Muscular branches of the brachial artery",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: vascular supply)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Biceps Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "origin_on",
         "target": "scapula",
         "note": "Long head: supraglenoid tubercle; short head: tip of coracoid process",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "TeachMeAnatomy, upper arm; Gray's Anatomy, 1918 (near p. 442)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "radius",
         "note": "Posterior part of radial tuberosity; bicipital aponeurosis into deep fascia of forearm",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "Gray's Anatomy, 1918 (near p. 442); Master Muscle List, Loyola University Chicago (LUMEN) (bb)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Long head: supraglenoid tubercle of [[scapula|scapula]] (intracapsular, extrasynovial, passes through intertubercular sulcus of [[humerus|humerus]]). Short head: tip of coracoid process of [[scapula|scapula]] with [[coracobrachialis|coracobrachialis]] (conjoint tendon).",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "StatPearls: Biceps Tendon Dislocation and Instability; TeachMeAnatomy, upper arm; Gray's Anatomy, 1918 (near p. 442); StatPearls: Anatomy, Shoulder and Upper Limb, Musculocutaneous Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Posterior rough area of the radial tuberosity on the [[radius|radius]] (separated anteriorly by the bicipitoradial bursa), and via the bicipital aponeurosis (lacertus fibrosus) into the deep fascia over the medial forearm flexors.",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "Gray's Anatomy, 1918 (near p. 442); Endoscopic anatomy of distal biceps tendon insertion and bicipitoradial bursa, J Shoulder Elbow Surg, 2021 (abstract, PubMed 33486057); Kenhub, biceps brachii muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Biceps Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
-        "text": "Powerful supinator of the flexed forearm; strong flexor of the elbow; weak flexor and anterior stabiliser of the glenohumeral joint.",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "text": "Powerful supinator of the flexed forearm; also flexes the elbow, where brachialis is the main flexor; weak flexor of the glenohumeral joint, which its long head may help stabilise.",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Biceps Muscle; Kenhub, biceps brachii muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Retraction of the conjoint tendon during anterior shoulder surgery (e.g. Latarjet or deltopectoral approach) places the [[musculocutaneous-nerve|musculocutaneous nerve]] at risk of traction injury. The bicipital aponeurosis protects the [[brachial-artery|brachial artery]] and [[median-nerve|median nerve]] in the cubital fossa. Biceps tendon reflex tests C5–C6.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: arm and cubital fossa)",
+        "source": "Neurologic Complications in Shoulder Surgery, J Am Acad Orthop Surg Glob Res Rev, 2026; The Musculocutaneous Nerve, TeachMeAnatomy; StatPearls: Anatomy, Shoulder and Upper Limb, Elbow Cubital Fossa; StatPearls: Deep Tendon Reflexes",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
         "text": "A supernumerary third (humeral) head is a recognised variant (~10% in anatomical series) that may compress or alter the course of the [[musculocutaneous-nerve|musculocutaneous nerve]] or [[brachial-artery|brachial artery]].",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anatomical variants)",
+        "source": "Combined Anatomical Variation of Axillary Artery and Biceps Brachii Muscle, Acta Med Litu, 2026; Supernumerary Head of the Biceps Brachii Muscle: An Anatomic Variant With Clinical Implications",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -781,49 +781,49 @@
         "roots": ["C5", "C6", "C7"],
         "extent": "full",
         "note": "Usually pierced directly by the musculocutaneous nerve",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles; StatPearls: Anatomy, Shoulder and Upper Limb, Musculocutaneous Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "supplied_by",
         "target": "brachial-artery",
         "note": "Muscular branches of brachial artery",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Scapulohumeral Muscles; TeachMeAnatomy, upper arm",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "origin_on",
         "target": "scapula",
         "note": "Tip of coracoid process with short head of biceps brachii",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "Gray's Anatomy, 1918 (near p. 442)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "humerus",
         "note": "Medial border of mid-shaft of humerus",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "Gray's Anatomy, 1918 (near p. 442); StatPearls: Anatomy, Shoulder and Upper Limb, Musculocutaneous Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Flexes and weakly adducts the arm at the glenohumeral joint.",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "TeachMeAnatomy, upper arm",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
-        "text": "Key landmark in anterior shoulder surgery: the [[musculocutaneous-nerve|musculocutaneous nerve]] typically pierces its medial border ~5–8 cm distal to the coracoid tip.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: shoulder and arm)",
+        "text": "Key landmark in anterior shoulder surgery: the [[musculocutaneous-nerve|musculocutaneous nerve]] typically pierces its deep surface ~5–6 cm distal to the coracoid tip, but the nerve can lie as close as 1–2 cm.",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Musculocutaneous Nerve; Neurologic Complications in Shoulder Surgery, J Am Acad Orthop Surg Glob Res Rev, 2026",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -842,9 +842,9 @@
         "roots": ["C5", "C6"],
         "extent": "main",
         "note": "Primary motor innervation to the medial/main belly",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "Kenhub, brachialis muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Brachialis Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "innervated_by",
@@ -852,49 +852,49 @@
         "roots": ["C7"],
         "extent": "partial",
         "note": "Small lateral portion is commonly supplied by a branch of the radial nerve",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "Kenhub, brachialis muscle; Master Muscle List, Loyola University Chicago (LUMEN) (brac)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "supplied_by",
         "target": "brachial-artery",
         "note": "Muscular branches of brachial artery and radial recurrent artery",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Brachialis Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "origin_on",
         "target": "humerus",
         "note": "Distal half of anterior surface of humerus and intermuscular septa",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "Master Muscle List, Loyola University Chicago (LUMEN) (brac); Kenhub, brachialis muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "ulna",
         "note": "Coronoid process and tuberosity of ulna",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Musculocutaneous Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Workhorse flexor of the elbow joint in all positions of forearm pronation and supination.",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: anterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Brachialis Muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Musculocutaneous Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Dual innervation by [[musculocutaneous-nerve|musculocutaneous nerve]] (medially) and [[radial-nerve|radial nerve]] (laterally) provides the internervous plane used to split brachialis safely during the anterior approach to the humeral shaft.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: arm)",
+        "source": "Anterior (Brachialis Splitting) Approach to Humerus, Orthobullets; StatPearls: Humeral Shaft Fractures",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -916,50 +916,50 @@
         "target": "radial-nerve",
         "roots": ["C6", "C7", "C8"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Triceps Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "supplied_by",
         "target": "profunda-brachii-artery",
         "note": "Muscular branches of profunda brachii artery",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: posterior compartment)",
+        "source": "TeachMeAnatomy, upper arm",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "origin_on",
         "target": "scapula",
         "note": "Long head: infraglenoid tubercle",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "origin_on",
         "target": "humerus",
         "note": "Lateral head superior to radial groove; medial head inferior to radial groove",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "ulna",
         "note": "Olecranon of ulna",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Chief extensor of the elbow joint (triceps reflex tests C7); long head assists shoulder extension and adduction and forms the medial border of the quadrangular space.",
-        "source": "Gray's Anatomy, 42nd ed. (Arm: posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles; StatPearls: Anatomy, Shoulder and Upper Limb, Triceps Muscle; Kenhub, triceps brachii muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -978,18 +978,18 @@
         "roots": ["C7", "C8"],
         "extent": "full",
         "note": "Branch from nerve to medial head of triceps",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: posterior compartment)",
+        "source": "Kenhub, anconeus muscle; Master Muscle List, Loyola University Chicago (LUMEN) (anco); Gray's Anatomy, 1918 (near p. 943)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
-        "text": "Assists elbow extension and stabilises the posterolateral elbow capsule; forms the posterior border of the Kocher lateral approach to the elbow.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: elbow)",
+        "text": "Assists elbow extension, supports the dorsal elbow capsule and helps resist posterolateral instability; forms the posterior border of the Kocher lateral approach to the elbow.",
+        "source": "Kenhub, anconeus muscle; Anconeus-sparing approach for lateral ulnar collateral ligament reconstruction, J Shoulder Elbow Surg, 2024 (abstract, PubMed 38182022); Lateral (Kocher) approach to the proximal radius, AO Surgery Reference",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1007,33 +1007,33 @@
         "target": "median-nerve",
         "roots": ["C6", "C7"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: anterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Pronator Teres",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "radius",
         "note": "Pronator tuberosity on lateral mid-shaft of radius",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: anterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Pronator Teres",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Pronates forearm and assists elbow flexion; forms the medial boundary of the cubital fossa.",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: anterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Pronator Teres",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "The [[median-nerve|median nerve]] passes BETWEEN the humeral (superficial) and ulnar (deep) heads (potential compression site in pronator syndrome), while the [[ulnar-artery|ulnar artery]] passes DEEP to both heads.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Pronator Teres; StatPearls: Anatomy, Shoulder and Upper Limb, Forearm Arteries",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1051,25 +1051,25 @@
         "target": "median-nerve",
         "roots": ["C6", "C7"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: anterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Flexes and radially deviates the wrist; inserts on bases of 2nd and 3rd metacarpals through its own tunnel on [[trapezium|trapezium]] (outside the carpal tunnel).",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: anterior compartment)",
+        "source": "TeachMeAnatomy, anterior forearm; Kenhub, flexor carpi radialis muscle; TeachMeAnatomy, carpal tunnel",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Primary surgical landmark at the wrist: [[radial-artery|radial artery]] lies immediately lateral to FCR tendon (volar Henry approach to distal [[radius|radius]]); [[median-nerve|median nerve]] lies just medial/deep.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: wrist)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Forearm Arteries; StatPearls: Anatomy, Shoulder and Upper Limb, Hand Radiocarpal Joint; StatPearls: Peripheral Nerve Blocks; StatPearls: Barton Fracture",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1087,25 +1087,25 @@
         "target": "median-nerve",
         "roots": ["C7", "C8"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: anterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles; Kenhub, palmaris longus muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Weak wrist flexor; inserts into the [[palmar-aponeurosis|palmar aponeurosis]] superficial to the flexor retinaculum.",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: anterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Hand Palmaris Tendon; Kenhub, palmaris longus muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
         "text": "Absent unilaterally or bilaterally in ~14–15% of people without functional deficit; widely harvested as an expendable tendon graft. The [[median-nerve|median nerve]] lies immediately deep/radial to its tendon at the wrist.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Forearm Muscles; TeachMeAnatomy, anterior forearm; StatPearls: Anatomy, Shoulder and Upper Limb, Hand Palmaris Tendon; StatPearls: Median Nerve Injury; StatPearls: Peripheral Nerve Blocks",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1123,26 +1123,26 @@
         "target": "ulnar-nerve",
         "roots": ["C7", "C8", "T1"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: anterior compartment)",
+        "source": "Kenhub, flexor carpi ulnaris muscle; Master Muscle List, Loyola University Chicago (LUMEN) (fcu)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "pisiform",
         "note": "Pisiform, hook of hamate, and base of 5th metacarpal",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: anterior compartment)",
+        "source": "Master Muscle List, Loyola University Chicago (LUMEN) (fcu)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Flexes and ulnarly deviates the wrist; its aponeurotic arch between humeral and ulnar heads (Osborne's ligament) roofs the cubital tunnel transmitting the [[ulnar-nerve|ulnar nerve]].",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Forearm Flexor Carpi Ulnaris Muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Osborne Band",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1163,18 +1163,18 @@
         "target": "median-nerve",
         "roots": ["C7", "C8", "T1"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: anterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Hand Flexor Digitorum Superficialis Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Flexes the proximal interphalangeal (PIP) joints of digits 2–5 (tendons split at Camper's chiasm around [[flexor-digitorum-profundus|FDP]] to insert on the middle phalanges). The [[median-nerve|median nerve]] and [[ulnar-artery|ulnar artery]] pass beneath its fibrous arch.",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: anterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Hand Flexor Digitorum Superficialis Muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Hand Flexor Digitorum Profundus Muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Median Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1191,11 +1191,11 @@
         "relation": "innervated_by",
         "target": "anterior-interosseous-nerve",
         "roots": ["C8", "T1"],
-        "extent": "main",
+        "extent": "partial",
         "note": "Supplies lateral (radial) half — index and middle fingers",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: deep anterior compartment)",
+        "source": "Kenhub, flexor digitorum profundus muscle; TeachMeAnatomy, anterior forearm",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "innervated_by",
@@ -1203,25 +1203,25 @@
         "roots": ["C8", "T1"],
         "extent": "partial",
         "note": "Supplies medial (ulnar) half — ring and little fingers",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: deep anterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles; TeachMeAnatomy, anterior forearm",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Sole flexor of the distal interphalangeal (DIP) joints of digits 2–5; also gives origin to the [[lumbricals|lumbricals]] in the palm.",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: deep anterior compartment)",
+        "source": "TeachMeAnatomy, anterior forearm; TeachMeAnatomy, hand",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Classic dual-innervation MRCS muscle: lateral half ([[anterior-interosseous-nerve|AIN]]) explains loss of index DIP flexion in supracondylar fracture; medial half ([[ulnar-nerve|ulnar nerve]]) explains the 'ulnar paradox' in distal vs proximal ulnar palsy.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm and hand)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Forearm Anterior Interosseous Nerve; StatPearls: Intrinsic Hand Deformity; StatPearls: Principle of Tendon Transfers",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1237,27 +1237,27 @@
       {
         "relation": "innervated_by",
         "target": "anterior-interosseous-nerve",
-        "roots": ["C8", "T1"],
+        "roots": ["C7", "C8"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: deep anterior compartment)",
+        "source": "Median nerve review (Cureus, 2025); Kenhub, flexor pollicis longus muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Muscles; Master Muscle List, Loyola University Chicago (LUMEN) (fpl)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Sole flexor of the interphalangeal (IP) joint of the thumb; runs through the carpal tunnel on its radial side.",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: deep anterior compartment)",
+        "source": "Kenhub, flexor pollicis longus muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Hand Flexor Pollicis Longus Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Tested via thumb IP flexion ('OK' sign for [[anterior-interosseous-nerve|AIN]] integrity) and responsible for compensatory thumb IP flexion in Froment's sign during [[ulnar-nerve|ulnar nerve]] palsy.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm and hand)",
+        "source": "StatPearls: Elbow Fractures Overview; StatPearls: Anatomy, Shoulder and Upper Limb, Hand Compartments",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1273,20 +1273,20 @@
       {
         "relation": "innervated_by",
         "target": "anterior-interosseous-nerve",
-        "roots": ["C8", "T1"],
+        "roots": ["C7", "C8"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: deep anterior compartment)",
+        "source": "Median nerve review (Cureus, 2025); Kenhub, pronator quadratus muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Primary pronator of the forearm (especially with the elbow flexed, isolating it from [[pronator-teres|pronator teres]]); elevated off the distal [[radius|radius]] during volar locking-plate fixation.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+        "source": "Pronator quadratus revisited, J Hand Surg, 1996 (abstract, PubMed 8982912); StatPearls: Pronator Teres Syndrome; StatPearls: Anatomy, Shoulder and Upper Limb, Hand Radiocarpal Joint",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1305,26 +1305,26 @@
         "roots": ["C5", "C6"],
         "extent": "full",
         "note": "Supplied proximally by main radial nerve before PIN bifurcation",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Forearm Brachioradialis Muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Wrist Extensor Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "insertion_on",
         "target": "radius",
         "note": "Lateral surface of distal radius just proximal to styloid process",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Wrist Extensor Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Flexes the elbow strongest in mid-pronation (hammer position); forms the lateral boundary of the cubital fossa and overlies the [[radial-artery|radial artery]] and [[superficial-radial-nerve|superficial radial nerve]]. Supinator reflex tests C5–C6.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Wrist Extensor Muscles; TeachMeAnatomy, cubital fossa; StatPearls: Anatomy, Shoulder and Upper Limb, Forearm Arteries",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1343,18 +1343,18 @@
         "roots": ["C6", "C7"],
         "extent": "full",
         "note": "Supplied by main radial nerve proximal to PIN bifurcation — spared in PIN palsy",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles; StatPearls: Anatomy, Shoulder and Upper Limb, Wrist Extensor Muscles; StatPearls: Posterior Interosseous Nerve Syndrome",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Extends and radially deviates the wrist (2nd dorsal extensor compartment → base of 2nd metacarpal). Because it is supplied by the main [[radial-nerve|radial nerve]] above the elbow, wrist extension is preserved (with radial deviation) in [[posterior-interosseous-nerve|PIN]] palsy.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Wrist Extensor Muscles; StatPearls: Anatomy, Shoulder and Upper Limb, Muscles; StatPearls: Anatomy, Shoulder and Upper Limb, Nerves; StatPearls: Anatomy, Shoulder and Upper Limb, Hand Compartments; StatPearls: Posterior Interosseous Nerve Syndrome",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1373,18 +1373,18 @@
         "roots": ["C7", "C8"],
         "extent": "full",
         "note": "Supplied by deep branch of radial nerve (variable origin from radial/PIN)",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: posterior compartment)",
+        "source": "Master Muscle List, Loyola University Chicago (LUMEN) (ecrb); StatPearls: Anatomy, Shoulder and Upper Limb, Forearm Extensor Carpi Radialis Brevis Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Central wrist extensor inserting on base of 3rd metacarpal; primary site of tendinopathy in lateral epicondylitis ('tennis elbow').",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Forearm Extensor Carpi Radialis Brevis Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1402,18 +1402,18 @@
         "target": "posterior-interosseous-nerve",
         "roots": ["C7", "C8"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Primary extensor of the MCP joints of digits 2–5 (4th dorsal extensor compartment); joins the extensor expansion with [[lumbricals|lumbricals]] and interossei.",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Wrist Extensor Muscles; Kenhub, extensor digitorum muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1431,18 +1431,18 @@
         "target": "posterior-interosseous-nerve",
         "roots": ["C7", "C8"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
-        "text": "Independent extensor of the little finger (5th dorsal extensor compartment); first tendon typically ruptured in rheumatoid Vaughan-Jackson syndrome.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: wrist and hand)",
+        "text": "Independent extensor of the little finger (5th dorsal extensor compartment); among the first tendons ruptured in rheumatoid Vaughan-Jackson syndrome, with the little-finger slip of extensor digitorum.",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Wrist Extensor Muscles; Vaughan-Jackson-like syndrome as an unusual presentation of Kienböck's disease, J Med Case Rep, 2011 (abstract, PubMed 21787412); Extensor tendon rupture (Vaughan-Jackson syndrome), Hand Surgery Resource",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1460,18 +1460,18 @@
         "target": "posterior-interosseous-nerve",
         "roots": ["C7", "C8"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Extends and ulnarly deviates the wrist (6th dorsal extensor compartment → base of 5th metacarpal); weakened in [[posterior-interosseous-nerve|PIN]] palsy causing radial deviation on wrist extension.",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Forearm Extensor Carpi Ulnaris Muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Nerves; StatPearls: Posterior Interosseous Nerve Syndrome",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1489,25 +1489,25 @@
         "target": "posterior-interosseous-nerve",
         "roots": ["C6", "C7"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: deep posterior compartment)",
+        "source": "Upper limb nerve examination review (Malaysian Journal of Medical Sciences, 2023); Supinator, Complete Anatomy, Elsevier; Nerve route to Supinator, Eaton Hand Surgery",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Supinates the forearm (especially when the elbow is extended, whereas [[biceps-brachii|biceps brachii]] dominates when flexed).",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: deep posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Wrist Extensor Muscles; StatPearls: Anatomy, Shoulder and Upper Limb, Biceps Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "The [[posterior-interosseous-nerve|posterior interosseous nerve]] passes between its superficial and deep heads beneath the tendinous arcade of Frohse — keep the forearm fully pronated during lateral elbow approaches to roll the PIN safely away from the radial head.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+        "source": "Kenhub, supinator muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Wrist Extensor Muscles; Lateral (Kocher) approach to the proximal radius, AO Surgery Reference",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1525,18 +1525,18 @@
         "target": "posterior-interosseous-nerve",
         "roots": ["C7", "C8"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: deep posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Abducts and extends the thumb at the 1st CMC joint; shares the 1st dorsal extensor compartment with [[extensor-pollicis-brevis|EPB]] (lateral border of anatomical snuffbox; inflamed in de Quervain tenosynovitis).",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: wrist)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Wrist Extensor Muscles; TeachMeAnatomy, anatomical snuffbox",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1554,18 +1554,18 @@
         "target": "posterior-interosseous-nerve",
         "roots": ["C7", "C8"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: deep posterior compartment)",
+        "source": "Master Muscle List, Loyola University Chicago (LUMEN) (epb)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Extends the thumb MCP joint; runs in the 1st dorsal extensor compartment with [[abductor-pollicis-longus|APL]] (often separated by an intracompartmental septum that must be released in de Quervain surgery).",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: wrist)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Wrist Extensor Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1583,18 +1583,18 @@
         "target": "posterior-interosseous-nerve",
         "roots": ["C7", "C8"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: deep posterior compartment)",
+        "source": "Master Muscle List, Loyola University Chicago (LUMEN) (epl)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Extends the thumb IP joint (retropulsion); hooks around Lister's tubercle of [[radius|radius]] in the 3rd dorsal compartment to form the ulnar border of the anatomical snuffbox. Prone to attrition rupture after undisplaced Colles fracture (reconstructed with [[extensor-indicis|EIP]] tendon transfer).",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: wrist)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Wrist Extensor Muscles; Rupture of the EPL tendon, Gloucestershire Hospitals NHS; StatPearls: Anatomy, Shoulder and Upper Limb, Hand Extensor Pollicis Longus Muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Forearm Muscles; StatPearls: Distal Radius Fractures",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1612,18 +1612,18 @@
         "target": "posterior-interosseous-nerve",
         "roots": ["C7", "C8"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Forearm: deep posterior compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Independent index finger extension (4th dorsal extensor compartment, inserting ulnar to [[extensor-digitorum|EDC]]); standard donor tendon for [[extensor-pollicis-longus|EPL]] rupture reconstruction.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Wrist Extensor Muscles; Master Muscle List, Loyola University Chicago (LUMEN) (exi)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1642,18 +1642,18 @@
         "roots": ["C8", "T1"],
         "extent": "full",
         "note": "Recurrent motor branch of median nerve (part of LOAF)",
-        "source": "Gray's Anatomy, 42nd ed. (Hand: thenar muscles)",
+        "source": "Kenhub, abductor pollicis brevis muscle; LOAF muscles, GPnotebook",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
-        "text": "Palmar abduction of the thumb (pointing thumb straight up toward ceiling — most specific bedside motor test for [[median-nerve|median nerve]] / carpal tunnel syndrome).",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+        "text": "Palmar abduction of the thumb; the best single muscle for testing [[median-nerve|median nerve]] motor function in the hand.",
+        "source": "Kenhub, abductor pollicis brevis muscle; StatPearls: Hand Tendon Transfers; Carpal Tunnel Exam, Stanford Medicine 25; Abductor pollicis brevis muscle weakness test, OrthoFixar",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1672,18 +1672,18 @@
         "roots": ["C8", "T1"],
         "extent": "full",
         "note": "Recurrent motor branch of median nerve (part of LOAF)",
-        "source": "Gray's Anatomy, 42nd ed. (Hand: thenar muscles)",
+        "source": "Kenhub, opponens pollicis muscle; LOAF muscles, GPnotebook",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Rotates and opposes the 1st metacarpal across the palm so the thumb pad meets the fingertips.",
-        "source": "Gray's Anatomy, 42nd ed. (Hand: thenar muscles)",
+        "source": "TeachMeAnatomy, hand; Kenhub, opponens pollicis muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1702,9 +1702,9 @@
         "roots": ["C8", "T1"],
         "extent": "main",
         "note": "Superficial head via recurrent motor branch of median nerve",
-        "source": "Gray's Anatomy, 42nd ed. (Hand: thenar muscles)",
+        "source": "Master Muscle List, Loyola University Chicago (LUMEN) (fpb); StatPearls: Median Nerve Palsy (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "innervated_by",
@@ -1712,18 +1712,18 @@
         "roots": ["C8", "T1"],
         "extent": "partial",
         "note": "Deep head typically supplied by deep branch of ulnar nerve",
-        "source": "Gray's Anatomy, 42nd ed. (Hand: thenar muscles)",
+        "source": "TeachMeAnatomy, hand; StatPearls: Anatomy, Shoulder and Upper Limb, Hand Adductor Pollicis",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Flexes the thumb MCP joint; classic dual-innervated intrinsic hand muscle (superficial head [[median-nerve|median]], deep head [[deep-ulnar-nerve|deep ulnar]]).",
-        "source": "Gray's Anatomy, 42nd ed. (Hand: thenar muscles)",
+        "source": "TeachMeAnatomy, hand; StatPearls: Anatomy, Shoulder and Upper Limb, Hand Arteries",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1741,18 +1741,18 @@
         "target": "deep-ulnar-nerve",
         "roots": ["C8", "T1"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Hand: adductor compartment)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Hand Adductor Pollicis",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Adducts the thumb for key pinch; paralysis produces a positive Froment's sign ([[flexor-pollicis-longus|FPL]] compensates by flexing the thumb IP joint). The [[radial-artery|radial artery]] enters the palm between its oblique and transverse heads to form the [[deep-palmar-arch|deep palmar arch]].",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Hand Adductor Pollicis; StatPearls: Anatomy, Shoulder and Upper Limb, Hand Compartments",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1774,18 +1774,18 @@
         "target": "deep-ulnar-nerve",
         "roots": ["C8", "T1"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Hand: hypothenar muscles)",
+        "source": "Kenhub, abductor digiti minimi muscle of hand",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
-        "text": "Abduct, flex, and oppose the little finger to cup the palm; the [[deep-ulnar-nerve|deep branch of ulnar nerve]] dives between abductor and flexor digiti minimi just distal to the hook of [[hamate|hamate]].",
-        "source": "Gray's Anatomy, 42nd ed. (Hand: hypothenar muscles)",
+        "text": "Abduct, flex, and oppose the little finger; the [[deep-ulnar-nerve|deep branch of ulnar nerve]] dives between abductor and flexor digiti minimi at the hook of [[hamate|hamate]].",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles; Deep branch of ulnar nerve, Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1802,11 +1802,11 @@
         "relation": "innervated_by",
         "target": "median-nerve",
         "roots": ["C8", "T1"],
-        "extent": "main",
+        "extent": "partial",
         "note": "Radial two lumbricals (1st and 2nd — index and middle fingers)",
-        "source": "Gray's Anatomy, 42nd ed. (Hand: lumbricals)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles; TeachMeAnatomy, hand",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "innervated_by",
@@ -1814,18 +1814,18 @@
         "roots": ["C8", "T1"],
         "extent": "partial",
         "note": "Ulnar two lumbricals (3rd and 4th — ring and little fingers)",
-        "source": "Gray's Anatomy, 42nd ed. (Hand: lumbricals)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles; TeachMeAnatomy, hand",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Originate from [[flexor-digitorum-profundus|FDP]] tendons and insert into the radial side of the dorsal extensor expansion: flex the MCP joints while extending the PIP and DIP joints (prevents clawing — paralysis of 3rd & 4th lumbricals causes ulnar claw hand).",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+        "source": "TeachMeAnatomy, hand; Gray's Anatomy, 1918 (near p. 464); StatPearls: Anatomy, Shoulder and Upper Limb, Hand Interossei Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1843,18 +1843,18 @@
         "target": "deep-ulnar-nerve",
         "roots": ["C8", "T1"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Hand: interossei)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
-        "text": "Four bipennate muscles that ABduct digits 2–4 away from the midline (DAB) and assist MCP flexion + IP extension. Wasting of the 1st dorsal interosseous web space is the earliest visible motor sign of [[ulnar-nerve|ulnar nerve]] palsy.",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+        "text": "Four bipennate muscles that ABduct digits 2–4 away from the midline (DAB) and assist MCP flexion + IP extension. Wasting of the 1st dorsal interosseous is a characteristic visible sign of more severe ulnar neuropathy.",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Hand Interossei Muscles; Gray's Anatomy, 1918 (near p. 464); TeachMeAnatomy, hand; StatPearls: Electrodiagnostic Evaluation of Ulnar Neuropathy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1872,32 +1872,32 @@
         "target": "deep-ulnar-nerve",
         "roots": ["C8", "T1"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Hand: interossei)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Three muscles, each from the front of the metacarpal of its own finger: the little finger side of the second, and the thumb side of the fourth and fifth.",
-        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the hand)",
+        "source": "Gray's Anatomy, 1918 (near p. 465); TeachMeAnatomy, hand",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Base of the proximal phalanx and extensor expansion of the same finger, on the same side. The middle finger has none.",
-        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the hand)",
+        "source": "Gray's Anatomy, 1918 (near p. 465); StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "ADduct digits toward the middle finger (PAD) and assist MCP flexion + IP extension; tested by holding a card between extended fingers (weak in [[ulnar-nerve|ulnar nerve]] palsy).",
-        "source": "Last's Anatomy, 12th ed. (Upper limb: hand)",
+        "source": "StatPearls: Anatomy, Shoulder and Upper Limb, Hand Interossei Muscles; TeachMeAnatomy, hand; StatPearls: Anatomy, Shoulder and Upper Limb, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   }

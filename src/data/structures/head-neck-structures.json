@@ -12,16 +12,16 @@
       {
         "field": "landmarks",
         "text": "Body, symphysis menti, mental foramen (transmits mental nerve & vessels), angle, ramus, coronoid process ([[temporalis|temporalis]] insertion), condylar head (TMJ), and mandibular foramen on the medial ramus (lingula landmark for inferior alveolar nerve block).",
-        "source": "Gray's Anatomy, 42nd ed. (Head & neck: mandible)",
+        "source": "Mandible - Structure, Attachments & 3D Model, TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Mandibular Foramen; StatPearls: Anatomy, Head and Neck, Mandible; StatPearls: Local Anesthesia Techniques in Dentistry and Oral Surgery",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Because the mandible forms a ring with the skull via the TMJs, trauma commonly produces bilateral fractures (e.g. body + contralateral condylar neck); fractures of the body endanger the [[trigeminal-nerve|inferior alveolar nerve]].",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: osteology)",
+        "source": "StatPearls: Mandible Fracture; Mandible - Structure, Attachments & 3D Model, TeachMeAnatomy; Facial fractures: classification and highlights for a useful report (PMC7082488, full text)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -37,16 +37,16 @@
       {
         "field": "landmarks",
         "text": "Squamous part (pterion overlying the [[middle-meningeal-artery|middle meningeal artery]]), petrous part (carotid canal, internal acoustic meatus for [[facial-nerve|CN VII]] & [[vestibulocochlear-nerve|CN VIII]]), mastoid process, and stylomastoid foramen (exit of [[facial-nerve|facial nerve]]).",
-        "source": "Gray's Anatomy, 42nd ed. (Head & neck: temporal bone)",
+        "source": "StatPearls: Anatomy, Head and Neck, Skull; Temporal Bone - Parts, Fractures & 3D Model, TeachMeAnatomy; Internal Carotid Artery - Course, Branches & 3D Model, TeachMeAnatomy; Cranial Foramina - Anatomical Features & 3D Model, TeachMeAnatomy; Facial Nerve (CN VII) - Course, Functions & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Base of skull fracture across the petrous temporal bone causes Battle's sign (mastoid ecchymosis), haemotympanum, CSF otorrhoea, and [[facial-nerve|facial nerve]] palsy.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: skull base)",
+        "source": "StatPearls: Basilar Skull Fractures; StatPearls: Facial Nerve Palsy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -62,9 +62,9 @@
       {
         "field": "landmarks",
         "text": "Body (sella turcica / pituitary fossa and sphenoid sinus), optic canal ([[optic-nerve|CN II]]), superior orbital fissure ([[oculomotor-nerve|III]], [[trochlear-nerve|IV]], V1, [[abducens-nerve|VI]]), foramen rotundum (V2), foramen ovale (V3), and foramen spinosum ([[middle-meningeal-artery|middle meningeal artery]]).",
-        "source": "Gray's Anatomy, 42nd ed. (Head & neck: sphenoid)",
+        "source": "Sphenoid Bone - Location, Structure & 3D Model, TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Skull Foramen; Cranial Foramina - Anatomical Features & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -80,9 +80,9 @@
       {
         "field": "landmarks",
         "text": "U-shaped bone suspended at the C3 vertebral level; articulates with no other bone and anchors the suprahyoid and infrahyoid (strap) muscles plus the middle pharyngeal constrictor.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: anterior neck)",
+        "source": "Hyoid Bone - Structure, Attachments & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -99,16 +99,16 @@
       {
         "field": "landmarks",
         "text": "Thyroid cartilage sits at C4–C5 (laryngeal prominence); cricoid cartilage sits at C6 and is the ONLY complete cartilaginous ring in the airway.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: larynx)",
+        "source": "Common Carotid Artery - Course, Branches & 3D Model, TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Trachea; Laryngeal Cartilages - Paired, Unpaired & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "The cricothyroid membrane between the thyroid and cricoid cartilages is the target site for emergency surgical cricothyroidotomy (front-of-neck airway); C6 also marks the junction of pharynx/oesophagus and larynx/trachea.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: larynx)",
+        "source": "StatPearls: Anatomy, Head and Neck, Trachea; StatPearls: Anatomy, Head and Neck: Larynx; StatPearls: Anatomy, Head and Neck, Pharynx; Laryngeal Cartilages - Paired, Unpaired & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -125,16 +125,16 @@
       {
         "field": "landmarks",
         "text": "C1 (atlas) has no body or spinous process; C2 (axis) bears the dens (odontoid process) held against the anterior arch of C1 by the transverse ligament of the atlas.",
-        "source": "Gray's Anatomy, 42nd ed. (Back: cervical vertebrae)",
+        "source": "Cervical Spine - Features, Joints & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Axial loading causes a Jefferson burst fracture of C1; hyperextension causes a Hangman's fracture of the C2 pars interarticularis; Type II odontoid peg fractures have high non-union rates.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: vertebral column)",
+        "source": "StatPearls: Cervical Injury; StatPearls: C2 Fractures; StatPearls: Hangman's Fractures",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -153,32 +153,32 @@
         "roots": ["CN XI"],
         "extent": "full",
         "note": "Motor via spinal accessory nerve (CN XI); proprioception via C2–C3",
-        "source": "Gray's Anatomy, 42nd ed. (Neck: superficial muscles)",
+        "source": "StatPearls: Anatomy, Head and Neck: Sternocleidomastoid Muscle; Gray's Anatomy, 1918 (near p. 390); Sternocleidomastoid Muscle Left - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Sternal head from anterior manubrium; clavicular head from medial third of the clavicle.",
-        "source": "Gray's Anatomy, 42nd ed. (Neck: superficial muscles)",
+        "source": "Sternocleidomastoid Muscle Left - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Lateral surface of the mastoid process of the [[temporal-bone|temporal bone]] and lateral superior nuchal line.",
-        "source": "Gray's Anatomy, 42nd ed. (Neck: superficial muscles)",
+        "source": "Gray's Anatomy, 1918 (near p. 390)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Unilaterally tilts the head to the same side and rotates the chin to the OPPOSITE side; bilaterally flexes the neck. Divides the neck into anterior and posterior triangles; its two heads form Sedillot's triangle over the [[internal-jugular-vein|internal jugular vein]].",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: triangles of neck)",
+        "source": "StatPearls: Anatomy, Head and Neck: Sternocleidomastoid Muscle; Sternocleidomastoid Muscle Left - Complete Anatomy, Elsevier; Gray's Anatomy, 1918 (near p. 390); StatPearls: Vascular Tunneled Central Catheter Access (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -195,16 +195,16 @@
       {
         "field": "origin",
         "text": "Anterior tubercles of C3–C6 transverse processes; inserts onto the scalene tubercle of the [[first-rib|first rib]].",
-        "source": "Gray's Anatomy, 42nd ed. (Neck: prevertebral muscles)",
+        "source": "Scalene Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Key landmark at the root of the neck: the phrenic nerve descends on its anterior surface, the subclavian vein passes anterior to it, and the subclavian artery plus brachial plexus roots pass posterior to it in the interscalene triangle.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: root of neck)",
+        "source": "Scalene Muscles - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck: Interscalene Triangle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -222,18 +222,18 @@
         "roots": ["CN V3"],
         "extent": "full",
         "note": "Mandibular division (V3) of trigeminal nerve",
-        "source": "Gray's Anatomy, 42nd ed. (Head: muscles of mastication)",
+        "source": "StatPearls: Anatomy, Head and Neck, Masseter Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Powerful elevator of the [[mandible|mandible]]; the parotid duct crosses its superficial surface before piercing buccinator opposite the upper second molar.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: face)",
+        "source": "StatPearls: Anatomy, Head and Neck, Masseter Muscle; StatPearls: Anatomy, Head and Neck: Buccinator Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -251,18 +251,18 @@
         "roots": ["CN V3"],
         "extent": "full",
         "note": "Deep temporal branches of mandibular nerve (V3)",
-        "source": "Gray's Anatomy, 42nd ed. (Head: muscles of mastication)",
+        "source": "StatPearls: Anatomy, Head and Neck, Temporoparietal Fascia; Muscles of Mastication - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "insertion",
         "text": "Coronoid process and anterior ramus of the [[mandible|mandible]]; elevates and (posterior fibres) retracts the mandible.",
-        "source": "Gray's Anatomy, 42nd ed. (Head: muscles of mastication)",
+        "source": "StatPearls: Facial Implants",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -280,9 +280,9 @@
         "roots": ["CN V3"],
         "extent": "partial",
         "note": "Anterior belly (1st pharyngeal arch) via nerve to mylohyoid (CN V3)",
-        "source": "Gray's Anatomy, 42nd ed. (Neck: suprahyoid muscles)",
+        "source": "StatPearls: Anatomy, Head and Neck, Digastric Muscle; StatPearls: Anatomy, Head and Neck, Mylohyoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "relation": "innervated_by",
@@ -290,18 +290,18 @@
         "roots": ["CN VII"],
         "extent": "partial",
         "note": "Posterior belly (2nd pharyngeal arch) via facial nerve (CN VII)",
-        "source": "Gray's Anatomy, 42nd ed. (Neck: suprahyoid muscles)",
+        "source": "StatPearls: Anatomy, Head and Neck, Digastric Muscle; StatPearls: Anatomy, Head and Neck: Suprahyoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "surgical_notes",
-        "text": "Classic MRCS embryology favourite (dual arch innervation); the posterior belly is a vital surgical shield covering the carotid sheath, [[internal-jugular-vein|internal jugular vein]], and [[hypoglossal-nerve|CN XII]] during neck dissection.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: anterior triangle)",
+        "text": "Its two bellies come from different pharyngeal arches, hence two nerves; the posterior belly lies over the carotid arteries, [[internal-jugular-vein|internal jugular vein]] and [[hypoglossal-nerve|CN XII]], a key landmark in neck dissection.",
+        "source": "StatPearls: Anatomy, Head and Neck, Digastric Muscle; StatPearls: Anatomy, Head and Neck: Suprahyoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -319,18 +319,18 @@
         "roots": ["CN VII"],
         "extent": "full",
         "note": "Temporal and zygomatic branches of CN VII",
-        "source": "Gray's Anatomy, 42nd ed. (Face: muscles of facial expression)",
+        "source": "Muscles of Facial Expression - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "surgical_notes",
         "text": "Closes the eyelids (efferent limb of the corneal reflex); paralysis in lower motor neuron [[facial-nerve|CN VII]] palsy risks exposure keratitis.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: face)",
+        "source": "Muscles of Facial Expression - TeachMeAnatomy; StatPearls: Neuroanatomy, Cranial Nerve 7 (Facial) (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -347,18 +347,18 @@
         "target": "abducens-nerve",
         "roots": ["CN VI"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Orbit: extraocular muscles)",
+        "source": "StatPearls: Anatomy, Head and Neck: Eye Lateral Rectus Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Purely abducts the eyeball (LR6); palsy causes convergent strabismus and horizontal diplopia worse on ipsilateral gaze.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: orbit)",
+        "source": "Extraocular Muscles - TeachMeAnatomy; StatPearls: Abducens Nerve Palsy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -375,18 +375,18 @@
         "target": "trochlear-nerve",
         "roots": ["CN IV"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Orbit: extraocular muscles)",
+        "source": "StatPearls: Anatomy, Head and Neck: Eye Superior Oblique Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Intorts, depresses (especially in adduction), and abducts the eyeball (SO4); palsy causes vertical diplopia worse looking down and in (walking downstairs or reading).",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: orbit)",
+        "source": "Extraocular Muscles - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck: Eye Superior Oblique Muscle; Trochlear Nerve (CN IV) - Course, Motor Supply & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -410,18 +410,18 @@
         "target": "oculomotor-nerve",
         "roots": ["CN III"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Orbit: extraocular muscles)",
+        "source": "Oculomotor Nerve (CN III) - Course & 3D Model, TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Eye Extraocular Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Elevate the upper eyelid (levator palpebrae superioris) and adduct/elevate/depress the globe; [[oculomotor-nerve|CN III]] palsy leaves the eye 'down and out' with ptosis.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: orbit)",
+        "source": "Extraocular Muscles - TeachMeAnatomy; Oculomotor Nerve (CN III) - Course & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -439,18 +439,18 @@
         "roots": ["CN X"],
         "extent": "full",
         "note": "Recurrent laryngeal branch of the vagus nerve",
-        "source": "Gray's Anatomy, 42nd ed. (Larynx: intrinsic muscles)",
+        "source": "Muscles of the Larynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
-        "text": "The ONLY abductor of the vocal folds ('keeps the airway open'); bilateral [[recurrent-laryngeal-nerve|recurrent laryngeal nerve]] injury during [[thyroid-gland|thyroidectomy]] leaves both cords adducted, causing life-threatening stridor.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: larynx)",
+        "text": "The ONLY abductor of the vocal folds ('keeps the airway open'); bilateral [[recurrent-laryngeal-nerve|recurrent laryngeal nerve]] injury, for example at [[thyroid-gland|thyroidectomy]], leaves both cords near the midline and can cause life-threatening stridor.",
+        "source": "Muscles of the Larynx - TeachMeAnatomy; StatPearls: Bilateral Vocal Cord Paralysis",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -468,18 +468,18 @@
         "roots": ["CN X"],
         "extent": "full",
         "note": "ONLY intrinsic laryngeal muscle supplied by the external laryngeal nerve (not recurrent laryngeal)",
-        "source": "Gray's Anatomy, 42nd ed. (Larynx: intrinsic muscles)",
+        "source": "StatPearls: Anatomy, Head and Neck: Laryngeal Muscles; Muscles of the Larynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "surgical_notes",
         "text": "Tenses and lengthens the vocal folds for high-pitched phonation; its external laryngeal nerve runs closely with the superior thyroid artery during [[thyroid-gland|thyroidectomy]].",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: larynx)",
+        "source": "StatPearls: Anatomy, Head and Neck: Larynx Muscles; StatPearls: Anatomy, Head and Neck: Laryngeal Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -496,18 +496,18 @@
         "target": "hypoglossal-nerve",
         "roots": ["CN XII"],
         "extent": "full",
-        "source": "Gray's Anatomy, 42nd ed. (Oral cavity: tongue)",
+        "source": "Tongue - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "action",
         "text": "Protrudes the [[tongue|tongue]] and prevents it falling back into the oropharynx; unilateral [[hypoglossal-nerve|CN XII]] palsy causes the protruded tongue to deviate TOWARDS the side of the lesion.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: tongue)",
+        "source": "Tongue - TeachMeAnatomy; StatPearls: Hypoglossal Stimulation Device; StatPearls: Cranial Nerve Testing",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -524,9 +524,9 @@
       {
         "field": "course",
         "text": "Olfactory fila traverse the cribriform plate of the ethmoid bone into the olfactory bulb; sheared in anterior cranial fossa fractures causing anosmia and CSF rhinorrhoea.",
-        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN I)",
+        "source": "StatPearls: Neuroanatomy, Cranial Nerve 1 (Olfactory); Anterior Cranial Fossa - Boundaries, Contents & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -543,16 +543,16 @@
       {
         "field": "course",
         "text": "Leaves the orbit via the optic canal of the [[sphenoid-bone|sphenoid bone]] (surrounded by all 3 meningeal layers) to decussate nasal retinal fibres at the optic chiasm above the pituitary gland.",
-        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN II)",
+        "source": "Optic Nerve (CN II) - Visual Pathway, Chiasm & 3D Model, TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Optic Canal; StatPearls: Neuroanatomy, Visual Pathway",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
         "text": "Pituitary adenomas compress the central chiasm producing bitemporal hemianopia; optic nerve lesion causes ipsilateral blindness and a relative afferent pupillary defect (RAPD).",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: visual pathway)",
+        "source": "Optic Nerve (CN II) - Visual Pathway, Chiasm & 3D Model, TeachMeAnatomy; StatPearls: Neuroanatomy, Visual Pathway; StatPearls: Optic Neuritis",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -569,16 +569,16 @@
       {
         "field": "course",
         "text": "Emerges from the interpeduncular fossa of the midbrain, runs beside the posterior communicating artery, travels in the lateral wall of the [[cavernous-sinus|cavernous sinus]], and enters the orbit via the superior orbital fissure.",
-        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN III)",
+        "source": "StatPearls: Cranial Nerve III Palsy (Oculomotor Palsy); StatPearls: Cavernous Sinus Thrombosis; Oculomotor Nerve (CN III) - Course & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
         "text": "Surgical CN III palsy (posterior communicating artery aneurysm or uncal herniation) compresses superficial parasympathetic fibres first, producing a fixed dilated ('blown') pupil + ptosis + 'down and out' eye.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: cranial nerves)",
+        "source": "StatPearls: Cranial Nerve III Palsy (Oculomotor Palsy); StatPearls: Uncal Herniation; StatPearls: Neuroanatomy, Cranial Nerve 3 (Oculomotor); Oculomotor Nerve (CN III) - Course & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -595,9 +595,9 @@
       {
         "field": "course",
         "text": "ONLY cranial nerve to emerge dorsally from the brainstem and decussate completely; has the longest intracranial course, passes in the lateral wall of the [[cavernous-sinus|cavernous sinus]], and supplies [[superior-oblique|superior oblique]].",
-        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN IV)",
+        "source": "StatPearls: Trochlear Nerve Palsy; Trochlear Nerve (CN IV) - Course, Motor Supply & 3D Model, TeachMeAnatomy; StatPearls: Neuroanatomy, Cranial Nerve 4 (Trochlear)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -622,25 +622,25 @@
         "relation": "at_risk_in_fracture_of",
         "target": "mandible",
         "note": "Inferior alveolar nerve runs inside the mandibular canal",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: trigeminal nerve)",
+        "source": "Mandible - Structure, Attachments & 3D Model, TeachMeAnatomy; StatPearls: Mandible Fracture",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "branches",
         "text": "V1 Ophthalmic (superior orbital fissure — afferent limb of corneal reflex), V2 Maxillary (foramen rotundum), V3 Mandibular (foramen ovale — carries ALL motor fibres to muscles of mastication plus lingual & inferior alveolar nerves).",
-        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN V)",
+        "source": "StatPearls: Neuroanatomy, Cranial Nerve 5 (Trigeminal); StatPearls: Anatomy, Head and Neck, Mandibular Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "The lingual nerve loops under the submandibular duct (at risk in submandibular gland excision and lower third molar extraction), carrying general sensation (V3) and taste (via chorda tympani of [[facial-nerve|CN VII]]) from the anterior two-thirds of the [[tongue|tongue]].",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: infratemporal fossa)",
+        "source": "StatPearls: Anatomy, Head and Neck, Lingual Nerve; Submandibular Gland - Structure, Vasculature & 3D Model, TeachMeAnatomy; StatPearls: Local Anesthesia Techniques in Dentistry and Oral Surgery",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -657,16 +657,16 @@
       {
         "field": "course",
         "text": "Runs through the substance of the [[cavernous-sinus|cavernous sinus]] immediately lateral to the [[internal-carotid-artery|internal carotid artery]] and enters the orbit via the superior orbital fissure to supply [[lateral-rectus|lateral rectus]].",
-        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN VI)",
+        "source": "StatPearls: Neuroanatomy, Cranial Nerve 6 (Abducens); Cavernous Sinus - Contents, Borders & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
         "text": "Classic 'false localising sign' in raised intracranial pressure due to tethering over the petrous temporal ridge (Dorello's canal); causes failure of ipsilateral eye abduction.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: cranial nerves)",
+        "source": "StatPearls: Neuroanatomy, Cranial Nerve 6 (Abducens); StatPearls: Abducens Nerve Palsy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -683,25 +683,25 @@
         "relation": "at_risk_in_fracture_of",
         "target": "temporal-bone",
         "note": "Petrous temporal bone fractures injure CN VII in the facial canal",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: facial nerve)",
+        "source": "StatPearls: Facial Nerve Palsy; StatPearls: Facial Nerve Intratemporal Trauma",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "course",
         "text": "Enters internal acoustic meatus, gives greater petrosal nerve (lacrimation), nerve to stapedius, and chorda tympani (taste to anterior 2/3 tongue + submandibular/sublingual secretomotor), then exits the stylomastoid foramen to divide within the [[parotid-gland|parotid gland]] into 5 motor branches (Temporal, Zygomatic, Buccal, Marginal mandibular, Cervical).",
-        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN VII)",
+        "source": "Cranial Foramina - Anatomical Features & 3D Model, TeachMeAnatomy; Facial Nerve (CN VII) - Course, Functions & 3D Model, TeachMeAnatomy; StatPearls: Bell Palsy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
         "text": "LMN lesion (Bell's palsy, parotidectomy, mastoid surgery) paralyses the entire ipsilateral face including forehead; UMN lesion spares the forehead due to bilateral cortical input. Marginal mandibular branch is at risk in submandibular incision (keep >2 cm below mandibular border).",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: parotid region)",
+        "source": "StatPearls: Facial Nerve Anatomy and Clinical Applications; StatPearls: Neuroanatomy, Lower Motor Neuron Lesion; StatPearls: Bell Palsy; Parotid Gland - Position, Vasculature & 3D Model, TeachMeAnatomy; StatPearls: Facial Nerve Palsy; Preserving the marginal mandibular branch of the facial nerve during submandibular region surgery: a cadaveric safety study, Patient Safety in Surgery",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -718,9 +718,9 @@
       {
         "field": "surgical_notes",
         "text": "Traverses the cerebellopontine angle and internal acoustic meatus with [[facial-nerve|CN VII]]; vestibular schwannomas (acoustic neuromas) present with unilateral sensorineural hearing loss, tinnitus, and imbalance before compressing CN V and CN VII.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: cranial nerves)",
+        "source": "Vestibulocochlear Nerve (CN VIII) - Balance & 3D Model, TeachMeAnatomy; Cranial Foramina - Anatomical Features & 3D Model, TeachMeAnatomy; StatPearls: Vestibular Schwannoma; StatPearls: Acoustic Neuroma (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -736,10 +736,10 @@
     "details": [
       {
         "field": "course",
-        "text": "Exits via the jugular foramen; provides afferent limb of the gag reflex, general sensation and taste to the posterior one-third of the [[tongue|tongue]], carotid body/sinus chemoreception, motor to stylopharyngeus, and secretomotor fibres to the [[parotid-gland|parotid gland]] (via otic ganglion).",
-        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN IX)",
+        "text": "Exits via the jugular foramen; provides afferent limb of the gag reflex, general sensation and taste to the posterior one-third of the [[tongue|tongue]], carotid sinus baroreception and carotid body chemoreception, motor to stylopharyngeus, and secretomotor fibres to the [[parotid-gland|parotid gland]] (via otic ganglion).",
+        "source": "Glossopharyngeal Nerve (CN IX) - Course & 3D Model, TeachMeAnatomy; StatPearls: Neuroanatomy, Cranial Nerve 9 (Glossopharyngeal)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -756,16 +756,16 @@
       {
         "field": "course",
         "text": "Exits the jugular foramen and descends posteriorly inside the carotid sheath between the [[internal-jugular-vein|internal jugular vein]] and [[common-carotid-artery|common/internal carotid artery]]. Gives superior laryngeal (internal sensory + external to [[cricothyroid|cricothyroid]]) and [[recurrent-laryngeal-nerve|recurrent laryngeal nerves]] (right hooks under subclavian artery; left hooks under the [[aortic-arch|aortic arch]]).",
-        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN X)",
+        "source": "StatPearls: Neuroanatomy, Cranial Nerve 10 (Vagus Nerve); Vagus Nerve - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
         "text": "High vagal injury causes palatal droop with uvular deviation AWAY from the lesion, loss of efferent gag reflex, and hoarseness. Left recurrent laryngeal nerve palsy can be caused by apical lung tumours, aortic arch aneurysms, or [[thyroid-gland|thyroid]] surgery.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: vagus nerve)",
+        "source": "StatPearls: Neuroanatomy, Cranial Nerve 10 (Vagus Nerve); StatPearls: Jugular Foramen Syndrome; Vagus Nerve - TeachMeAnatomy; StatPearls: Aortic Arch Aneurysm; StatPearls: Anatomy, Thorax; StatPearls: Tapia Syndrome; StatPearls: Lung Pancoast Tumor",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -784,53 +784,53 @@
         "relation": "continuation_of",
         "target": "vagus-nerve",
         "note": "Branch of the vagus",
-        "source": "Wikipedia: Recurrent laryngeal nerve",
+        "source": "StatPearls: Anatomy, Head and Neck, Larynx Recurrent Laryngeal Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "course",
         "text": "The left nerve hooks under the [[aortic-arch|aortic arch]] at the ligamentum arteriosum and the right under the right subclavian artery, so the left is longer. Both usually climb in the groove between the [[trachea|trachea]] and [[oesophagus|oesophagus]] and enter the larynx beneath the inferior constrictor.",
-        "source": "Wikipedia: Recurrent laryngeal nerve",
+        "source": "StatPearls: Anatomy, Head and Neck: Larynx; StatPearls: Embryology, Aortic Arch; StatPearls: Anatomy, Head and Neck, Costocervical Trunk Arteries; StatPearls: Anatomy, Head and Neck, Larynx Recurrent Laryngeal Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "branches",
         "text": "Motor to all the intrinsic laryngeal muscles except [[cricothyroid|cricothyroid]], including [[posterior-cricoarytenoid|posterior cricoarytenoid]]. Sensory to the larynx below the vocal folds.",
-        "source": "Wikipedia: Recurrent laryngeal nerve",
+        "source": "StatPearls: Anatomy, Head and Neck, Larynx Recurrent Laryngeal Nerve; Muscles of the Larynx - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck: Laryngeal Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
         "text": "One side: hoarse voice. Both sides: breathing difficulty and stridor, and the airway may be blocked. New hoarseness can also be the first sign of a chest cause pressing on the nerve, usually on the left: lung cancer, an enlarged [[left-atrium|left atrium]] or, rarely, an [[aortic-arch|aortic arch]] aneurysm.",
-        "source": "Wikipedia: Recurrent laryngeal nerve; Vocal cord paresis",
+        "source": "Larynx - Cartilages, Muscles & 3D Model, TeachMeAnatomy; StatPearls: Anatomy, Thorax, Mitral Valve; StatPearls: Aortic Arch Aneurysm; StatPearls: Tapia Syndrome",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
-        "text": "At risk in [[thyroid-gland|thyroid]] and [[parathyroid-glands|parathyroid]] surgery. After thyroid surgery, temporary palsy is reported in 3–8% and permanent damage in 0.3–3%. The right nerve may pass in front of, behind or between the branches of the inferior thyroid artery.",
-        "source": "Wikipedia: Recurrent laryngeal nerve",
+        "text": "At risk in [[thyroid-gland|thyroid]] and [[parathyroid-glands|parathyroid]] surgery. After thyroid surgery, pooled studies put temporary palsy at about 4–5% and permanent damage at about 1%. The right nerve may pass in front of, behind or between the branches of the inferior thyroid artery.",
+        "source": "Intraoperative Nerve Monitoring Parameters and Risk of Recurrent Laryngeal Nerve Injury in Thyroidectomy: A Systematic Review and Meta-Analysis; StatPearls: Anatomy, Head and Neck, Larynx Recurrent Laryngeal Nerve; StatPearls: Parathyroidectomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
         "text": "In about 1 in 100–200 people the right nerve is non-recurrent. This usually goes with a right subclavian artery that arises from the left side of the aorta and crosses behind the oesophagus.",
-        "source": "Wikipedia: Recurrent laryngeal nerve",
+        "source": "Surgical anatomy of the recurrent laryngeal nerve: a systematic review and meta-analysis of variants, Langenbeck's Archives of Surgery; StatPearls: Anatomy, Head and Neck, Thyroid; StatPearls: Anatomy, Head and Neck, Larynx Recurrent Laryngeal Nerve; StatPearls: Embryology, Aortic Arch",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
         "text": "About half divide into two before entering the larynx, most often 1 to 2 cm below the cricothyroid joint. The atlas shows this pattern. The front branch carries almost all the motor fibres: testing gave a motor signal in 99.9% of front branches, against 1.5% of back branches.",
-        "source": "Henry et al., Langenbecks Arch Surg 2016;401(7):913–923",
+        "source": "Extralaryngeal branching of the recurrent laryngeal nerve: a meta-analysis of 28,387 nerves, Langenbeck's Archives of Surgery",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -846,17 +846,17 @@
     "details": [
       {
         "field": "course",
-        "text": "Enters via foramen magnum, exits via jugular foramen, pierces [[sternocleidomastoid|sternocleidomastoid]], and crosses the posterior triangle superficially on levator scapulae (Erb's point) to supply trapezius.",
-        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN XI)",
+        "text": "Enters via foramen magnum, exits via jugular foramen, runs deep to or through [[sternocleidomastoid|sternocleidomastoid]] (supplying it), then crosses the posterior triangle superficially on levator scapulae to supply trapezius.",
+        "source": "Accessory Nerve (CN XI) - Course, Motor Supply & 3D Model, TeachMeAnatomy; Cranial Foramina - Anatomical Features & 3D Model, TeachMeAnatomy; StatPearls: Neuroanatomy, Cranial Nerve 11 (Accessory)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
         "text": "Most commonly injured iatrogenically during posterior triangle lymph node biopsy; causes shoulder droop, weakness of shoulder abduction above 90°, and lateral scapular winging (trapezius palsy).",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: posterior triangle)",
+        "source": "StatPearls: Accessory Nerve Injury; StatPearls: Anatomy, Head and Neck, Posterior Cervical Region; StatPearls: Winging of the Scapula",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -873,16 +873,16 @@
       {
         "field": "course",
         "text": "Exits the hypoglossal canal and loops forward across the [[external-carotid-artery|external carotid artery]] above the [[hyoid-bone|hyoid]] to supply ALL intrinsic and extrinsic muscles of the [[tongue|tongue]] EXCEPT palatoglossus (CN X).",
-        "source": "Gray's Anatomy, 42nd ed. (Cranial nerves: CN XII)",
+        "source": "Hypoglossal Nerve (CN XII) - Course, Motor Supply & 3D Model, TeachMeAnatomy; StatPearls: Neuroanatomy, Cranial Nerve 12 (Hypoglossal); StatPearls: Anatomy, Head and Neck, Tongue",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
         "text": "At risk during carotid endarterectomy and submandibular gland excision; lesion causes ipsilateral tongue wasting, fasciculation, and deviation TOWARDS the injured side on protrusion.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: carotid triangle)",
+        "source": "StatPearls: Neuroanatomy, Cranial Nerve 12 (Hypoglossal); Submandibular Gland - Structure, Vasculature & 3D Model, TeachMeAnatomy; Hypoglossal Nerve (CN XII) - Course, Motor Supply & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -898,17 +898,17 @@
     "details": [
       {
         "field": "course",
-        "text": "Lies posterior to the carotid sheath on the prevertebral fascia (superior, middle, and inferior/stellate cervical ganglia) and continues along the thoracic vertebral heads.",
-        "source": "Gray's Anatomy, 42nd ed. (Autonomic nervous system)",
+        "text": "Lies posterior to the carotid sheath on the prevertebral fascia (superior, middle, and inferior/stellate cervical ganglia) and continues into the chest in front of the heads of the ribs.",
+        "source": "StatPearls: Anatomy, Head and Neck, Retropharyngeal Space; StatPearls: Anatomy, Head and Neck, Prevertebral Muscles; Sympathetic Innervation to the Head and Neck - 3D Model, TeachMeAnatomy; Gray's Anatomy, 1918 (near p. 981)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
-        "text": "Interruption (e.g. Pancoast apical lung tumour, carotid dissection, neck trauma) causes Horner's syndrome: ipsilateral partial ptosis, miosis, and facial anhidrosis.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: autonomic nerves)",
+        "text": "Interruption (e.g. Pancoast apical lung tumour, carotid dissection, neck trauma) causes Horner's syndrome: ipsilateral partial ptosis, miosis, and facial anhidrosis (sweating is usually spared in internal carotid dissection).",
+        "source": "StatPearls: Horner Syndrome; StatPearls: Carotid Artery Dissection",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -924,18 +924,18 @@
         "relation": "continuation_of",
         "target": "aortic-arch",
         "note": "Left arises directly from the aortic arch; right arises from the brachiocephalic trunk",
-        "source": "Gray's Anatomy, 42nd ed. (Neck: carotid arteries)",
+        "source": "Common Carotid Artery - Course, Branches & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "landmarks",
         "text": "Ascends inside the carotid sheath medial to the [[internal-jugular-vein|internal jugular vein]] with no neck branches, bifurcating at the upper border of the [[thyroid-cricoid-cartilage|thyroid cartilage]] (C4) into the [[internal-carotid-artery|internal]] and [[external-carotid-artery|external]] carotid arteries (carotid sinus baroreceptor & carotid body chemoreceptor).",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: carotid triangle)",
+        "source": "Venous Drainage of the Head and Neck - 3D Model, TeachMeAnatomy; Common Carotid Artery - Course, Branches & 3D Model, TeachMeAnatomy; StatPearls: Neuroanatomy, Cranial Nerve 9 (Glossopharyngeal)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -951,25 +951,25 @@
       {
         "relation": "continuation_of",
         "target": "common-carotid-artery",
-        "source": "Gray's Anatomy, 42nd ed. (Head & neck: ICA)",
+        "source": "Internal Carotid Artery - Course, Branches & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "course",
         "text": "Gives NO branches in the neck; traverses the carotid canal of the [[temporal-bone|temporal bone]] and the [[cavernous-sinus|cavernous sinus]] (adjacent to [[abducens-nerve|CN VI]]), giving the ophthalmic artery before dividing into the anterior and [[middle-cerebral-artery|middle cerebral arteries]].",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: intracranial vessels)",
+        "source": "StatPearls: Anatomy, Head and Neck: Internal Carotid Arteries; Internal Carotid Artery - Course, Branches & 3D Model, TeachMeAnatomy; StatPearls: Cavernous Sinus Thrombosis; StatPearls: Neuroanatomy, Middle Cerebral Artery",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Atherosclerotic stenosis at the ICA origin is treated by carotid endarterectomy (at-risk nerves: [[hypoglossal-nerve|CN XII]], [[vagus-nerve|CN X]], and marginal mandibular branch of [[facial-nerve|CN VII]]).",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: carotid triangle)",
+        "source": "StatPearls: Asymptomatic Carotid Artery Stenosis (Archived); StatPearls: Carotid Endarterectomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -985,18 +985,18 @@
       {
         "relation": "continuation_of",
         "target": "common-carotid-artery",
-        "source": "Gray's Anatomy, 42nd ed. (Head & neck: ECA)",
+        "source": "External Carotid Artery - Course, Branches & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "branches",
         "text": "Superior thyroid, ascending pharyngeal, lingual, facial, occipital, and posterior auricular arteries; terminates within the [[parotid-gland|parotid gland]] as maxillary and superficial temporal arteries.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: ECA)",
+        "source": "External Carotid Artery - Course, Branches & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1013,18 +1013,18 @@
         "relation": "continuation_of",
         "target": "external-carotid-artery",
         "note": "Branch of the first part of the maxillary artery entering via foramen spinosum",
-        "source": "Gray's Anatomy, 42nd ed. (Head: meninges & vessels)",
+        "source": "StatPearls: Anatomy, Head and Neck, Maxillary Artery; StatPearls: Neuroanatomy, Middle Meningeal Arteries",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "surgical_notes",
         "text": "Its anterior division runs deep to the pterion (junction of frontal, parietal, temporal, and sphenoid bones); trauma here tears the MMA, causing a classic biconvex (lens-shaped) extradural haematoma with a lucid interval.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: cranial cavity)",
+        "source": "Temporal Bone - Parts, Fractures & 3D Model, TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Skull; StatPearls: Neuroanatomy, Middle Meningeal Arteries; StatPearls: Epidural Hematoma",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1040,18 +1040,18 @@
       {
         "relation": "continuation_of",
         "target": "internal-carotid-artery",
-        "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: cerebral vessels)",
+        "source": "StatPearls: Neuroanatomy, Middle Cerebral Artery",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "territory",
         "text": "Supplies the lateral cerebral cortex (motor/sensory face and upper limb, Broca's & Wernicke's areas in dominant hemisphere) and internal capsule via lenticulostriate perforators.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: cerebral circulation)",
+        "source": "StatPearls: Neuroanatomy, Middle Cerebral Artery; StatPearls: Neuroanatomy, Precentral Gyrus",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1067,9 +1067,9 @@
       {
         "field": "course",
         "text": "Vertebral arteries arise from the subclavian arteries, ascend through the C6–C1 foramina transversaria, enter the foramen magnum, and unite at the lower pons to form the basilar artery (posterior cerebral circulation).",
-        "source": "Gray's Anatomy, 42nd ed. (Head & neck: vertebrobasilar system)",
+        "source": "Vertebral Artery - Course, Blood Supply & 3D Model, TeachMeAnatomy; StatPearls: Neuroanatomy, Vertebrobasilar System",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1086,18 +1086,18 @@
         "relation": "drains_to",
         "target": "superior-vena-cava",
         "note": "Joins the subclavian vein behind the sternoclavicular joint to form the brachiocephalic vein",
-        "source": "Gray's Anatomy, 42nd ed. (Neck: veins)",
+        "source": "StatPearls: Anatomy, Thorax, Subclavian Veins",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "surgical_notes",
         "text": "Begins at the jugular foramen as the continuation of the sigmoid sinus and descends lateral to the [[common-carotid-artery|common carotid artery]] in the carotid sheath; primary target for ultrasound-guided central venous cannulation (right side preferred for straight path to SVC and avoidance of thoracic duct).",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: veins)",
+        "source": "Venous Drainage of the Head and Neck - 3D Model, TeachMeAnatomy; StatPearls: Central Line Placement (Archived); StatPearls: Anatomy, Head and Neck: Internal Jugular Vein; StatPearls: Central Line Management; StatPearls: Internal Jugular Vein Central Venous Access (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1113,18 +1113,18 @@
         "relation": "drains_to",
         "target": "internal-jugular-vein",
         "note": "Via superior and inferior petrosal sinuses",
-        "source": "Gray's Anatomy, 42nd ed. (Cranial cavity: dural venous sinuses)",
+        "source": "Cavernous Sinus - Contents, Borders & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "surgical_notes",
         "text": "Lateral wall contains [[oculomotor-nerve|CN III]], [[trochlear-nerve|CN IV]], V1, and V2; the [[internal-carotid-artery|ICA]] and [[abducens-nerve|CN VI]] run directly inside the sinus. Valveless facial/ophthalmic vein connections allow mid-face infections ('danger triangle') to cause cavernous sinus thrombosis (earliest palsy: CN VI).",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: dural sinuses)",
+        "source": "StatPearls: Cavernous Sinus Thrombosis; Venous Drainage of the Head and Neck - 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1141,9 +1141,9 @@
       {
         "field": "territory",
         "text": "Jugulodigastric node (Level II) drains the palatine tonsil and tongue; left supraclavicular (Virchow's) node receives [[thoracic-duct|thoracic duct]] drainage from abdominal/thoracic viscera (Troisier's sign in gastric malignancy).",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: lymphatics)",
+        "source": "StatPearls: Laryngeal Cancer; StatPearls: Anatomy, Head and Neck, Palatine Tonsil (Faucial Tonsils); StatPearls: Anatomy, Head and Neck, Tongue; StatPearls: Virchow Node; Lymphatic Drainage of the Head and Neck - 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1159,25 +1159,25 @@
         "relation": "supplied_by",
         "target": "external-carotid-artery",
         "note": "Superior thyroid artery (from ECA) and inferior thyroid artery (from thyrocervical trunk)",
-        "source": "Gray's Anatomy, 42nd ed. (Neck: thyroid gland)",
+        "source": "StatPearls: Anatomy, Head and Neck, Thyroid Arteries",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "landmarks",
-        "text": "Isthmus overlies tracheal rings 2–4; invested in pretracheal fascia (attaches to cricoid & thyroid cartilages via Berry's ligament so thyroid swellings move upwards on swallowing).",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: thyroid)",
+        "text": "Isthmus overlies tracheal rings 2–4; invested in pretracheal fascia and fixed to the cricoid cartilage and upper trachea by Berry's ligament, so thyroid swellings move upwards on swallowing.",
+        "source": "Gray's Anatomy, 1918 (near p. 1301); StatPearls: Anatomy, Head and Neck, Neck Triangle; StatPearls: Anatomy, Head and Neck, Larynx Vocal Cords; StatPearls: Goiter",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "During thyroidectomy: ligate the superior thyroid artery CLOSE to the gland to spare the external laryngeal nerve, and identify the [[recurrent-laryngeal-nerve|recurrent laryngeal nerve]] in the tracheo-oesophageal groove plus all four [[parathyroid-glands|parathyroid glands]].",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: thyroid)",
+        "source": "StatPearls: Thyroidectomy; StatPearls: Anatomy, Head and Neck, Larynx Recurrent Laryngeal Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1193,9 +1193,9 @@
       {
         "field": "surgical_notes",
         "text": "Superior parathyroids derive from the 4th pharyngeal pouch (more constant, posterior to the upper pole of the [[thyroid-gland|thyroid]]); inferior parathyroids derive from the 3rd pouch with the thymus (more variable). Blood supply for both is chiefly via the inferior thyroid artery.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: parathyroids)",
+        "source": "StatPearls: Anatomy, Head and Neck, Parathyroid; Parathyroid Glands - Blood Supply, Nerves & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1211,9 +1211,9 @@
       {
         "field": "surgical_notes",
         "text": "Traversed from superficial to deep by: (1) [[facial-nerve|facial nerve]] (pes anserinus), (2) retromandibular vein, and (3) [[external-carotid-artery|external carotid artery]]. Secretomotor supply is via [[glossopharyngeal-nerve|CN IX]] → otic ganglion → auriculotemporal nerve (injury causes Frey's gustatory sweating).",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: parotid region)",
+        "source": "StatPearls: Anatomy, Head and Neck, Salivary Glands; StatPearls: Anatomy, Head and Neck: Facial Muscles; Glossopharyngeal Nerve (CN IX) - Course & 3D Model, TeachMeAnatomy; StatPearls: Frey Syndrome",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1229,9 +1229,9 @@
       {
         "field": "surgical_notes",
         "text": "Wraps around the free posterior border of mylohyoid; most common site of salivary calculi (~80%, mucoid alkaline secretions draining uphill via Wharton's duct). Three nerves at risk during excision: marginal mandibular ([[facial-nerve|CN VII]]), lingual ([[trigeminal-nerve|CN V3]]), and [[hypoglossal-nerve|CN XII]].",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: submandibular region)",
+        "source": "Submandibular Gland - Structure, Vasculature & 3D Model, TeachMeAnatomy; StatPearls: Sialolithiasis; StatPearls: Submandibular Salivary Gland Excision",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1247,9 +1247,9 @@
       {
         "field": "surgical_notes",
         "text": "Innervation summary: motor = [[hypoglossal-nerve|CN XII]] (except palatoglossus = CN X); anterior 2/3 general sensation = lingual nerve ([[trigeminal-nerve|CN V3]]) & taste = chorda tympani ([[facial-nerve|CN VII]]); posterior 1/3 general sensation & taste = [[glossopharyngeal-nerve|CN IX]].",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: tongue)",
+        "source": "StatPearls: Anatomy, Head and Neck, Tongue; Glossopharyngeal Nerve (CN IX) - Course & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1266,16 +1266,16 @@
       {
         "field": "landmarks",
         "text": "Housed inside the petrous [[temporal-bone|temporal bone]]: tympanic membrane transmits sound via malleus, incus, and stapes (footplate at oval window) to the cochlea (hearing) and vestibule (balance), innervated by [[vestibulocochlear-nerve|CN VIII]].",
-        "source": "Gray's Anatomy, 42nd ed. (Head & neck: ear)",
+        "source": "StatPearls: Ear, Hearing, and Facial Nerve Evaluation; StatPearls: Anatomy, Head and Neck, Ear Ossicles (Archived); StatPearls: Middle Ear Anatomy and Physiology",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "The chorda tympani ([[facial-nerve|CN VII]]) crosses the medial aspect of the tympanic membrane between malleus and incus; myringotomy/grommet insertion is placed in the anteroinferior quadrant to avoid the ossicular chain and chorda tympani.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: ear)",
+        "source": "StatPearls: Tympanostomy Tube Insertion; StatPearls: Middle Ear Anatomy and Physiology",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1293,39 +1293,39 @@
         "relation": "innervated_by",
         "target": "recurrent-laryngeal-nerve",
         "note": "Inferior laryngeal nerve, from the vagus",
-        "source": "Wikipedia: Aryepiglottic muscle",
+        "source": "StatPearls: Physiology, Swallowing; Muscles of the Larynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Continues from the oblique arytenoid past the apex of the arytenoid cartilage.",
-        "source": "Wikipedia: Aryepiglottic muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Larynx Arytenoid Cartilage; StatPearls: Anatomy, Head and Neck: Laryngeal Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
-        "text": "Aryepiglottic fold.",
-        "source": "Wikipedia: Aryepiglottic muscle",
+        "text": "Lateral border of the epiglottis.",
+        "source": "StatPearls: Anatomy, Head and Neck: Laryngeal Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Closes the laryngeal inlet.",
-        "source": "Wikipedia: Aryepiglottic muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Larynx Arytenoid Cartilage",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Inferior laryngeal nerve, from the vagus.",
-        "source": "Wikipedia: Aryepiglottic muscle",
+        "source": "StatPearls: Physiology, Swallowing; Muscles of the Larynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1343,39 +1343,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Buccal branch of the facial nerve",
-        "source": "Wikipedia: Bucinator muscle",
+        "source": "Muscles of Facial Expression - TeachMeAnatomy; Bucinator - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Alveolar processes of the maxilla and mandible, buccinator crest and pterygomandibular raphe.",
-        "source": "Wikipedia: Bucinator muscle",
+        "source": "Bucinator - Complete Anatomy, Elsevier; StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Fibres of orbicularis oris.",
-        "source": "Wikipedia: Bucinator muscle",
+        "source": "Bucinator - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Presses the cheek against the teeth, as in blowing and chewing; used for suckling in newborns.",
-        "source": "Wikipedia: Bucinator muscle",
+        "source": "Bucinator - Complete Anatomy, Elsevier; StatPearls: Anatomy, Head and Neck: Buccinator Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Buccal branch of the facial nerve.",
-        "source": "Wikipedia: Bucinator muscle",
+        "source": "Muscles of Facial Expression - TeachMeAnatomy; Bucinator - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1393,32 +1393,32 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Facial nerve",
-        "source": "Wikipedia: Corrugator supercilii muscle",
+        "source": "Muscles of Facial Expression - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Superciliary arch.",
-        "source": "Wikipedia: Corrugator supercilii muscle",
+        "source": "Muscles of Facial Expression - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Skin of the forehead near the eyebrow.",
-        "source": "Wikipedia: Corrugator supercilii muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Wrinkles the forehead.",
-        "source": "Wikipedia: Corrugator supercilii muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1436,39 +1436,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Marginal mandibular branch of the facial nerve",
-        "source": "Wikipedia: Depressor anguli oris muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Facial Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
-        "text": "Tubercle of the mandible.",
-        "source": "Wikipedia: Depressor anguli oris muscle",
+        "text": "Mental tubercle and oblique line of the mandible.",
+        "source": "Depressor Anguli Oris - Complete Anatomy, Elsevier; Gray's Anatomy, 1918 (near p. 383)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Modiolus of the mouth.",
-        "source": "Wikipedia: Depressor anguli oris muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Pulls down the corner of the mouth.",
-        "source": "Wikipedia: Depressor anguli oris muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Marginal mandibular branch of the facial nerve.",
-        "source": "Wikipedia: Depressor anguli oris muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Facial Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1486,39 +1486,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Marginal mandibular branch of the facial nerve",
-        "source": "Wikipedia: Depressor labii inferioris muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Facial Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Oblique line of the mandible, between the symphysis and the mental foramen.",
-        "source": "Wikipedia: Depressor labii inferioris muscle",
+        "source": "Gray's Anatomy, 1918 (near p. 383)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Skin of the lower lip and orbicularis oris.",
-        "source": "Wikipedia: Depressor labii inferioris muscle",
+        "source": "Gray's Anatomy, 1918 (near p. 383)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Pulls down the lower lip.",
-        "source": "Wikipedia: Depressor labii inferioris muscle",
+        "source": "StatPearls: Facial Implants",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Marginal mandibular branch of the facial nerve.",
-        "source": "Wikipedia: Depressor labii inferioris muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Facial Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1536,39 +1536,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Buccal branch of the facial nerve",
-        "source": "Wikipedia: Depressor septi nasi muscle",
+        "source": "Muscles of Facial Expression - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Incisive fossa of the maxilla.",
-        "source": "Wikipedia: Depressor septi nasi muscle",
+        "source": "Depressor Septi Nasi - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
-        "text": "Nasal septum and the back of the alar part of nasalis.",
-        "source": "Wikipedia: Depressor septi nasi muscle",
+        "text": "Nasal septum and the back part of the ala of the nose.",
+        "source": "Gray's Anatomy, 1918 (near p. 382); StatPearls: Anatomy, Head and Neck, Nose; Depressor Septi Nasi - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Pulls down the nasal septum and narrows the nostril.",
-        "source": "Wikipedia: Depressor septi nasi muscle",
+        "source": "Depressor Septi Nasi - Complete Anatomy, Elsevier; StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Buccal branch of the facial nerve.",
-        "source": "Wikipedia: Depressor septi nasi muscle",
+        "source": "Muscles of Facial Expression - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1587,32 +1587,32 @@
         "relation": "innervated_by",
         "target": "recurrent-laryngeal-nerve",
         "note": "Recurrent laryngeal nerve",
-        "source": "Wikipedia: Thyroarytenoid muscle",
+        "source": "Thyroarytenoid Muscle - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Inner surface of the front of the thyroid cartilage.",
-        "source": "Wikipedia: Thyroarytenoid muscle",
+        "source": "Thyroarytenoid Muscle - Complete Anatomy, Elsevier; StatPearls: Anatomy, Head and Neck: Larynx Arytenoid Cartilage",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Front surface of the arytenoid cartilage.",
-        "source": "Wikipedia: Thyroarytenoid muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Laryngeal Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
-        "text": "Slackens the vocal folds, which lowers the pitch of the voice.",
-        "source": "Wikipedia: Thyroarytenoid muscle",
+        "text": "Relaxes the vocal ligament, which helps adjust the pitch of the voice.",
+        "source": "Muscles of the Larynx - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck: Laryngeal Muscles; Exploring the Mechanics of Fundamental Frequency Variation During Phonation Onset (PMC10369356, full text)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1635,39 +1635,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Facial nerve: temporal branch (frontal belly) and posterior auricular nerve (occipital belly)",
-        "source": "Wikipedia: Frontalis muscle; Occipitalis muscle",
+        "source": "Gray's Anatomy, 1918 (near p. 380); StatPearls: Anatomy, Head and Neck, Occipital Bone, Artery, Vein, and Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Frontal belly: epicranial aponeurosis. Occipital belly: superior nuchal line and mastoid process.",
-        "source": "Wikipedia: Frontalis muscle; Occipitalis muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Scalp",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Frontal belly: orbicularis oculi. Occipital belly: epicranial aponeurosis.",
-        "source": "Wikipedia: Frontalis muscle; Occipitalis muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Scalp",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "The frontal belly raises the eyebrows and wrinkles the forehead; the occipital belly moves the scalp back.",
-        "source": "Wikipedia: Frontalis muscle; Occipitalis muscle",
+        "source": "StatPearls: Facial Implants; Gray's Anatomy, 1918 (near p. 380)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Facial nerve: temporal branch (frontal belly) and posterior auricular nerve (occipital belly).",
-        "source": "Wikipedia: Frontalis muscle; Occipitalis muscle",
+        "source": "Gray's Anatomy, 1918 (near p. 380); StatPearls: Anatomy, Head and Neck, Occipital Bone, Artery, Vein, and Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1685,39 +1685,39 @@
         "relation": "innervated_by",
         "target": "hypoglossal-nerve",
         "note": "C1 fibres travelling with the hypoglossal nerve",
-        "source": "Wikipedia: Geniohyoid muscle",
+        "source": "Suprahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Inferior mental spine of the mandible.",
-        "source": "Wikipedia: Geniohyoid muscle",
+        "source": "Suprahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Hyoid bone.",
-        "source": "Wikipedia: Geniohyoid muscle",
+        "source": "Suprahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Carries the hyoid and tongue upward in swallowing.",
-        "source": "Wikipedia: Geniohyoid muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Mylohyoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "C1 fibres travelling with the hypoglossal nerve.",
-        "source": "Wikipedia: Geniohyoid muscle",
+        "source": "Suprahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1735,32 +1735,32 @@
         "relation": "innervated_by",
         "target": "hypoglossal-nerve",
         "note": "Hypoglossal nerve",
-        "source": "Wikipedia: Hyoglossus",
+        "source": "Tongue - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Hyoid bone.",
-        "source": "Wikipedia: Hyoglossus",
+        "source": "Tongue - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Side of the tongue.",
-        "source": "Wikipedia: Hyoglossus",
+        "source": "Tongue - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Depresses and retracts the tongue.",
-        "source": "Wikipedia: Hyoglossus",
+        "source": "Tongue - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1782,39 +1782,39 @@
         "relation": "innervated_by",
         "target": "trigeminal-nerve",
         "note": "Lateral pterygoid nerve, from the mandibular nerve (V3)",
-        "source": "Wikipedia: Lateral pterygoid muscle; Temporomandibular joint",
+        "source": "StatPearls: Anatomy, Head and Neck, Lateral Pterygoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Superior head: infratemporal surface of the sphenoid. Inferior head: lateral pterygoid plate.",
-        "source": "Wikipedia: Lateral pterygoid muscle; Temporomandibular joint",
+        "source": "StatPearls: Anatomy, Head and Neck, Lateral Pterygoid Muscle; Muscles of Mastication - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Superior head: front of the mandibular condyle and the disc of the jaw joint. Inferior head: pterygoid fovea.",
-        "source": "Wikipedia: Lateral pterygoid muscle; Temporomandibular joint",
+        "source": "StatPearls: Facial Implants; StatPearls: Anatomy, Head and Neck, Lateral Pterygoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Opens and protrudes the jaw and moves it side to side.",
-        "source": "Wikipedia: Lateral pterygoid muscle; Temporomandibular joint",
+        "source": "StatPearls: Facial Implants; StatPearls: Anatomy, Head and Neck, Lateral Pterygoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Lateral pterygoid nerve, from the mandibular nerve (V3).",
-        "source": "Wikipedia: Lateral pterygoid muscle; Temporomandibular joint",
+        "source": "StatPearls: Anatomy, Head and Neck, Lateral Pterygoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1832,39 +1832,39 @@
         "relation": "innervated_by",
         "target": "trigeminal-nerve",
         "note": "Nerve to medial pterygoid, from the mandibular nerve (V3)",
-        "source": "Wikipedia: Medial pterygoid muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Medial Pterygoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Deep head: medial side of the lateral pterygoid plate. Superficial head: palatine bone and maxillary tuberosity.",
-        "source": "Wikipedia: Medial pterygoid muscle",
+        "source": "Muscles of Mastication - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Inner side of the angle of the mandible.",
-        "source": "Wikipedia: Medial pterygoid muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Medial Pterygoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Closes the jaw and helps move it side to side.",
-        "source": "Wikipedia: Medial pterygoid muscle",
+        "source": "Muscles of Mastication - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Lateral Pterygoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Nerve to medial pterygoid, from the mandibular nerve (V3).",
-        "source": "Wikipedia: Medial pterygoid muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Medial Pterygoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1882,46 +1882,46 @@
         "relation": "innervated_by",
         "target": "vagus-nerve",
         "note": "Pharyngeal plexus (vagus), with recurrent and superior laryngeal nerves",
-        "source": "Wikipedia: Inferior pharyngeal constrictor muscle",
+        "source": "Vagus Nerve - TeachMeAnatomy; Pharynx - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Pharynx Muscles (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Cricoid and thyroid cartilages.",
-        "source": "Wikipedia: Inferior pharyngeal constrictor muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Pharynx",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Pharyngeal raphe.",
-        "source": "Wikipedia: Inferior pharyngeal constrictor muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Pharynx",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Swallowing.",
-        "source": "Wikipedia: Inferior pharyngeal constrictor muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Pharynx",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "A pharyngeal pouch (Zenker's diverticulum) bulges through just above cricopharyngeus, the lower part of this muscle.",
-        "source": "Wikipedia: Zenker's diverticulum",
+        "source": "StatPearls: Esophageal Diverticula; StatPearls: Anatomy, Head and Neck: Pharyngeal Muscles (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Pharyngeal plexus (vagus), with recurrent and superior laryngeal nerves.",
-        "source": "Wikipedia: Inferior pharyngeal constrictor muscle",
+        "source": "Vagus Nerve - TeachMeAnatomy; Pharynx - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Pharynx Muscles (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1939,39 +1939,39 @@
         "relation": "innervated_by",
         "target": "vagus-nerve",
         "note": "Pharyngeal plexus (vagus)",
-        "source": "Wikipedia: Middle pharyngeal constrictor muscle; Stylohyoid ligament",
+        "source": "Vagus Nerve - TeachMeAnatomy; Pharynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Hyoid bone and the lower end of the stylohyoid ligament.",
-        "source": "Wikipedia: Middle pharyngeal constrictor muscle; Stylohyoid ligament",
+        "source": "StatPearls: Anatomy, Head and Neck, Pharynx",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Pharyngeal raphe.",
-        "source": "Wikipedia: Middle pharyngeal constrictor muscle; Stylohyoid ligament",
+        "source": "StatPearls: Anatomy, Head and Neck, Pharynx",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Swallowing.",
-        "source": "Wikipedia: Middle pharyngeal constrictor muscle; Stylohyoid ligament",
+        "source": "StatPearls: Anatomy, Head and Neck, Pharynx",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Pharyngeal plexus (vagus).",
-        "source": "Wikipedia: Middle pharyngeal constrictor muscle; Stylohyoid ligament",
+        "source": "Vagus Nerve - TeachMeAnatomy; Pharynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1989,39 +1989,39 @@
         "relation": "innervated_by",
         "target": "vagus-nerve",
         "note": "Pharyngeal plexus (vagus)",
-        "source": "Wikipedia: Superior pharyngeal constrictor muscle",
+        "source": "Vagus Nerve - TeachMeAnatomy; Pharynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Medial pterygoid plate, pterygomandibular raphe and alveolar process.",
-        "source": "Wikipedia: Superior pharyngeal constrictor muscle",
+        "source": "Pharynx - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck: Pharyngeal Muscles (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Pharyngeal raphe and pharyngeal tubercle.",
-        "source": "Wikipedia: Superior pharyngeal constrictor muscle",
+        "source": "Pharynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Swallowing.",
-        "source": "Wikipedia: Superior pharyngeal constrictor muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Pharyngeal Muscles (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Pharyngeal plexus (vagus).",
-        "source": "Wikipedia: Superior pharyngeal constrictor muscle",
+        "source": "Vagus Nerve - TeachMeAnatomy; Pharynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2039,32 +2039,32 @@
         "relation": "innervated_by",
         "target": "recurrent-laryngeal-nerve",
         "note": "Recurrent laryngeal nerve",
-        "source": "Wikipedia: Lateral cricoarytenoid muscle",
+        "source": "Muscles of the Larynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Side of the arch of the cricoid.",
-        "source": "Wikipedia: Lateral cricoarytenoid muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Larynx Arytenoid Cartilage; Muscles of the Larynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Muscular process of the arytenoid cartilage.",
-        "source": "Wikipedia: Lateral cricoarytenoid muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Larynx Arytenoid Cartilage; Muscles of the Larynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Brings the vocal ligaments together and closes the rima glottidis; opposed by [[posterior-cricoarytenoid|posterior cricoarytenoid]].",
-        "source": "Wikipedia: Lateral cricoarytenoid muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Larynx Arytenoid Cartilage",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2082,39 +2082,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Buccal branches of the facial nerve",
-        "source": "Wikipedia: Levator anguli oris",
+        "source": "Buccal Branches Of Facial Nerve - Complete Anatomy, Elsevier; StatPearls: Anatomy, Head and Neck: Levator Anguli Oris Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Maxilla.",
-        "source": "Wikipedia: Levator anguli oris",
+        "source": "StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Modiolus of the mouth.",
-        "source": "Wikipedia: Levator anguli oris",
+        "source": "StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Lifts the corner of the mouth, as in smiling.",
-        "source": "Wikipedia: Levator anguli oris",
+        "source": "StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Buccal branches of the facial nerve.",
-        "source": "Wikipedia: Levator anguli oris",
+        "source": "Buccal Branches Of Facial Nerve - Complete Anatomy, Elsevier; StatPearls: Anatomy, Head and Neck: Levator Anguli Oris Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2132,39 +2132,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Buccal branch of the facial nerve",
-        "source": "Wikipedia: Levator labii superioris",
+        "source": "Buccal Branches Of Facial Nerve - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
-        "text": "Medial infraorbital margin.",
-        "source": "Wikipedia: Levator labii superioris",
+        "text": "Infraorbital margin.",
+        "source": "Levator Labii Superioris - Complete Anatomy, Elsevier; Gray's Anatomy, 1918 (near p. 383)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Skin and muscle of the upper lip.",
-        "source": "Wikipedia: Levator labii superioris",
+        "source": "StatPearls: Facial Implants; Gray's Anatomy, 1918 (near p. 383)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Lifts the upper lip.",
-        "source": "Wikipedia: Levator labii superioris",
+        "source": "Levator Labii Superioris - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Buccal branch of the facial nerve.",
-        "source": "Wikipedia: Levator labii superioris",
+        "source": "Buccal Branches Of Facial Nerve - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2185,39 +2185,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Buccal branch of the facial nerve",
-        "source": "Wikipedia: Levator labii superioris alaeque nasi muscle",
+        "source": "Buccal Branches Of Facial Nerve - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
-        "text": "Nasal bone.",
-        "source": "Wikipedia: Levator labii superioris alaeque nasi muscle",
+        "text": "Frontal process of the maxilla.",
+        "source": "StatPearls: Anatomy, Head and Neck, Nasal Cavity; Levator Nasolabialis Left - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Nostril and upper lip.",
-        "source": "Wikipedia: Levator labii superioris alaeque nasi muscle",
+        "source": "Levator Nasolabialis Left - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Widens the nostril and lifts the upper lip.",
-        "source": "Wikipedia: Levator labii superioris alaeque nasi muscle",
+        "source": "Levator Nasolabialis Left - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Buccal branch of the facial nerve.",
-        "source": "Wikipedia: Levator labii superioris alaeque nasi muscle",
+        "source": "Buccal Branches Of Facial Nerve - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2235,30 +2235,30 @@
       {
         "field": "origin",
         "text": "Transverse processes of C3 to C6.",
-        "source": "Wikipedia: Longus capitis muscle",
+        "source": "Prevertebral Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Basilar part of the occipital bone.",
-        "source": "Wikipedia: Longus capitis muscle",
+        "source": "Prevertebral Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
-        "text": "Flexes the neck at the atlanto-occipital joint.",
-        "source": "Wikipedia: Longus capitis muscle",
+        "text": "Flexes the head at the atlanto-occipital joints.",
+        "source": "Prevertebral Muscles - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Prevertebral Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "C1 to C3.",
-        "source": "Wikipedia: Longus capitis muscle",
+        "source": "Prevertebral Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2275,31 +2275,31 @@
     "details": [
       {
         "field": "origin",
-        "text": "Transverse processes of C5 to T3.",
-        "source": "Wikipedia: Longus colli muscle",
+        "text": "Bodies of T1 to T3 and transverse processes of C3 to C5.",
+        "source": "Prevertebral Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
-        "text": "Anterior arch of the atlas.",
-        "source": "Wikipedia: Longus colli muscle",
+        "text": "Anterior arch of the atlas, bodies of C2 to C4 and transverse processes of C5 and C6.",
+        "source": "Prevertebral Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Flexes the neck and head.",
-        "source": "Wikipedia: Longus colli muscle",
+        "source": "Prevertebral Muscles - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Prevertebral Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "C2 to C6.",
-        "source": "Wikipedia: Longus colli muscle",
+        "source": "Prevertebral Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2317,39 +2317,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Mandibular branch of the facial nerve",
-        "source": "Wikipedia: Mentalis",
+        "source": "Facial Nerve (CN VII) - Course, Functions & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Front of the mandible.",
-        "source": "Wikipedia: Mentalis",
+        "source": "StatPearls: Anatomy, Head and Neck: Face; StatPearls: Facial Implants",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Skin of the chin.",
-        "source": "Wikipedia: Mentalis",
+        "source": "StatPearls: Anatomy, Head and Neck: Face; StatPearls: Facial Implants",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Lifts and wrinkles the skin of the chin and pushes out the lower lip.",
-        "source": "Wikipedia: Mentalis",
+        "source": "StatPearls: Anatomy, Head and Neck: Face; StatPearls: Facial Implants",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Mandibular branch of the facial nerve.",
-        "source": "Wikipedia: Mentalis",
+        "source": "Facial Nerve (CN VII) - Course, Functions & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2367,39 +2367,39 @@
         "relation": "innervated_by",
         "target": "trigeminal-nerve",
         "note": "Nerve to mylohyoid, from the inferior alveolar nerve (V3)",
-        "source": "Wikipedia: Mylohyoid muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Mylohyoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Mylohyoid line of the mandible.",
-        "source": "Wikipedia: Mylohyoid muscle",
+        "source": "Suprahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Body of the hyoid and the median raphe.",
-        "source": "Wikipedia: Mylohyoid muscle",
+        "source": "Gray's Anatomy, 1918 (near p. 393)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Raises the floor of the mouth, hyoid and tongue, and lowers the jaw.",
-        "source": "Wikipedia: Mylohyoid muscle",
+        "source": "Suprahyoid Muscles - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Mylohyoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Nerve to mylohyoid, from the inferior alveolar nerve (V3).",
-        "source": "Wikipedia: Mylohyoid muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Mylohyoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2417,39 +2417,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Buccal branch of the facial nerve",
-        "source": "Wikipedia: Nasalis muscle",
+        "source": "Nasalis Muscle - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Maxilla.",
-        "source": "Wikipedia: Nasalis muscle",
+        "source": "Nasalis Muscle - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
-        "text": "Nasal bone.",
-        "source": "Wikipedia: Nasalis muscle",
+        "text": "Transverse part: aponeurosis over the bridge of the nose. Alar part: alar cartilage.",
+        "source": "Muscles of Facial Expression - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
-        "text": "Narrows the bridge of the nose and pulls down its tip.",
-        "source": "Wikipedia: Nasalis muscle",
+        "text": "Transverse part narrows the nostril; alar part widens it.",
+        "source": "StatPearls: Anatomy, Head and Neck, Nasal Cavity; Muscles of Facial Expression - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Buccal branch of the facial nerve.",
-        "source": "Wikipedia: Nasalis muscle",
+        "source": "Nasalis Muscle - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2467,37 +2467,37 @@
       {
         "field": "origin",
         "text": "Spinous process of the axis.",
-        "source": "Wikipedia: Obliquus capitis inferior muscle; Suboccipital triangle",
+        "source": "Suboccipital Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
-        "text": "Lateral mass of the atlas.",
-        "source": "Wikipedia: Obliquus capitis inferior muscle; Suboccipital triangle",
+        "text": "Transverse process of the atlas.",
+        "source": "Suboccipital Muscles - TeachMeAnatomy; Gray's Anatomy, 1918 (near p. 402)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
-        "text": "Rotates the head and neck.",
-        "source": "Wikipedia: Obliquus capitis inferior muscle; Suboccipital triangle",
+        "text": "Turns the head to the same side.",
+        "source": "StatPearls: Anatomy, Head and Neck, Suboccipital Muscles; Gray's Anatomy, 1918 (near p. 402)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Suboccipital nerve.",
-        "source": "Wikipedia: Obliquus capitis inferior muscle; Suboccipital triangle",
+        "source": "StatPearls: Anatomy, Head and Neck, Suboccipital Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "borders",
         "text": "Forms the lower outer border of the suboccipital triangle.",
-        "source": "Wikipedia: Suboccipital triangle",
+        "source": "StatPearls: Anatomy, Head and Neck, Suboccipital Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2514,38 +2514,38 @@
     "details": [
       {
         "field": "origin",
-        "text": "Lateral mass of the atlas.",
-        "source": "Wikipedia: Obliquus capitis superior muscle; Suboccipital triangle",
+        "text": "Transverse process of the atlas.",
+        "source": "Suboccipital Muscles - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Suboccipital Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
-        "text": "Lateral half of the inferior nuchal line.",
-        "source": "Wikipedia: Obliquus capitis superior muscle; Suboccipital triangle",
+        "text": "Occipital bone, between the superior and inferior nuchal lines.",
+        "source": "Suboccipital Muscles - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Suboccipital Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Extends the head and bends it to the same side.",
-        "source": "Wikipedia: Obliquus capitis superior muscle; Suboccipital triangle",
+        "source": "Gray's Anatomy, 1918 (near p. 402); StatPearls: Anatomy, Head and Neck, Suboccipital Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Suboccipital nerve.",
-        "source": "Wikipedia: Obliquus capitis superior muscle; Suboccipital triangle",
+        "source": "StatPearls: Anatomy, Head and Neck, Suboccipital Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "borders",
         "text": "Forms the upper outer border of the suboccipital triangle.",
-        "source": "Wikipedia: Suboccipital triangle",
+        "source": "StatPearls: Anatomy, Head and Neck, Suboccipital Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2563,30 +2563,30 @@
       {
         "field": "origin",
         "text": "Inferior belly: upper border of the scapula. Superior belly: the intermediate tendon.",
-        "source": "Wikipedia: Omohyoid muscle",
+        "source": "Gray's Anatomy, 1918 (near p. 394); Infrahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Inferior belly: the intermediate tendon. Superior belly: hyoid bone.",
-        "source": "Wikipedia: Omohyoid muscle",
+        "source": "Gray's Anatomy, 1918 (near p. 394); Infrahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Lowers the larynx and hyoid.",
-        "source": "Wikipedia: Omohyoid muscle",
+        "source": "Gray's Anatomy, 1918 (near p. 394)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Ansa cervicalis (C1 to C3)",
-        "source": "Wikipedia: Omohyoid muscle",
+        "source": "Infrahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2604,39 +2604,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Buccal branch of the facial nerve",
-        "source": "Wikipedia: Orbicularis oris muscle",
+        "source": "Muscles of Facial Expression - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Maxilla and mandible.",
-        "source": "Wikipedia: Orbicularis oris muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Face; StatPearls: Facial Implants",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Skin around the lips.",
-        "source": "Wikipedia: Orbicularis oris muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Face; StatPearls: Facial Implants",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Puckers the lips.",
-        "source": "Wikipedia: Orbicularis oris muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Orbicularis Oris Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Buccal branch of the facial nerve.",
-        "source": "Wikipedia: Orbicularis oris muscle",
+        "source": "Muscles of Facial Expression - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2654,39 +2654,39 @@
         "relation": "innervated_by",
         "target": "vagus-nerve",
         "note": "Pharyngeal branch of the vagus nerve",
-        "source": "Wikipedia: Palatopharyngeus muscle",
+        "source": "Vagus Nerve - TeachMeAnatomy; Palatopharyngeus Muscle - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Palatine aponeurosis and hard palate.",
-        "source": "Wikipedia: Palatopharyngeus muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Pharyngeal Muscles (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
-        "text": "Upper border of the thyroid cartilage.",
-        "source": "Wikipedia: Palatopharyngeus muscle",
+        "text": "Posterior border of the thyroid cartilage and the side wall of the pharynx.",
+        "source": "Palatopharyngeus Muscle - Complete Anatomy, Elsevier; Gray's Anatomy, 1918 (near p. 1139)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Pulls the pharynx and larynx upward.",
-        "source": "Wikipedia: Palatopharyngeus muscle",
+        "source": "Pharynx - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck: Pharyngeal Muscles (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Pharyngeal branch of the vagus nerve.",
-        "source": "Wikipedia: Palatopharyngeus muscle",
+        "source": "Vagus Nerve - TeachMeAnatomy; Palatopharyngeus Muscle - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2704,39 +2704,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Cervical branch of the facial nerve",
-        "source": "Wikipedia: Platysma muscle",
+        "source": "StatPearls: Facial Implants",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Subcutaneous tissue below and above the clavicle.",
-        "source": "Wikipedia: Platysma muscle",
+        "source": "StatPearls: Facial Implants",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Base of the mandible, skin of the cheek and lower lip, and orbicularis oris.",
-        "source": "Wikipedia: Platysma muscle",
+        "source": "StatPearls: Facial Implants",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Pulls the corners of the mouth down and tightens the skin of the neck.",
-        "source": "Wikipedia: Platysma muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Face; StatPearls: Facial Implants",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Cervical branch of the facial nerve.",
-        "source": "Wikipedia: Platysma muscle",
+        "source": "StatPearls: Facial Implants",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2753,40 +2753,40 @@
       {
         "relation": "innervated_by",
         "target": "facial-nerve",
-        "note": "Temporal branch of the facial nerve",
-        "source": "Wikipedia: Procerus muscle",
+        "note": "Sources differ on the branch (buccal, temporal or zygomatic)",
+        "source": "StatPearls: Anatomy, Head and Neck, Procerus Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Fascia over the lower part of the nasal bone.",
-        "source": "Wikipedia: Procerus muscle",
+        "source": "Gray's Anatomy, 1918 (near p. 382)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Skin between the eyebrows.",
-        "source": "Wikipedia: Procerus muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Procerus Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Draws down the inner end of the eyebrow, as in frowning.",
-        "source": "Wikipedia: Procerus muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Nasal Cavity; Muscles of Facial Expression - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
-        "text": "Temporal branch of the facial nerve.",
-        "source": "Wikipedia: Procerus muscle",
+        "text": "Facial nerve; sources differ on the branch (buccal, temporal or zygomatic).",
+        "source": "StatPearls: Anatomy, Head and Neck, Procerus Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2804,30 +2804,30 @@
       {
         "field": "origin",
         "text": "Atlas (C1)",
-        "source": "Wikipedia: Rectus capitis anterior muscle",
+        "source": "Prevertebral Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Basilar part of the occipital bone.",
-        "source": "Wikipedia: Rectus capitis anterior muscle",
+        "source": "Prevertebral Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Flexes the head at the atlanto-occipital joint.",
-        "source": "Wikipedia: Rectus capitis anterior muscle",
+        "source": "Prevertebral Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Ventral rami of C1 and C2.",
-        "source": "Wikipedia: Rectus capitis anterior muscle",
+        "source": "Prevertebral Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2845,30 +2845,30 @@
       {
         "field": "origin",
         "text": "Upper surface of the transverse process of the atlas.",
-        "source": "Wikipedia: Rectus capitis lateralis muscle",
+        "source": "Gray's Anatomy, 1918 (near p. 394); Prevertebral Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Jugular process of the occipital bone.",
-        "source": "Wikipedia: Rectus capitis lateralis muscle",
+        "source": "Prevertebral Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Bends the head sideways and steadies the atlanto-occipital joint.",
-        "source": "Wikipedia: Rectus capitis lateralis muscle",
+        "source": "Prevertebral Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "C1 and C2.",
-        "source": "Wikipedia: Rectus capitis lateralis muscle",
+        "source": "Prevertebral Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2886,37 +2886,37 @@
       {
         "field": "origin",
         "text": "Spinous process of the axis (C2)",
-        "source": "Wikipedia: Rectus capitis posterior major muscle",
+        "source": "Suboccipital Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Inferior nuchal line of the occipital bone.",
-        "source": "Wikipedia: Rectus capitis posterior major muscle",
+        "source": "Suboccipital Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Extends the head and turns it to the same side.",
-        "source": "Wikipedia: Rectus capitis posterior major muscle",
+        "source": "Suboccipital Muscles - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Suboccipital Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Suboccipital nerve (dorsal ramus of C1)",
-        "source": "Wikipedia: Rectus capitis posterior major muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Suboccipital Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "borders",
         "text": "Forms the upper inner border of the suboccipital triangle.",
-        "source": "Wikipedia: Suboccipital triangle",
+        "source": "StatPearls: Anatomy, Head and Neck, Suboccipital Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2934,30 +2934,30 @@
       {
         "field": "origin",
         "text": "Tubercle on the posterior arch of the atlas.",
-        "source": "Wikipedia: Rectus capitis posterior minor muscle",
+        "source": "Gray's Anatomy, 1918 (near p. 401)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Medial part of the inferior nuchal line.",
-        "source": "Wikipedia: Rectus capitis posterior minor muscle",
+        "source": "Suboccipital Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
-        "text": "Extends the head; now thought to act more as a sensor than a mover.",
-        "source": "Wikipedia: Rectus capitis posterior minor muscle",
+        "text": "Extends the head; rich in muscle spindles, so it may also help sense head position.",
+        "source": "Suboccipital Muscles - TeachMeAnatomy; MRI-based evidence of rectus capitis posterior minor hypertrophy in Parkinson’s disease, BMC Med Imaging 2026; Association Between Suboccipital Muscle Tone, Postural Balance, and Head Posture in Healthy Adults, J Clin Med",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Suboccipital nerve.",
-        "source": "Wikipedia: Rectus capitis posterior minor muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Suboccipital Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -2975,39 +2975,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Buccal branch of the facial nerve",
-        "source": "Wikipedia: Risorius",
+        "source": "StatPearls: Anatomy, Head and Neck, Risorius Muscle; Buccal Branches Of Facial Nerve - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Parotid fascia.",
-        "source": "Wikipedia: Risorius",
+        "source": "StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Modiolus of the mouth.",
-        "source": "Wikipedia: Risorius",
+        "source": "StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Draws back the corner of the mouth.",
-        "source": "Wikipedia: Risorius",
+        "source": "StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Buccal branch of the facial nerve.",
-        "source": "Wikipedia: Risorius",
+        "source": "StatPearls: Anatomy, Head and Neck, Risorius Muscle; Buccal Branches Of Facial Nerve - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3025,37 +3025,37 @@
       {
         "field": "origin",
         "text": "Transverse processes of the lower six cervical vertebrae.",
-        "source": "Wikipedia: Scalene muscles",
+        "source": "Gray's Anatomy, 1918 (near p. 396)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Upper surface of the [[first-rib|first rib]], behind the subclavian groove.",
-        "source": "Wikipedia: Scalene muscles",
+        "source": "StatPearls: Anatomy, Head and Neck, Scalenus Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Lifts the first rib and bends the neck to its own side.",
-        "source": "Wikipedia: Scalene muscles",
+        "source": "Scalene Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Cervical nerves (C3 to C8)",
-        "source": "Wikipedia: Scalene muscles",
+        "source": "Scalene Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "The largest and longest scalene. The brachial plexus and [[subclavian-artery|subclavian artery]] pass in front of it.",
-        "source": "Wikipedia: Scalene muscles",
+        "source": "Scalene Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3072,31 +3072,31 @@
     "details": [
       {
         "field": "origin",
-        "text": "Transverse processes of C4 to C6.",
-        "source": "Wikipedia: Scalene muscles",
+        "text": "Transverse processes of C4 to C6 or C5 to C7 (sources differ).",
+        "source": "Scalene muscle anatomy (2010); Scalene Muscles - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Scalenus Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Outer surface of the second rib.",
-        "source": "Wikipedia: Scalene muscles",
+        "source": "Scalenus Posterior Muscle - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Lifts the second rib and bends the neck to its own side.",
-        "source": "Wikipedia: Scalene muscles",
+        "source": "Scalene Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
-        "text": "Cervical nerves (C3 to C8)",
-        "source": "Wikipedia: Scalene muscles",
+        "text": "Anterior rami of the lower cervical nerves (C6 to C8)",
+        "source": "Scalene Muscles - TeachMeAnatomy; Scalene muscles - Kenhub",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3114,30 +3114,30 @@
       {
         "field": "origin",
         "text": "Manubrium of the sternum.",
-        "source": "Wikipedia: Sternohyoid muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Sternohyoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Hyoid bone.",
-        "source": "Wikipedia: Sternohyoid muscle",
+        "source": "Infrahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Lowers the hyoid.",
-        "source": "Wikipedia: Sternohyoid muscle",
+        "source": "Infrahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Ansa cervicalis (C1 to C3)",
-        "source": "Wikipedia: Sternohyoid muscle",
+        "source": "Infrahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3155,30 +3155,30 @@
       {
         "field": "origin",
         "text": "Manubrium of the sternum.",
-        "source": "Wikipedia: Sternothyroid muscle",
+        "source": "Infrahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Thyroid cartilage.",
-        "source": "Wikipedia: Sternothyroid muscle",
+        "source": "Infrahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Lowers the thyroid cartilage.",
-        "source": "Wikipedia: Sternothyroid muscle",
+        "source": "Infrahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Ansa cervicalis.",
-        "source": "Wikipedia: Sternothyroid muscle",
+        "source": "Infrahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3196,32 +3196,32 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Facial nerve",
-        "source": "Wikipedia: Stylohyoid muscle",
+        "source": "Suprahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Styloid process of the temporal bone.",
-        "source": "Wikipedia: Stylohyoid muscle",
+        "source": "Suprahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
-        "text": "Greater horn of the hyoid.",
-        "source": "Wikipedia: Stylohyoid muscle",
+        "text": "Body of the hyoid, at its junction with the greater horn.",
+        "source": "StatPearls: Anatomy, Head and Neck, Stylohyoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Raises the hyoid in swallowing.",
-        "source": "Wikipedia: Stylohyoid muscle",
+        "source": "Suprahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3239,32 +3239,32 @@
         "relation": "innervated_by",
         "target": "glossopharyngeal-nerve",
         "note": "Glossopharyngeal nerve",
-        "source": "Wikipedia: Stylopharyngeus muscle",
+        "source": "Pharynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Styloid process of the temporal bone.",
-        "source": "Wikipedia: Stylopharyngeus muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Pharyngeal Muscles (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Thyroid cartilage.",
-        "source": "Wikipedia: Stylopharyngeus muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Pharyngeal Muscles (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Raises the larynx and pharynx and widens the pharynx in swallowing.",
-        "source": "Wikipedia: Stylopharyngeus muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Stylopharyngeus Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3282,39 +3282,39 @@
         "relation": "innervated_by",
         "target": "hypoglossal-nerve",
         "note": "C1 fibres travelling with the hypoglossal nerve",
-        "source": "Wikipedia: Thyrohyoid muscle",
+        "source": "Infrahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Thyroid cartilage.",
-        "source": "Wikipedia: Thyrohyoid muscle",
+        "source": "Infrahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Hyoid bone.",
-        "source": "Wikipedia: Thyrohyoid muscle",
+        "source": "Infrahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Raises the thyroid cartilage and lowers the hyoid.",
-        "source": "Wikipedia: Thyrohyoid muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Larynx Muscles; Infrahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "C1 fibres travelling with the hypoglossal nerve.",
-        "source": "Wikipedia: Thyrohyoid muscle",
+        "source": "Infrahyoid Muscles - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3332,32 +3332,32 @@
         "relation": "innervated_by",
         "target": "recurrent-laryngeal-nerve",
         "note": "Recurrent laryngeal nerve",
-        "source": "Wikipedia: Arytenoid muscle",
+        "source": "Muscles of the Larynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Arytenoid cartilage of one side.",
-        "source": "Wikipedia: Arytenoid muscle",
+        "source": "Muscles of the Larynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Arytenoid cartilage of the other side.",
-        "source": "Wikipedia: Arytenoid muscle",
+        "source": "Muscles of the Larynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Draws the arytenoid cartilages together, closing the rima glottidis.",
-        "source": "Wikipedia: Arytenoid muscle",
+        "source": "Muscles of the Larynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3375,39 +3375,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Zygomatic and buccal branches of the facial nerve",
-        "source": "Wikipedia: Zygomaticus major muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Facial Muscles; Buccal Branches Of Facial Nerve - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
-        "text": "Front of the zygomatic bone.",
-        "source": "Wikipedia: Zygomaticus major muscle",
+        "text": "Side (lateral surface) of the zygomatic bone.",
+        "source": "StatPearls: Facial Implants; Gray's Anatomy, 1918 (near p. 383)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Modiolus of the mouth.",
-        "source": "Wikipedia: Zygomaticus major muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Draws the corner of the mouth up and out.",
-        "source": "Wikipedia: Zygomaticus major muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Zygomatic and buccal branches of the facial nerve.",
-        "source": "Wikipedia: Zygomaticus major muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Facial Muscles; Buccal Branches Of Facial Nerve - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3425,39 +3425,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Buccal branch of the facial nerve",
-        "source": "Wikipedia: Zygomaticus minor muscle",
+        "source": "Buccal Branches Of Facial Nerve - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Zygomatic bone.",
-        "source": "Wikipedia: Zygomaticus minor muscle",
+        "source": "Zygomaticus Minor Muscle - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Skin of the upper lip.",
-        "source": "Wikipedia: Zygomaticus minor muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Lifts the upper lip.",
-        "source": "Wikipedia: Zygomaticus minor muscle",
+        "source": "StatPearls: Anatomy, Head and Neck: Face",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Buccal branch of the facial nerve.",
-        "source": "Wikipedia: Zygomaticus minor muscle",
+        "source": "Buccal Branches Of Facial Nerve - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3482,16 +3482,16 @@
       {
         "field": "articulations",
         "text": "A joint between the [[temporal-bone|temporal bone]] and the condyle of the [[mandible|mandible]]. A biconcave disc divides it into upper and lower compartments.",
-        "source": "Wikipedia: Temporomandibular joint",
+        "source": "Temporomandibular Joint - Structure, Function & 3D Model, TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Temporomandibular Joint",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "The superior head of [[lateral-pterygoid|lateral pterygoid]] attaches to the front of the disc.",
-        "source": "Wikipedia: Temporomandibular joint",
+        "source": "StatPearls: Anatomy, Head and Neck, Lateral Pterygoid Muscle",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3509,16 +3509,16 @@
       {
         "field": "attachments",
         "text": "Runs from the spine of the [[sphenoid-bone|sphenoid]] to the lingula of the [[mandible|mandible]] and limits downward movement of the jaw.",
-        "source": "Wikipedia: Sphenomandibular ligament",
+        "source": "Sphenomandibular Ligament | Complete Anatomy; Gray's Anatomy, 1918 (near p. 296)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "The maxillary vessels and the auriculotemporal nerve pass between it and the neck of the mandible.",
-        "source": "Wikipedia: Sphenomandibular ligament",
+        "source": "Gray's Anatomy, 1918 (near p. 296); StatPearls: Anatomy, Head and Neck: Auriculotemporal Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3535,10 +3535,10 @@
     "details": [
       {
         "field": "attachments",
-        "text": "Runs from the styloid process to the angle of the [[mandible|mandible]], between [[masseter|masseter]] and [[medial-pterygoid|medial pterygoid]]. It helps stop the mouth opening too far.",
-        "source": "Wikipedia: Stylomandibular ligament",
+        "text": "Runs from the styloid process to the angle of the [[mandible|mandible]], between [[masseter|masseter]] and [[medial-pterygoid|medial pterygoid]]. It helps stop the jaw sliding too far forward, and some sources say opening too far.",
+        "source": "Jaw joint review (2024); Mandible study (BMC Oral Health, 2023); StatPearls: Anatomy, Head and Neck, Temporomandibular Joint; Gray's Anatomy, 1918 (near p. 174)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3556,9 +3556,9 @@
       {
         "field": "attachments",
         "text": "Runs from the styloid process to the lesser horn of the [[hyoid-bone|hyoid]]. Its lower end gives attachment to the [[middle-pharyngeal-constrictor|middle constrictor]].",
-        "source": "Wikipedia: Stylohyoid ligament",
+        "source": "Hyoid Bone - Structure, Attachments & 3D Model, TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Pharynx",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3576,16 +3576,16 @@
       {
         "field": "attachments",
         "text": "Runs from the lateral pterygoid plate to the spine of the [[sphenoid-bone|sphenoid]].",
-        "source": "Wikipedia: Pterygospinous ligament",
+        "source": "Gray's Anatomy, 1918 (near p. 388)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
         "text": "It sometimes turns to bone, leaving an opening that carries mandibular nerve branches to the chewing muscles.",
-        "source": "Wikipedia: Pterygospinous ligament",
+        "source": "Gray's Anatomy, 1918 (near p. 388)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3603,16 +3603,16 @@
       {
         "field": "attachments",
         "text": "A strong band joining the front of the [[thyroid-cricoid-cartilage|cricoid and thyroid cartilages]].",
-        "source": "Wikipedia: Cricothyroid ligament",
+        "source": "Gray's Anatomy, 1918 (near p. 1078)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "The site for emergency cricothyrotomy, when a patient can be neither intubated nor oxygenated.",
-        "source": "Wikipedia: Cricothyrotomy",
+        "source": "StatPearls: Cricothyroidotomy; StatPearls: Anatomy, Head and Neck: Larynx",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3631,16 +3631,16 @@
       {
         "field": "attachments",
         "text": "Thickened parts of the sheet joining the [[thyroid-cricoid-cartilage|thyroid cartilage]] to the [[hyoid-bone|hyoid]].",
-        "source": "Wikipedia: Thyrohyoid membrane",
+        "source": "Laryngeal Folds - Vocal, Vestibular Folds & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "The superior laryngeal vessels and the internal branch of the superior laryngeal nerve pierce the thin side parts of the membrane.",
-        "source": "Wikipedia: Thyrohyoid membrane",
+        "source": "Laryngeal Folds - Vocal, Vestibular Folds & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3658,9 +3658,9 @@
       {
         "field": "attachments",
         "text": "Runs between the side of the epiglottis and the arytenoid cartilage. Its upper edge lies in the aryepiglottic fold.",
-        "source": "Wikipedia: Quadrangular membrane",
+        "source": "Laryngeal Folds - Vocal, Vestibular Folds & 3D Model, TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Larynx Recurrent Laryngeal Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3687,23 +3687,23 @@
       {
         "field": "articulations",
         "text": "They run from the arytenoid cartilages behind to the thyroid cartilage in front. The gap between them is the rima glottidis.",
-        "source": "Wikipedia: Vocal cords",
+        "source": "Gray's Anatomy, 1918 (near p. 1078); Laryngeal Folds - Vocal, Vestibular Folds & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
-        "text": "About 1.75 to 2.5 cm long in men and 1.25 to 1.75 cm in women.",
-        "source": "Wikipedia: Vocal cords",
+        "text": "About 17 to 21 mm long in men and 11 to 15 mm in women.",
+        "source": "Mechanics of voice production (2016); Laryngeal Dimensions: A Computed Tomography Study, International Archives of Otorhinolaryngology",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Moved by muscles supplied by the [[recurrent-laryngeal-nerve|recurrent laryngeal nerve]], a branch of the [[vagus-nerve|vagus]].",
-        "source": "Wikipedia: Vocal cords",
+        "source": "Muscles of the Larynx - TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3721,9 +3721,9 @@
       {
         "field": "landmarks",
         "text": "A fibrous ring around the [[optic-nerve|optic nerve]] at the apex of the orbit. The four rectus muscles of the eye arise from it.",
-        "source": "Wikipedia: Common tendinous ring",
+        "source": "Extraocular Muscles - TeachMeAnatomy; StatPearls: Anatomy, Head and Neck: Eye Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3741,9 +3741,9 @@
       {
         "field": "landmarks",
         "text": "A cartilage pulley at the upper inner corner of the orbit. The tendon of [[superior-oblique|superior oblique]] runs through it.",
-        "source": "Wikipedia: Trochlea of superior oblique",
+        "source": "StatPearls: Anatomy, Head and Neck: Eye Superior Oblique Muscle; StatPearls: Extraocular Muscle Management With Orbital and Globe Trauma",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3762,9 +3762,9 @@
       {
         "field": "landmarks",
         "text": "Dense plates that give the eyelids their shape and support: about 10 mm tall in the upper lid and 5 mm in the lower.",
-        "source": "Wikipedia: Tarsus (eyelids)",
+        "source": "StatPearls: Blepharoptosis (Ptosis): Classification, Evaluation, and Surgical Management",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3786,16 +3786,16 @@
       {
         "field": "attachments",
         "text": "A thin elastic membrane on each side, from the upper border of the [[thyroid-cricoid-cartilage|cricoid cartilage]] to the vocal ligaments. The free upper edge is the vocal ligament itself.",
-        "source": "Gray's Anatomy, 20th ed., 1918 (Ligaments of the larynx)",
+        "source": "Gray's Anatomy, 1918 (near p. 1078)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "Lies just under the lining of the larynx, below the [[vocal-folds|vocal cords]]. In front it continues into the [[cricothyroid-ligament|median cricothyroid ligament]].",
-        "source": "Gray's Anatomy, 20th ed., 1918 (Ligaments of the larynx)",
+        "source": "Gray's Anatomy, 1918 (near p. 1078)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3813,39 +3813,39 @@
         "relation": "innervated_by",
         "target": "facial-nerve",
         "note": "Temporal branch of the facial nerve",
-        "source": "Aksu et al., J Korean Neurosurg Soc 2024;67(6):654–660",
+        "source": "Temporoparietalis Muscle - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "landmarks",
         "text": "A thin, fan-shaped muscle of the scalp above the ear, continuous with the galea aponeurotica. It lies beneath the temporoparietal fascia.",
-        "source": "Yi et al., Plast Reconstr Surg Glob Open 2026;14(6):e7887",
+        "source": "Temporoparietalis Muscle: A Cadaveric Study of 60 Hemisides, Plast Reconstr Surg Glob Open 2026; Temporoparietalis Muscle - Complete Anatomy, Elsevier",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
-        "text": "Pulls the scalp up and slightly back over the temples.",
-        "source": "Wikipedia: Temporoparietalis muscle",
+        "text": "Tightens the scalp and may help lift the ear.",
+        "source": "Temporoparietalis Muscle - Complete Anatomy, Elsevier; StatPearls: Anatomy, Head and Neck: Facial Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
         "text": "Found on 37 of 60 sides (62%) in one dissection study, and clearly thick on only 10.",
-        "source": "Yi et al., Plast Reconstr Surg Glob Open 2026;14(6):e7887",
+        "source": "Temporoparietalis Muscle: A Cadaveric Study of 60 Hemisides, Plast Reconstr Surg Glob Open 2026",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Its variability matters when raising temporoparietal fascia flaps, used to rebuild the ear and face.",
-        "source": "Yi et al., Plast Reconstr Surg Glob Open 2026;14(6):e7887",
+        "source": "Temporoparietalis Muscle: A Cadaveric Study of 60 Hemisides, Plast Reconstr Surg Glob Open 2026",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3868,16 +3868,16 @@
       {
         "field": "attachments",
         "text": "A narrow band inside each [[vestibular-folds|false vocal cord]], from the angle of the thyroid cartilage just below the epiglottis to the front and outer side of the arytenoid cartilage, a little above the vocal process.",
-        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "source": "Gray's Anatomy, 1918 (near p. 1078); Laryngeal Folds - Vocal, Vestibular Folds & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "Its lower border is the upper edge of the opening of the laryngeal ventricle, above the [[vocal-folds|vocal cords]].",
-        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "source": "Gray's Anatomy, 1918 (near p. 1078); Laryngeal Folds - Vocal, Vestibular Folds & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3898,17 +3898,17 @@
     "details": [
       {
         "field": "attachments",
-        "text": "A thin Y-shaped band. An arm runs down from each corniculate cartilage, and the two join behind the arytenoid muscle. One band then goes down in the midline to the back of the [[thyroid-cricoid-cartilage|cricoid cartilage]] and the lining of the pharynx.",
-        "source": "Morris' Human Anatomy, 1933, p. 1320",
+        "text": "An elastic band that runs from the corniculate cartilages to the back of the [[thyroid-cricoid-cartilage|cricoid cartilage]], then on beneath the lining of the pharynx.",
+        "source": "Cricopharyngeal ligament - e-Anatomy - IMAIOS; Corpus: Cricopharyngeal ligament - DocCheck Flexikon",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
-        "text": "Naming differs between books. Some call the two arms the corniculopharyngeal ligaments and only the midline band the cricopharyngeal ligament. The atlas shows them as one part.",
-        "source": "Morris' Human Anatomy, 1933, p. 1320",
+        "text": "Naming differs between sources. Some call the band from the corniculate cartilages the cricopharyngeal ligament; another describes a corniculopharyngeal ligament here. The atlas shows one part.",
+        "source": "Corpus: Cricopharyngeal ligament - DocCheck Flexikon; Ligaments of the larynx and the adjacent pharynx and esophagus (Dysphagia 1993, PubMed abstract)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3933,23 +3933,23 @@
       {
         "field": "attachments",
         "text": "Each fold runs from the angle of the thyroid cartilage, just below the epiglottis, back to the arytenoid cartilage a little above the vocal process.",
-        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "source": "Gray's Anatomy, 1918 (near p. 1078); Laryngeal Folds - Vocal, Vestibular Folds & 3D Model, TeachMeAnatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "They lie above the [[vocal-folds|vocal cords]]. The space between the two on each side is the laryngeal ventricle.",
-        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "source": "Laryngeal Folds - Vocal, Vestibular Folds & 3D Model, TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Larynx Recurrent Laryngeal Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "They help to keep food and drink out of the airway during swallowing, and play little part in normal speech.",
-        "source": "Wikipedia: Vestibular fold",
+        "source": "StatPearls: Chronic Aspiration; Laryngeal Folds - Vocal, Vestibular Folds & 3D Model, TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Larynx Recurrent Laryngeal Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -3974,30 +3974,30 @@
       {
         "field": "landmarks",
         "text": "Usually come through between 17 and 21 years. They are the teeth most often impacted.",
-        "source": "Wikipedia: Wisdom tooth",
+        "source": "StatPearls: Anatomy, Head and Neck, Teeth; StatPearls: Anatomy, Head and Neck, Tooth Eruption",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
-        "text": "In one study of 176 extracted teeth, 61% of the upper ones had three roots and 74% of the lower ones had two.",
-        "source": "Hadziabdic et al., Acta Med Acad 2023;52(2):77–87",
+        "text": "In one study of 176 extracted teeth, 61% of the upper ones had three roots and 75% of the lower ones had two.",
+        "source": "The Clinical and Radiological Evaluation of Impacted Third Molar Position, Crown and Root Morphology, Acta Medica Academica",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
         "text": "Pericoronitis is inflammation of the gum around the crown. It usually affects a lower third molar that has only partly come through.",
-        "source": "Wikipedia: Pericoronitis",
+        "source": "StatPearls: Oral Surgery, Extraction of Mandibular Third Molars; StatPearls: Pericoronitis",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
-        "text": "Removing a lower one can injure the inferior alveolar nerve, which numbs the lower lip and chin. Reported rates run from 0.04% to 5%. The lingual nerve is also at risk. If the risk is high, the roots can be left in place (coronectomy).",
-        "source": "Wikipedia: Impacted wisdom teeth",
+        "text": "Removing a lower one can injure the inferior alveolar nerve, which numbs the lower lip and chin: about 1–5% temporarily and up to 0.9% permanently. The lingual nerve is also at risk. If the risk is high, the roots can be left in place (coronectomy).",
+        "source": "StatPearls: Oral Surgery, Extraction of Mandibular Third Molars; StatPearls: Mandible Fracture; StatPearls: Anatomy, Head and Neck, Lingual Nerve",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -4018,23 +4018,23 @@
       {
         "field": "territory",
         "text": "Drains the right side of the head, neck and thorax and the right arm, through the right [[right-lymph-trunks|jugular, subclavian and bronchomediastinal trunks]]. The [[thoracic-duct|thoracic duct]] drains the rest of the body.",
-        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918; Wikipedia: Right lymphatic duct",
+        "source": "Gray's Anatomy, 1918 (near p. 690); StatPearls: Anatomy, Lymph Nodes",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "course",
         "text": "About 1.25 cm long. It runs along the medial border of [[scalenus-anterior|scalenus anterior]] at the root of the neck and ends where the right [[subclavian-vein|subclavian]] and [[internal-jugular-vein|internal jugular]] veins meet. Two valves guard its opening.",
-        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "source": "Gray's Anatomy, 1918 (near p. 690)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
         "text": "The three trunks do not always join, so there may be no single duct. CT showed one in 120 of 187 patients (64%), with an average diameter of 4 mm.",
-        "source": "Kammerer et al., Head Face Med 2016;12:15; Wikipedia: Right lymphatic duct",
+        "source": "Gray's Anatomy, 1918 (near p. 690); Morphology of the distal thoracic duct and the right lymphatic duct in different head and neck pathologies: an imaging based study, Head & Face Medicine",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -4058,16 +4058,16 @@
       {
         "field": "territory",
         "text": "The jugular trunk drains the right side of the head and neck, and the subclavian trunk the right arm. The bronchomediastinal trunk drains the right side of the thorax, the [[right-lung|right lung]], the right side of the heart and part of the upper surface of the [[liver|liver]].",
-        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "source": "Gray's Anatomy, 1918 (near p. 690)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
         "text": "They can join to form the [[right-lymphatic-duct|right lymphatic duct]], but often open separately where the right [[subclavian-vein|subclavian]] and [[internal-jugular-vein|internal jugular]] veins meet.",
-        "source": "Gray's Anatomy of the Human Body, 20th ed., 1918",
+        "source": "Gray's Anatomy, 1918 (near p. 690)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   }

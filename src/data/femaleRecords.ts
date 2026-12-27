@@ -30,6 +30,9 @@ export const NERVE_NOTE_SHOWN = new Set([
   ...(femaleRaw.changes as CardChange[]).filter((c) => c.facts?.innervated_by?.note).map((c) => c.id),
 ]);
 
+/** Shared cards whose supply is only clear with the note: part of it comes from elsewhere, or people differ. */
+export const SHARED_NERVE_NOTE_SHOWN = new Set(['iliopsoas', 'pectineus', 'levator-ani', 'levator-scapulae']);
+
 function changeCard(rec: AnatomyStructureRecord): AnatomyStructureRecord {
   const change = CHANGES.get(rec.id);
   if (!change) return rec;

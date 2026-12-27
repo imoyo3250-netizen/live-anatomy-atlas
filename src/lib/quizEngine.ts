@@ -20,6 +20,7 @@ import type {
 import { IS_FEMALE } from '../data/body';
 import { DATA_QUIZ_QUESTIONS } from '../data/quiz';
 import { forFemaleBody } from '../data/quiz/female';
+import cardQuestionSources from '../data/quiz/cardQuestionSources.json';
 import quizReviews from '../data/quiz/reviews.json';
 import femaleReviews from '../data/quiz/female-reviews.json';
 import { applyReviews, type QuizReviews } from './quizReview';
@@ -349,7 +350,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     {
       id: 'abdominal-aorta',
       extraHint: 'Gives coeliac (T12), SMA (L1), renal (L1/L2), and IMA (L3) branches before bifurcating at L4.',
-      explain: 'Abdominal aorta: more than 90% of abdominal aortic aneurysms are infrarenal.',
+      explain: 'Abdominal aorta: about 90% of abdominal aortic aneurysms are infrarenal.',
     },
     {
       id: 'pancreas',
@@ -575,7 +576,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
         { id: 'tibial-nerve', label: 'Tibial nerve', correct: false },
       ],
       highlightIds: ['lateral-collateral-ligament', 'common-fibular-nerve', 'fibula'],
-      explanation: 'The common fibular nerve winds around the neck of the fibula, just below this ligament. It is injured in at least 13% of posterolateral corner injuries, which can cause foot drop.',
+      explanation: 'The common fibular nerve winds around the neck of the fibula, just below this ligament. It is injured in about 15–35% of posterolateral corner injuries, which can cause foot drop.',
       source: 'Dean & LaPrade, Curr Rev Musculoskelet Med 2020;13(1):123–132',
     },
     {
@@ -726,7 +727,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       ],
       highlightIds: ['musculocutaneous-nerve', 'coracobrachialis', 'biceps-brachii', 'brachialis'],
       explanation:
-        'Retraction of the conjoint tendon during coracoid transfer stretches the musculocutaneous nerve where it enters coracobrachialis (~5–8 cm distal to the coracoid), weakening anterior arm flexors/supination and causing lateral antebrachial cutaneous numbness.',
+        'Retraction of the conjoint tendon during coracoid transfer stretches the musculocutaneous nerve where it enters coracobrachialis (typically 5–6 cm distal to the coracoid tip, but sometimes as close as 1–2 cm), weakening anterior arm flexors/supination and causing lateral antebrachial cutaneous numbness.',
     },
     {
       id: 'clin-radial-shaft',
@@ -762,7 +763,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       ],
       highlightIds: ['posterior-interosseous-nerve', 'supinator', 'extensor-digitorum', 'extensor-pollicis-longus'],
       explanation:
-        'The posterior interosseous nerve is purely motor and winds around the radial neck through supinator. Because ECRL is supplied proximally by the main radial nerve, the wrist extends with radial deviation and cutaneous sensation is completely spared.',
+        'The posterior interosseous nerve winds around the radial neck through supinator. It has no skin supply: its only sensory fibres go to the dorsal wrist capsule. Because ECRL is supplied proximally by the main radial nerve, the wrist extends with radial deviation and cutaneous sensation is completely spared.',
     },
     {
       id: 'clin-ain-supracondylar',
@@ -1116,7 +1117,7 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
       ],
       highlightIds: ['ilioinguinal-nerve', 'external-oblique', 'internal-oblique'],
       explanation:
-        'The ilioinguinal nerve (L1) runs on the spermatic cord through the superficial inguinal ring and supplies the anterior scrotum and upper medial thigh. It is the nerve most often injured in open inguinal hernia repair. The iliohypogastric nerve supplies suprapubic skin, the genital branch of the genitofemoral nerve supplies the cremaster and scrotal skin but not the thigh, and the lateral cutaneous nerve of thigh supplies the lateral thigh.',
+        'The ilioinguinal nerve (L1) runs on the spermatic cord through the superficial inguinal ring and supplies the anterior scrotum and upper medial thigh. It is the nerve most at risk of entrapment in open inguinal hernia repair. The iliohypogastric nerve supplies suprapubic skin, the genital branch of the genitofemoral nerve supplies the cremaster and scrotal skin but not the thigh, and the lateral cutaneous nerve of thigh supplies the lateral thigh.',
     },
     {
       id: 'clin-cauda-equina',
@@ -1254,6 +1255,10 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
     found.delete(q.region);
     if (found.size > 0) q.subregions = [...found];
   }
+
+  // A card cites the pages behind each of its own lines, which may not cover what a question asks about it
+  const kept = cardQuestionSources as Record<string, string>;
+  for (const q of questions) q.source = kept[q.id] ?? q.source;
 
   // Questions the author has approved on the review page count as reviewed
   applyReviews(questions, (IS_FEMALE ? { ...quizReviews, ...femaleReviews } : quizReviews) as QuizReviews);
