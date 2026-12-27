@@ -4,7 +4,8 @@ A free, open-source 3D surgical anatomy web application designed for postgraduat
 
 ## Highlights
 
-- **Whole-body 3D viewer (`2,934` structures, `11.89 MB` Draco-compressed GLB):** Progressive two-tier loading (left upper limb loads first at `1.09 MB`, followed by the full body) across **9 layers** (*Bones, Ligaments & joints, Cartilage, Muscles, Arteries, Veins, Nerves, Lymphatics, Organs*) with individual opacity sliders and **96** bone attachment sites (origins in red, insertions in blue).
+- **Whole-body 3D viewer (`2,934` structures, `11.89 MB` Draco-compressed GLB):** Progressive two-tier loading (left upper limb loads first at `1.09 MB`, followed by the full body) across **9 layers** (*Bones, Ligaments & joints, Cartilage, Muscles, Arteries, Veins, Nerves, Lymphatics, Organs*) with individual opacity sliders.
+- **Bone landmarks and muscle attachments:** Select a bone to see its landmarks as dots and tap one for its name. Muscle attachments cover the whole body on both models, with origins in red and insertions in blue. A quiz asks which numbered pin marks a landmark, and missed questions can be tried again.
 - **Female and male models:** Switch between the two in the same view. The female model has her own skeleton, pelvic organs, pelvic floor and breasts, with facts and quiz questions to match (`2,996` parts, a separate 13.4 MB download).
 - **12 region views:** Whole body, Upper limb, Hand, Head & neck, Brain & cranial cavity, Thorax, Abdomen & pelvis, Pelvis & perineum, Back & spine, Lower limb, Knee, and Foot. Limbs, hands, knees and feet can be shown on the left, the right or both sides.
 - **Cross-section view:** Move an axial, coronal or sagittal cut through the model with a slider or a small body map, and click any cut surface to name it. Switch to the Slice view to see only the cut, flat or 5 mm thick, in standard scan orientation, and scroll through the body. It shows the model's own anatomy, not simulated CT or MRI.
