@@ -4,6 +4,7 @@ import type { LimbSkin, SkinArea, ViewShapes } from './limbSkin';
 /**
  * The skin chart of the head, neck and trunk, by root only: there the nerves run in the same bands as
  * the roots. The shapes are drawn by scripts/make_trunk_skin_chart.py.
+ * Areas and wording medically checked by a doctor, 27 December 2026.
  */
 const area = (id: string, skin: string, color: string, label: SkinArea['label'], short = id): SkinArea => ({
   id,
@@ -21,7 +22,7 @@ const BANDS = [
   'Level of the nipple.',
   'Just below the nipple.',
   'Level of the xiphoid process.',
-  'Upper belly, just below the xiphoid process.',
+  'Upper abdomen, just below the xiphoid process.',
   'Halfway between the xiphoid process and the umbilicus.',
   'Just above the umbilicus.',
   'Level of the umbilicus.',
@@ -81,5 +82,5 @@ export const TRUNK_SKIN: LimbSkin = {
     'Areas follow the whole-body map in a lecture based on Moore. On the trunk the nerves run in the same bands as the roots. Skin areas overlap and vary between people, so the borders are approximate.',
   sources:
     'Moore, Clinically Oriented Anatomy, dermatomes of the whole body (University of Basrah lecture based on it, slide 10); Dermatomes, Kenhub; Dermatome (anatomy), Wikipedia',
-  checked: false,
+  checked: true,
 };
