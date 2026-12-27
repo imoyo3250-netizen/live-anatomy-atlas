@@ -136,7 +136,7 @@ const RegionSvgDiagram: React.FC<{
         <g fontSize="12" fill="#5D574C" fontWeight="500">
           <text x="12" y="16">Roots</text>
           <text x="94" y="16">Trunks</text>
-          <text x="168" y="16">Divisions</text>
+          <text x="162" y="16">Divisions</text>
           <text x="224" y="16">Cords</text>
           <text x="318" y="16">Branches</text>
         </g>
@@ -378,7 +378,7 @@ const RegionSvgDiagram: React.FC<{
       >
         <g fontSize="12" fill="#5D574C" fontWeight="500">
           <text x="14" y="18">Origin</text>
-          <text x="116" y="18">Anatomical landmark</text>
+          <text x="102" y="18">Anatomical landmark</text>
           <text x="234" y="18">Surgical nerve pathway</text>
         </g>
         <g fontSize="11" fontFamily="ui-monospace, SFMono-Regular, monospace" fill="#5D574C" fontWeight="600">
@@ -388,10 +388,10 @@ const RegionSvgDiagram: React.FC<{
           <text x="14" y="202">T1–T12</text>
         </g>
         <g fontSize="10.5" fill="#5D574C">
-          <text x="116" y="48">Under aortic arch</text>
-          <text x="116" y="96">Anterior to hilum</text>
-          <text x="116" y="144">Subcostal groove</text>
-          <text x="116" y="192">Rib heads / apex</text>
+          <text x="102" y="48">Under aortic arch</text>
+          <text x="102" y="96">Anterior to hilum</text>
+          <text x="102" y="144">Subcostal groove</text>
+          <text x="102" y="192">Rib heads / apex</text>
         </g>
         <g fill="none" strokeLinecap="round">
           <path d="M 68 54 L 220 54" stroke={segStroke('th-vagus')} strokeWidth={segWidth('th-vagus')} />

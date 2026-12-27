@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { LayerId, SliceAxis } from '../types/anatomy';
+import { findInnerSide, type InnerLine } from './hollowWall';
 import { SLICE_AXES } from './sliceAxes';
 
 /** Openings up to this size are the cut ends of tubes. Anything wider is the edge of a sheet. */
@@ -69,7 +70,8 @@ export const CLEAR_SPACES: ClearSpace[] = [
   },
   // The nose, from beside the septum back to the throat
   {
-    holds: (name) => NOSE_NAME.test(name) || name === 'Nasopharynx',
+    // The soft palate is its floor at the back, where the lining of the nose has ended
+    holds: (name) => NOSE_NAME.test(name) || name === 'Nasopharynx' || name === 'Soft palate',
     bridge: 0.016,
     margin: 0,
     midline: { within: 0.008, at: [-0.008, -0.005, 0.005, 0.008] },
@@ -96,7 +98,11 @@ export function isHollow(baseName: string): boolean {
 
 /** Hollow parts whose wall has open ends. The small bowel is modelled solid, so it is not among them. */
 export function hasOpenEnds(baseName: string): boolean {
-  return (HOLLOW_NAME.test(baseName) && !/^(Jejunum|Ileum)$/.test(baseName)) || SOLID_CHAMBER_NAME.test(baseName);
+  return HOLLOW_NAME.test(baseName) && !/^(Jejunum|Ileum)$/.test(baseName);
+}
+
+export function isHeartChamber(baseName: string): boolean {
+  return SOLID_CHAMBER_NAME.test(baseName);
 }
 
 /** Vessels, heart chambers and airways: what they hold is drawn in their own colour. */
@@ -188,6 +194,8 @@ export interface SliceablePart {
   /** Filled right across, inner outlines included: a sac standing for what it holds. */
   fillsWhole: boolean;
   lidCount: number;
+  /** 1 for each triangle on the inner side of a hollow organ's wall, once it has been needed. */
+  inner?: Uint8Array;
   box: THREE.Box3;
 }
 
@@ -205,6 +213,8 @@ export interface PartCut {
   area: number;
   /** Centre of the largest filled area, or of the outline when nothing is filled. */
   center: [number, number];
+  /** Open lines along the inner side of a hollow organ's wall. */
+  innerLines?: InnerLine[];
   closedLoops: number;
   openLoops: number;
 }
@@ -455,6 +465,53 @@ function traceLoops(part: SliceablePart, axis: SliceAxis, height: number): Loop[
     });
   }
   return loops;
+}
+
+/** Works out ahead of time which side of a hollow organ's wall is the inner one, so the first cut through it is no slower. */
+export function readyInnerSide(part: SliceablePart): void {
+  if (!part.isSheet) part.inner ??= findInnerSide(part.positions, part.triangles);
+}
+
+/** The open lines where the plane crosses the inner side of a hollow organ's wall. Closed ones are its cavities. */
+export function cutInnerSide(part: SliceablePart, axis: SliceAxis, height: number): InnerLine[] {
+  if (part.isSheet) return [];
+  const { normal, u, v } = SLICE_AXES[axis];
+  const { positions: pos, triangles: tris } = part;
+  readyInnerSide(part);
+  const inner = part.inner!;
+  const span = pos.length / 3;
+  // Every triangle is wound the same way round, so each line runs from one crossed edge on to the next
+  const next = new Map<number, number>();
+  const ends = new Set<number>();
+  for (let i = 0; i < tris.length; i += 3) {
+    if (!inner[i / 3]) continue;
+    let start = -1;
+    let end = -1;
+    for (let j = 0; j < 3; j++) {
+      const a = tris[i + j];
+      const b = tris[i + ((j + 1) % 3)];
+      const isAbove = pos[a * 3 + normal] > height;
+      if (isAbove === pos[b * 3 + normal] > height) continue;
+      const key = Math.min(a, b) * span + Math.max(a, b);
+      if (isAbove) start = key;
+      else end = key;
+    }
+    if (start < 0) continue;
+    next.set(start, end);
+    ends.add(end);
+  }
+  const lines: InnerLine[] = [];
+  for (const start of next.keys()) {
+    if (ends.has(start)) continue;
+    const line: InnerLine = [];
+    for (let key: number | undefined = start; key !== undefined; key = next.get(key)) {
+      const [a, b] = [Math.floor(key / span) * 3, (key % span) * 3];
+      const t = (height - pos[a + normal]) / (pos[b + normal] - pos[a + normal]);
+      line.push(pos[a + u] + t * (pos[b + u] - pos[a + u]), pos[a + v] + t * (pos[b + v] - pos[a + v]));
+    }
+    lines.push(line);
+  }
+  return lines;
 }
 
 /** Joins open lines into closed ones, end to nearest end. */

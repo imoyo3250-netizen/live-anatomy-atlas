@@ -67,7 +67,7 @@ function distanceTo(marked: (i: number) => boolean, width: number, height: numbe
   return grid;
 }
 
-/** Gaps this wide, twice over, are the open end of a hollow organ. */
+/** Gaps this wide, twice over, are the open end of a heart chamber. */
 const OPEN_END = 0.024;
 
 /**
@@ -78,17 +78,9 @@ export function findFatArea(fills: number[][], core: number[][] = fills): number
   return findEnclosedArea(fills, BRIDGE, MARGIN, undefined, core);
 }
 
-/** The same for a hollow organ cut through its open end, whose wall is a C and not a ring. */
+/** The same for a heart chamber cut through its open end, whose wall is a C and not a ring. */
 export function findLumen(wall: number[]): number[] {
   return findEnclosedArea([wall], OPEN_END, 0);
-}
-
-/** Gaps this wide, twice over, are the join between two lengths of one organ. */
-const JOIN = 0.006;
-
-/** What several lengths of one hollow organ hold between them, where the cut runs along a join. */
-export function findJoinedLumen(walls: number[][]): number[] {
-  return findEnclosedArea(walls, JOIN, 0);
 }
 
 /**

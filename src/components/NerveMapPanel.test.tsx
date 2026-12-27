@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
-import { getLesionNodesForRegion } from '../data/regionalNerveMaps';
+import { getLesionNodesForRegion, NERVE_MAP_REGIONS } from '../data/regionalNerveMaps';
 import { NerveMapPanel } from './NerveMapPanel';
 
 afterEach(cleanup);
@@ -28,3 +28,16 @@ it.each(getLesionNodesForRegion('lower-limbs').map((n) => [n.id, n] as const))(
     expect(litSciaticRoots(id)).toEqual(expected);
   }
 );
+
+it.each(NERVE_MAP_REGIONS.map((r) => r.id))('keeps the column headings of the %s map apart', (region) => {
+  const { container } = render(
+    <NerveMapPanel region={region} selectedLesionId="" unlit={false} onChangeUnlit={noop} onChangeRegion={noop} onSelectLesion={noop} onInspectStructure={noop} />
+  );
+  const headings = [...container.querySelector('svg[aria-label^="Interactive"] > g')!.querySelectorAll('text')].map((t) => ({
+    text: t.textContent!,
+    from: Number(t.getAttribute('x')),
+  }));
+  expect(headings.length).toBeGreaterThan(1);
+  // The page's font is about half as wide as it is tall. jsdom cannot measure text
+  headings.slice(1).forEach((next, i) => expect(next.from - headings[i].from, headings[i].text).toBeGreaterThan(headings[i].text.length * 6.5));
+});

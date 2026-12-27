@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findFatArea, findJoinedLumen, findLumen, findSpaceAround } from './cutFat';
+import { findFatArea, findLumen, findSpaceAround } from './cutFat';
 
 const box = (u: number, v: number, w: number, h: number) => [u, v, u + w, v, u + w, v + h, u, v, u + w, v + h, u, v + h];
 
@@ -44,7 +44,7 @@ describe('the fat drawn behind a cut', () => {
     expect(covers(space, 0.11, 0.04)).toBe(false);
   });
 
-  it('finds the inside of a tube cut through its open end', () => {
+  it('finds the inside of a heart chamber cut through its open end', () => {
     // 4 cm across inside, 15 cm long, closed at one end
     const wall = [box(0, 0, 0.15, 0.004), box(0, 0.044, 0.15, 0.004), box(0, 0, 0.004, 0.048)].flat();
     const lumen = findLumen(wall);
@@ -65,27 +65,5 @@ describe('the fat drawn behind a cut', () => {
   it('is nothing when nothing is cut', () => {
     expect(findFatArea([])).toEqual([]);
     expect(findFatArea([[]])).toEqual([]);
-  });
-});
-
-describe('an organ in two lengths', () => {
-  // A ring 8 cm across and 4 mm thick, its left and right halves separate with 3 mm between them
-  const half = (x: number, side: number) => [
-    ...box(x, 0, 0.0385, 0.004),
-    ...box(x, 0.076, 0.0385, 0.004),
-    ...box(side, 0, 0.004, 0.08),
-  ];
-  const left = half(0, 0);
-  const right = half(0.0415, 0.076);
-
-  it('is filled right across the join', () => {
-    const lumen = findJoinedLumen([left, right]);
-    expect(covers(lumen, 0.04, 0.04)).toBe(true);
-    expect(covers(lumen, 0.01, 0.04)).toBe(true);
-    expect(covers(lumen, 0.1, 0.04)).toBe(false);
-  });
-
-  it('is not filled from one length alone', () => {
-    expect(covers(findJoinedLumen([left]), 0.02, 0.04)).toBe(false);
   });
 });
