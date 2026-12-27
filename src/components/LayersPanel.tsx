@@ -19,6 +19,8 @@ export interface LayersPanelProps {
   canUndo: boolean;
   onChangeScope: (scope: ViewScope) => void;
   onToggleLayer: (layer: LayerId) => void;
+  /** Turns every layer on, or every layer off */
+  onShowAllLayers: (on: boolean) => void;
   onChangeOpacity: (layer: LayerId, value: number) => void;
   onToggleAttachments: () => void;
   onToggleSlice: () => void;
@@ -51,6 +53,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
   canUndo,
   onChangeScope,
   onToggleLayer,
+  onShowAllLayers,
   onChangeOpacity,
   onToggleAttachments,
   onToggleSlice,
@@ -62,6 +65,8 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
   const limbView = getLimbView(scope);
   const menuValue = limbView ? limbView.limb.scopes[limbView.limb.defaultSide] : scope;
   const getLayerCount = (id: LayerId) => layerCounts[id] ?? 0;
+
+  const anyOn = LAYER_META.some(({ id }) => getLayerCount(id) > 0 && visibleLayers[id]);
 
   const totalParts = useMemo(
     () => Object.values(layerCounts).reduce((acc, n) => acc + n, 0),
@@ -172,8 +177,18 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
           <span className="text-xs uppercase tracking-wider font-medium text-atlas-muted">
             Layers
           </span>
-          <span className="text-xs font-mono text-atlas-muted">
+          {/* The padding and border width line this eye up with the ones below */}
+          <span className="flex items-center gap-2 pr-[11px] text-xs font-mono text-atlas-muted">
             {totalParts.toLocaleString()} parts
+            <button
+              type="button"
+              onClick={() => onShowAllLayers(!anyOn)}
+              aria-label={anyOn ? 'Hide all layers' : 'Show all layers'}
+              title={anyOn ? 'Hide all layers' : 'Show all layers'}
+              className="hover:text-atlas-ink p-0.5 shrink-0"
+            >
+              {anyOn ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+            </button>
           </span>
         </div>
 

@@ -1078,6 +1078,8 @@ export default function App() {
     canUndo: hiddenHistory.length > 0,
     onChangeScope: handleChangeScope,
     onToggleLayer: (layer) => setVisibleLayers((prev) => ({ ...prev, [layer]: !prev[layer] })),
+    onShowAllLayers: (on) =>
+      setVisibleLayers((prev) => Object.fromEntries(Object.keys(prev).map((l) => [l, on])) as typeof prev),
     onChangeOpacity: (layer, value) => setLayerOpacity((prev) => ({ ...prev, [layer]: value })),
     onToggleAttachments: () => setShowAttachments((v) => !v),
     onToggleSlice: handleToggleSlice,

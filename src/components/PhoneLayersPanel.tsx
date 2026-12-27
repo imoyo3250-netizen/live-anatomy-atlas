@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, MapPin, RotateCcw, Scissors, Undo2 } from 'lucide-react';
+import { ChevronDown, Eye, EyeOff, MapPin, RotateCcw, Scissors, Undo2 } from 'lucide-react';
 import { getLayerCountsForScope } from '../lib/anatomyGraph';
 import { LAYER_COLORS } from '../data/layerColors';
 import { getMrcsStarters } from '../data/mrcsStarters';
@@ -34,6 +34,7 @@ export const PhoneLayersPanel: React.FC<PhoneLayersPanelProps> = ({
   canUndo,
   onChangeScope,
   onToggleLayer,
+  onShowAllLayers,
   onChangeOpacity,
   onToggleAttachments,
   onToggleSlice,
@@ -48,9 +49,11 @@ export const PhoneLayersPanel: React.FC<PhoneLayersPanelProps> = ({
     const counts = getLayerCountsForScope(scope);
     return LAYER_META.filter(({ id }) => (counts[id] ?? 0) > 0);
   }, [scope]);
+  const anyOn = layers.some(({ id }) => visibleLayers[id]);
   const limbView = getLimbView(scope);
-  const perRow = layers.length > 5 ? Math.ceil(layers.length / 2) : layers.length;
-  const rows = [layers.slice(0, perRow), layers.slice(perRow)].filter((row) => row.length > 0);
+  // The first row also holds the All button
+  const firstRow = layers.length > 4 ? Math.ceil((layers.length + 1) / 2) - 1 : layers.length;
+  const rows = [layers.slice(0, firstRow), layers.slice(firstRow)].filter((row) => row.length > 0);
   // One slider serves every layer: the one last touched, if this region has it
   const current = layers.find(({ id }) => id === lastTouched) ?? layers[0];
   const percent = current ? Math.round(layerOpacity[current.id] * 100) : 100;
@@ -115,8 +118,19 @@ export const PhoneLayersPanel: React.FC<PhoneLayersPanelProps> = ({
       )}
 
       <div role="group" aria-label="Layers" className="space-y-1">
-        {rows.map((row) => (
+        {rows.map((row, i) => (
           <div key={row[0].id} className="flex flex-wrap gap-1">
+            {i === 0 && (
+              <button
+                type="button"
+                onClick={() => onShowAllLayers(!anyOn)}
+                aria-label={anyOn ? 'Hide all layers' : 'Show all layers'}
+                className={`${control} ${plain} flex-auto gap-1 px-1 text-[clamp(10px,3.1vw,12px)]`}
+              >
+                {anyOn ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                All
+              </button>
+            )}
             {row.map(({ id, label }) => {
               const on = visibleLayers[id];
               return (
