@@ -70,6 +70,7 @@ export const TRUNK_SKIN: LimbSkin = {
       areas: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11'],
       note: 'T1 supplies the arm, so it is on the arm’s chart.',
     },
+    'trigeminal-nerve': { by: 'root', areas: ['face'] },
     'cauda-equina': SADDLE,
     'spine-cauda-equina': SADDLE,
   },
@@ -83,4 +84,10 @@ export const TRUNK_SKIN: LimbSkin = {
   sources:
     'Moore, Clinically Oriented Anatomy, dermatomes of the whole body (University of Basrah lecture based on it, slide 10); Dermatomes, Kenhub; Dermatome (anatomy), Wikipedia',
   checked: true,
+};
+
+/** The same chart under the cranial nerves, where a tap on the face opens the trigeminal nerve. */
+export const HEAD_NECK_SKIN: LimbSkin = {
+  ...TRUNK_SKIN,
+  roots: ROOT_AREAS.map((a) => (a.id === 'face' ? { ...a, lesionId: 'trigeminal-nerve' } : a)),
 };

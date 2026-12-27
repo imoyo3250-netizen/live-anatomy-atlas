@@ -221,6 +221,20 @@ describe('skin chart', () => {
     expect(lit()).toEqual(['S2', 'S3', 'S4', 'S4-5', 'S5']);
   });
 
+  it('shows the same chart under the cranial nerves, with the face opening the trigeminal nerve', () => {
+    render(<Panel region="head-neck" start="facial-nerve" />);
+    expect(lit()).toEqual([]);
+    fireEvent.click(patch('C2'));
+    expect(lit()).toEqual(['C2']);
+    fireEvent.click(patch('face'));
+    expect(lit()).toEqual(['face']);
+    expect(screen.getByRole('heading', { name: /Trigeminal nerve/ })).toBeTruthy();
+    // A nerve with no area here leaves the whole chart in colour
+    fireEvent.click(pill('CN X Vagus'));
+    expect(lit()).toEqual([]);
+    expect(patch('C2').getAttribute('fill-opacity')).toBe('1');
+  });
+
   it('keeps the findings on the trunk when the panel was left on the quiz', () => {
     const props = { unlit: false, onChangeUnlit: () => undefined, onChangeRegion: () => undefined, onSelectLesion: () => undefined, onInspectStructure: () => undefined };
     const { rerender } = render(<NerveMapPanel region="lower-limbs" selectedLesionId="common-fibular-nerve" {...props} />);
