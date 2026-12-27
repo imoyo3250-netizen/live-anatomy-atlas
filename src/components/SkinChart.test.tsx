@@ -2,52 +2,73 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { StrictMode, useState } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { ARM_SHAPES, NERVE_AREAS, ROOT_AREAS, numbSkinFor } from '../data/armSkin';
+import FACT_SOURCES from '../data/factSources.json';
 import { getLesionNodesForRegion, getRegionalLesionById, resolveRegionalLesionHighlights } from '../data/regionalNerveMaps';
 import { ROOT_INJURY_NODES } from '../data/rootInjuries';
-import { ROOT_OR_NERVE_CASES } from '../data/rootOrNerve';
+import { ARM_CASES, LEG_CASES } from '../data/rootOrNerve';
+import { SKIN_CHARTS } from '../data/skinCharts';
 import { getStructureById } from '../lib/anatomyGraph';
+import type { CuratedRegionId } from '../types/anatomy';
 import { NerveMapPanel } from './NerveMapPanel';
+import { splitSources } from './SourceList';
 
 afterEach(cleanup);
 
-function Panel({ start = 'musculocutaneous-nerve' }: { start?: string }) {
+function Panel({ start = 'musculocutaneous-nerve', region = 'upper-limb' }: { start?: string; region?: CuratedRegionId }) {
   const [id, setId] = useState(start);
-  return <NerveMapPanel region="upper-limb" selectedLesionId={id} onChangeRegion={() => undefined} onSelectLesion={setId} onInspectStructure={() => undefined} />;
+  return <NerveMapPanel region={region} selectedLesionId={id} onChangeRegion={() => undefined} onSelectLesion={setId} onInspectStructure={() => undefined} />;
 }
 const lit = () => [...new Set([...document.querySelectorAll('[data-lit]')].map((e) => e.getAttribute('data-area')))].sort();
 const pill = (name: string) => screen.getAllByRole('button', { name }).find((b) => b.tagName === 'BUTTON')!;
 const patch = (id: string) => document.querySelector(`[data-area="${id}"]`)!;
 
-describe('arm skin data', () => {
-  it('says what every arm injury makes numb, with areas the chart can draw', () => {
-    for (const n of getLesionNodesForRegion('upper-limb')) {
-      const skin = numbSkinFor(n.id);
-      expect(skin, n.id).not.toBeNull();
-      const key = skin!.by === 'root' ? 'roots' : 'nerves';
-      for (const a of skin!.areas) expect(a in ARM_SHAPES.front[key] || a in ARM_SHAPES.back[key], `${n.id}: ${a}`).toBe(true);
+describe.each(Object.entries(SKIN_CHARTS))('skin data of %s', (region, chart) => {
+  it('says what every injury makes numb, with areas the chart can draw', () => {
+    for (const n of getLesionNodesForRegion(region as CuratedRegionId)) {
+      const skin = chart.numb[n.id];
+      expect(skin, n.id).toBeDefined();
+      const key = skin.by === 'root' ? 'roots' : 'nerves';
+      for (const a of skin.areas) {
+        expect(chart[key].some((x) => x.id === a), `${n.id}: ${a}`).toBe(true);
+        expect(Object.values(chart.shapes).some((v) => v[key][a]), `${n.id}: ${a}`).toBe(true);
+      }
     }
   });
 
+  it('names every shape it draws', () => {
+    for (const v of Object.values(chart.shapes))
+      for (const key of ['roots', 'nerves'] as const) for (const id of Object.keys(v[key])) expect(chart[key].some((a) => a.id === id), id).toBe(true);
+  });
+
   it('opens an injury that numbs the patch that was tapped', () => {
-    for (const a of [...ROOT_AREAS, ...NERVE_AREAS]) if (a.lesionId) expect(numbSkinFor(a.lesionId)!.areas, a.id).toContain(a.id);
+    for (const a of [...chart.roots, ...chart.nerves]) if (a.lesionId) expect(chart.numb[a.lesionId].areas, a.id).toContain(a.id);
   });
 
   it('gives a root the same skin on the chart and on the map, and muscles the model has', () => {
-    for (const n of ROOT_INJURY_NODES) {
-      expect(n.sensoryDeficit).toBe(ROOT_AREAS.find((r) => r.id === n.root)!.skin);
+    for (const n of ROOT_INJURY_NODES.filter((x) => chart.numb[x.id])) {
+      expect(n.sensoryDeficit).toBe(chart.roots.find((r) => r.id === n.root)!.skin);
       for (const m of n.testMuscleIds) expect(getStructureById(m), m).toBeTruthy();
       expect(resolveRegionalLesionHighlights(n.id).relatedMeshBases.size, n.id).toBeGreaterThan(0);
     }
   });
 
+  it('links every source to a page', () => {
+    for (const s of splitSources([chart.sources])) expect((FACT_SOURCES as Record<string, string>)[s], s).toBeDefined();
+  });
+
+  it('is not called checked while anything on it is a draft', () => {
+    const roots = ROOT_INJURY_NODES.filter((n) => chart.numb[n.id]);
+    expect(chart.checked).toBe([...roots, ...chart.cases].every((x) => x.status === 'reviewed'));
+  });
+
   it('has quiz cases whose choices are real and mix roots with nerves', () => {
-    for (const q of ROOT_OR_NERVE_CASES) {
+    for (const q of chart.cases) {
       expect(q.options).toContain(q.answer);
       expect(new Set(q.options).size).toBe(3);
-      for (const o of q.options) expect(getRegionalLesionById(o), o).toBeTruthy();
+      for (const o of q.options) expect(chart.numb[o], o).toBeDefined();
       const roots = q.options.filter((o) => o.startsWith('root-')).length;
       expect(roots === 0 || roots === 3, q.id).toBe(false);
+      if (q.view) expect(chart.shapes[q.view]).toBeDefined();
     }
   });
 });
@@ -102,7 +123,7 @@ describe('skin chart', () => {
     render(<Panel />);
     fireEvent.click(screen.getByRole('button', { name: 'Quiz' }));
     expect(screen.queryByText('Clinical findings')).toBeNull();
-    ROOT_OR_NERVE_CASES.forEach((q, i) => {
+    ARM_CASES.forEach((q, i) => {
       const id = i === 0 ? q.options.find((o) => o !== q.answer)! : q.answer;
       const name = `${getRegionalLesionById(id)!.shortLabel} ${id.startsWith('root-') ? 'root' : 'nerve'}`;
       fireEvent.click(screen.getByRole('button', { name }));
@@ -110,5 +131,30 @@ describe('skin chart', () => {
       fireEvent.click(screen.getByRole('button', { name: /Next case|See your score/ }));
     });
     expect(screen.getByText('You got 7 of 8 right.')).toBeTruthy();
+  });
+
+  it('works on the leg: all in colour, sole included, then a cut, a tap and the comparison', () => {
+    render(<Panel region="lower-limbs" start="common-fibular-nerve" />);
+    expect(lit()).toEqual([]);
+    expect(screen.getAllByRole('group', { name: /^Left leg/ })).toHaveLength(3);
+    fireEvent.click(pill('Tibial'));
+    expect(lit()).toEqual(['lat-plantar', 'med-plantar', 'tibial', 'tibial-heel']);
+    fireEvent.click(patch('sural'));
+    expect(lit()).toEqual(['sural']);
+    expect(screen.getByRole('heading', { name: /Tibial nerve/ })).toBeTruthy();
+    fireEvent.click(pill('S1'));
+    expect(lit()).toEqual(['S1']);
+    fireEvent.click(screen.getByRole('button', { name: 'Compare' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sole' }));
+    expect(lit()).toEqual(['S1']);
+    fireEvent.click(pill('Tibial'));
+    expect(lit()).toEqual(['S1', 'lat-plantar', 'med-plantar', 'tibial-heel']);
+  });
+
+  it('runs the leg quiz with its own cases', () => {
+    render(<Panel region="lower-limbs" start="common-fibular-nerve" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Quiz' }));
+    for (const f of LEG_CASES[0].findings) expect(screen.getByText(f)).toBeTruthy();
+    expect(screen.queryByText('Clinical findings')).toBeNull();
   });
 });

@@ -1,73 +1,30 @@
 import ARM from './generated/arm-skin.json';
-import { ROOT_INJURY_NODES } from './rootInjuries';
+import type { LimbSkin, NumbSkin, SkinArea, ViewShapes } from './limbSkin';
+import { ARM_CASES } from './rootOrNerve';
 
 /**
  * The arm's skin chart: which root and which nerve each patch of skin belongs to.
  * The root areas follow exam teaching (Moore's Table 3.1, and Gray's Anatomy for Students for the
  * index and ring fingers). The shapes are drawn by scripts/make_arm_skin_chart.py.
  */
-export type ArmView = 'front' | 'back';
-export type RootId = 'C4' | 'C5' | 'C6' | 'C7' | 'C8' | 'T1' | 'T2';
-export type NerveAreaId =
-  | 'supraclavicular'
-  | 'axillary'
-  | 'radial-arm'
-  | 'radial-hand'
-  | 'musculocutaneous'
-  | 'medial-arm'
-  | 'medial-forearm'
-  | 'median-digits'
-  | 'median-ring'
-  | 'median-palm'
-  | 'median-tips'
-  | 'ulnar-palm'
-  | 'ulnar-dorsal';
-
-interface ViewShapes {
-  outline: string;
-  roots: Partial<Record<RootId, string>>;
-  nerves: Partial<Record<NerveAreaId, string>>;
-}
-export const ARM_SHAPES = ARM as Record<ArmView, ViewShapes>;
-
-export const MOORE_SOURCE = "Moore, Clinically Oriented Anatomy, Table 3.1 (shown in a University of Basrah lecture, slide 17)";
-export const GRAYS_SOURCE = "Gray's Anatomy for Students, upper limb dermatomes (shown in a University of Basrah lecture, slide 16)";
-export const NERVE_AREA_SOURCES =
+const MOORE_SOURCE = "Moore, Clinically Oriented Anatomy, Table 3.1 (shown in a University of Basrah lecture, slide 17)";
+const GRAYS_SOURCE = "Gray's Anatomy for Students, upper limb dermatomes (shown in a University of Basrah lecture, slide 16)";
+const NERVE_AREA_SOURCES =
   'The Brachial Plexus, TeachMeAnatomy; The Axillary Nerve, TeachMeAnatomy; The Radial Nerve, TeachMeAnatomy; The Musculocutaneous Nerve, TeachMeAnatomy; The Median Nerve, TeachMeAnatomy; The Ulnar Nerve, TeachMeAnatomy';
 
-export interface RootArea {
-  id: RootId;
-  skin: string;
-  color: string;
-  /** The injury shown on the nerve map. C4 and T2 are outside the brachial plexus, so they have none. */
-  lesionId?: string;
-  label: Record<ArmView, [number, number]>;
-}
-
-export const ROOT_AREAS: RootArea[] = [
-  { id: 'C4', skin: 'Top of the shoulder.', color: '#D9D2C3', label: { front: [92, 46], back: [124, 46] } },
-  { id: 'C5', skin: 'Outer side of the upper arm, down to the elbow.', color: '#E9B872', lesionId: 'root-c5', label: { front: [120, 130], back: [94, 150] } },
-  { id: 'C6', skin: 'Outer side of the forearm, and the thumb.', color: '#D9705F', lesionId: 'root-c6', label: { front: [124, 340], back: [82, 322] } },
-  { id: 'C7', skin: 'Index, middle and ring fingers, the centre of the hand, and the middle of the back of the forearm.', color: '#8DB48E', lesionId: 'root-c7', label: { front: [116, 470], back: [98, 462] } },
-  { id: 'C8', skin: 'Little finger, inner side of the hand, and inner side of the back of the forearm.', color: '#6FA3BF', lesionId: 'root-c8', label: { front: [95, 448], back: [119, 408] } },
-  { id: 'T1', skin: 'Inner side of the forearm and of the lower part of the upper arm.', color: '#A08CC0', lesionId: 'root-t1', label: { front: [90, 290], back: [126, 280] } },
-  { id: 'T2', skin: 'Inner side of the upper part of the arm, and the armpit.', color: '#D3A5BC', label: { front: [82, 110], back: [134, 110] } },
+/** C4 and T2 are outside the brachial plexus, so they have no injury to open. */
+const ROOT_AREAS: SkinArea[] = [
+  { id: 'C4', name: 'C4 root', short: 'C4', skin: 'Top of the shoulder.', color: '#D9D2C3', label: { front: [92, 46], back: [124, 46] } },
+  { id: 'C5', name: 'C5 root', short: 'C5', skin: 'Outer side of the upper arm, down to the elbow.', color: '#E9B872', lesionId: 'root-c5', label: { front: [120, 130], back: [94, 150] } },
+  { id: 'C6', name: 'C6 root', short: 'C6', skin: 'Outer side of the forearm, and the thumb.', color: '#D9705F', lesionId: 'root-c6', label: { front: [124, 340], back: [82, 322] } },
+  { id: 'C7', name: 'C7 root', short: 'C7', skin: 'Index, middle and ring fingers, the centre of the hand, and the middle of the back of the forearm.', color: '#8DB48E', lesionId: 'root-c7', label: { front: [116, 470], back: [98, 462] } },
+  { id: 'C8', name: 'C8 root', short: 'C8', skin: 'Little finger, inner side of the hand, and inner side of the back of the forearm.', color: '#6FA3BF', lesionId: 'root-c8', label: { front: [95, 448], back: [119, 408] } },
+  { id: 'T1', name: 'T1 root', short: 'T1', skin: 'Inner side of the forearm and of the lower part of the upper arm.', color: '#A08CC0', lesionId: 'root-t1', label: { front: [90, 290], back: [126, 280] } },
+  { id: 'T2', name: 'T2 root', short: 'T2', skin: 'Inner side of the upper part of the arm, and the armpit.', color: '#D3A5BC', label: { front: [82, 110], back: [134, 110] } },
 ];
 
-export interface NerveArea {
-  id: NerveAreaId;
-  /** The nerve, and the skin this patch covers. */
-  name: string;
-  skin: string;
-  short: string;
-  color: string;
-  /** The injury a tap opens: one that makes this patch numb. */
-  lesionId?: string;
-  label: Partial<Record<ArmView, [number, number]>>;
-}
-
 /** Areas medically checked by a doctor, 27 December 2026. */
-export const NERVE_AREAS: NerveArea[] = [
+const NERVE_AREAS: SkinArea[] = [
   { id: 'supraclavicular', name: 'Supraclavicular nerves (C3, C4)', short: 'Supraclav.', skin: 'Top of the shoulder.', color: '#D9D2C3', label: { front: [90, 46], back: [126, 46] } },
   { id: 'axillary', name: 'Axillary nerve', short: 'Axillary', skin: 'The "regimental badge" patch over the lower deltoid.', color: '#E3A857', lesionId: 'axillary-nerve', label: { front: [126, 116], back: [90, 116] } },
   { id: 'radial-arm', name: 'Radial nerve, arm and forearm branches', short: 'Radial', skin: 'Lower outer arm, back of the arm and middle of the back of the forearm.', color: '#8DB48E', lesionId: 'posterior-cord', label: { front: [128, 208], back: [104, 214] } },
@@ -83,17 +40,11 @@ export const NERVE_AREAS: NerveArea[] = [
   { id: 'ulnar-dorsal', name: 'Ulnar nerve, dorsal branch', short: 'Ulnar', skin: 'Back of the little finger, half of the ring finger and inner hand.', color: '#D6C04F', lesionId: 'ulnar-nerve', label: { back: [126, 438] } },
 ];
 
-/** The skin an injury makes numb, as the nerve map's own text gives it. Trunks are shown by root. */
-export interface NumbSkin {
-  by: 'root' | 'nerve';
-  areas: ReadonlyArray<RootId | NerveAreaId>;
-  note?: string;
-}
-
 const RING_NOTE =
   'Textbooks differ on the ring finger. This chart gives all of it to C7, as Moore and Gray’s do; the lower trunk entry gives its inner half to C8.';
-const MEDIAN: NerveAreaId[] = ['median-digits', 'median-ring', 'median-palm', 'median-tips'];
+const MEDIAN = ['median-digits', 'median-ring', 'median-palm', 'median-tips'];
 
+/** Trunks are shown by root. */
 const NUMB: Record<string, NumbSkin> = {
   'superior-trunk': { by: 'root', areas: ['C5', 'C6'] },
   'inferior-trunk': { by: 'root', areas: ['C8', 'T1'], note: RING_NOTE },
@@ -117,12 +68,22 @@ const NUMB: Record<string, NumbSkin> = {
   ),
 };
 
-export function numbSkinFor(lesionId: string): NumbSkin | null {
-  return NUMB[lesionId] ?? null;
-}
-
-export function rootForLesion(lesionId: string): RootArea | null {
-  return ROOT_AREAS.find((r) => r.lesionId === lesionId) ?? null;
-}
-
-export const isRootInjury = (lesionId: string) => ROOT_INJURY_NODES.some((n) => n.id === lesionId);
+export const ARM_SKIN: LimbSkin = {
+  limb: 'arm',
+  views: [
+    { id: 'back', name: 'Back', viewBox: '32 24 152 536' },
+    { id: 'front', name: 'Front', viewBox: '32 24 152 536' },
+  ],
+  shapes: ARM as Record<'front' | 'back', ViewShapes>,
+  roots: ROOT_AREAS,
+  nerves: NERVE_AREAS,
+  numb: NUMB,
+  outside: 'Not part of the brachial plexus, so it has no entry on the map above.',
+  compareNerves: ['axillary-nerve', 'musculocutaneous-nerve', 'radial-nerve', 'median-nerve', 'ulnar-nerve'],
+  firstPair: { root: 'root-c6', nerve: 'median-nerve' },
+  cases: ARM_CASES,
+  about:
+    'Root areas follow Moore, with the index and ring fingers as Gray’s Anatomy for Students shows them. Skin areas overlap and vary between people, so the borders are approximate.',
+  sources: `${MOORE_SOURCE}; ${GRAYS_SOURCE}; ${NERVE_AREA_SOURCES}`,
+  checked: true,
+};

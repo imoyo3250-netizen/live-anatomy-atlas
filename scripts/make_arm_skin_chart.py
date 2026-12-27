@@ -6,30 +6,10 @@ sources). No published picture is traced. Run: uv run --with shapely python scri
 import json
 from pathlib import Path
 
-from shapely.geometry import LineString, Polygon, box
+from shapely.geometry import LineString, box
 from shapely.ops import unary_union
 
-WIDTH = 216  # the back view is the front view mirrored in this width
-
-
-def curve(pts, n=12, closed=False):
-    """A smooth line through the points (Catmull-Rom)."""
-    N = len(pts)
-    at = (lambda i: pts[i % N]) if closed else (lambda i: pts[min(max(i, 0), N - 1)])
-    out = []
-    for i in range(N if closed else N - 1):
-        p0, p1, p2, p3 = (at(i + k) for k in (-1, 0, 1, 2))
-        for j in range(n):
-            t = j / n
-            out.append(tuple(
-                0.5 * (2 * p1[a] + (p2[a] - p0[a]) * t + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * t * t
-                       + (3 * p1[a] - p0[a] - 3 * p2[a] + p3[a]) * t ** 3) for a in (0, 1)))
-    return out if closed else out + [pts[-1]]
-
-
-def P(*pts):
-    return Polygon(pts).buffer(0)
-
+from skin_shapes import P, assign, curve, path
 
 limb = P(*curve([
     (52, 30), (92, 30), (126, 52), (143, 92), (142, 140), (136, 190), (134, 238), (143, 282), (142, 330),
@@ -94,30 +74,11 @@ NERVES_BACK = [
     ('radial-arm', ALL)]
 
 
-def assign(items):
-    left, out = arm, {}
-    for key, shape in items:
-        got, left = left.intersection(shape), left.difference(shape)
-        out[key] = out[key].union(got) if key in out else got
-    return {k: v.buffer(-0.5).buffer(0.55) for k, v in out.items()}
-
-
-def path(shape, mirror):
-    parts = []
-    for poly in getattr(shape, 'geoms', [shape]):
-        if poly.area < 6:
-            continue
-        for ring in [poly.exterior, *poly.interiors]:
-            pts = [(WIDTH - x if mirror else x, y) for x, y in ring.simplify(0.15).coords[:-1]]
-            parts.append('M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + 'Z')
-    return ''.join(parts)
-
-
 def view(roots, nerves, mirror):
     return {
         'outline': path(arm, mirror),
-        'roots': {k: path(v, mirror) for k, v in assign(roots).items()},
-        'nerves': {k: path(v, mirror) for k, v in assign(nerves).items()},
+        'roots': {k: path(v, mirror) for k, v in assign(arm, roots).items()},
+        'nerves': {k: path(v, mirror) for k, v in assign(arm, nerves).items()},
     }
 
 

@@ -41,8 +41,8 @@ Files in `public/models-female/`. Shared as a whole under **CC BY-SA 4.0**. The 
 
 The Pilsen MIT notice is in `public/models-female/PILSEN-LICENCE.txt`, and the source of each part in `SOURCES.md` beside it.
 
-## Arm Skin Chart
-- Drawn for this atlas by `scripts/make_arm_skin_chart.py`, from written descriptions of the skin areas in Moore's *Clinically Oriented Anatomy*, *Gray's Anatomy for Students* and TeachMeAnatomy. No published picture was copied or traced.
+## Arm and Leg Skin Charts
+- Drawn for this atlas by `scripts/make_arm_skin_chart.py` and `scripts/make_leg_skin_chart.py`, following the skin areas taught in Moore's *Clinically Oriented Anatomy*, *Gray's Anatomy for Students* and TeachMeAnatomy. No published picture was copied or traced.
 
 ## CT Scan
 - **DEPICT-RH Multimodal-HC** (https://huggingface.co/datasets/DEPICT-RH/Multimodal-HC), Hinge et al., Scientific Data 2026 (https://doi.org/10.1038/s41597-026-08157-4)

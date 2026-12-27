@@ -1,15 +1,20 @@
-/** "Root or nerve?" cases. Each finding comes from the root and nerve entries of the arm's nerve map. Medically checked by a doctor, 27 December 2026. */
+import type { LimbView } from './limbSkin';
+
+/** "Root or nerve?" cases. Each finding comes from the root and nerve entries of the limb's nerve map. */
 export interface RootOrNerveCase {
   id: string;
   findings: string[];
-  /** Injury ids on the arm's nerve map: roots and nerves mixed. */
+  /** Injury ids on the limb's nerve map: roots and nerves mixed. */
   options: [string, string, string];
   answer: string;
   why: string;
+  /** The side that shows the difference best. Front if left out. */
+  view?: LimbView;
   status: 'draft' | 'reviewed';
 }
 
-export const ROOT_OR_NERVE_CASES: RootOrNerveCase[] = [
+/** Medically checked by a doctor, 27 December 2026. */
+export const ARM_CASES: RootOrNerveCase[] = [
   {
     id: 'ron-c6',
     findings: ['Numb thumb and outer forearm', 'Weak wrist extension', 'Weaker biceps and supinator jerks'],
@@ -39,6 +44,7 @@ export const ROOT_OR_NERVE_CASES: RootOrNerveCase[] = [
     findings: ['Numb first web space on the back of the hand', 'Wrist drop', 'Elbow extension normal'],
     options: ['root-c7', 'posterior-interosseous-nerve', 'radial-nerve'],
     answer: 'radial-nerve',
+    view: 'back',
     why: 'A cut at the spiral groove spares triceps. C7 would weaken elbow extension, and the posterior interosseous nerve causes no numb skin.',
     status: 'reviewed',
   },
@@ -73,5 +79,74 @@ export const ROOT_OR_NERVE_CASES: RootOrNerveCase[] = [
     answer: 'root-t1',
     why: 'T1 stops above the hand. The ulnar nerve and C8 would both make the little finger numb.',
     status: 'reviewed',
+  },
+];
+
+export const LEG_CASES: RootOrNerveCase[] = [
+  {
+    id: 'ron-l5',
+    findings: ['Numb outer lower leg, top of the foot and big toe', 'Weak big toe extension', 'Weak hip abduction'],
+    options: ['common-fibular-nerve', 'root-l5', 'superior-gluteal-nerve'],
+    answer: 'root-l5',
+    why: 'Hip abduction is weak as well, so the damage is higher than the common fibular nerve. The superior gluteal nerve alone makes no skin numb.',
+    status: 'draft',
+  },
+  {
+    id: 'ron-fibular',
+    findings: ['Fracture of the neck of the fibula', 'Foot drop with weak eversion', 'Numb top of the foot, first web space included, with normal hip abduction'],
+    options: ['deep-fibular-nerve', 'root-l5', 'common-fibular-nerve'],
+    answer: 'common-fibular-nerve',
+    why: 'Weak eversion and a numb top of the foot rule out the deep fibular nerve alone. Normal hip abduction points away from L5.',
+    status: 'draft',
+  },
+  {
+    id: 'ron-s1',
+    findings: ['Numb outer foot, little toe and heel', 'Skin under the big toe normal', 'Weaker ankle jerk'],
+    options: ['root-s1', 'tibial-nerve', 'common-fibular-nerve'],
+    answer: 'root-s1',
+    view: 'sole',
+    why: 'The tibial nerve would make the whole sole numb, big toe side included. The common fibular nerve leaves the ankle jerk normal.',
+    status: 'draft',
+  },
+  {
+    id: 'ron-tibial',
+    findings: ['Numb whole sole, big toe side included', 'Top of the foot normal', 'Cannot stand on tiptoes, absent ankle jerk'],
+    options: ['root-s1', 'root-l5', 'tibial-nerve'],
+    answer: 'tibial-nerve',
+    view: 'sole',
+    why: 'The whole sole is one nerve but two roots: L5 has the big toe side and S1 the rest. L5 would also make the top of the foot numb.',
+    status: 'draft',
+  },
+  {
+    id: 'ron-l4',
+    findings: ['Numb inner lower leg, down to the inner ankle', 'Weak foot inversion', 'Weaker knee jerk'],
+    options: ['saphenous-nerve', 'root-l4', 'femoral-nerve'],
+    answer: 'root-l4',
+    why: 'The saphenous nerve only supplies skin, so strength and jerks stay normal. The femoral nerve would make the front of the thigh numb too, and does not move the foot.',
+    status: 'draft',
+  },
+  {
+    id: 'ron-femoral',
+    findings: ['Numb front of the thigh and inner lower leg', 'Cannot straighten the knee', 'Absent knee jerk'],
+    options: ['femoral-nerve', 'root-l3', 'root-l4'],
+    answer: 'femoral-nerve',
+    why: 'The numb skin runs from the thigh to the foot. L3 stops at the knee and L4 starts below it, so one root cannot explain it.',
+    status: 'draft',
+  },
+  {
+    id: 'ron-lfcn',
+    findings: ['Burning and numbness over the outer thigh', 'Hip flexion normal', 'Knee jerk normal'],
+    options: ['root-l2', 'femoral-nerve', 'lateral-femoral-cutaneous-nerve'],
+    answer: 'lateral-femoral-cutaneous-nerve',
+    why: 'The lateral femoral cutaneous nerve only supplies skin. L2 would weaken hip flexion, and the femoral nerve would weaken the knee and its jerk.',
+    status: 'draft',
+  },
+  {
+    id: 'ron-l3',
+    findings: ['Numb lower front of the thigh and knee', 'Lower leg skin normal', 'Weak knee extension, weaker knee jerk'],
+    options: ['femoral-nerve', 'obturator-nerve', 'root-l3'],
+    answer: 'root-l3',
+    why: 'The femoral nerve would also make the inner lower leg numb, through the saphenous nerve. The obturator nerve weakens hip adduction, not the knee.',
+    status: 'draft',
   },
 ];

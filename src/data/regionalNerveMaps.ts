@@ -3,7 +3,7 @@ import {
   BRACHIAL_PLEXUS_NODES,
   type PlexusLesionNode,
 } from './brachialPlexus';
-import { ROOT_INJURY_NODES } from './rootInjuries';
+import { ARM_ROOT_NODES, LEG_ROOT_NODES } from './rootInjuries';
 import { getReverseRelations, getStructureById } from '../lib/anatomyGraph';
 import type { CuratedRegionId } from '../types/anatomy';
 
@@ -35,7 +35,7 @@ export const NERVE_MAP_REGIONS: NerveMapRegionMeta[] = [
     title: 'Lumbosacral plexus (L2–S3)',
     subtitle: 'Lower limb · Two-way lesion map',
     description:
-      'Click any lumbar or sacral branch to simulate a lower-limb nerve injury and light up affected compartments on the 3D model.',
+      'Click any root or branch to simulate a lower-limb nerve injury and light up affected compartments on the 3D model. The skin chart below shows what goes numb.',
     defaultLesionId: 'common-fibular-nerve',
   },
   {
@@ -75,10 +75,11 @@ export const NERVE_MAP_REGIONS: NerveMapRegionMeta[] = [
 const UPPER_LIMB_NODES: RegionalLesionNode[] = [
   ...BRACHIAL_PLEXUS_NODES.map((n) => ({ ...n, region: 'upper-limb' as const })),
   // A root lights the muscles that test it, which it shares with other roots
-  ...ROOT_INJURY_NODES.map((n) => ({ ...n, region: 'upper-limb' as const, extraHighlightIds: n.testMuscleIds })),
+  ...ARM_ROOT_NODES.map((n) => ({ ...n, region: 'upper-limb' as const, extraHighlightIds: n.testMuscleIds })),
 ];
 
 const LOWER_LIMB_NODES: RegionalLesionNode[] = [
+  ...LEG_ROOT_NODES.map((n) => ({ ...n, region: 'lower-limbs' as const, extraHighlightIds: n.testMuscleIds })),
   {
     id: 'femoral-nerve',
     region: 'lower-limbs',

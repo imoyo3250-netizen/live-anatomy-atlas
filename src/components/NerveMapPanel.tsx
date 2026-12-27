@@ -2,8 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { BookOpen, ChevronDown, Info } from 'lucide-react';
 import { SkinChart, type SkinChartMode } from './SkinChart';
 import { SourceList } from './SourceList';
-import { isRootInjury } from '../data/armSkin';
-import { ROOT_INJURY_NODES } from '../data/rootInjuries';
+import { isRootInjury, SKIN_CHARTS } from '../data/skinCharts';
+import { ARM_ROOT_NODES, LEG_ROOT_NODES, ROOT_INJURY_NODES, type RootInjuryNode } from '../data/rootInjuries';
 import { getStructureById } from '../lib/anatomyGraph';
 import {
   getAffectedMusclesForRegionalLesion,
@@ -33,6 +33,10 @@ interface Hotspot {
   /** Said aloud when the diagram already prints the name beside the dot. */
   aria?: string;
 }
+
+/** A dot on each root line. The diagram prints the root's name itself. */
+const rootHotspots = (nodes: RootInjuryNode[], ys: number[]): Hotspot[] =>
+  nodes.map(({ id, label }, i) => ({ id, x: 38, y: ys[i], lbl: '', lx: 38, ly: ys[i], aria: label }));
 
 function renderHotspots(
   points: Hotspot[],
@@ -101,10 +105,7 @@ const RegionSvgDiagram: React.FC<{
 
   if (region === 'upper-limb') {
     const hotspots: Hotspot[] = [
-      ...[44, 76, 130, 184, 216].map((y, i) => {
-        const { id, label } = ROOT_INJURY_NODES[i];
-        return { id, x: 38, y, lbl: '', lx: 38, ly: y, aria: label };
-      }),
+      ...rootHotspots(ARM_ROOT_NODES, [44, 76, 130, 184, 216]),
       { id: 'superior-trunk', x: 118, y: 60, lbl: 'Superior', lx: 95, ly: 50 },
       { id: 'inferior-trunk', x: 118, y: 200, lbl: 'Inferior', lx: 96, ly: 222 },
       { id: 'suprascapular-nerve', x: 158, y: 30, lbl: 'Suprascap.', lx: 180, ly: 34 },
@@ -200,6 +201,7 @@ const RegionSvgDiagram: React.FC<{
 
   if (region === 'lower-limbs') {
     const hotspots: Hotspot[] = [
+      ...rootHotspots(LEG_ROOT_NODES, [42, 72, 106, 140, 172]),
       { id: 'lateral-femoral-cutaneous-nerve', x: 184, y: 36, lbl: 'LFCN', lx: 196, ly: 40 },
       { id: 'femoral-nerve', x: 184, y: 68, lbl: 'Femoral', lx: 196, ly: 66 },
       { id: 'saphenous-nerve', x: 314, y: 68, lbl: 'Saphenous', lx: 326, ly: 72 },
@@ -507,7 +509,8 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
     setPicks((n) => n + 1);
     onSelectLesion(id);
   };
-  const quizzing = region === 'upper-limb' && skinMode === 'quiz';
+  const skinChart = SKIN_CHARTS[region];
+  const quizzing = !!skinChart && skinMode === 'quiz';
 
   if (!activeNode) return null;
 
@@ -580,8 +583,10 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
         })}
       </div>
 
-      {region === 'upper-limb' && (
+      {skinChart && (
         <SkinChart
+          key={region}
+          chart={skinChart}
           lesionId={activeNode.id}
           defaultLesionId={regionMeta.defaultLesionId}
           picks={picks}
