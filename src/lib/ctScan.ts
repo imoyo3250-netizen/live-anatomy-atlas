@@ -68,7 +68,7 @@ interface FemaleCt {
   parts: Record<string, [[number, number, number], [number, number, number]]>;
 }
 
-/** The scan's file matched to the female body. Parts she lacks, such as the prostate, keep their outline but select nothing. */
+/** The scan's file matched to the female body. An outline of something she lacks, the prostate, is left out. */
 export function matchCtToFemale(meta: CtMeta): CtMeta {
   const her = femaleCt as unknown as FemaleCt;
   return {
@@ -77,13 +77,11 @@ export function matchCtToFemale(meta: CtMeta): CtMeta {
     views: Object.fromEntries(
       Object.entries(meta.views).map(([name, view]) => [name, her.views[name] ? { ...view, map: her.views[name] } : view])
     ),
-    labels: meta.labels.map(
-      (l) =>
-        l && {
-          ...l,
-          parts: l.parts.filter((p) => her.parts[p.mesh]).map((p) => ({ ...p, lo: her.parts[p.mesh][0], hi: her.parts[p.mesh][1] })),
-        }
-    ),
+    labels: meta.labels.map((l) => {
+      if (!l) return null;
+      const parts = l.parts.filter((p) => her.parts[p.mesh]).map((p) => ({ ...p, lo: her.parts[p.mesh][0], hi: her.parts[p.mesh][1] }));
+      return l.parts.length > 0 && parts.length === 0 ? null : { ...l, parts };
+    }),
   };
 }
 

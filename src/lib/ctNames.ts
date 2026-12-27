@@ -1,0 +1,184 @@
+import type { ViewScope } from '../types/anatomy';
+import type { CtScan, CtSlice } from './ctScan';
+import { getLimbView } from './limbViews';
+
+const both = (name: string) => [`Right ${name}`, `Left ${name}`];
+const LUNGS = ['Superior lobe of right lung', 'Middle lobe of right lung', 'Inferior lobe of right lung', 'Superior lobe of left lung', 'Inferior lobe of left lung'];
+const GREAT_VESSELS = [
+  'Superior vena cava', 'Brachiocephalic trunk', ...both('common carotid artery'), ...both('subclavian artery'), ...both('brachiocephalic vein'),
+];
+const ILIACS = [...both('iliac artery'), ...both('iliac vein')];
+const GLUTEI = [...both('gluteus maximus muscle'), ...both('gluteus medius muscle'), ...both('gluteus minimus muscle')];
+const HIPS = [...both('hip bone'), ...both('femur')];
+const BELLY = [
+  'Liver', 'Spleen', 'Pancreas', ...both('kidney'), 'Aorta', 'Inferior vena cava', 'Stomach', 'Gallbladder', 'Duodenum',
+  'Portal and splenic veins', 'Colon', 'Small bowel', ...both('suprarenal gland'),
+];
+const CHEST = ['Heart', 'Aorta', ...GREAT_VESSELS, 'Trachea and main bronchi', 'Oesophagus', 'Pulmonary veins', ...LUNGS];
+const PELVIS = ['Urinary bladder', 'Prostate', 'Colon', ...ILIACS, 'Sacrum'];
+const LEG = [...both('femur'), ...both('hip bone'), ...GLUTEI, ...both('iliopsoas'), 'Sacrum', ...ILIACS, 'Urinary bladder', 'Prostate'];
+
+/** Outlines worth naming in each region, the most important first: a small picture has room for only some. */
+const REGION_NAMES: Partial<Record<ViewScope, string[]>> = {
+  'whole-body': ['Brain', 'Skull', ...CHEST.slice(0, 2), 'Trachea and main bronchi', ...BELLY, ...PELVIS, ...LUNGS, ...HIPS],
+  'head-neck': ['Brain', 'Skull', 'Thyroid gland', 'Trachea and main bronchi', 'Oesophagus', 'Spinal canal', ...GREAT_VESSELS, ...both('deep back muscles')],
+  brain: ['Brain', 'Skull', 'Spinal canal'],
+  thorax: [...CHEST, 'Inferior vena cava', 'Sternum', 'Liver', 'Spleen', 'Stomach'],
+  'abdomen-pelvis': [...BELLY, ...PELVIS, ...both('iliopsoas'), ...both('hip bone'), 'Heart'],
+  'pelvis-perineum': [...PELVIS, ...HIPS, 'Small bowel', ...both('iliopsoas'), ...GLUTEI],
+  'back-spine': ['Spinal canal', 'Sacrum', ...both('deep back muscles'), 'Aorta', 'Inferior vena cava', ...both('kidney'), ...both('iliopsoas'), ...both('hip bone')],
+};
+/** The hand has no outlines of its own, and the knee and foot are not on the scan. */
+const LIMB_NAMES: Record<string, string[]> = {
+  'Upper limb': [...both('humerus'), ...both('scapula'), ...both('clavicle')],
+  'Lower limb': LEG,
+};
+
+export function getCtNames(scope: ViewScope): string[] {
+  const limb = getLimbView(scope)?.limb.label;
+  return [...new Set(limb ? LIMB_NAMES[limb] : REGION_NAMES[scope])];
+}
+
+const LOBES: Record<string, string> = { Superior: 'upper', Middle: 'middle', Inferior: 'lower' };
+
+/** The outline's name as the key shows it. */
+export function shortCtName(name: string, isAboveSacrum = false): string {
+  if (name === 'Colon') return isAboveSacrum ? 'Colon' : 'Colon and rectum'; // One outline, caecum to rectum
+  const lobe = /^(\w+) lobe of (left|right) lung$/.exec(name);
+  if (lobe) return `${lobe[2] === 'left' ? 'Left' : 'Right'} ${LOBES[lobe[1]]} lobe`;
+  return name.replace(/^(.* gluteus \w+) muscle$/, '$1');
+}
+
+/** "T12" for a vertebra, which then needs no line in the key. */
+function vertebraLevel(name: string): string | null {
+  return /^Vertebra (\w\d+)$|\((C[12])\)$/.exec(name)?.slice(1).find(Boolean) ?? null;
+}
+
+/** The point of each outline furthest from its edge, in slice pixels. */
+export function findDeepestPoints({ width, height, label }: CtSlice): Map<number, { x: number; y: number }> {
+  const depth = new Uint16Array(width * height);
+  const same = (i: number, x: number, step: number, dx: number) =>
+    x + dx >= 0 && x + dx < width && i + step >= 0 && i + step < label.length && label[i + step] === label[i] ? depth[i + step] : 0;
+  for (let i = 0; i < label.length; i++) {
+    if (label[i] === 0) continue;
+    const x = i % width;
+    depth[i] = 1 + Math.min(same(i, x, -1, -1), same(i, x, -width, 0), same(i, x, -width - 1, -1), same(i, x, -width + 1, 1));
+  }
+  const best = new Map<number, number>();
+  for (let i = label.length - 1; i >= 0; i--) {
+    const l = label[i];
+    if (l === 0) continue;
+    const x = i % width;
+    depth[i] = Math.min(depth[i], 1 + Math.min(same(i, x, 1, 1), same(i, x, width, 0), same(i, x, width + 1, 1), same(i, x, width - 1, -1)));
+    const at = best.get(l);
+    if (at === undefined || depth[i] > depth[at]) best.set(l, i);
+  }
+  return new Map([...best].map(([l, i]) => [l, { x: (i % width) + 0.5, y: Math.floor(i / width) + 0.5 }]));
+}
+
+export interface Box {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+export interface CtMark {
+  label: number;
+  /** Number in the key, or the level written on a vertebra. */
+  text: string;
+  /** Name in the key; null for a vertebra. */
+  name: string | null;
+  /** Middle of the badge, and the point on the structure it stands for. */
+  x: number;
+  y: number;
+  at: { x: number; y: number };
+  halfWidth: number;
+}
+
+export interface MarkLayout {
+  /** Half the height of a badge. */
+  radius: number;
+  /** Where badges may go. */
+  bounds: Box;
+  /** Something already there that badges must not cover. */
+  taken: Box | null;
+  /** Room in the key. */
+  rows: number;
+  rowWidth: number;
+  /** Width kept free in the last row. */
+  reserved: number;
+  /** Width of a name in the key, with its number and the gap after it. */
+  measure: (name: string) => number;
+}
+
+/** Slivers smaller than this many voxels are not worth a number. */
+const MIN_AREA = 25;
+
+/**
+ * Numbers the main outlines on a slice. Badges never touch: one that finds no room near its
+ * structure is left out, and so is its line in the key.
+ */
+export function markCtSlice(
+  scan: CtScan,
+  names: string[],
+  slice: CtSlice,
+  areas: Map<number, { area: number }>,
+  isAboveSacrum: boolean,
+  toScreen: (point: { x: number; y: number }) => { x: number; y: number },
+  { radius, bounds, taken, rows, rowWidth, reserved, measure }: MarkLayout
+): CtMark[] {
+  const points = findDeepestPoints(slice);
+  const marks: CtMark[] = [];
+  const boxes: Box[] = taken ? [taken] : [];
+  const boxAt = (x: number, y: number, halfWidth: number): Box => ({ left: x - halfWidth, top: y - radius, right: x + halfWidth, bottom: y + radius });
+  const isFree = (b: Box) =>
+    b.left >= bounds.left && b.right <= bounds.right && b.top >= bounds.top && b.bottom <= bounds.bottom &&
+    !boxes.some((o) => b.left < o.right + 1 && b.right > o.left - 1 && b.top < o.bottom + 1 && b.bottom > o.top - 1);
+  const place = (at: { x: number; y: number }, halfWidth: number, reach: number) => {
+    for (let distance = 0; distance <= reach; distance += 3) {
+      const turns = distance === 0 ? 1 : 16;
+      for (let turn = 0; turn < turns; turn++) {
+        const x = at.x + distance * Math.cos((turn * Math.PI) / 8);
+        const y = at.y + distance * Math.sin((turn * Math.PI) / 8);
+        if (isFree(boxAt(x, y, halfWidth))) return { x, y };
+      }
+    }
+    return null;
+  };
+  const byName = new Map<string, number>();
+  scan.labels.forEach((l, i) => l && (areas.get(i + 1)?.area ?? 0) >= MIN_AREA && byName.set(l.name, i + 1));
+
+  let row = 0;
+  let used = 0;
+  let number = 0;
+  for (const name of names) {
+    const label = byName.get(name);
+    if (!label) continue;
+    const short = shortCtName(name, isAboveSacrum);
+    const width = measure(short);
+    let [nextRow, nextUsed] = [row, used + width];
+    if (nextUsed > rowWidth) [nextRow, nextUsed] = [row + 1, width];
+    // A shorter name further down the list may still fit
+    if (nextRow >= rows || nextUsed > rowWidth - (nextRow === rows - 1 ? reserved : 0)) continue;
+    const at = toScreen(points.get(label)!);
+    const spot = place(at, radius, radius * 4);
+    if (!spot) continue;
+    [row, used] = [nextRow, nextUsed];
+    boxes.push(boxAt(spot.x, spot.y, radius));
+    marks.push({ label, text: String(++number), name: short, ...spot, at, halfWidth: radius });
+  }
+  if (names.length === 0) return marks;
+  // Vertebrae carry their level, so they take no room in the key; they are dropped rather than moved
+  scan.labels.forEach((l, i) => {
+    const text = l && vertebraLevel(l.name);
+    if (!text || (areas.get(i + 1)?.area ?? 0) < MIN_AREA) return;
+    const at = toScreen(points.get(i + 1)!);
+    const halfWidth = radius * (text.length > 2 ? 1.75 : 1.4);
+    const spot = place(at, halfWidth, 0);
+    if (!spot) return;
+    boxes.push(boxAt(spot.x, spot.y, halfWidth));
+    marks.push({ label: i + 1, text, name: null, ...spot, at, halfWidth });
+  });
+  return marks;
+}

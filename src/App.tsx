@@ -54,6 +54,7 @@ import { useMediaQuery } from './lib/useMediaQuery';
 import { useRegionView } from './lib/useRegionView';
 import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
 import { getLimbView, isSameLimb, keepSide } from './lib/limbViews';
+import { getCtNames } from './lib/ctNames';
 import { getCtRegion, getStartWindow, isOnCt } from './lib/ctRegions';
 import { getScopeForMeshes, type SearchResult } from './lib/search';
 import { CARRIED, IS_FEMALE, carryAcross } from './data/body';
@@ -235,6 +236,7 @@ export default function App() {
     const view = wholeCtScan && getCtView(wholeCtScan, scope);
     return view && widenCtView(view, findCtLabels(view, selectedMeshes));
   }, [wholeCtScan, scope, selectedMeshes]);
+  const ctNames = useMemo(() => getCtNames(scope), [scope]);
   /** The contrast picked by hand holds until another region opens; the other side of a limb is the same region. */
   const ctRegionName = getLimbView(scope)?.limb.label ?? scope;
   const [pickedWindow, setPickedWindow] = useState<{ region: string; window: CtWindow | null }>({ region: ctRegionName, window: null });
@@ -1483,6 +1485,7 @@ export default function App() {
               scan={ctScan}
               failed={ctFailed}
               onRetry={() => setCtFailed(false)}
+              names={ctNames}
               ctWindow={pickedWindow.window ?? getStartWindow(scope)}
               onChangeWindow={(window) => setPickedWindow({ region: ctRegionName, window })}
               axis={sliceAxis}

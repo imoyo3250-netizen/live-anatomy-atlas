@@ -18,6 +18,8 @@ const HEAD: CtRegion = { start: IS_FEMALE ? 1.432 : 1.49 };
 const BRAIN: CtRegion = { start: IS_FEMALE ? 1.582 : 1.636 };
 const LIMBS: Record<string, CtRegion> = {
   'Lower limb': { start: IS_FEMALE ? 0.837 : 0.865, missing: 'This scan stops at mid-thigh.', goTo: 'Go to the hip' },
+  // Its nerves and vessels reach up the arm, which puts the middle of the region above the wrist
+  Hand: { start: IS_FEMALE ? 0.802 : 0.805 },
   Knee: { missing: 'The knee is not on this scan.' },
   Foot: { missing: 'The foot is not on this scan.' },
 };

@@ -13,6 +13,7 @@ import {
   type CtScan,
   type CtWindow,
 } from '../lib/ctScan';
+import { markCtSlice } from '../lib/ctNames';
 import { levelCaption, levelRange } from '../lib/spineLevels';
 import type { SliceAxis } from '../types/anatomy';
 
@@ -22,6 +23,8 @@ interface CtPaneProps {
   scan: CtScan | null;
   failed: boolean;
   onRetry: () => void;
+  /** Structures to number in this region, the most important first. */
+  names: string[];
   /** Contrast shown. */
   ctWindow: CtWindow;
   onChangeWindow: (next: CtWindow) => void;
@@ -45,12 +48,16 @@ interface CtPaneProps {
 }
 
 const SELECTED = '#F2A33A';
+/** Height of a row of the key, in pixels. */
+const KEY_ROW = 17;
+const HIDE_WIDTH = 36;
 const SIDES: Record<SliceAxis, [string, string]> = { axial: ['R', 'L'], coronal: ['R', 'L'], sagittal: ['A', 'P'] };
 
 export const CtPane: React.FC<CtPaneProps> = ({
   scan,
   failed,
   onRetry,
+  names,
   ctWindow,
   onChangeWindow,
   axis,
@@ -71,6 +78,7 @@ export const CtPane: React.FC<CtPaneProps> = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const [outlineMode, setOutlineMode] = useState<OutlineMode>('selected');
+  const [showsNames, setShowsNames] = useState(true);
   const [pointed, setPointed] = useState<{ label: number; x: number; y: number } | null>(null);
   const pressed = useRef<{ x: number; y: number } | null>(null);
 
@@ -130,15 +138,48 @@ export const CtPane: React.FC<CtPaneProps> = ({
     [scan]
   );
 
-  // Clear of the labels above and below, and as large as the pane allows
-  const top = 40;
-  const bottom = size.height < 260 ? 26 : 44;
+  // Small phone panes have room for one line below the scan
+  const isSmall = size.height < 260;
+  // Clear of the labels above and below, and as large as the pane allows. The key keeps its room
+  // while scrolling, so the scan does not change size as names come and go.
+  const hasNames = names.length > 0;
+  const keyRows = !hasNames ? 0 : showsNames ? (isSmall ? 2 : 3) : 1;
+  const top = isSmall ? 34 : 40;
+  // A selection can bring a message with a button, which stands taller than the plain line
+  const footer = (isSmall ? 28 : 48) + (selectedName ? 10 : 0);
+  const bottom = footer + keyRows * KEY_ROW;
   const fit = slice
     ? Math.min((size.width - 36) / slice.width, (size.height - top - bottom) / slice.height)
     : 1;
   const scale = Math.max(fit, 0.1);
   const left = slice ? (size.width - slice.width * scale) / 2 : 0;
   const down = slice ? top + (size.height - top - bottom - slice.height * scale) / 2 : 0;
+
+  const shown = selected.filter((l) => outlines?.has(l));
+  const main = [...shown].sort((a, b) => outlines!.get(b)!.area - outlines!.get(a)!.area)[0];
+  const mainOutline = main ? outlines!.get(main)! : null;
+  const tagSpot = mainOutline && {
+    left: Math.min(size.width - 60, Math.max(60, left + ((mainOutline.box.left + mainOutline.box.right) / 2) * scale)),
+    top: Math.min(size.height - bottom - 24, down + mainOutline.box.bottom * scale + 6),
+  };
+  const hasTag = tagSpot !== null && selectedName !== null && outlineMode !== 'none';
+
+  const isAboveSacrum = axis === 'axial' && Boolean(scan?.level[index]) && scan!.level[index] !== 'sacrum';
+  const marks = useMemo(() => {
+    if (!scan || !slice || !outlines || !showsNames) return [];
+    const pen = document.createElement('canvas').getContext('2d')!;
+    pen.font = `500 11px ${getComputedStyle(boxRef.current!).fontFamily}`;
+    const tagHalf = tagSpot && Math.min(96, pen.measureText(selectedName ?? '').width * 0.6 + 8);
+    return markCtSlice(scan, names, slice, outlines, isAboveSacrum, ({ x, y }) => ({ x: left + x * scale, y: down + y * scale }), {
+      radius: isSmall ? 7 : 8,
+      bounds: { left: 16, top, right: size.width - 16, bottom: size.height - bottom },
+      taken: hasTag ? { left: tagSpot!.left - tagHalf!, right: tagSpot!.left + tagHalf!, top: tagSpot!.top, bottom: tagSpot!.top + 24 } : null,
+      rows: keyRows,
+      rowWidth: size.width - 20,
+      reserved: HIDE_WIDTH,
+      measure: (name) => Math.ceil(pen.measureText(name).width) + 30,
+    });
+  }, [scan, slice, outlines, showsNames, names, isAboveSacrum, left, down, scale, isSmall, top, bottom, keyRows, size, hasTag, tagSpot?.left, tagSpot?.top, selectedName]);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -161,21 +202,24 @@ export const CtPane: React.FC<CtPaneProps> = ({
       context.lineWidth = width / scale;
       context.stroke(outline.path);
     };
-    if (outlineMode === 'all') for (const l of outlines.keys()) draw(l, layerColours[l - 1], 0.12, 1);
+    if (outlineMode === 'all') for (const l of outlines.keys()) scan!.labels[l - 1] && draw(l, layerColours[l - 1], 0.12, 1);
+    if (outlineMode === 'selected') for (const { label, name } of marks) name && draw(label, 'rgba(255,255,255,0.55)', 0, 0.8);
     if (outlineMode !== 'none') for (const l of selected) draw(l, SELECTED, 0.38, 1.75);
     if (hovered && !(outlineMode !== 'none' && selected.includes(hovered))) draw(hovered, '#FFFFFF', 0.1, 1.5);
-  }, [picture, outlines, size, scale, left, down, selected, hovered, outlineMode, layerColours]);
+  }, [picture, outlines, size, scale, left, down, selected, hovered, outlineMode, layerColours, marks, scan]);
 
   const labelAt = (e: React.PointerEvent): { label: number; x: number; y: number } | null => {
     if (!slice) return null;
     const box = boxRef.current!.getBoundingClientRect();
     const x = e.clientX - box.left;
     const y = e.clientY - box.top;
+    const mark = marks.find((m) => Math.abs(m.x - x) <= m.halfWidth && Math.abs(m.y - y) <= (isSmall ? 7 : 8));
+    if (mark) return { label: mark.label, x, y };
     const column = Math.floor((x - left) / scale);
     const row = Math.floor((y - down) / scale);
     if (column < 0 || row < 0 || column >= slice.width || row >= slice.height) return null;
     const label = slice.label[row * slice.width + column];
-    return label ? { label, x, y } : null;
+    return label && scan!.labels[label - 1] ? { label, x, y } : null;
   };
 
   const point = (at: typeof pointed) => {
@@ -183,9 +227,6 @@ export const CtPane: React.FC<CtPaneProps> = ({
     if (at?.label !== pointed?.label) onHover((at && scan?.labels[at.label - 1]?.parts[0]?.mesh) ?? null);
   };
 
-  const shown = selected.filter((l) => outlines?.has(l));
-  const main = [...shown].sort((a, b) => outlines!.get(b)!.area - outlines!.get(a)!.area)[0];
-  const mainOutline = main ? outlines!.get(main)! : null;
   const note = selected.map((l) => scan!.labels[l - 1]!.note).find(Boolean);
   const pointedLabel = pointed ? scan?.labels[pointed.label - 1] : null;
 
@@ -200,8 +241,6 @@ export const CtPane: React.FC<CtPaneProps> = ({
     shown.every((l) => outlines!.get(l)!.area < 0.35 * scan!.labels[l - 1]!.area[CT_AXIS[axis]]);
 
   const hasMessage = isSliver || (selectedName !== null && shown.length === 0);
-  // Small phone panes have room for one line below the scan
-  const isSmall = size.height < 260;
   const level = (scan && axis === 'axial' && isInside && scan.level[index]) || '';
   const elsewhere =
     level && nearest ? levelRange(scan!.level[nearest.hi[2]] ?? '', scan!.level[nearest.lo[2]] ?? '', level) : '';
@@ -276,14 +315,38 @@ export const CtPane: React.FC<CtPaneProps> = ({
           </span>
         ))}
 
-      {mainOutline && selectedName && outlineMode !== 'none' && (
+      {marks.length > 0 && (
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <svg className="absolute inset-0 h-full w-full">
+            {marks
+              .filter((m) => Math.hypot(m.x - m.at.x, m.y - m.at.y) > m.halfWidth)
+              .map((m) => (
+                <g key={m.label} stroke={SELECTED} fill={SELECTED}>
+                  <line x1={m.x} y1={m.y} x2={m.at.x} y2={m.at.y} />
+                  <circle cx={m.at.x} cy={m.at.y} r={1.5} />
+                </g>
+              ))}
+          </svg>
+          {marks.map((m) => (
+            <span
+              key={m.label}
+              data-ct-mark={m.text}
+              className={`absolute flex items-center justify-center rounded-full border border-black text-[9px] font-bold leading-none ${
+                m.name ? 'bg-[#F2A33A] text-black' : 'bg-black/75 text-[#EDE7DA]'
+              }`}
+              style={{ left: m.x - m.halfWidth, top: m.y - (isSmall ? 7 : 8), width: m.halfWidth * 2, height: isSmall ? 14 : 16 }}
+            >
+              {m.text}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {hasTag && (
         <div
           data-ct-tag
           className="pointer-events-none absolute max-w-[12rem] -translate-x-1/2 truncate rounded border border-[#F2A33A] bg-atlas-panel px-1.5 py-0.5 font-medium text-atlas-ink"
-          style={{
-            left: Math.min(size.width - 60, Math.max(60, left + ((mainOutline.box.left + mainOutline.box.right) / 2) * scale)),
-            top: Math.min(size.height - 50, down + mainOutline.box.bottom * scale + 6),
-          }}
+          style={tagSpot!}
         >
           {selectedName}
         </div>
@@ -331,6 +394,40 @@ export const CtPane: React.FC<CtPaneProps> = ({
       )}
 
       <div className="pointer-events-none absolute inset-x-2.5 bottom-1.5 flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+        {slice && hasNames && (
+          <div role="group" aria-label="Names on this slice" className="flex basis-full flex-wrap items-center text-[11px] font-medium">
+            {marks.map((m) => {
+              if (!m.name) return null;
+              const label = scan!.labels[m.label - 1]!;
+              return (
+                <button
+                  key={m.label}
+                  type="button"
+                  disabled={label.parts.length === 0}
+                  onClick={(e) => onPick(label, e.shiftKey)}
+                  onMouseEnter={() => onHover(label.parts[0]?.mesh ?? null)}
+                  onMouseLeave={() => onHover(null)}
+                  style={{ height: KEY_ROW }}
+                  className="pointer-events-auto mr-2.5 flex items-center gap-1 whitespace-nowrap enabled:hover:underline"
+                >
+                  <span className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-[#F2A33A] text-[9px] font-bold leading-none text-black">
+                    {m.text}
+                  </span>
+                  {m.name}
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              aria-label={showsNames ? 'Hide names' : 'Show names'}
+              onClick={() => setShowsNames(!showsNames)}
+              style={{ height: KEY_ROW }}
+              className="pointer-events-auto ml-auto whitespace-nowrap text-[#C9C1B2] underline underline-offset-2"
+            >
+              {showsNames ? 'Hide' : 'Show names'}
+            </button>
+          </div>
+        )}
         {/* With one line only, what to do next comes first, then a note on the outline, then the beta line */}
         <span className={`text-[11px] text-[#C9C1B2] ${isSmall && (hasMessage || !(main && note && outlineMode !== 'none')) ? 'hidden' : ''}`}>
           {main && note && outlineMode !== 'none' ? note : 'A different person from the model'}

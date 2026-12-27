@@ -28,7 +28,7 @@ describe('CT beside the female body', () => {
 
   it('selects only parts she has', () => {
     const named = (name: string) => her.labels.find((l) => l?.name === name)!;
-    expect(named('Prostate').parts).toEqual([]);
+    expect(named('Prostate')).toBeUndefined();
     expect(named('Urinary bladder').parts).toHaveLength(1);
   });
 
