@@ -9,11 +9,14 @@ import abdomenPelvisRaw from '../data/structures/abdomen-pelvis-structures.json'
 import brainSpineRaw from '../data/structures/brain-spine-structures.json';
 import maleManifest from '../data/generated/body-manifest.json';
 import femaleManifest from '../data/generated/female-manifest.json';
+import maleAttachments from '../data/generated/attachments-male.json';
+import femaleAttachments from '../data/generated/attachments-female.json';
 import { IS_FEMALE } from '../data/body';
 import { HIDDEN_ON_HER, forFemaleBody } from '../data/femaleRecords';
 import { keepSide } from './limbViews';
 import type {
   AnatomyStructureRecord,
+  AttachmentManifestItem,
   BodyManifest,
   CuratedRegionId,
   ExportedStructureEntry,
@@ -384,6 +387,23 @@ export function resolveSelectionHighlights(selection: SelectedItem[]): Highlight
   };
 }
 
+/** The muscle attachment areas outside the left arm, in a file of their own. */
+export const ATTACHMENTS_REST = (IS_FEMALE ? femaleAttachments : maleAttachments) as {
+  file: string;
+  items: AttachmentManifestItem[];
+};
+
+/** Attachments that several muscles share, which carry the name of the shared tendon. */
+const SHARED_ATTACHMENTS: Record<string, string[]> = {
+  iliopsoas: ['Iliopsoas muscle', 'Iliacus muscle', 'Psoas major muscle'],
+  gastrocnemius: ['Triceps surae muscle'],
+  soleus: ['Triceps surae muscle'],
+  'levator-ani': ['Levator ani'],
+  'erector-spinae': ['Erector spinae'],
+};
+
+const plainMuscleName = (name: string) => name.toLowerCase().replace(/ muscles?$/, '');
+
 /**
  * Matches exported `.ol` / `.el` bone attachment patch `muscleBase` names to the selected muscle record.
  */
@@ -393,17 +413,9 @@ export function getMatchingAttachmentBases(selectedStructureId: string | null): 
   const rec = getStructureById(selectedStructureId);
   if (!rec || rec.type !== 'muscle') return out;
 
-  const needles = [
-    rec.name.toLowerCase(),
-    `${rec.name.toLowerCase()} muscle`,
-    ...rec.meshes.map((m) => m.toLowerCase()),
-  ];
-
-  for (const att of MANIFEST.attachments.items) {
-    const mb = att.muscleBase.toLowerCase();
-    if (needles.some((n) => mb === n || mb.includes(n) || n.includes(mb))) {
-      out.add(att.originalName);
-    }
+  const names = new Set([rec.name, ...rec.meshes, ...(SHARED_ATTACHMENTS[rec.id] ?? [])].map(plainMuscleName));
+  for (const att of [...MANIFEST.attachments.items, ...ATTACHMENTS_REST.items]) {
+    if (names.has(plainMuscleName(att.muscleBase))) out.add(att.originalName);
   }
   return out;
 }

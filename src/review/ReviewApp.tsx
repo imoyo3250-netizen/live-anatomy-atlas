@@ -15,6 +15,7 @@ const KIND_LABEL: Record<QuizQuestion['kind'], string> = {
   name_it: 'Name it',
   link_it: 'Link it',
   clinical: 'Clinical',
+  landmark: 'Bone landmarks',
 };
 
 const STATE_LABEL: Record<ReviewState, string> = {

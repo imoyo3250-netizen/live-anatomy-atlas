@@ -25,6 +25,11 @@ interface QuizPanelProps {
     submittedLabel: string;
   } | null;
   score: { correct: number; total: number };
+  /** Questions last answered wrong, among the ones the filters let through. */
+  missedCount: number;
+  isMissedRound: boolean;
+  onStartMissed: () => void;
+  onLeaveMissed: () => void;
   onSubmitAnswer: (correct: boolean, submittedLabel: string) => void;
   onNextQuestion: () => void;
   onResetQuiz: () => void;
@@ -35,6 +40,7 @@ const MODE_LABELS: Record<QuizMode, { badge: string; instruction: string }> = {
   find_it: { badge: 'Find it', instruction: 'Click directly on the 3D body' },
   name_it: { badge: 'Name it · Spot test', instruction: 'Type or pick the highlighted structure' },
   link_it: { badge: 'Link it', instruction: 'Identify the anatomical relationship' },
+  landmark: { badge: 'Bone landmarks', instruction: 'Tap the pin, or its number below' },
   clinical: { badge: 'Clinical vignette', instruction: 'Localise the lesion from the deficit' },
 };
 
@@ -51,6 +57,10 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
   onChangeCategoryFilter,
   attempt,
   score,
+  missedCount,
+  isMissedRound,
+  onStartMissed,
+  onLeaveMissed,
   onSubmitAnswer,
   onNextQuestion,
   onResetQuiz,
@@ -120,6 +130,7 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
               <option value="name_it">Name it (spot test)</option>
               <option value="link_it">Link it (relationships)</option>
               <option value="clinical">Clinical vignettes</option>
+              <option value="landmark">Bone landmarks (numbered pins)</option>
             </select>
             <ChevronDown
               className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-atlas-muted"
@@ -155,6 +166,26 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
           </div>
         </div>
       </div>
+
+      {isMissedRound ? (
+        <div className="flex items-center justify-between gap-2 rounded-md border border-atlas-ochre bg-amber-50/70 px-2.5 py-2 text-xs">
+          <span className="font-medium text-atlas-ink">Going over the ones you missed</span>
+          <button type="button" onClick={onLeaveMissed} className="font-medium text-atlas-ochreLink hover:text-atlas-ink">
+            Back to the quiz
+          </button>
+        </div>
+      ) : (
+        missedCount > 0 && (
+          <button
+            type="button"
+            onClick={onStartMissed}
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-md border border-atlas-border bg-atlas-panel px-2.5 py-2 text-xs font-medium text-atlas-ink hover:border-atlas-ochre"
+          >
+            <RotateCcw className="w-3.5 h-3.5 text-atlas-ochre" />
+            Retry {missedCount} missed {missedCount === 1 ? 'question' : 'questions'}
+          </button>
+        )
+      )}
 
       {!question ? (
         <div className="rounded-lg border border-atlas-border bg-atlas-panelSoft/70 p-4 space-y-2 text-xs text-atlas-muted">
@@ -256,6 +287,22 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
                 </div>
               )}
 
+              {question.kind === 'landmark' && question.choices && (
+                <div role="group" aria-label="Pins" className="flex flex-wrap gap-2">
+                  {question.choices.map((ch, i) => (
+                    <button
+                      key={ch.id}
+                      type="button"
+                      aria-label={ch.label}
+                      onClick={() => onSubmitAnswer(ch.correct, ch.label)}
+                      className="h-10 w-10 rounded-full bg-[#8B3FA8] text-sm font-semibold text-white hover:opacity-85"
+                    >
+                      {i + 1}
+                    </button>
+                  ))}
+                </div>
+              )}
+
               {(question.kind === 'link_it' || question.kind === 'clinical') && question.choices && (
                 <div className="space-y-1.5">
                   {question.choices.map((ch) => (
@@ -303,6 +350,17 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
 
               <p className="leading-relaxed">{question.explanation}</p>
 
+              {question.pins && (
+                <ol className="space-y-1">
+                  {question.pins.names.map((name, i) => (
+                    <li key={name} className={question.choices?.[i].correct ? 'font-semibold' : ''}>
+                      <span className="inline-block w-5 font-semibold">{i + 1}</span>
+                      {name}
+                    </li>
+                  ))}
+                </ol>
+              )}
+
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
                 <span className="text-atlas-muted">Inspect in Facts:</span>
                 {question.highlightIds.filter(isInThisBody).map((id) => {
@@ -332,7 +390,7 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
                   className="inline-flex items-center gap-1 rounded-md bg-atlas-teal px-3 py-1.5 text-xs font-medium text-white hover:opacity-90"
                 >
                   <span>
-                    {currentIndex + 1 < questions.length ? 'Next question' : 'Restart set'}
+                    {currentIndex + 1 < questions.length ? 'Next question' : isMissedRound ? 'Back to the quiz' : 'Restart set'}
                   </span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>

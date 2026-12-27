@@ -22,6 +22,7 @@ import { DATA_QUIZ_QUESTIONS } from '../data/quiz';
 import { forFemaleBody } from '../data/quiz/female';
 import quizReviews from '../data/quiz/reviews.json';
 import femaleReviews from '../data/quiz/female-reviews.json';
+import { buildLandmarkQuestions } from './landmarkQuestions';
 import { applyReviews, type QuizReviews } from './quizReview';
 
 function toCategory(type: AnatomyStructureRecord['type']): Exclude<QuizCategoryFilter, 'all'> {
@@ -1235,6 +1236,8 @@ export function buildAllQuizQuestions(): QuizQuestion[] {
 
   // Questions kept as data, one file per region
   for (const q of DATA_QUIZ_QUESTIONS) questions.push({ ...q });
+
+  questions.push(...buildLandmarkQuestions());
 
   if (IS_FEMALE) questions = forFemaleBody(questions, isInThisBody);
 

@@ -32,6 +32,7 @@ import {
   type SelectedItem,
   type ViewScope,
 } from '../types/anatomy';
+import { LandmarkList, type LandmarkControls } from './LandmarkList';
 import { getMrcsStarters } from '../data/mrcsStarters';
 import { IS_FEMALE } from '../data/body';
 import { NERVE_NOTE_SHOWN } from '../data/femaleRecords';
@@ -54,6 +55,7 @@ interface FactsPanelProps {
   onSelectStructure: (structureId: string) => void;
   onToggleIsolate: () => void;
   onShowMuscleAttachments: () => void;
+  landmarks: LandmarkControls;
   onHideCurrent: () => void;
   onClearSelection: () => void;
   onStartQuiz: () => void;
@@ -406,6 +408,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
   onSelectStructure,
   onToggleIsolate,
   onShowMuscleAttachments,
+  landmarks,
   onHideCurrent,
   onClearSelection,
   onStartQuiz,
@@ -712,6 +715,8 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
           </div>
         </div>
 
+        <LandmarkList {...landmarks} bases={[displayName]} />
+
         <div className="rounded-lg border border-atlas-border bg-atlas-panelSoft/70 p-3.5 text-xs text-atlas-muted leading-relaxed">
           {femaleOriginNote([displayName]) ?? (BUILT_FOR_ATLAS.has(displayName)
             ? 'We built this structure for the atlas, because Z-Anatomy does not have it. It is fitted to the parts around it and has not been checked by an anatomist.'
@@ -907,6 +912,8 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
           </div>
         )}
       </div>
+
+      {(rec.type === 'bone' || rec.type === 'cartilage') && <LandmarkList {...landmarks} bases={rec.meshes} />}
 
       {/* Derived bidirectional muscles supplied callout for nerves */}
       {rec.type === 'nerve' && musclesSupplied.length > 0 && (

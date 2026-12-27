@@ -286,7 +286,10 @@ export interface BodyManifest {
   };
 }
 
-export type QuizMode = 'find_it' | 'name_it' | 'link_it' | 'clinical';
+export type QuizMode = 'find_it' | 'name_it' | 'link_it' | 'clinical' | 'landmark';
+
+/** A side of the body to look from. */
+export type ViewFrom = 'front' | 'back' | 'left' | 'right' | 'top';
 export type QuizModeFilter = 'all' | QuizMode;
 export type QuizRegionFilter = 'all' | CuratedRegionId;
 export type QuizCategoryFilter = 'all' | 'muscle' | 'nerve' | 'vessel' | 'bone' | 'lymph' | 'organ';
@@ -311,7 +314,9 @@ export interface QuizQuestion {
   markedIds?: string[];
   /** Accepted target structure IDs (for Find it body clicks & Name it text matching) */
   targetIds: string[];
-  /** Multiple-choice options (for Link it & Clinical) */
+  /** Numbered pins on one bone, in order (for Landmarks) */
+  pins?: { bone: string; from: ViewFrom; names: string[] };
+  /** Multiple-choice options (for Link it, Clinical & Landmarks) */
   choices?: QuizChoice[];
   /** Structure IDs illuminated in teal/gold AFTER answering */
   highlightIds: string[];

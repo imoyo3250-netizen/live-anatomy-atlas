@@ -63,6 +63,7 @@ import {
   type LayerId,
   type QuizCategoryFilter,
   type QuizModeFilter,
+  type QuizQuestion,
   type QuizRegionFilter,
   type BodySide,
   type SelectedItem,
@@ -117,6 +118,8 @@ interface SavedProgress {
   quizRegionFilter: QuizRegionFilter;
   quizModeFilter: QuizModeFilter;
   quizCategoryFilter: QuizCategoryFilter;
+  /** Questions last answered wrong. */
+  quizMissed: string[];
 }
 
 const EMPTY_PROGRESS: SavedProgress = {
@@ -126,6 +129,7 @@ const EMPTY_PROGRESS: SavedProgress = {
   quizRegionFilter: 'all',
   quizModeFilter: 'all',
   quizCategoryFilter: 'all',
+  quizMissed: [],
 };
 
 function loadProgress(): SavedProgress {
@@ -141,6 +145,7 @@ function loadProgress(): SavedProgress {
       quizRegionFilter: parsed.quizRegionFilter ?? 'all',
       quizModeFilter: parsed.quizModeFilter ?? 'all',
       quizCategoryFilter: parsed.quizCategoryFilter ?? 'all',
+      quizMissed: Array.isArray(parsed.quizMissed) ? parsed.quizMissed : [],
     };
   } catch {
     return EMPTY_PROGRESS;
@@ -176,6 +181,20 @@ export default function App() {
   const selectedRawMeshName = activeItem?.kind === 'mesh' ? activeItem.name : null;
   const selectedSide = getSelectedSide(activeItem);
   const [hoveredMeshName, setHoveredMeshName] = useState<string | null>(null);
+  /** Named on the bone, and only while that bone is the one selected. */
+  const [pickedLandmark, setPickedLandmark] = useState<{ key: string; item: SelectedItem } | null>(null);
+  const activeLandmark = pickedLandmark && pickedLandmark.item === activeItem ? pickedLandmark.key : null;
+  const [showsAllLandmarks, setShowsAllLandmarks] = useState(false);
+  const handlePickLandmark = useCallback(
+    (key: string | null) => setPickedLandmark(key && activeItem ? { key, item: activeItem } : null),
+    [activeItem]
+  );
+  const landmarkControls = {
+    active: activeLandmark,
+    showsAll: showsAllLandmarks,
+    onPick: handlePickLandmark,
+    onToggleAll: () => setShowsAllLandmarks((v) => !v),
+  };
   const [hoveredAttachmentLabel, setHoveredAttachmentLabel] = useState<string | null>(null);
 
   const [activeTab, setActiveTab] = useState<SidebarTab>('facts');
@@ -230,6 +249,8 @@ export default function App() {
     /** Zoom to exactly these parts, e.g. one tendon of a muscle */
     bases?: string[];
     side?: BodySide;
+    /** Turn to where these landmarks show best */
+    pins?: QuizQuestion['pins'];
     seq: number;
   } | null>(null);
 
@@ -255,6 +276,12 @@ export default function App() {
   const [quizAnswers, setQuizAnswers] = useState<Record<string, boolean>>(
     initialProgress.quizAnswers
   );
+  const [quizMissed, setQuizMissed] = useState<string[]>(initialProgress.quizMissed);
+  /** While going over missed questions: which ones, and the place to come back to. */
+  const [missedRound, setMissedRound] = useState<{
+    ids: Set<string>;
+    place: Pick<SavedProgress, 'quizIndex' | 'quizAnswers' | 'quizAttempt'>;
+  } | null>(null);
 
   useEffect(() => {
     try {
@@ -265,19 +292,29 @@ export default function App() {
         quizRegionFilter,
         quizModeFilter,
         quizCategoryFilter,
+        quizMissed,
+        ...missedRound?.place,
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
       // Ignore storage quota errors
     }
-  }, [quizIndex, quizAnswers, quizAttempt, quizRegionFilter, quizModeFilter, quizCategoryFilter]);
+  }, [quizIndex, quizAnswers, quizAttempt, quizRegionFilter, quizModeFilter, quizCategoryFilter, quizMissed, missedRound]);
 
   const allQuizQuestions = useMemo(() => buildAllQuizQuestions(), []);
 
-  const quizQuestions = useMemo(
+  const filteredQuestions = useMemo(
     () => filterQuizQuestions(allQuizQuestions, quizRegionFilter, quizModeFilter, quizCategoryFilter),
     [allQuizQuestions, quizRegionFilter, quizModeFilter, quizCategoryFilter]
   );
+  const quizQuestions = useMemo(
+    () => (missedRound ? filteredQuestions.filter((q) => missedRound.ids.has(q.id)) : filteredQuestions),
+    [filteredQuestions, missedRound]
+  );
+  const missedIds = useMemo(() => {
+    const missed = new Set(quizMissed);
+    return filteredQuestions.filter((q) => missed.has(q.id)).map((q) => q.id);
+  }, [filteredQuestions, quizMissed]);
 
   const safeQuizIndex = quizQuestions.length > 0 ? Math.min(quizIndex, quizQuestions.length - 1) : 0;
   const currentQuestion = quizQuestions[safeQuizIndex] ?? null;
@@ -319,6 +356,14 @@ export default function App() {
       correctIds: new Set(currentQuestion.targetIds),
       wrongMeshBase: quizAttempt?.wrongMeshBase ?? null,
       highlightIds: new Set(currentQuestion.highlightIds),
+      pins: currentQuestion.pins && {
+        bone: currentQuestion.pins.bone,
+        names: currentQuestion.pins.names,
+        right: quizAttempt ? currentQuestion.pins.names[currentQuestion.choices!.findIndex((c) => c.correct)] : null,
+        tapped: quizAttempt
+          ? currentQuestion.pins.names[currentQuestion.choices!.findIndex((c) => c.label === quizAttempt.submittedLabel)] ?? null
+          : null,
+      },
     };
   }, [activeTab, currentQuestion, quizAttempt]);
 
@@ -452,8 +497,20 @@ export default function App() {
       setQuizAnswers((prev) =>
         currentQuestion.id in prev ? prev : { ...prev, [currentQuestion.id]: correct }
       );
+      setQuizMissed((prev) => {
+        const others = prev.filter((id) => id !== currentQuestion.id);
+        return correct ? others : [...others, currentQuestion.id];
+      });
     },
     [currentQuestion, quizAttempt]
+  );
+
+  const handlePickPin = useCallback(
+    (index: number) => {
+      const choice = currentQuestion?.kind === 'landmark' ? currentQuestion.choices?.[index] : undefined;
+      if (choice) handleSubmitQuizAnswer(choice.correct, choice.label);
+    },
+    [currentQuestion, handleSubmitQuizAnswer]
   );
 
   const handleResetQuiz = useCallback(() => {
@@ -462,7 +519,24 @@ export default function App() {
     setQuizIndex(0);
   }, []);
 
+  const handleStartMissed = useCallback(() => {
+    setMissedRound({ ids: new Set(missedIds), place: { quizIndex: safeQuizIndex, quizAnswers, quizAttempt } });
+    handleResetQuiz();
+  }, [missedIds, safeQuizIndex, quizAnswers, quizAttempt, handleResetQuiz]);
+
+  const handleLeaveMissed = useCallback(() => {
+    if (!missedRound) return;
+    setQuizIndex(missedRound.place.quizIndex);
+    setQuizAnswers(missedRound.place.quizAnswers);
+    setQuizAttempt(missedRound.place.quizAttempt);
+    setMissedRound(null);
+  }, [missedRound]);
+
   const handleNextQuizQuestion = useCallback(() => {
+    if (missedRound && safeQuizIndex + 1 >= quizQuestions.length) {
+      handleLeaveMissed();
+      return;
+    }
     setQuizAttempt(null);
     if (safeQuizIndex + 1 < quizQuestions.length) {
       setQuizIndex(safeQuizIndex + 1);
@@ -470,9 +544,10 @@ export default function App() {
       setQuizAnswers({});
       setQuizIndex(0);
     }
-  }, [safeQuizIndex, quizQuestions.length]);
+  }, [safeQuizIndex, quizQuestions.length, missedRound, handleLeaveMissed]);
 
   const handleChangeQuizRegion = useCallback((r: QuizRegionFilter) => {
+    setMissedRound(null);
     setQuizRegionFilter(r);
     setQuizIndex(0);
     setQuizAttempt(null);
@@ -480,6 +555,7 @@ export default function App() {
   }, []);
 
   const handleChangeQuizMode = useCallback((m: QuizModeFilter) => {
+    setMissedRound(null);
     setQuizModeFilter(m);
     setQuizIndex(0);
     setQuizAttempt(null);
@@ -487,6 +563,7 @@ export default function App() {
   }, []);
 
   const handleChangeQuizCategory = useCallback((c: QuizCategoryFilter) => {
+    setMissedRound(null);
     setQuizCategoryFilter(c);
     setQuizIndex(0);
     setQuizAttempt(null);
@@ -926,7 +1003,17 @@ export default function App() {
       moveToScope(desiredScope);
       frameRegion(desiredScope);
     }
-    if (currentQuestion.markedIds && currentQuestion.markedIds.length > 0 && !quizAttempt) {
+    if (currentQuestion.pins && !quizAttempt) {
+      const { pins } = currentQuestion;
+      setFocusRequest((prev) => ({
+        structureId: null,
+        rawMeshName: null,
+        bases: [stripSide(pins.bone)],
+        side: getSide(pins.bone),
+        pins,
+        seq: (prev?.seq ?? 0) + 1,
+      }));
+    } else if (currentQuestion.markedIds && currentQuestion.markedIds.length > 0 && !quizAttempt) {
       setFocusRequest((prev) => ({
         structureId: currentQuestion.markedIds![0],
         rawMeshName: null,
@@ -963,7 +1050,7 @@ export default function App() {
 
   const xrayActive =
     (!quizVisual.active && highlight.xrayNerveMeshBases.size > 0) ||
-    (quizVisual.active && quizVisual.answered);
+    (quizVisual.active && quizVisual.answered && !quizVisual.pins);
 
   const layersProps: LayersPanelProps = {
     scope,
@@ -1164,6 +1251,10 @@ export default function App() {
                   onHoverMesh={setHoveredMeshName}
                   onUnhoverMesh={(name) => setHoveredMeshName((prev) => (prev === name ? null : prev))}
                   onHoverAttachment={setHoveredAttachmentLabel}
+                  activeLandmark={activeLandmark}
+                  showsAllLandmarks={showsAllLandmarks}
+                  onPickLandmark={handlePickLandmark}
+                  onPickPin={handlePickPin}
                   onClearSelection={handleClearSelection}
                   onManualCameraMove={handleManualCameraMove}
                 />
@@ -1460,6 +1551,7 @@ export default function App() {
                   onSelectStructure={(id) => selectStructureById(id, true)}
                   onToggleIsolate={() => setIsolated((v) => !v)}
                   onShowMuscleAttachments={handleShowMuscleAttachments}
+                  landmarks={landmarkControls}
                   onHideCurrent={handleHideCurrent}
                   onClearSelection={handleClearSelection}
                   onStartQuiz={handleEnterQuiz}
@@ -1485,6 +1577,10 @@ export default function App() {
                   onChangeCategoryFilter={handleChangeQuizCategory}
                   attempt={quizAttempt}
                   score={quizScore}
+                  missedCount={missedIds.length}
+                  isMissedRound={missedRound !== null}
+                  onStartMissed={handleStartMissed}
+                  onLeaveMissed={handleLeaveMissed}
                   onSubmitAnswer={(ok, lbl) => handleSubmitQuizAnswer(ok, lbl, null)}
                   onNextQuestion={handleNextQuizQuestion}
                   onResetQuiz={handleResetQuiz}
@@ -1562,6 +1658,7 @@ export default function App() {
                 onSelectStructure={(id) => selectStructureById(id, true)}
                 onToggleIsolate={() => setIsolated((v) => !v)}
                 onShowMuscleAttachments={handleShowMuscleAttachments}
+                landmarks={landmarkControls}
                 onHideCurrent={handleHideCurrent}
                 onClearSelection={handleClearSelection}
                 onStartQuiz={handleEnterQuiz}
@@ -1587,6 +1684,10 @@ export default function App() {
                 onChangeCategoryFilter={handleChangeQuizCategory}
                 attempt={quizAttempt}
                 score={quizScore}
+                missedCount={missedIds.length}
+                isMissedRound={missedRound !== null}
+                onStartMissed={handleStartMissed}
+                onLeaveMissed={handleLeaveMissed}
                 onSubmitAnswer={(ok, lbl) => handleSubmitQuizAnswer(ok, lbl, null)}
                 onNextQuestion={handleNextQuizQuestion}
                 onResetQuiz={handleResetQuiz}

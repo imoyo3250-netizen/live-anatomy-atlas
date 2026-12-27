@@ -20,6 +20,7 @@ import {
   ALL_LAYERS,
   CARTILAGE_HOST_LAYERS,
   getForwardRelations,
+  ATTACHMENTS_REST,
   getMatchingAttachmentBases,
   getStructureById,
   getStructureForMesh,
@@ -31,10 +32,12 @@ import {
   getSide,
   stripSide,
 } from '../lib/anatomyGraph';
-import type { BodySide, CameraSnapshot, LayerId, SliceState, ViewScope } from '../types/anatomy';
+import type { BodySide, CameraSnapshot, LayerId, SliceState, ViewFrom, ViewScope } from '../types/anatomy';
 import { getLimbView } from '../lib/limbViews';
 import { getCtRegion } from '../lib/ctRegions';
 import { pickLabelTarget } from '../lib/labelAnchor';
+import { bareBone, getLandmarks, isKeyLandmark, isSamePlace, landmarkKey, type Landmark } from '../data/landmarks';
+import { isInView, LandmarkDots, type LandmarkDot } from './LandmarkDots';
 import { SLICE_AXES } from '../lib/sliceAxes';
 import { withOwnColour } from '../lib/ownColour';
 import { rootsParts } from '../lib/rootsWording';
@@ -68,7 +71,46 @@ export type CameraPreset =
   | 'slice-facing'
   | ViewScope;
 
+/** Where the camera stands to look from each side. The body's left is towards +x and its front towards +z. */
+const VIEW_DIRECTIONS: Record<ViewFrom, [number, number, number]> = {
+  front: [0.04, 0.05, 1],
+  back: [0.04, 0.05, -1],
+  left: [1, 0.05, 0.08],
+  right: [-1, 0.05, 0.08],
+  top: [0.02, 1, 0.25],
+};
+
+/** The direction to look from that shows most of the pins, well apart, turned as little as possible from the usual one. */
+function pickPinView(points: THREE.Vector3[], bone: THREE.Mesh, center: THREE.Vector3, distance: number, usual: THREE.Vector3): THREE.Vector3 {
+  const start = usual.clone().normalize();
+  const directions = [start];
+  for (const height of [-0.5, 0, 0.6, 1.4]) {
+    for (let turn = 0; turn < 12; turn++) {
+      const angle = (turn * Math.PI) / 6;
+      directions.push(new THREE.Vector3(Math.sin(angle), height, Math.cos(angle)).normalize());
+    }
+  }
+  const ray = new THREE.Raycaster();
+  let best = start;
+  let bestScore = -Infinity;
+  for (const direction of directions) {
+    const eye = center.clone().addScaledVector(direction, distance);
+    // Where each lands on a plane facing the eye
+    const flat = points.map((p) => p.clone().projectOnPlane(direction));
+    const close = flat.filter((p, i) => flat.some((q, j) => j > i && p.distanceTo(q) < distance * 0.035)).length;
+    const shown = points.filter((p) => isInView(p, bone, eye, ray)).length;
+    const score = shown - close * 0.8 - direction.angleTo(start) * 0.6;
+    if (score > bestScore) {
+      bestScore = score;
+      best = direction;
+    }
+  }
+  return best;
+}
+
 export interface QuizVisualState {
+  /** Numbered pins of a landmark question, and once it is answered, which was right and which was tapped. */
+  pins?: { bone: string; names: string[]; right: string | null; tapped: string | null };
   active: boolean;
   answered: boolean;
   markedIds: Set<string>;
@@ -91,7 +133,7 @@ interface AnatomySceneProps {
   hoveredMeshName: string | null;
   quizVisual: QuizVisualState;
   cameraPreset: { preset: CameraPreset; seq: number } | null;
-  focusRequest: { structureId: string | null; rawMeshName: string | null; bases?: string[]; side?: BodySide; seq: number } | null;
+  focusRequest: { structureId: string | null; rawMeshName: string | null; bases?: string[]; side?: BodySide; pins?: { bone: string; from: ViewFrom; names: string[] }; seq: number } | null;
   initialCamera: CameraSnapshot | null;
   cameraSnapshotRef: React.MutableRefObject<CameraSnapshot | null>;
   showCalloutLabel: boolean;
@@ -104,6 +146,11 @@ interface AnatomySceneProps {
   onHoverMesh: (originalName: string | null) => void;
   onUnhoverMesh: (originalName: string) => void;
   onHoverAttachment: (label: string | null) => void;
+  /** Key of the landmark whose name is showing, see landmarkKey. */
+  activeLandmark: string | null;
+  showsAllLandmarks: boolean;
+  onPickLandmark: (key: string | null) => void;
+  onPickPin: (index: number) => void;
   onClearSelection: () => void;
   onManualCameraMove?: () => void;
   onFpsUpdate?: (fps: number) => void;
@@ -711,7 +758,17 @@ const LayerMeshBatch: React.FC<{
       let material: THREE.Material = opacityMat ?? materials.base[tint];
       let renderOrder = 0;
 
-      if (quizVisual.active) {
+      if (quizVisual.pins) {
+        // In its own colour, so that the ridges and hollows the pins mark can be seen
+        if (entry.originalName === quizVisual.pins.bone) {
+          material = materials.primary[tint];
+          renderOrder = 6;
+          nextOverlays.push({ key: `rim-${entry.key}`, geometry: entry.geometry, matrixWorld: entry.matrixWorld, kind: 'rim', renderOrder: 7 });
+        } else {
+          material = materials.fadedGhost;
+          renderOrder = 1;
+        }
+      } else if (quizVisual.active) {
         if (!quizVisual.answered) {
           // Spot-test ("Name it") & "Link it" mark a specific target structure on the ghosted body
           if (quizVisual.markedIds.size > 0) {
@@ -936,14 +993,16 @@ const LayerMeshBatch: React.FC<{
 
 /**
  * Muscle attachment patches (`.ol` origins in crimson, `.el` insertions in cobalt)
- * rendered cleanly on the left upper-limb bones when the Attachments toggle is enabled.
+ * on the bones in view when the Attachments toggle is enabled. The left arm's are in a file of their own.
  */
 const AttachmentsOverlay: React.FC<{
+  file: string;
+  scope: ViewScope;
   selectedStructureId: string | null;
   materials: ReturnType<typeof createAtlasMaterials>;
   onHoverAttachment: (label: string | null) => void;
-}> = ({ selectedStructureId, materials, onHoverAttachment }) => {
-  const gltf = useGLTF(resolveAssetUrl(MANIFEST.attachments.file), DRACO_PATH);
+}> = ({ file, scope, selectedStructureId, materials, onHoverAttachment }) => {
+  const gltf = useGLTF(resolveAssetUrl(file), DRACO_PATH);
   const matchingNames = useMemo(
     () => getMatchingAttachmentBases(selectedStructureId),
     [selectedStructureId]
@@ -961,6 +1020,8 @@ const AttachmentsOverlay: React.FC<{
       if (!(obj instanceof THREE.Mesh)) return;
       const orig = obj.userData?.originalName as string | undefined;
       const kind = obj.userData?.attachmentKind as 'origin' | 'insertion' | undefined;
+      const bone = obj.userData?.boneParent as string | undefined;
+      obj.visible = scope === 'whole-body' || (bone !== undefined && isMeshInScope(bone, scope));
       const isMatch = !filterToMuscle || (orig ? matchingNames.has(orig) : false);
       if (isMatch) {
         obj.material = kind === 'insertion' ? materials.attachInsertion : materials.attachOrigin;
@@ -970,13 +1031,13 @@ const AttachmentsOverlay: React.FC<{
         obj.renderOrder = 3;
       }
     });
-  }, [rootGroup, matchingNames, materials]);
+  }, [rootGroup, matchingNames, materials, scope]);
 
   return (
     <primitive
       object={rootGroup}
       onPointerMove={(e: ThreeEvent<PointerEvent>) => {
-        if (e.nativeEvent.buttons || !(e.object instanceof THREE.Mesh)) return;
+        if (e.nativeEvent.buttons || !(e.object instanceof THREE.Mesh) || !e.object.visible) return;
         e.stopPropagation();
         const muscle = e.object.userData?.muscleBase as string | undefined;
         const kind = e.object.userData?.attachmentKind as string | undefined;
@@ -1000,6 +1061,8 @@ interface CalloutAnchorData {
   box: THREE.Box3;
   label: string;
   sublabel?: string;
+  /** Put the name on the same side as the place, not always on the right. */
+  isOneSpot?: boolean;
 }
 
 interface CalloutDomRefs {
@@ -1088,7 +1151,10 @@ const CalloutProjector: React.FC<{
     const clearLeft = Math.min(selSpan.minX, Math.max(limbSpan.minX, padLeft));
 
     let placeRight = true;
-    if (clearRight >= labelW + 24) placeRight = true;
+    const spotRight = ax >= (limbSpan.minX + limbSpan.maxX) / 2;
+    const spotRoom = spotRight ? size.width - padRight - ax : ax - padLeft;
+    if (anchor.isOneSpot && spotRoom >= labelW + 26) placeRight = spotRight;
+    else if (clearRight >= labelW + 24) placeRight = true;
     else if (clearLeft >= labelW + 24) placeRight = false;
     else placeRight = size.width - padRight - ax >= ax - padLeft;
 
@@ -1138,7 +1204,7 @@ const CameraRigAndPerf: React.FC<{
   scope: ViewScope;
   regionBounds: Partial<Record<ViewScope, RegionBound>>;
   preset: { preset: CameraPreset; seq: number } | null;
-  focusTarget: { center: THREE.Vector3; distance: number; from: 'back' | null; seq: number } | null;
+  focusTarget: { center: THREE.Vector3; distance: number; from: THREE.Vector3 | null; fitsWidth: boolean; seq: number } | null;
   slice: ActiveSlice | null;
   sliceExtent: SliceExtent | null;
   initialCamera: CameraSnapshot | null;
@@ -1498,11 +1564,14 @@ const CameraRigAndPerf: React.FC<{
     const dir = new THREE.Vector3();
     if (ctrl) dir.subVectors(camera.position, ctrl.target);
     if (dir.lengthSq() < 0.0001) dir.set(0.08, 0.05, 1);
-    if (focusTarget.from === 'back') dir.set(0.04, 0.05, -1);
+    if (focusTarget.from) dir.copy(focusTarget.from);
     dir.normalize();
     // Turning to another side goes round the body, not through it
     swings.current = focusTarget.from !== null;
-    const nextPos = focusTarget.center.clone().addScaledVector(dir, focusTarget.distance);
+    // Pins near the edge of a narrow screen would end up under the buttons
+    const aspect = camera instanceof THREE.PerspectiveCamera ? camera.aspect : 1;
+    const back = focusTarget.fitsWidth ? Math.max(1, 1 / aspect) : 1;
+    const nextPos = focusTarget.center.clone().addScaledVector(dir, focusTarget.distance * back);
 
     if (prefersReducedMotion()) {
       lastTurn.current = null;
@@ -1755,6 +1824,10 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
   onHoverMesh,
   onUnhoverMesh,
   onHoverAttachment,
+  activeLandmark,
+  showsAllLandmarks,
+  onPickLandmark,
+  onPickPin,
   onClearSelection,
   onManualCameraMove,
   onFpsUpdate,
@@ -2103,6 +2176,37 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     return out;
   }, [entriesByBatch]);
 
+  const landmarkDots = useMemo<LandmarkDot[]>(() => {
+    const toPoint = (l: Landmark) => new THREE.Vector3(...l.point);
+    const { pins } = quizVisual;
+    if (pins) {
+      const bone = allEntries.find((e) => e.originalName === pins.bone)?.mesh;
+      const places = new Map(getLandmarks(pins.bone, true).map((l) => [l.name, l]));
+      if (!bone) return [];
+      return pins.names.flatMap((name, i) => {
+        const place = places.get(name);
+        if (!place) return [];
+        const tone = name === pins.right ? 'right' : name === pins.tapped ? 'wrong' : 'plain';
+        return [{ id: String(i), point: toPoint(place), bone, name: pins.right ? name : undefined, number: i + 1, tone }];
+      });
+    }
+    // Not while the name callout is off: a dot with no name to show is only in the way
+    if (!showCalloutLabel || quizVisual.active || (!selectedStructureId && !selectedRawMeshName)) return [];
+    const bases = new Set(getStructureById(selectedStructureId)?.meshes ?? [stripSide(selectedRawMeshName ?? '')]);
+    const places = findEntriesToFrame(allEntries, bases, scope, selectedSide)
+      .filter((e) => e.layer === 'bones' || e.layer === 'cartilage')
+      .flatMap((e) =>
+        getLandmarks(e.originalName, true)
+          .filter((l) => showsAllLandmarks || isKeyLandmark(l) || isSamePlace(landmarkKey(l), activeLandmark))
+          .map((l): LandmarkDot => ({ id: landmarkKey(l), point: toPoint(l), bone: e.mesh, name: l.name, tone: 'plain' }))
+          .filter((dot) => !activeSlice || isOnKeptSide(activeSlice, dot.point))
+      );
+    // The list names the left one, which may not be the side in view
+    const active = places.find((dot) => dot.id === activeLandmark) ?? places.find((dot) => isSamePlace(dot.id, activeLandmark));
+    if (active) active.tone = 'active';
+    return places;
+  }, [allEntries, quizVisual, scope, selectedStructureId, selectedRawMeshName, selectedSide, showCalloutLabel, activeLandmark, showsAllLandmarks, activeSlice]);
+
   const selectedAnchor = useMemo<CalloutAnchorData | null>(() => {
     if (!showCalloutLabel || quizVisual.active) return null;
     if (!selectedStructureId && !selectedRawMeshName) return null;
@@ -2133,6 +2237,19 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     const matching = findEntriesToFrame(allEntries, targetBases, scope, selectedSide);
     if (matching.length === 0) return null;
 
+    const landmark = activeLandmark ? landmarkDots.find((dot) => dot.tone === 'active') : undefined;
+    if (landmark) {
+      return {
+        position: landmark.point,
+        points: [landmark.point],
+        meshes: [landmark.bone],
+        box: new THREE.Box3().setFromCenterAndSize(landmark.point, new THREE.Vector3(0.01, 0.01, 0.01)),
+        isOneSpot: true,
+        label: landmark.name!,
+        sublabel: bareBone(landmark.bone.userData.originalName as string),
+      };
+    }
+
     const box = new THREE.Box3();
     for (const m of matching) {
       if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
@@ -2150,7 +2267,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
       points = points.filter((p) => isOnKeptSide(activeSlice, p));
     }
     return { position: surfacePoint, points, meshes: matching.map((m) => m.mesh), box, label, sublabel };
-  }, [activeSlice, sliceCenters, allEntries, scope, selectedStructureId, selectedRawMeshName, selectedSide, showCalloutLabel, quizVisual.active]);
+  }, [activeSlice, sliceCenters, allEntries, scope, selectedStructureId, selectedRawMeshName, selectedSide, showCalloutLabel, quizVisual.active, activeLandmark, landmarkDots]);
 
   const hoveredBases = useMemo(() => {
     const set = new Set<string>();
@@ -2189,8 +2306,19 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     box.getSize(size);
     const maxDim = Math.max(size.x, size.y, size.z, 0.16);
     // A named group such as the vocal cords can be tiny, so go closer than for a single part
-    const distance = Math.max(focusRequest.bases ? 0.4 : 0.82, maxDim * 2.65);
-    return { center, distance, from: view?.from ?? null, seq: focusRequest.seq };
+    const { pins } = focusRequest;
+    let distance = Math.max(focusRequest.bases ? 0.4 : 0.82, maxDim * 2.65);
+    let from = view ? new THREE.Vector3(...VIEW_DIRECTIONS[view.from]) : null;
+    if (pins) {
+      const points = getLandmarks(pins.bone, true).filter((l) => pins.names.includes(l.name)).map((l) => new THREE.Vector3(...l.point));
+      // Close in on the end of the bone that has the pins
+      const pinBox = new THREE.Box3().setFromPoints(points);
+      const spread = pinBox.getSize(new THREE.Vector3()).length();
+      distance = Math.max(0.22, spread * 2.4, size.length() * 0.6);
+      if (spread < size.length() * 0.6) pinBox.getCenter(center);
+      from = pickPinView(points, matching[0].mesh, center, distance, new THREE.Vector3(...VIEW_DIRECTIONS[pins.from]));
+    }
+    return { center, distance, from, fitsWidth: Boolean(pins), seq: focusRequest.seq };
   }, [focusRequest, allEntries, scope]);
 
   // Opening a structure from search or a link brings the cut to it, so it is never in the removed half
@@ -2291,15 +2419,30 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
           ))}
         </React.Suspense>
 
-        {/* Muscle Attachment Sites (.ol / .el) — lazy-loaded when toggled on (left upper limb) */}
-        {showAttachments && !quizVisual.active && (scope === 'whole-body' || scope === 'upper-limb' || scope === 'both-upper-limbs') && (
-          <React.Suspense fallback={null}>
-            <AttachmentsOverlay
-              selectedStructureId={selectedStructureId}
-              materials={materials}
-              onHoverAttachment={onHoverAttachment}
-            />
-          </React.Suspense>
+        {/* Muscle Attachment Sites (.ol / .el) — lazy-loaded when toggled on */}
+        {showAttachments &&
+          !quizVisual.active &&
+          [MANIFEST.attachments.file, ...(scope === 'upper-limb' ? [] : [ATTACHMENTS_REST.file])].map((file) => (
+            <React.Suspense key={file} fallback={null}>
+              <AttachmentsOverlay
+                file={file}
+                scope={scope}
+                selectedStructureId={selectedStructureId}
+                materials={materials}
+                onHoverAttachment={onHoverAttachment}
+              />
+            </React.Suspense>
+          ))}
+
+        {landmarkDots.length > 0 && (
+          <LandmarkDots
+            dots={landmarkDots}
+            onPick={(id) => {
+              if (quizVisual.pins) onPickPin(Number(id));
+              else onPickLandmark(landmarkDots.find((dot) => dot.id === id)?.tone === 'active' ? null : id);
+            }}
+            onHover={onHoverAttachment}
+          />
         )}
 
         {/* Tier 2: Whole Body Rest — streams progressively per visible layer so upper limb renders first */}
