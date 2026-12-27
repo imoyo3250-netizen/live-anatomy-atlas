@@ -40,6 +40,7 @@ import {
   getStructureById,
   getSelectedSide,
   getSide,
+  isMeshInScope,
   getStructureForMesh,
   getScopeForRecord,
   isSameSelection,
@@ -110,6 +111,9 @@ interface QuizAttemptState {
   submittedLabel: string;
   wrongMeshBase: string | null;
 }
+
+/** Looking at the other side of the body from the matching direction. */
+const MIRRORED = { front: 'front', back: 'back', top: 'top', left: 'right', right: 'left' } as const;
 
 interface SavedProgress {
   quizIndex: number;
@@ -338,6 +342,14 @@ export default function App() {
     return resolveSelectionHighlights(selection);
   }, [activeTab, selectedLesionId, selection]);
 
+  /** The pins of a landmark question, on the side of the body being shown. */
+  const quizPins = useMemo(() => {
+    const pins = currentQuestion?.pins;
+    if (!pins || isMeshInScope(pins.bone, scope)) return pins;
+    const otherSide = pins.bone.replace(/\.l$/, '.r');
+    return isMeshInScope(otherSide, scope) ? { ...pins, bone: otherSide, from: MIRRORED[pins.from] } : pins;
+  }, [currentQuestion, scope]);
+
   const quizVisual = useMemo<QuizVisualState>(() => {
     if (activeTab !== 'quiz' || !currentQuestion) {
       return {
@@ -356,16 +368,16 @@ export default function App() {
       correctIds: new Set(currentQuestion.targetIds),
       wrongMeshBase: quizAttempt?.wrongMeshBase ?? null,
       highlightIds: new Set(currentQuestion.highlightIds),
-      pins: currentQuestion.pins && {
-        bone: currentQuestion.pins.bone,
-        names: currentQuestion.pins.names,
-        right: quizAttempt ? currentQuestion.pins.names[currentQuestion.choices!.findIndex((c) => c.correct)] : null,
+      pins: quizPins && {
+        bone: quizPins.bone,
+        names: quizPins.names,
+        right: quizAttempt ? quizPins.names[currentQuestion.choices!.findIndex((c) => c.correct)] : null,
         tapped: quizAttempt
-          ? currentQuestion.pins.names[currentQuestion.choices!.findIndex((c) => c.label === quizAttempt.submittedLabel)] ?? null
+          ? quizPins.names[currentQuestion.choices!.findIndex((c) => c.label === quizAttempt.submittedLabel)] ?? null
           : null,
       },
     };
-  }, [activeTab, currentQuestion, quizAttempt]);
+  }, [activeTab, currentQuestion, quizAttempt, quizPins]);
 
   const triggerPreset = useCallback((preset: CameraPreset) => {
     setCameraPreset((prev) => ({ preset, seq: (prev?.seq ?? 0) + 1 }));
@@ -1003,8 +1015,8 @@ export default function App() {
       moveToScope(desiredScope);
       frameRegion(desiredScope);
     }
-    if (currentQuestion.pins && !quizAttempt) {
-      const { pins } = currentQuestion;
+    if (quizPins && !quizAttempt) {
+      const pins = quizPins;
       setFocusRequest((prev) => ({
         structureId: null,
         rawMeshName: null,
@@ -1020,7 +1032,7 @@ export default function App() {
         seq: (prev?.seq ?? 0) + 1,
       }));
     }
-  }, [activeTab, currentQuestion, quizAttempt, quizRegionFilter, scope, moveToScope, frameRegion]);
+  }, [activeTab, currentQuestion, quizAttempt, quizPins, quizRegionFilter, scope, moveToScope, frameRegion]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

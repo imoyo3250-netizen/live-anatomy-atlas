@@ -24,6 +24,8 @@ const COLOURS: Record<LandmarkDot['tone'], string> = {
 const TAP_SIZE = 34;
 const DOT_SIZE = 13;
 const PIN_SIZE = 28;
+/** Plain dots closer together than this wait until the reader zooms in, or none of them could be tapped. */
+const MIN_GAP = 14;
 /** How deep a dot may sit behind the surface and still show, in metres. */
 const SKIN = 0.004;
 /** A pin on the far side stays, faintly, so that every number in the question can be found. */
@@ -109,12 +111,20 @@ export const LandmarkDots: React.FC<{
     const view = [...camera.position.toArray(), ...camera.quaternion.toArray()].map((n) => n.toFixed(4)).join() + isBoneShown;
     if (view === lastView.current) return;
     lastView.current = view;
-    for (const dot of dots) {
+    const kept: THREE.Vector2[] = [];
+    // The chosen one first, so that it keeps its place
+    for (const dot of [...dots].sort((a, b) => Number(b.tone === 'active') - Number(a.tone === 'active'))) {
       const sprite = sprites.current.get(dot.id);
       if (!sprite) continue;
       const isNear = isInView(dot.point, dot.bone, camera.position, ray);
       // The chosen one stays, so its name never points at nothing
       sprite.visible = dot.bone.visible && (isNear || dot.tone === 'active' || dot.number !== undefined);
+      if (sprite.visible && dot.number === undefined) {
+        between.copy(dot.point).project(camera);
+        const at = new THREE.Vector2((between.x * size.width) / 2, (between.y * size.height) / 2);
+        if (dot.tone !== 'active' && kept.some((other) => other.distanceTo(at) < MIN_GAP)) sprite.visible = false;
+        else kept.push(at);
+      }
       sprite.material.opacity = isNear || dot.tone === 'active' ? 1 : FAR_PIN;
       sprite.renderOrder = (dot.tone === 'plain' ? 40 : 42) + (isNear ? 1 : 0);
     }

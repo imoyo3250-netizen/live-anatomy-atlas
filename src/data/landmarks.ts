@@ -29,6 +29,9 @@ export const MISPLACED = new Set([
   'Tibia|Tubercle of iliotibial tract', // below the level of the tibial tuberosity
   'Femur|Medial supracondylar line', // swapped with the lateral one
   'Femur|Lateral supracondylar line',
+  'Fibula|Malleolar groove of fibula', // on the tip of the malleolus, not behind it
+  'Sixth rib|Crest of neck of rib', // beyond the tubercle, so not on the neck
+  'Vertebra C4|Posterior tubercle of transverse process', // at the same point as the anterior one
   'Axis (C2)|Axis (C2', // the bone itself, with its name cut short
 ]);
 
@@ -88,7 +91,7 @@ const ALSO_KEY: Record<string, string[]> = {
   Sacrum: ['Promontory', 'Ala of sacrum', 'Anterior sacral foramina', 'Auricular surface of sacrum', 'Sacral canal'],
   Femur: ['Quadrate tubercle', 'Head of femur', 'Neck of femur', 'Fovea for ligament of head of femur', 'Intertrochanteric line', 'Trochanteric fossa', 'Pectineal line of femur', 'Medial condyle of femur', 'Lateral condyle of femur', 'Patellar surface of femur', 'Groove for popliteus muscle'],
   Tibia: ['Intercondylar eminence', 'Anterior intercondylar area', 'Posterior malleolus', 'Interosseous border of tibia'],
-  Fibula: ['Head of fibula', 'Malleolar fossa', 'Malleolar groove of fibula'],
+  Fibula: ['Head of fibula', 'Malleolar fossa'],
   Talus: ['Medial tubercle', 'Lateral tubercle', 'Talar sulcus', 'Groove for tendon of flexor hallucis longus of talus'],
   Calcaneus: ['Lateral process of calcaneal tuberosity', 'Groove for tendon of flexor hallucis longus of calcaneus', 'Tarsal sinus'],
   'Sphenoid bone': ['Optic canal', 'Posterior clinoid process', 'Tuberculum sellae', 'Carotid sulcus', 'Greater wing', 'Lesser wing', 'Lateral pterygoid plate', 'Medial pterygoid plate', 'Pterygoid hamulus', 'Pterygoid canal', 'Spine of sphenoid bone', 'Scaphoid fossa'],

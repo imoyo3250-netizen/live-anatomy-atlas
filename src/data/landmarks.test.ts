@@ -34,6 +34,15 @@ describe('landmarks', () => {
     }
   });
 
+  it('are on the right bone too for every pin', () => {
+    for (const { bone, names } of PIN_SETS) {
+      const left = pinnedBone(bone);
+      if (!left.endsWith('.l')) continue;
+      const here = getLandmarks(left.replace(/l$/, 'r'), true).map((l) => l.name);
+      expect(names.filter((n) => !here.includes(n)), bone).toEqual([]);
+    }
+  });
+
   it('show a readable number at first', () => {
     for (const bone of new Set(data.items.map((i) => i.bone))) {
       const key = getLandmarks(bone, true).filter(isKeyLandmark);
@@ -80,5 +89,7 @@ describe('attachments', () => {
     expect(names('extensor-digitorum')).not.toMatch(/longus|brevis/i);
     expect(names('soleus')).toMatch(/triceps surae/i);
     expect(names('iliopsoas')).toMatch(/iliopsoas/i);
+    expect(names('flexor-carpi-radialis')).toMatch(/common flexor/i);
+    expect(names('extensor-digiti-minimi')).toMatch(/common extensor/i);
   });
 });
