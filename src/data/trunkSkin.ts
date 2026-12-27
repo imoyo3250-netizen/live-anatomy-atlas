@@ -27,7 +27,7 @@ const BANDS = [
   'Just above the umbilicus.',
   'Level of the umbilicus.',
   'Between the umbilicus and the groin.',
-  'Lowest part of the belly, just above the groin.',
+  'Lowest part of the abdomen, just above the groin.',
 ];
 
 const ROOT_AREAS: SkinArea[] = [
