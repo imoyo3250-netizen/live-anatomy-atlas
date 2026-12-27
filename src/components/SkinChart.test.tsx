@@ -82,6 +82,11 @@ describe.each(Object.entries(SKIN_CHARTS))('skin data of %s', (region, chart) =>
 });
 
 describe('skin chart', () => {
+  it('draws each arm root as one piece, with no scrap left under another', () => {
+    for (const v of Object.values(SKIN_CHARTS['upper-limb']!.shapes))
+      for (const [id, d] of Object.entries(v.roots)) expect(d!.match(/M/g), id).toHaveLength(1);
+  });
+
   it('starts with every root in colour and nothing lit', () => {
     render(<StrictMode><Panel /></StrictMode>);
     expect(lit()).toEqual([]);
