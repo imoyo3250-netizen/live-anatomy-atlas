@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { attachmentMuscleName, getAttachmentKind } from './attachments';
+import arm from './generated/body-manifest.json';
 import male from './generated/attachments-male.json';
 import female from './generated/attachments-female.json';
 import maleMade from './generated/attachments-made-male.json';
@@ -26,6 +27,21 @@ describe('corrected attachments', () => {
   it('leave the others as they are', () => {
     expect(getAttachmentKind({ originalName: 'Brachialis muscle.el', muscleBase: 'Brachialis muscle', boneParent: 'Ulna.l', kind: 'insertion' })).toBe('insertion');
     expect(attachmentMuscleName('Brachialis muscle')).toBe('Brachialis muscle');
+  });
+});
+
+describe('areas that are corrected away', () => {
+  it('are left out of their muscle', () => {
+    const hidden = items(arm.attachments).find((i) => i.boneParent === 'Triquetrum bone.l' && i.muscleBase === 'Extensor carpi ulnaris');
+    expect(hidden).toBeTruthy();
+    const shown = getMatchingAttachmentBases('extensor-carpi-ulnaris');
+    expect(shown.size).toBeGreaterThan(0);
+    expect(shown.has(hidden!.originalName)).toBe(false);
+  });
+
+  it('give the upper and lower parts of trapezius their own names', () => {
+    expect(attachmentMuscleName('Ascending part of trapezius muscle')).toBe('Descending part of trapezius muscle');
+    expect(attachmentMuscleName('Descending part of trapezius muscle')).toBe('Ascending part of trapezius muscle');
   });
 });
 

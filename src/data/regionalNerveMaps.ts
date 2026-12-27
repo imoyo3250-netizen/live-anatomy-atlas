@@ -93,7 +93,8 @@ const LOWER_LIMB_NODES: RegionalLesionNode[] = [
     sensoryDeficit: 'Anterior thigh and medial leg/foot via the saphenous nerve.',
     clinicalPicture:
       'Knee buckles on walking/descending stairs; absent patellar (L3–L4) tendon reflex.',
-    source: "Last's Anatomy, 12th ed. (Lower limb: femoral nerve)",
+    source:
+      'Femoral Nerve - Course, Distribution & 3D Model (TeachMeAnatomy); Ultrasound-guided placement of a permanent percutaneous femoral nerve stimulator leads for the treatment of intractable femoral neuropathy. (Pain Physician 2009, PubMed abstract); Percutaneous decompression for femoral neuropathy secondary to heparin-induced retroperitoneal hematoma: case report and review of the literature. (Am Surg 1991, PubMed abstract); A Nerve Injury After Total Hip Arthroplasty from Etiology to Treatment: A Narrative Review. (J Clin Med 2026, PubMed abstract); StatPearls: Anatomy, Bony Pelvis and Lower Limb: Thigh Femoral Nerve; Postpartum femoral neuropathy: relic of an earlier era? (Arch Phys Med Rehabil 1990, PubMed abstract); StatPearls: Deep Tendon Reflexes; Femoral nerve dysfunction (MedlinePlus Medical Encyclopedia); Femoral neuropathy in a patient with rheumatoid arthritis (Yonsei Med J 2007, PubMed abstract)',
     status: 'draft',
   },
   {
@@ -110,9 +111,9 @@ const LOWER_LIMB_NODES: RegionalLesionNode[] = [
     motorSummary:
       'Weak hip adduction (adductor longus, brevis, magnus adductor part, gracilis).',
     sensoryDeficit: 'Small cutaneous patch on the distal medial thigh (Howship–Romberg pain in obturator hernia).',
-    clinicalPicture:
-      'Swing-out (abducted) gait due to unopposed hip abductors; medial thigh pain on hip extension/internal rotation.',
-    source: "Last's Anatomy, 12th ed. (Lower limb: medial thigh)",
+    clinicalPicture: 'Wide-based, swing-out (circumducting) gait with the hip abducted and externally rotated; medial thigh pain on hip extension/internal rotation.',
+    source:
+      'StatPearls: Anatomy, Bony Pelvis and Lower Limb: Femur; StatPearls: Anatomy, Abdomen and Pelvis, Obturator Nerve; StatPearls: Obturator Hernia; Obturator Nerve - TeachMeAnatomy; Sciatic Nerve - Course, Distribution & 3D Model (TeachMeAnatomy); Femoral and obturator neuropathies. (Handb Clin Neurol 2024, PubMed abstract); Obturator neuropathy. (Curr Rev Musculoskelet Med 2008, PubMed abstract); Obturator neuropathy (Curr Rev Musculoskelet Med 2008)',
     status: 'draft',
   },
   {
@@ -130,7 +131,8 @@ const LOWER_LIMB_NODES: RegionalLesionNode[] = [
     sensoryDeficit: 'Burning pain, paraesthesia, or numbness over the anterolateral thigh.',
     clinicalPicture:
       'Meralgia paraesthetica: classic purely sensory syndrome with preserved quadriceps strength and knee reflex.',
-    source: "Gray's Anatomy, 42nd ed. (Lumbar plexus)",
+    source:
+      'StatPearls: Anatomy, Bony Pelvis and Lower Limb: Lateral Femoral Cutaneous Nerve; Tack entrapment of the ilioinguinal nerve during laparoscopic hernia repair. (J Laparoendosc Adv Surg Tech A 1999, PubMed abstract); StatPearls: Meralgia Paresthetica',
     status: 'draft',
   },
   {
@@ -146,9 +148,9 @@ const LOWER_LIMB_NODES: RegionalLesionNode[] = [
     eponymOrMechanism: 'Great saphenous vein stripping below the knee or medial knee arthroscopy',
     motorSummary: 'None — purely cutaneous terminal branch of femoral nerve.',
     sensoryDeficit: 'Medial aspect of the leg down to the medial malleolus and medial border of the foot.',
-    clinicalPicture:
-      'Post-operative numbness or neuroma along the medial shin with intact ankle/knee motor function.',
-    source: "Last's Anatomy, 12th ed. (Lower limb: leg)",
+    clinicalPicture: 'Post-operative numbness, tingling or pain along the medial shin with intact ankle/knee motor function.',
+    source:
+      'StatPearls: Anatomy, Bony Pelvis and Lower Limb: Saphenous Nerve, Artery, and Vein; A systematic review of the treatment of residual below the knee venous reflux after endovenous thermal ablation of the great saphenous vein. (J Vasc Surg Venous Lymphat Disord 2022, PubMed abstract); Injury to infrapatellar branch of saphenous nerve in arthroscopic knee surgery. (Clin Orthop Relat Res 1995, PubMed abstract); StatPearls: Saphenous Nerve Block; Femoral Nerve - Course, Distribution & 3D Model (TeachMeAnatomy)',
     status: 'draft',
   },
   {
@@ -161,12 +163,13 @@ const LOWER_LIMB_NODES: RegionalLesionNode[] = [
     activeSegments: ['l4', 'l5', 's1', 'b-sgl'],
     downstreamNerveIds: ['superior-gluteal-nerve'],
     directNerveRecordIds: ['superior-gluteal-nerve'],
-    eponymOrMechanism: 'Lateral (Hardinge) hip approach >5 cm proximal to greater trochanter or misplaced IM injection',
+    eponymOrMechanism: 'Lateral (Hardinge) hip approach >3–5 cm proximal to greater trochanter or misplaced IM injection',
     motorSummary: 'Paralysis of gluteus medius, gluteus minimus, and tensor fasciae latae (hip abductors).',
-    sensoryDeficit: 'None — purely motor nerve.',
+    sensoryDeficit: 'None expected on the skin: a motor nerve, with small sensory branches to the hip joint only.',
     clinicalPicture:
       'Positive Trendelenburg sign (contralateral hemipelvis drops on single-leg stance) and Trendelenburg lurch.',
-    source: "Last's Anatomy, 12th ed. (Lower limb: gluteal region)",
+    source:
+      'StatPearls: Anatomy, Abdomen and Pelvis: Superior Gluteal Nerve; The safe distance for the superior gluteal nerve in direct lateral approach to the hip and its relation with the femoral length: a cadaver study. (Arch Orthop Trauma Surg 2008, PubMed abstract); StatPearls: Anatomy, Bony Pelvis and Lower Limb: Femur; Superior Gluteal Nerve (Elsevier Complete Anatomy); StatPearls: Trendelenburg Sign; StatPearls: Trendelenburg Gait',
     status: 'draft',
   },
   {
@@ -185,7 +188,8 @@ const LOWER_LIMB_NODES: RegionalLesionNode[] = [
     sensoryDeficit: 'All sensation below the knee EXCEPT the medial strip (saphenous nerve).',
     clinicalPicture:
       'Complete flail foot with absent ankle jerk; partial sciatic injuries usually affect the lateral common fibular fibres first.',
-    source: "Last's Anatomy, 12th ed. (Lower limb: gluteal region)",
+    source:
+      'StatPearls: Anatomy, Sciatic Nerve; StatPearls: Posterior Hip Dislocation; StatPearls: Acetabular Fractures; Sciatic Nerve - Course, Distribution & 3D Model (TeachMeAnatomy); StatPearls: Foot Drop; StatPearls: Physiology, Deep Tendon Reflexes',
     status: 'draft',
   },
   {
@@ -202,9 +206,9 @@ const LOWER_LIMB_NODES: RegionalLesionNode[] = [
     motorSummary:
       'Loss of ankle plantarflexion (gastrocnemius, soleus), weak inversion (tibialis posterior), and loss of toe flexion.',
     sensoryDeficit: 'Sole of the foot (medial and lateral plantar nerves) — high risk of plantar ulceration.',
-    clinicalPicture:
-      'Calcaneovalgus deformity (foot held dorsiflexed and everted), inability to stand on tiptoes, absent ankle jerk.',
-    source: "Last's Anatomy, 12th ed. (Lower limb: posterior leg)",
+    clinicalPicture: 'Weak plantar flexion and inversion, so the foot may drift into calcaneovalgus (dorsiflexed and everted); inability to stand on tiptoes, absent ankle jerk.',
+    source:
+      'StatPearls: Anatomy, Bony Pelvis and Lower Limb: Tibial Nerve; StatPearls: Anatomy, Bony Pelvis and Lower Limb, Foot Talus; StatPearls: Baker\'s Cyst; Tibial Nerve - Course, Distribution & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Bony Pelvis and Lower Limb: Posterior Tibial Nerve (Archived); Sensory recovery in the plantar aspect of the foot after surgical decompression of posterior tibial nerve. Possible role of steroids along with decompression. (Lepr Rev 1989, PubMed abstract); Foot deformities in spina bifida (2011); Tibial nerve lesion (GPnotebook)',
     status: 'draft',
   },
   {
@@ -223,7 +227,8 @@ const LOWER_LIMB_NODES: RegionalLesionNode[] = [
     sensoryDeficit: 'Anterolateral lower leg and entire dorsum of the foot (including 1st web space).',
     clinicalPicture:
       'Most common lower-limb nerve palsy: classic foot drop with high-stepping gait and preserved ankle jerk.',
-    source: "Last's Anatomy, 12th ed. (Lower limb: leg)",
+    source:
+      'StatPearls: Anatomy, Bony Pelvis and Lower Limb: Calf Common Peroneal Nerve (Common Fibular Nerve); Common Fibular Nerve - Course & 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Patient Positioning; StatPearls: Anatomy, Sciatic Nerve; New tendon transfer for correction of drop-foot in common peroneal nerve palsy. (Clin Orthop Relat Res 2008, PubMed abstract); StatPearls: Anatomy, Bony Pelvis and Lower Limb: Calf Deep Peroneal Nerve (Deep Fibular Nerve); StatPearls: Peroneal Nerve Injury; StatPearls: Foot Drop in Obstetrics; StatPearls: Physiology, Deep Tendon Reflexes',
     status: 'draft',
   },
   {
@@ -239,26 +244,27 @@ const LOWER_LIMB_NODES: RegionalLesionNode[] = [
     eponymOrMechanism: 'Acute anterior leg compartment syndrome (tibial shaft fracture)',
     motorSummary: 'Weak ankle dorsiflexion (tibialis anterior) and toe extension (EHL, EDL); eversion is SPARED.',
     sensoryDeficit: 'Strictly the first dorsal web space between great toe and second toe.',
-    clinicalPicture:
-      'First web-space numbness plus foot drop with intact foot eversion — hallmark sign of anterior compartment syndrome.',
-    source: "Last's Anatomy, 12th ed. (Lower limb: anterior leg)",
+    clinicalPicture: 'First web-space numbness plus foot drop with intact foot eversion. In anterior compartment syndrome, act on pain out of proportion and pain on passive stretch rather than waiting for these signs.',
+    source:
+      'StatPearls: Tibial Anterior Compartment Syndrome; StatPearls: Anatomy, Bony Pelvis and Lower Limb: Calf Deep Peroneal Nerve (Deep Fibular Nerve); StatPearls: Peroneal Nerve Injury',
     status: 'draft',
   },
   {
     id: 'superficial-fibular-nerve',
     region: 'lower-limbs',
-    label: 'Superficial fibular nerve (L5–S1)',
+    label: 'Superficial fibular nerve (L4–S1)',
     shortLabel: 'Sup. fibular',
     level: 'branch',
-    roots: 'L5, S1',
-    activeSegments: ['l5', 's1', 't-sci', 'b-cfn', 'b-sfn'],
+    roots: 'L4, L5, S1',
+    activeSegments: ['l4', 'l5', 's1', 't-sci', 'b-cfn', 'b-sfn'],
     downstreamNerveIds: ['superficial-fibular-nerve'],
     directNerveRecordIds: ['superficial-fibular-nerve'],
-    eponymOrMechanism: 'Lateral compartment syndrome, fibular shaft surgery, or lateral ankle arthroscopy',
+    eponymOrMechanism: 'Lateral compartment syndrome, surgery for distal fibular fractures, or ankle arthroscopy',
     motorSummary: 'Loss of foot eversion (fibularis longus and brevis); dorsiflexion is SPARED.',
     sensoryDeficit: 'Lower anterolateral leg and dorsum of foot (sparing the 1st web space and lateral border).',
     clinicalPicture: 'Recurrent ankle inversion sprains with dorsal foot paraesthesia and no foot drop.',
-    source: "Last's Anatomy, 12th ed. (Lower limb: lateral leg)",
+    source:
+      'Superficial peroneal nerve block (2023); Superficial Fibular (Peroneal) Nerve - Course & 3D Model (TeachMeAnatomy); Kenhub: Superficial fibular nerve; Acute isolated lateral compartment syndrome of the leg after a noncontact sports injury. (Orthopedics 2009, PubMed abstract); The risk of nerve injury with minimally invasive plate osteosynthesis of distal fibula fractures: an anatomic study. (Arch Orthop Trauma Surg 2011, PubMed abstract); StatPearls: Ankle Arthroscopy; Superficial Peroneal Nerve Incarceration in the Fibular Fracture Site of a Pronation External Rotation Type Ankle Fracture; StatPearls: Anatomy, Bony Pelvis and Lower Limb: Superficial Peroneal Nerve (Superficial Fibular Nerve); StatPearls: Peroneal Nerve Injury; StatPearls: Anatomy, Bony Pelvis and Lower Limb: Sural Nerve; Superficial peroneal nerve entrapment in a young athlete: the diagnostic contribution of magnetic resonance imaging. (J Foot Ankle Surg 1997, PubMed abstract)',
     status: 'draft',
   },
 ];
@@ -278,7 +284,8 @@ const HEAD_NECK_NODES: RegionalLesionNode[] = [
     motorSummary: 'None (purely special sensory for vision; afferent limb of pupillary light reflex).',
     sensoryDeficit: 'Monocular blindness (nerve) or bitemporal hemianopia (central chiasm).',
     clinicalPicture: 'Relative afferent pupillary defect (Marcus Gunn pupil) on swinging flashlight test.',
-    source: "Gray's Anatomy, 42nd ed. (Cranial nerves: CN II)",
+    source:
+      'StatPearls: Anatomy, Head and Neck, Skull Foramen; Optic Nerve (CN II) - Visual Pathway, Chiasm & 3D Model, TeachMeAnatomy; StatPearls: Compressive Optic Neuropathy; StatPearls: Optic Neuritis; StatPearls: Neuroanatomy, Cranial Nerve 2 (Optic); StatPearls: Neuroanatomy, Visual Pathway',
     status: 'draft',
   },
   {
@@ -295,7 +302,8 @@ const HEAD_NECK_NODES: RegionalLesionNode[] = [
     motorSummary: 'Paralysis of levator palpebrae superioris and all extraocular muscles EXCEPT LR6 and SO4.',
     sensoryDeficit: 'None; loss of parasympathetic pupillary constriction causes a fixed dilated pupil.',
     clinicalPicture: 'Complete ptosis, "down and out" eye, and a fixed dilated pupil in compressive lesions.',
-    source: "Last's Anatomy, 12th ed. (Head & neck: cranial nerves)",
+    source:
+      'Cranial Foramina - Anatomical Features & 3D Model, TeachMeAnatomy; StatPearls: Cranial Nerve III Palsy (Oculomotor Palsy); StatPearls: Uncal Herniation; Oculomotor Nerve (CN III) - Course & 3D Model, TeachMeAnatomy; StatPearls: Neuroanatomy, Cranial Nerve 3 (Oculomotor)',
     status: 'draft',
   },
   {
@@ -312,7 +320,8 @@ const HEAD_NECK_NODES: RegionalLesionNode[] = [
     motorSummary: 'Paralysis of superior oblique (loss of depression in adduction and intorsion).',
     sensoryDeficit: 'None.',
     clinicalPicture: 'Vertical diplopia worse walking downstairs or reading; compensatory head tilt AWAY from affected side.',
-    source: "Last's Anatomy, 12th ed. (Head & neck: orbit)",
+    source:
+      'Cranial Foramina - Anatomical Features & 3D Model, TeachMeAnatomy; Trochlear Nerve (CN IV) - Course, Motor Supply & 3D Model, TeachMeAnatomy; StatPearls: Neuroanatomy, Cranial Nerve 4 (Trochlear)',
     status: 'draft',
   },
   {
@@ -329,7 +338,8 @@ const HEAD_NECK_NODES: RegionalLesionNode[] = [
     motorSummary: 'Weakness of muscles of mastication (masseter, temporalis, pterygoids); jaw deviates TOWARDS lesion on opening.',
     sensoryDeficit: 'Facial sensation (V1–V3), absent corneal reflex afferent limb (V1), anterior 2/3 tongue sensation (lingual V3).',
     clinicalPicture: 'Loss of corneal blink reflex or numbness of chin (mental nerve) after mandibular body fracture.',
-    source: "Gray's Anatomy, 42nd ed. (Cranial nerves: CN V)",
+    source:
+      'StatPearls: Neuroanatomy, Cranial Nerve 5 (Trigeminal); StatPearls: Mandible Fracture; StatPearls: Anatomy, Head and Neck, Lingual Nerve; Submandibular Gland - Structure, Vasculature & 3D Model, TeachMeAnatomy; StatPearls: Trigeminal Neuralgia; StatPearls: Anatomy, Head and Neck, Mandibular Nerve; StatPearls: Cranial Nerve Testing; Trigeminal Nerve (CN V) - Course, Divisions & 3D Model, TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Tongue; StatPearls: Anatomy, Head and Neck, Mandibular Foramen',
     status: 'draft',
   },
   {
@@ -346,7 +356,8 @@ const HEAD_NECK_NODES: RegionalLesionNode[] = [
     motorSummary: 'Paralysis of lateral rectus (loss of ipsilateral eye abduction).',
     sensoryDeficit: 'None.',
     clinicalPicture: 'Convergent strabismus and horizontal diplopia maximal on looking toward the affected side.',
-    source: "Last's Anatomy, 12th ed. (Head & neck: cranial nerves)",
+    source:
+      'Cranial Foramina - Anatomical Features & 3D Model, TeachMeAnatomy; StatPearls: Neuroanatomy, Cranial Nerve 6 (Abducens); StatPearls: Abducens Nerve Palsy; StatPearls: Cavernous Sinus Thrombosis',
     status: 'draft',
   },
   {
@@ -363,7 +374,8 @@ const HEAD_NECK_NODES: RegionalLesionNode[] = [
     motorSummary: 'LMN ipsilateral paralysis of ALL facial expression muscles including forehead (orbicularis oculi, buccinator, orbicularis oris).',
     sensoryDeficit: 'Loss of taste to anterior 2/3 of tongue (chorda tympani) and hyperacusis (stapedius) if proximal to stylomastoid foramen.',
     clinicalPicture: 'Facial droop, inability to close eye (risk of exposure keratitis), loss of nasolabial fold and forehead creases.',
-    source: "Last's Anatomy, 12th ed. (Head & neck: parotid region)",
+    source:
+      'Cranial Foramina - Anatomical Features & 3D Model, TeachMeAnatomy; Facial Nerve (CN VII) - Course, Functions & 3D Model, TeachMeAnatomy; StatPearls: Facial Nerve Palsy; Parotid Gland - Position, Vasculature & 3D Model, TeachMeAnatomy; StatPearls: Facial Nerve Intratemporal Trauma; Submandibular Gland - Structure, Vasculature & 3D Model, TeachMeAnatomy; StatPearls: Facial Nerve Anatomy and Clinical Applications; StatPearls: Bell Palsy',
     status: 'draft',
   },
   {
@@ -380,7 +392,8 @@ const HEAD_NECK_NODES: RegionalLesionNode[] = [
     motorSummary: 'None (purely special sensory for hearing and balance).',
     sensoryDeficit: 'Unilateral sensorineural hearing loss, tinnitus, and vestibular imbalance/vertigo.',
     clinicalPicture: 'CPA syndrome: progressive CN VIII loss followed by absent corneal reflex (CN V) and facial weakness (CN VII).',
-    source: "Last's Anatomy, 12th ed. (Head & neck: cranial nerves)",
+    source:
+      'Cranial Foramina - Anatomical Features & 3D Model, TeachMeAnatomy; StatPearls: Vestibular Schwannoma; Vestibulocochlear Nerve (CN VIII) - Balance & 3D Model, TeachMeAnatomy; StatPearls: Neuroanatomy, Cranial Nerve 8 (Vestibulocochlear); StatPearls: Acoustic Neuroma (Archived)',
     status: 'draft',
   },
   {
@@ -397,7 +410,8 @@ const HEAD_NECK_NODES: RegionalLesionNode[] = [
     motorSummary: 'Stylopharyngeus (minimal isolated motor deficit); loss of parotid secretomotor output.',
     sensoryDeficit: 'Loss of sensation and taste on posterior 1/3 of tongue and absent afferent gag reflex.',
     clinicalPicture: 'Absent ipsilateral gag reflex on pharyngeal touch with preserved swallowing motor when CN X intact.',
-    source: "Gray's Anatomy, 42nd ed. (Cranial nerves: CN IX)",
+    source:
+      'Cranial Foramina - Anatomical Features & 3D Model, TeachMeAnatomy; StatPearls: Jugular Foramen Syndrome; StatPearls: Glomus Jugulare; StatPearls: Tonsillectomy; Glossopharyngeal Nerve (CN IX) - Course & 3D Model, TeachMeAnatomy; A Case of Isolated Unilateral Glossopharyngeal Nerve Palsy (Clin Med Res, PubMed abstract); Disorders of Cranial Nerves IX and X (PMC4239699, full text)',
     status: 'draft',
   },
   {
@@ -414,7 +428,8 @@ const HEAD_NECK_NODES: RegionalLesionNode[] = [
     motorSummary: 'Paralysis of posterior cricoarytenoid (sole vocal cord abductor) and pharyngeal/palatal muscles.',
     sensoryDeficit: 'Loss of laryngeal mucosa sensation above (SLN) or below (RLN) the vocal folds.',
     clinicalPicture: 'Unilateral RLN palsy → hoarseness & bovine cough; bilateral RLN palsy → adducted cords & acute airway stridor. High CN X palsy → uvula deviates AWAY from lesion.',
-    source: "Last's Anatomy, 12th ed. (Head & neck: vagus nerve)",
+    source:
+      'Cranial Foramina - Anatomical Features & 3D Model, TeachMeAnatomy; StatPearls: Anatomy, Thorax; StatPearls: Thyroidectomy; StatPearls: Carotid Endarterectomy; StatPearls: Lung Pancoast Tumor; StatPearls: Anatomy, Head and Neck: Laryngeal Muscles; StatPearls: Neuroanatomy, Nucleus Ambiguus; Vagus Nerve - TeachMeAnatomy; StatPearls: Neuroanatomy, Cranial Nerve 10 (Vagus Nerve); StatPearls: Anatomy, Head and Neck, Larynx Recurrent Laryngeal Nerve; StatPearls: Unilateral Vocal Fold Paralysis; Larynx - Cartilages, Muscles & 3D Model, TeachMeAnatomy',
     status: 'draft',
   },
   {
@@ -428,10 +443,11 @@ const HEAD_NECK_NODES: RegionalLesionNode[] = [
     downstreamNerveIds: ['accessory-nerve'],
     directNerveRecordIds: ['accessory-nerve'],
     eponymOrMechanism: 'Posterior triangle lymph node biopsy (superficial on levator scapulae) or radical neck dissection',
-    motorSummary: 'Paralysis of sternocleidomastoid and trapezius.',
+    motorSummary: 'Paralysis of trapezius. Sternocleidomastoid is spared in posterior triangle injury and is affected only if the nerve is damaged higher up.',
     sensoryDeficit: 'None — purely motor nerve.',
-    clinicalPicture: 'Dropped shoulder, weakness of arm abduction above 90°, lateral scapular winging, and weak contralateral head turn.',
-    source: "Last's Anatomy, 12th ed. (Head & neck: posterior triangle)",
+    clinicalPicture: 'Dropped shoulder, weakness of arm abduction above 90° and lateral scapular winging. Contralateral head turn is weak only if the nerve is damaged above the posterior triangle.',
+    source:
+      'Cranial Foramina - Anatomical Features & 3D Model, TeachMeAnatomy; StatPearls: Accessory Nerve Injury; StatPearls: Radical Neck Dissection; StatPearls: Neuroanatomy, Cranial Nerve 11 (Accessory); StatPearls: Anatomy, Head and Neck, Posterior Cervical Region; Accessory Nerve (CN XI) - Course, Motor Supply & 3D Model, TeachMeAnatomy; StatPearls: Winging of the Scapula',
     status: 'draft',
   },
   {
@@ -448,7 +464,8 @@ const HEAD_NECK_NODES: RegionalLesionNode[] = [
     motorSummary: 'Paralysis of ipsilateral genioglossus and all intrinsic/extrinsic tongue muscles (except palatoglossus).',
     sensoryDeficit: 'None — purely motor nerve.',
     clinicalPicture: 'Ipsilateral tongue wasting and fasciculation; protruded tongue deviates TOWARDS the side of the lesion.',
-    source: "Last's Anatomy, 12th ed. (Head & neck: tongue)",
+    source:
+      'Hypoglossal Nerve (CN XII) - Course, Motor Supply & 3D Model, TeachMeAnatomy; StatPearls: Neuroanatomy, Cranial Nerve 12 (Hypoglossal); Submandibular Gland - Structure, Vasculature & 3D Model, TeachMeAnatomy; StatPearls: Anatomy, Head and Neck, Tongue',
     status: 'draft',
   },
   {
@@ -465,7 +482,8 @@ const HEAD_NECK_NODES: RegionalLesionNode[] = [
     motorSummary: 'Loss of superior tarsal (Müller) smooth muscle and dilator pupillae.',
     sensoryDeficit: 'None; loss of sympathetic sudomotor fibres causes facial anhidrosis.',
     clinicalPicture: "Classic Horner's syndrome triad: ipsilateral partial ptosis, miosis (small pupil), and hemifacial anhidrosis.",
-    source: "Last's Anatomy, 12th ed. (Head & neck: autonomic nerves)",
+    source:
+      'StatPearls: Horner Syndrome; StatPearls: Lung Pancoast Tumor; Horner Syndrome Caused by Central Venous Port Placement via the Internal Jugular Vein: A Case Report; StatPearls: Brachial Plexus Injuries; StatPearls: Harlequin Syndrome',
     status: 'draft',
   },
 ];
@@ -486,7 +504,8 @@ const THORAX_NODES: RegionalLesionNode[] = [
     motorSummary: 'Left vocal fold paralysis (all intrinsic laryngeal muscles except cricothyroid); vagal trunk injury slows gastric emptying.',
     sensoryDeficit: 'Subglottic laryngeal mucosa sensation on the left.',
     clinicalPicture: 'Hoarseness and weak bovine cough in a smoker or thoracic aneurysm patient (Ortner cardiovocal syndrome if compressed by enlarged left atrium).',
-    source: "Last's Anatomy, 12th ed. (Thorax: superior mediastinum)",
+    source:
+      'StatPearls: Anatomy, Head and Neck, Larynx Recurrent Laryngeal Nerve; StatPearls: Anatomy, Head and Neck: Anterior Vagus Nerve; StatPearls: Traumatic Aortic Injuries; StatPearls: Recurrent Laryngeal Nerve Injury; StatPearls: Anatomy, Thorax; StatPearls: Unilateral Vocal Fold Paralysis; StatPearls: Gastroparesis; Vocal cord paralysis - GPnotebook; Bovine cough - GPnotebook; StatPearls: Cardiogenic Pulmonary Edema (Archived)',
     status: 'draft',
   },
   {
@@ -503,9 +522,10 @@ const THORAX_NODES: RegionalLesionNode[] = [
     schematicOnlyInModel: true,
     eponymOrMechanism: 'Cardiac surgery cold cardioplegia, mediastinal tumour, or neck surgery on scalenus anterior',
     motorSummary: 'Unilateral hemidiaphragm paralysis (descends anterior to lung hilum on pericardium to supply diaphragm).',
-    sensoryDeficit: 'Central diaphragmatic pleura/peritoneum refers irritation pain to the C4 shoulder tip (Kehr sign).',
+    sensoryDeficit: 'Irritation of the central diaphragmatic pleura/peritoneum refers pain to the C4 shoulder tip (Kehr sign is this pain on the left, from blood under the left hemidiaphragm).',
     clinicalPicture: 'Elevated hemidiaphragm on CXR with paradoxical upward movement on sniff fluoroscopy.',
-    source: "Gray's Anatomy, 42nd ed. (Thorax: diaphragm)",
+    source:
+      'StatPearls: Anatomy, Thorax, Phrenic Nerves; StatPearls: Phrenic Nerve Injury; StatPearls: Unilateral Diaphragmatic Paralysis; StatPearls: Anatomy, Head and Neck: Cervical Nerves; StatPearls: Anatomy, Head and Neck: Interscalene Triangle; StatPearls: Anatomy, Thorax: Diaphragm; StatPearls: Physiology, Pleural Fluid; StatPearls: Acute Abdomen',
     status: 'draft',
   },
   {
@@ -519,10 +539,11 @@ const THORAX_NODES: RegionalLesionNode[] = [
     downstreamNerveIds: ['intercostal-nerves'],
     directNerveRecordIds: ['intercostal-nerves'],
     eponymOrMechanism: 'Chest drain placed at inferior rib border, thoracotomy retraction, or rib fracture',
-    motorSummary: 'Segmental paralysis of intercostal muscles (and lower abdominal wall for T7–T11).',
+    motorSummary: 'Segmental paralysis of intercostal muscles (and abdominal wall muscles for T7–T11).',
     sensoryDeficit: 'Dermatomal band numbness or chronic post-thoracotomy neuropathic pain (T4 nipple, T6 xiphoid, T10 umbilicus).',
     clinicalPicture: 'Always insert chest drains just ABOVE the upper border of the lower rib to avoid the subcostal VAN neurovascular bundle.',
-    source: "Last's Anatomy, 12th ed. (Thorax: thoracic wall)",
+    source:
+      'StatPearls: Anatomy, Thorax, Intercostal Nerves; StatPearls: Care of a Chest Tube; StatPearls: Intercostal Neuralgia; Electro-physiological evidence of intercostal nerve injury after thoracotomy: an experimental study in a sheep model - Zhang - Journal of Thoracic Disease; StatPearls: Thoracic Discogenic Syndrome; StatPearls: Anatomy, Abdomen and Pelvis: Abdomen',
     status: 'draft',
   },
   {
@@ -537,10 +558,11 @@ const THORAX_NODES: RegionalLesionNode[] = [
     directNerveRecordIds: ['cervical-sympathetic-trunk'],
     extraHighlightIds: ['first-rib'],
     eponymOrMechanism: 'Pancoast tumour at lung apex or thoracoscopic T2–T3 sympathectomy for palmar hyperhidrosis',
-    motorSummary: 'Loss of sympathetic vasomotor/sudomotor tone to upper limb and face (T1).',
-    sensoryDeficit: 'None (purely sympathetic autonomic efferents and visceral afferents).',
+    motorSummary: 'Loss of sympathetic vasomotor/sudomotor tone to the upper limb and face.',
+    sensoryDeficit: 'No somatic sensory loss (the chain carries sympathetic efferents and visceral afferents).',
     clinicalPicture: "Horner's syndrome if stellate/T1 ganglion is damaged; warm, dry hands after T2–T3 sympathectomy.",
-    source: "Gray's Anatomy, 42nd ed. (Thorax: posterior mediastinum)",
+    source:
+      'StatPearls: Anatomy, Thorax; StatPearls: Neuroanatomy, Stellate Ganglion; Novel Full-Length Dissection of the Sympathetic Chain and Spinal Cord From T1-L1 in a Human Cadaver; StatPearls: Lung Pancoast Tumor; StatPearls: Neuroanatomy, Sympathetic Nervous System; Thoracic endoscopic T2-T3 sympathectomy in palmar hyperhidrosis: experience of 112 cases (Surg Today 1993, PubMed abstract); StatPearls: Horner Syndrome; StatPearls: Sympathetic Nerve Block; Thoracoscopic sympathectomy for primary palmar hyperhidrosis: resection versus transection (World J Surg 2007, PubMed abstract)',
     status: 'draft',
   },
 ];
@@ -574,8 +596,9 @@ const ABDOMEN_PELVIS_NODES: RegionalLesionNode[] = [
     eponymOrMechanism: 'Open Lichtenstein inguinal hernia repair (mesh entrapment on anterior cord surface)',
     motorSummary: 'Minor lower fibres of internal oblique and transversus abdominis (conjoint tendon).',
     sensoryDeficit: 'Upper medial thigh, root of penis, and anterior scrotum or labium majus.',
-    clinicalPicture: 'Most common cause of chronic post-herniorrhaphy groin neuralgia (burning pain radiating to scrotum/labium).',
-    source: "Last's Anatomy, 12th ed. (Abdomen: inguinal canal)",
+    clinicalPicture: 'A recognised cause of chronic groin neuralgia after hernia repair (burning pain that can reach the scrotum/labium).',
+    source:
+      'StatPearls: Anatomy, Anterolateral Abdominal Wall Nerves; StatPearls: Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal); StatPearls: Ilioinguinal Neuralgia; StatPearls: Anatomy, Abdomen and Pelvis: Anterolateral Abdominal Wall; Long-term outcome following ilioinguinal neurectomy for chronic pain. (J Neurosurg 2010, PubMed abstract); Effectiveness of multiple neurectomies to prevent chronic groin pain after tension-free hernia repair (Int Surg 2010, PubMed abstract)',
     status: 'draft',
   },
   {
@@ -590,10 +613,11 @@ const ABDOMEN_PELVIS_NODES: RegionalLesionNode[] = [
     directNerveRecordIds: ['iliohypogastric-nerve'],
     extraHighlightIds: ['transversus-abdominis'],
     eponymOrMechanism: 'Pfannenstiel incision, Lanz/gridiron appendicectomy, or laparoscopic port placement',
-    motorSummary: 'Lower fibres of internal oblique and transversus abdominis (can predispose to direct inguinal hernia).',
+    motorSummary: 'Weakness of the lower fibres of internal oblique and transversus abdominis.',
     sensoryDeficit: 'Suprapubic skin and superolateral gluteal skin.',
-    clinicalPicture: 'Suprapubic neuropathic pain or numbness medial to the ASIS after lower abdominal surgery.',
-    source: "Gray's Anatomy, 42nd ed. (Abdomen: nerves)",
+    clinicalPicture: 'Suprapubic and groin neuropathic pain or numbness after lower abdominal surgery.',
+    source:
+      'StatPearls: Anatomy, Anterolateral Abdominal Wall Nerves; Nerve entrapment after Pfannenstiel incision. (Am J Obstet Gynecol 1987, PubMed abstract); The iliohypogastric and ilioinguinal nerves. Distribution in the abdominal wall, danger areas in surgical incisions in the inguinal and pubic regions and reflected visceral pain in their dermatomes. (Surg Radiol Anat 1988, PubMed abstract); StatPearls: Surgical Access Incisions; StatPearls: Anatomy, Abdomen and Pelvis, Posterior Abdominal Wall Nerves; StatPearls: Ilioinguinal Neuralgia',
     status: 'draft',
   },
   {
@@ -610,7 +634,8 @@ const ABDOMEN_PELVIS_NODES: RegionalLesionNode[] = [
     motorSummary: 'Loss of cremaster muscle contraction (efferent limb of the cremasteric reflex).',
     sensoryDeficit: 'Skin over the femoral triangle (femoral branch) and anterior scrotum/labium (genital branch).',
     clinicalPicture: 'Absent cremasteric reflex with groin/anterior thigh paraesthesia after laparoscopic hernia repair.',
-    source: "Gray's Anatomy, 42nd ed. (Posterior abdominal wall: nerves)",
+    source:
+      'StatPearls: Anatomy, Abdomen and Pelvis: Genitofemoral Nerve; StatPearls: Minimally Invasive Inguinal Hernia Repair; Tack entrapment of the ilioinguinal nerve during laparoscopic hernia repair. (J Laparoendosc Adv Surg Tech A 1999, PubMed abstract); StatPearls: Genitofemoral Neuralgia; StatPearls: Anatomy, Back, Lumbar Plexus; StatPearls: Lumbar Plexus Block; StatPearls: Anatomy, Abdomen and Pelvis, Posterior Abdominal Wall Nerves; Laparoscopic identification of preperitoneal nerve anatomy in the inguinal area. (Surg Endosc 1994, PubMed abstract)',
     status: 'draft',
   },
   {
@@ -623,11 +648,12 @@ const ABDOMEN_PELVIS_NODES: RegionalLesionNode[] = [
     activeSegments: ['ab-s234', 'ab-pud'],
     downstreamNerveIds: ['pudendal-nerve'],
     directNerveRecordIds: ['pudendal-nerve'],
-    eponymOrMechanism: 'Obstetric stretch injury, pelvic floor surgery, or Alcock canal compression at ischial spine',
+    eponymOrMechanism: 'Obstetric stretch injury, pelvic floor surgery, or compression at the ischial spine or in Alcock\'s canal',
     motorSummary: 'Weakness of external anal sphincter, external urethral sphincter, and perineal muscles.',
     sensoryDeficit: 'Perineum, external genitalia, and anal canal BELOW the dentate line.',
     clinicalPicture: 'Faecal/urinary stress incontinence and perineal sensory loss; blocked transvaginally at the ischial spine.',
-    source: "Last's Anatomy, 12th ed. (Pelvis: perineum)",
+    source:
+      'StatPearls: Anatomy, Abdomen and Pelvis, Pudendal Nerve; StatPearls: Pudendal Nerve Entrapment Syndrome; StatPearls: Pudendal Nerve Block; Electrical stimulation of the pudendal nerve promotes neuroregeneration and functional recovery from stress urinary incontinence in a rat model. (Am J Physiol Renal Physiol 2018, PubMed abstract)',
     status: 'draft',
   },
   {
@@ -636,7 +662,7 @@ const ABDOMEN_PELVIS_NODES: RegionalLesionNode[] = [
     label: 'Cauda equina (L2–Co1 roots)',
     shortLabel: 'Cauda equina',
     level: 'root',
-    roots: 'L2–S5',
+    roots: 'L2–S5 and the coccygeal nerve (Co1)',
     activeSegments: ['ab-l1', 'ab-l2', 'ab-s234', 'ab-cauda'],
     downstreamNerveIds: ['cauda-equina', 'pudendal-nerve'],
     directNerveRecordIds: ['cauda-equina'],
@@ -645,7 +671,8 @@ const ABDOMEN_PELVIS_NODES: RegionalLesionNode[] = [
     motorSummary: 'Lower motor neuron bilateral leg weakness and reduced/absent resting & voluntary anal sphincter tone.',
     sensoryDeficit: 'Saddle anaesthesia (S2–S4 perianal, perineal, and inner buttock skin).',
     clinicalPicture: 'Surgical emergency: painless urinary retention with overflow incontinence + saddle numbness + bilateral sciatica → urgent MRI & decompression.',
-    source: "Last's Anatomy, 12th ed. (Back: spinal cord)",
+    source:
+      'StatPearls: Anatomy, Back, Lumbar Spine; StatPearls: Cauda Equina and Conus Medullaris Syndromes; Body mass index has an impact on preoperative symptoms but not clinical outcome in acute cauda equina syndrome. (Sci Rep 2021, PubMed abstract); StatPearls: Anatomy, Back, Cauda Equina; StatPearls: Neoplastic Lumbosacral Plexopathy; StatPearls: Physiology, Spinal Cord; StatPearls: Anatomy, Back, Intervertebral Discs; Evaluation and management of cauda equina syndrome in the emergency department. (Am J Emerg Med 2020, PubMed abstract); StatPearls: Spinal Osteoarthritis; StatPearls: Nucleus Pulposus Herniation (Archived)',
     status: 'draft',
   },
 ];
@@ -666,7 +693,8 @@ const BACK_SPINE_NODES: RegionalLesionNode[] = [
     motorSummary: 'Ipsilateral upper motor neuron paralysis (lateral corticospinal tract) below the level of injury.',
     sensoryDeficit: 'Ipsilateral loss of vibration/proprioception (dorsal columns) + contralateral loss of pain/temperature (spinothalamic) starting 1–2 levels below.',
     clinicalPicture: 'Classic dissociated sensory loss with ipsilateral spastic hemiparesis — best prognosis of incomplete cord syndromes.',
-    source: "Last's Anatomy, 12th ed. (Back: spinal cord)",
+    source:
+      'StatPearls: Anatomy, Back, Spinal Cord (Archived); StatPearls: Brown-Séquard Syndrome; StatPearls: Spinal Cord Injuries; Incomplete Spinal Cord Injuries - Spine - Orthobullets',
     status: 'draft',
   },
   {
@@ -684,7 +712,8 @@ const BACK_SPINE_NODES: RegionalLesionNode[] = [
     motorSummary: 'Bilateral loss of motor power below the lesion (bilateral corticospinal tracts).',
     sensoryDeficit: 'Bilateral loss of pain and temperature (spinothalamic tracts); vibration and proprioception (dorsal columns) are SPARED.',
     clinicalPicture: 'Worst prognosis of incomplete spinal cord syndromes; dorsal columns survive via paired posterior spinal arteries.',
-    source: "Gray's Anatomy, 42nd ed. (Neuroanatomy: spinal cord)",
+    source:
+      'StatPearls: Anterior Spinal Artery Syndrome; StatPearls: Anterior Cord Syndrome (Ventral Cord Syndrome); Incomplete Spinal Cord Injuries - Spine - Orthobullets; StatPearls: Spinal Cord Injuries; StatPearls: Neuroanatomy, Spinal Cord Arteries',
     status: 'draft',
   },
   {
@@ -693,16 +722,17 @@ const BACK_SPINE_NODES: RegionalLesionNode[] = [
     label: 'Central cord syndrome (cervical hyperextension)',
     shortLabel: 'Central cord',
     level: 'trunk',
-    roots: 'Cervical C4–C7 central',
+    roots: 'Cervical cord, most often C4–T1 (central)',
     activeSegments: ['sp-cst', 'sp-stt'],
     downstreamNerveIds: ['spinal-cord-tracts'],
     directNerveRecordIds: ['spinal-cord-tracts'],
     extraHighlightIds: ['cervical-vertebrae'],
     eponymOrMechanism: 'Hyperextension fall in an older patient with cervical spondylosis (buckling of ligamentum flavum)',
-    motorSummary: 'Upper-limb weakness disproportionately GREATER than lower-limb weakness (medial cervical corticospinal fibres hit first).',
+    motorSummary: 'Upper-limb weakness disproportionately GREATER than lower-limb weakness (probably because the lateral corticospinal tract mainly serves the hand and upper limb).',
     sensoryDeficit: 'Cape-like loss of pain and temperature across the shoulders/arms (decussating anterior white commissure fibres).',
     clinicalPicture: 'Most common incomplete spinal cord injury; variable bladder dysfunction with sacral sparing.',
-    source: "Last's Anatomy, 12th ed. (Back: cervical spine)",
+    source:
+      'StatPearls: Central Cord Syndrome; Acute Traumatic Central Cord Syndrome: Etiology, Pathophysiology, Clinical Manifestation, and Treatment (Praxis 2021, PubMed abstract); Incomplete Spinal Cord Injuries - Spine - Orthobullets; StatPearls: Neuroanatomy, Anterior White Commissure',
     status: 'draft',
   },
   {
@@ -720,7 +750,8 @@ const BACK_SPINE_NODES: RegionalLesionNode[] = [
     motorSummary: 'Lower motor neuron bilateral leg weakness, reduced ankle jerks, and lax anal sphincter tone.',
     sensoryDeficit: 'Saddle anaesthesia across S2–S4 perianal, perineal, and inner buttock dermatomes.',
     clinicalPicture: 'Neurosurgical emergency: painless urinary retention + saddle numbness + bilateral sciatica → urgent MRI & surgical decompression.',
-    source: "Last's Anatomy, 12th ed. (Back: spinal cord)",
+    source:
+      'StatPearls: Anatomy, Back, Cauda Equina; StatPearls: Cauda Equina and Conus Medullaris Syndromes; StatPearls: Disk Herniation; StatPearls: Cervical Injury; StatPearls: Low Back Pain: Evaluation and Management',
     status: 'draft',
   },
 ];

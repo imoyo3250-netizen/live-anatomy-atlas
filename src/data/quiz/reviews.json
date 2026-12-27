@@ -1037,8 +1037,8 @@
   "clin-lichtenstein-nerve": {
     "decision": "approved",
     "note": "",
-    "at": "2026-12-23",
-    "fingerprint": "08a122dd",
+    "at": "2026-12-27",
+    "fingerprint": "e636f54f",
     "by": "ai"
   },
   "clin-ltn-axilla": {
@@ -1058,8 +1058,8 @@
   "clin-mcn-latarjet": {
     "decision": "approved",
     "note": "",
-    "at": "2026-12-23",
-    "fingerprint": "c4b26115",
+    "at": "2026-12-27",
+    "fingerprint": "2dbb81e2",
     "by": "ai"
   },
   "clin-meniscus-locked": {
@@ -1086,8 +1086,8 @@
   "clin-pin-monteggia": {
     "decision": "approved",
     "note": "",
-    "at": "2026-12-23",
-    "fingerprint": "68699511",
+    "at": "2026-12-27",
+    "fingerprint": "6f2efbe5",
     "by": "ai"
   },
   "clin-post-duodenal-ulcer": {
@@ -2646,8 +2646,8 @@
   "link-lcl-nerve": {
     "decision": "approved",
     "note": "",
-    "at": "2026-12-23",
-    "fingerprint": "619614bd",
+    "at": "2026-12-27",
+    "fingerprint": "7b9521b3",
     "by": "ai"
   },
   "link-left-ventricle-coronary": {
@@ -2940,8 +2940,8 @@
   "name-abdominal-aorta": {
     "decision": "approved",
     "note": "",
-    "at": "2026-12-23",
-    "fingerprint": "acf2879c",
+    "at": "2026-12-27",
+    "fingerprint": "063b2f73",
     "by": "ai"
   },
   "name-aortic-arch": {

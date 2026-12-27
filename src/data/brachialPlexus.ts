@@ -61,7 +61,8 @@ export const BRACHIAL_PLEXUS_NODES: PlexusLesionNode[] = [
     sensoryDeficit: 'Lateral shoulder (C5 regimental badge) and lateral forearm/thumb (C6).',
     clinicalPicture:
       'Classic "waiter\'s tip" posture: arm hangs adducted, internally rotated, elbow extended, forearm pronated. Hand intrinsics spared.',
-    source: "Last's Anatomy, 12th ed. (Brachial plexus injuries)",
+    source:
+      'StatPearls: Erb Palsy; StatPearls: Anatomy, Head and Neck: Cervical Nerves; Brachial Plexus Compressive/Entrapment, PM&R KnowledgeNow (AAPM&R); The Brachial Plexus, TeachMeAnatomy; StatPearls: Anatomy, Shoulder and Upper Limb, Nerves; StatPearls: Cervical Injury; StatPearls: Anatomy, Shoulder and Upper Limb, Brachial Plexus',
     status: 'draft',
   },
   {
@@ -79,7 +80,8 @@ export const BRACHIAL_PLEXUS_NODES: PlexusLesionNode[] = [
     sensoryDeficit: 'Medial arm, medial forearm (T1), and ulnar 1½ digits (C8).',
     clinicalPicture:
       'Total claw hand (all digits hyperextended at MCPs and flexed at IPs). May include ipsilateral Horner syndrome if T1 sympathetic fibres are avulsed.',
-    source: "Last's Anatomy, 12th ed. (Brachial plexus injuries)",
+    source:
+      'StatPearls: Erb Palsy; StatPearls: Klumpke Palsy; StatPearls: Anatomy, Shoulder and Upper Limb, Brachial Plexus; StatPearls: Anatomy, Shoulder and Upper Limb, Ulnar Nerve; Brachial Plexus Compressive/Entrapment, PM&R KnowledgeNow (AAPM&R); StatPearls: Thoracic Discogenic Syndrome; StatPearls: Anatomy, Shoulder and Upper Limb, Cutaneous Innervation; StatPearls: Cervical Injury; StatPearls: Brachial Plexus Injuries',
     status: 'draft',
   },
   {
@@ -92,13 +94,14 @@ export const BRACHIAL_PLEXUS_NODES: PlexusLesionNode[] = [
     downstreamNerveIds: ['lateral-pectoral-nerve', 'musculocutaneous-nerve'],
     directNerveRecordIds: ['musculocutaneous-nerve', 'lateral-pectoral-nerve', 'median-nerve'],
     schematicOnlyInModel: true,
-    eponymOrMechanism: 'Infraclavicular / anterior shoulder dislocation or surgical retraction injury',
+    eponymOrMechanism: 'Infraclavicular injury / shoulder dislocation',
     motorSummary:
       'Complete loss of anterior arm flexors (coracobrachialis, biceps, most of brachialis) plus lateral-root median forearm flexors/pronators (pronator teres, FCR). Intrinsic hand muscles spared (C8–T1 via medial cord).',
-    sensoryDeficit: 'Lateral forearm (MCN) and radial palm/radial 3½ digits (median lateral root).',
+    sensoryDeficit: 'Lateral forearm (MCN) and radial hand/digits 1–3 (median lateral root).',
     clinicalPicture:
       'Weak elbow flexion/supination and forearm pronation with preserved thenar and hand intrinsic strength.',
-    source: "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+    source:
+      'StatPearls: Anatomy, Medial Antebrachial Cutaneous Nerve; Injury Patterns, Imaging Findings, and Prognosis for Muscle Strength Recovery in Surgical Infraclavicular Brachial Plexus Injuries, J Hand Surg Glob Online; Brachial Plexus Compressive/Entrapment, PM&R KnowledgeNow (AAPM&R); StatPearls: Electrodiagnostic Evaluation of Brachial Plexopathies; StatPearls: Anatomy, Shoulder and Upper Limb, Arm Nerves; StatPearls: Anatomy, Shoulder and Upper Limb, Nerves; The Musculocutaneous Nerve, TeachMeAnatomy; Brachial neuropathies, Washington University Neuromuscular Disease Center',
     status: 'draft',
   },
   {
@@ -145,7 +148,8 @@ export const BRACHIAL_PLEXUS_NODES: PlexusLesionNode[] = [
     sensoryDeficit: 'Regimental badge area (axillary), posterior arm/forearm, and 1st dorsal web space (radial).',
     clinicalPicture:
       'Combined axillary + high radial deficit: inability to abduct arm >15°, loss of elbow extension, and complete wrist/finger drop.',
-    source: "Last's Anatomy, 12th ed. (Upper limb: axilla)",
+    source:
+      'StatPearls: Anatomy, Shoulder and Upper Limb, Nerves; Brachial Plexopathy: Differential Diagnosis and Treatment, PM&R KnowledgeNow (AAPM&R); StatPearls: Inferior Shoulder Dislocations; StatPearls: Electrodiagnostic Evaluation of Brachial Plexopathies; StatPearls: Anatomy, Shoulder and Upper Limb, Axillary Nerve; StatPearls: Anatomy, Head and Neck: Brachial Plexus; StatPearls: Anatomy, Thorax, Thoracodorsal Nerves; Brachial Plexus Compressive/Entrapment, PM&R KnowledgeNow (AAPM&R); The Radial Nerve, TeachMeAnatomy; StatPearls: Axillary Nerve Injury; StatPearls: Distal Radius Fractures; The Axillary Nerve, TeachMeAnatomy',
     status: 'draft',
   },
   {
@@ -158,13 +162,13 @@ export const BRACHIAL_PLEXUS_NODES: PlexusLesionNode[] = [
     downstreamNerveIds: ['medial-pectoral-nerve', 'ulnar-nerve', 'deep-ulnar-nerve'],
     directNerveRecordIds: ['ulnar-nerve', 'deep-ulnar-nerve', 'medial-pectoral-nerve', 'medial-antebrachial-cutaneous-nerve'],
     schematicOnlyInModel: true,
-    eponymOrMechanism: 'Infraclavicular injury / clavicular fracture / subcoracoid dislocation',
+    eponymOrMechanism: 'Infraclavicular injury / clavicular fracture / anterior shoulder dislocation',
     motorSummary:
       'Loss of all ulnar-innervated muscles plus C8–T1 median muscles (thenar LOAF, FDP, FPL, pronator quadratus) and pectoralis minor.',
     sensoryDeficit: 'Medial arm, medial forearm, and ulnar 1½ digits.',
-    clinicalPicture:
-      'Closely resembles Klumpke lower-trunk palsy (intrinsic hand wasting + clawing) but without T1 sympathetic Horner syndrome.',
-    source: "Gray's Anatomy, 42nd ed. (Brachial plexus)",
+    clinicalPicture: 'Closely resembles a lower-trunk (Klumpke) palsy, with weak ulnar and C8–T1 median muscles, but the radial C8 fibres are spared. Horner\'s syndrome points to a T1 injury nearer the spine.',
+    source:
+      'StatPearls: Anatomy, Medial Antebrachial Cutaneous Nerve; Brachial Plexus Compressive/Entrapment, PM&R KnowledgeNow (AAPM&R); Injury Patterns, Imaging Findings, and Prognosis for Muscle Strength Recovery in Surgical Infraclavicular Brachial Plexus Injuries, J Hand Surg Glob Online; Brachial neuropathies, Washington University Neuromuscular Disease Center; StatPearls: Anatomy, Head and Neck: Cervical Nerves; StatPearls: Anatomy, Shoulder and Upper Limb, Proximal Radio-Ulnar Joint; StatPearls: Electrodiagnostic Evaluation of Brachial Plexopathies; Nerve supply of the upper limb (BJA Education, 2021); Brachial plexus injury review (2014)',
     status: 'draft',
   },
   {
@@ -179,9 +183,9 @@ export const BRACHIAL_PLEXUS_NODES: PlexusLesionNode[] = [
     eponymOrMechanism: 'Axillary lymph node dissection, mastectomy, or chest drain insertion (mid-axillary line)',
     motorSummary: 'Isolated paralysis of serratus anterior.',
     sensoryDeficit: 'None (purely motor nerve).',
-    clinicalPicture:
-      'Medial winging of the scapula when pushing anteriorly against a wall and inability to abduct the arm above 90°.',
-    source: "Last's Anatomy, 12th ed. (Upper limb: axilla)",
+    clinicalPicture: 'Medial winging of the scapula when pushing anteriorly against a wall and often an inability to abduct the arm above 90°.',
+    source:
+      'StatPearls: Anatomy, Head and Neck: Brachial Plexus; StatPearls: Winging of the Scapula; StatPearls: Anatomy, Thorax, Long Thoracic Nerve; Long Thoracic Nerve, TeachMeAnatomy; Long thoracic nerve injury, 50 operations (Nath, 2007); StatPearls: Anatomy, Shoulder and Upper Limb, Nerves; StatPearls: Anatomy, Shoulder and Upper Limb, Brachial Plexus',
     status: 'draft',
   },
   {
@@ -195,9 +199,10 @@ export const BRACHIAL_PLEXUS_NODES: PlexusLesionNode[] = [
     directNerveRecordIds: ['suprascapular-nerve'],
     eponymOrMechanism: 'Entrapment at suprascapular notch (both) or spinoglenoid notch cyst (infraspinatus only)',
     motorSummary: 'Weakness of initiation of abduction (supraspinatus) and external rotation (infraspinatus).',
-    sensoryDeficit: 'No cutaneous territory (deep shoulder joint proprioception/pain only).',
+    sensoryDeficit: 'Usually no skin loss (a skin branch was found in about 15% of limbs in one study); sensory branches go to the acromioclavicular and glenohumeral joints.',
     clinicalPicture: 'Visible wasting in supraspinous and/or infraspinous fossae on posterior inspection.',
-    source: "Last's Anatomy, 12th ed. (Upper limb: shoulder)",
+    source:
+      'StatPearls: Anatomy, Head and Neck: Brachial Plexus; StatPearls: Anatomy, Shoulder and Upper Limb, Infraspinatus Muscle; StatPearls: Anatomy, Shoulder and Upper Limb, Nerves; StatPearls: Suprascapular Nerve Injury; StatPearls: Suprascapular Nerve Block; StatPearls: Anatomy, Shoulder and Upper Limb, Suprascapular Nerve; The cutaneous branch of the human suprascapular nerve (J Anat 1994)',
     status: 'draft',
   },
   {
@@ -214,7 +219,8 @@ export const BRACHIAL_PLEXUS_NODES: PlexusLesionNode[] = [
     sensoryDeficit: 'Lateral forearm (lateral cutaneous nerve of forearm).',
     clinicalPicture:
       'Marked weakness of supination with the elbow flexed, weakened elbow flexion (brachioradialis partly compensates), and diminished biceps jerk (C5–C6).',
-    source: "Last's Anatomy, 12th ed. (Upper limb: arm)",
+    source:
+      'The Musculocutaneous Nerve, TeachMeAnatomy; Neurologic Complications in Shoulder Surgery, J Am Acad Orthop Surg Glob Res Rev, 2026; StatPearls: Anatomy, Shoulder and Upper Limb, Arm Nerves; StatPearls: Biceps Tendon Rupture; StatPearls: Anatomy, Shoulder and Upper Limb, Nerves; StatPearls: Physiology, Deep Tendon Reflexes; StatPearls: Brachioradialis Reflex',
     status: 'draft',
   },
   {
@@ -231,7 +237,8 @@ export const BRACHIAL_PLEXUS_NODES: PlexusLesionNode[] = [
     sensoryDeficit: '"Regimental badge" patch over the lower lateral deltoid.',
     clinicalPicture:
       'Inability to abduct the arm beyond 15° (supraspinatus still initiates 0–15°), flattened shoulder contour, and loss of regimental badge sensation.',
-    source: "Last's Anatomy, 12th ed. (Upper limb: shoulder)",
+    source:
+      'The Axillary Nerve, TeachMeAnatomy; StatPearls: Axillary Nerve Injury; StatPearls: Anatomy, Shoulder and Upper Limb, Axillary Nerve; StatPearls: Anatomy, Shoulder and Upper Limb, Nerves; StatPearls: Anatomy, Shoulder and Upper Limb, Arm Abductor Muscles',
     status: 'draft',
   },
   {
@@ -243,12 +250,13 @@ export const BRACHIAL_PLEXUS_NODES: PlexusLesionNode[] = [
     activeSegments: ['r-c5', 'r-c6', 'r-c7', 'r-c8', 'r-t1', 't-sup', 't-mid', 't-inf', 'd-sup-post', 'd-mid-post', 'd-inf-post', 'c-post', 'b-rad', 'b-pin'],
     downstreamNerveIds: ['radial-nerve', 'posterior-interosseous-nerve'],
     directNerveRecordIds: ['radial-nerve', 'posterior-interosseous-nerve', 'superficial-radial-nerve'],
-    eponymOrMechanism: 'Mid-shaft humeral fracture (Holstein–Lewis) or "Saturday night" compression',
+    eponymOrMechanism: 'Humeral shaft fracture (mid-shaft, or distal-third Holstein–Lewis) or "Saturday night" compression',
     motorSummary:
       'Paralysis of brachioradialis, ECRL, and all PIN wrist/finger/thumb extensors. Triceps is usually SPARED in mid-shaft fractures (branches arise proximal to spiral groove).',
     sensoryDeficit: 'Dorsolateral hand — autonomous zone in the 1st dorsal web space (superficial radial nerve).',
     clinicalPicture: 'Classic wrist drop and loss of MCP extension with preserved elbow extension.',
-    source: "Last's Anatomy, 12th ed. (Upper limb: arm)",
+    source:
+      'StatPearls: Anatomy, Shoulder and Upper Limb, Nerves; StatPearls: Radial Nerve Injury (Archived); StatPearls: Humeral Shaft Fractures; The Radial Nerve, TeachMeAnatomy; StatPearls: Wrist Drop; StatPearls: Cheiralgia Paresthetica (Wartenberg Syndrome); StatPearls: Distal Radius Fractures',
     status: 'draft',
   },
   {
@@ -260,13 +268,13 @@ export const BRACHIAL_PLEXUS_NODES: PlexusLesionNode[] = [
     activeSegments: ['r-c7', 'r-c8', 't-mid', 't-inf', 'd-mid-post', 'd-inf-post', 'c-post', 'b-rad', 'b-pin'],
     downstreamNerveIds: ['posterior-interosseous-nerve'],
     directNerveRecordIds: ['posterior-interosseous-nerve'],
-    eponymOrMechanism: 'Monteggia fracture-dislocation, radial neck fracture, or arcade of Frohse entrapment',
-    motorSummary:
-      'Paralysis of supinator, ECRB, EDC, EDM, ECU, APL, EPB, EPL, and extensor indicis (ECRL spared).',
-    sensoryDeficit: 'None (purely motor nerve; superficial radial nerve is spared).',
+    eponymOrMechanism: 'Monteggia fracture-dislocation, radial head or neck fracture, or arcade of Frohse entrapment',
+    motorSummary: 'Paralysis of EDC, EDM, ECU, APL, EPB, EPL, and extensor indicis (ECRL spared; ECRB and supinator may be spared, as their supply varies).',
+    sensoryDeficit: 'No skin sensory loss (PIN gives sensory fibres only to the dorsal wrist capsule; superficial radial nerve is spared).',
     clinicalPicture:
       'Finger and thumb drop WITHOUT true wrist drop — wrist extends weakly with radial deviation because ECRL is intact.',
-    source: "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+    source:
+      'StatPearls: Anatomy, Shoulder and Upper Limb, Forearm Extensor Carpi Ulnaris Muscle; Posterior interosseous nerve injury after radial fractures (2019); StatPearls: Posterior Interosseous Nerve Syndrome; StatPearls: Radial Head Fractures; Posterior interosseous neuropathy (HSS Journal, 2012); Nerve anatomy review (Neurosurgical Review, 2023); StatPearls: Anatomy, Shoulder and Upper Limb, Nerves; The Radial Nerve, TeachMeAnatomy; Posterior Interosseous Nerve, TeachMeAnatomy',
     status: 'draft',
   },
   {
@@ -285,7 +293,8 @@ export const BRACHIAL_PLEXUS_NODES: PlexusLesionNode[] = [
       'Palmar radial 3½ digits (central palm spared in carpal tunnel because palmar cutaneous branch runs superficial to flexor retinaculum).',
     clinicalPicture:
       'Ape-thumb deformity & weak thumb palmar abduction (distal); "hand of benediction" on attempted fist (proximal).',
-    source: "Last's Anatomy, 12th ed. (Upper limb: forearm and hand)",
+    source:
+      'StatPearls: Electrodiagnostic Evaluation of Brachial Plexopathies; StatPearls: Anatomy, Shoulder and Upper Limb, Brachial Plexus; StatPearls: Anatomy, Shoulder and Upper Limb, Median Nerve; StatPearls: Anatomy, Shoulder and Upper Limb, Nerves; The Median Nerve, TeachMeAnatomy',
     status: 'draft',
   },
   {
@@ -293,15 +302,16 @@ export const BRACHIAL_PLEXUS_NODES: PlexusLesionNode[] = [
     label: 'Anterior interosseous nerve (AIN)',
     shortLabel: 'AIN',
     level: 'branch',
-    roots: 'C8, T1',
-    activeSegments: ['r-c8', 'r-t1', 't-inf', 'd-inf-ant', 'c-med', 'b-med-med', 'b-ain'],
+    roots: 'C7, C8, T1 (sources give C7–C8 or C8–T1)',
+    activeSegments: ['r-c7', 'r-c8', 'r-t1', 't-mid', 't-inf', 'd-mid-ant', 'd-inf-ant', 'c-lat', 'c-med', 'b-med-lat', 'b-med-med', 'b-ain'],
     downstreamNerveIds: ['anterior-interosseous-nerve'],
     directNerveRecordIds: ['anterior-interosseous-nerve'],
-    eponymOrMechanism: 'Paediatric supracondylar humeral fracture or Kiloh–Nevin entrapment',
+    eponymOrMechanism: 'Paediatric supracondylar humeral fracture or Kiloh–Nevin (AIN) syndrome — usually neuritis, less often compression',
     motorSummary: 'Isolated paralysis of FPL, radial half of FDP (index/middle), and pronator quadratus.',
-    sensoryDeficit: 'None (purely motor branch of median nerve).',
+    sensoryDeficit: 'No skin sensory loss (AIN gives sensory branches only to the wrist joints).',
     clinicalPicture: 'Flattened pinch — unable to make a round "OK" sign (loss of thumb IP + index DIP flexion).',
-    source: "Last's Anatomy, 12th ed. (Upper limb: forearm)",
+    source:
+      'Upper limb nerve examination review (Malaysian Journal of Medical Sciences, 2023); StatPearls: Anatomy, Shoulder and Upper Limb, Muscles; Transfer of extensor carpi radialis brevis branch of radial nerve to anterior interosseous nerve for lower trunk brachial plexopathy; StatPearls: Anatomy, Shoulder and Upper Limb, Forearm Anterior Interosseous Nerve; StatPearls: Anterior Interosseous Syndrome; Anterior Interosseous Nerve, TeachMeAnatomy; StatPearls: Anatomy, Shoulder and Upper Limb, Median Nerve',
     status: 'draft',
   },
   {
@@ -320,7 +330,8 @@ export const BRACHIAL_PLEXUS_NODES: PlexusLesionNode[] = [
       'Palmar ulnar 1½ digits; dorsal ulnar hand is LOST in cubital tunnel lesions but SPARED in Guyon canal lesions.',
     clinicalPicture:
       'Ulnar claw hand (more severe in distal lesions — ulnar paradox), 1st dorsal interosseous wasting, and positive Froment sign.',
-    source: "Last's Anatomy, 12th ed. (Upper limb: hand)",
+    source:
+      'The Ulnar Nerve, TeachMeAnatomy; StatPearls: Anatomy, Shoulder and Upper Limb, Nerves; StatPearls: Anatomy, Shoulder and Upper Limb, Hand Guyon Canal; StatPearls: Electrodiagnostic Evaluation of Brachial Plexopathies; StatPearls: Intrinsic Hand Deformity; The Brachial Plexus, TeachMeAnatomy; StatPearls: Cubital Tunnel Syndrome (Archived); StatPearls: Electrodiagnostic Evaluation of Ulnar Neuropathy',
     status: 'draft',
   },
 ];

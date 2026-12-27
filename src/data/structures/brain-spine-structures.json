@@ -12,16 +12,16 @@
       {
         "field": "landmarks",
         "text": "Sits within the sella turcica of the [[sphenoid-bone|sphenoid bone]], flanked laterally by the [[cavernous-sinus|cavernous sinuses]] and immediately inferior to the [[optic-nerve|optic chiasm]].",
-        "source": "Gray's Anatomy, 42nd ed. (Head & neck: pituitary gland)",
+        "source": "StatPearls: Anatomy, Head and Neck, Pituitary Gland; Pituitary Gland (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Pituitary macroadenomas compress the central [[optic-nerve|optic chiasm]] producing bitemporal hemianopia, or invade laterally into the [[cavernous-sinus|cavernous sinus]] (CN III/IV/VI palsy); resected via an endoscopic transsphenoidal approach.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: cranial cavity)",
+        "source": "StatPearls: Pituitary Adenoma; StatPearls: Anatomy, Head and Neck, Pituitary Gland",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -43,25 +43,25 @@
         "relation": "continuation_of",
         "target": "internal-carotid-artery",
         "note": "Connects anterior (ICA) and posterior (vertebrobasilar) cerebral circulations around the interpeduncular cistern",
-        "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: cerebral vessels)",
+        "source": "StatPearls: Neuroanatomy, Circle of Willis; Gray's Anatomy, 1918 (near p. 872)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "territory",
         "text": "ACA supplies the medial frontal/parietal cortex (contralateral lower-limb motor & sensory); [[middle-cerebral-artery|MCA]] supplies the lateral cortex (face/upper limb); PCA supplies the occipital lobe (contralateral homonymous hemianopia with macular sparing).",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: cerebral circulation)",
+        "source": "StatPearls: Ischemic Stroke; StatPearls: Stroke Imaging; StatPearls: Posterior Cerebral Artery Stroke",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
-        "text": "Berry (saccular) aneurysms cluster at arterial bifurcations — most commonly anterior communicating (~30–35%), posterior communicating (~20–25%, classically causing a surgical [[oculomotor-nerve|CN III]] palsy with blown pupil), and MCA bifurcation (~20%).",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: cerebral circulation)",
+        "text": "Berry (saccular) aneurysms cluster at arterial bifurcations — most commonly the anterior communicating artery (~30–35%), the internal carotid and its branches, including the posterior communicating (~30%, classically causing a surgical [[oculomotor-nerve|CN III]] palsy with blown pupil), and the middle cerebral artery (~22%).",
+        "source": "Cerebral aneurysm review (Frontiers in Surgery, 2016); StatPearls: Saccular Aneurysm; CNS Pathology; StatPearls: Cranial Nerve III Palsy (Oculomotor Palsy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -83,18 +83,18 @@
         "relation": "drains_to",
         "target": "internal-jugular-vein",
         "note": "Sigmoid sinus exits the jugular foramen directly as the internal jugular vein",
-        "source": "Gray's Anatomy, 42nd ed. (Cranial cavity: dural venous sinuses)",
+        "source": "Dural Venous Sinuses (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "surgical_notes",
         "text": "Valveless endothelial channels between periosteal and meningeal dura receiving arachnoid granulations (CSF reabsorption) and cortical bridging veins — tearing of bridging veins entering the superior sagittal sinus produces a crescentic subdural haematoma.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: dural sinuses)",
+        "source": "StatPearls: Arachnoiditis; CNS Venous Drainage (TeachMeAnatomy); StatPearls: Neuroanatomy, Dural Venous Sinuses; StatPearls: Subdural Hematoma",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -111,16 +111,16 @@
       {
         "field": "landmarks",
         "text": "Cranial nerve exit levels ('Rule of 4s'): Midbrain = [[oculomotor-nerve|CN III]], [[trochlear-nerve|CN IV]]; Pons = [[trigeminal-nerve|CN V]], [[abducens-nerve|CN VI]], [[facial-nerve|CN VII]], [[vestibulocochlear-nerve|CN VIII]]; Medulla = [[glossopharyngeal-nerve|CN IX]], [[vagus-nerve|CN X]], [[accessory-nerve|CN XI]], [[hypoglossal-nerve|CN XII]].",
-        "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: brainstem)",
+        "source": "StatPearls: Neuroanatomy, Brainstem; Pons (TeachMeAnatomy); StatPearls: Neuroanatomy, Medulla Oblongata",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "PICA occlusion causes lateral medullary (Wallenberg) syndrome: dysphagia/hoarseness (nucleus ambiguus), ipsilateral facial pain/temp loss + Horner's, contralateral body pain/temp loss, and ataxia.",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: brainstem)",
+        "source": "StatPearls: Lateral Medullary Syndrome (Wallenberg Syndrome)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -137,16 +137,16 @@
       {
         "field": "course",
         "text": "CSF flows from lateral ventricles → foramina of Monro → 3rd ventricle → cerebral aqueduct of Sylvius (narrowest site, prone to obstructive hydrocephalus) → 4th ventricle → foramina of Luschka & Magendie → subarachnoid space → arachnoid granulations.",
-        "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: ventricular system)",
+        "source": "StatPearls: Neuroanatomy, Cerebrospinal Fluid; StatPearls: Neuroanatomy, Cerebral Aqueduct (Sylvian); StatPearls: Neuroanatomy, Dural Venous Sinuses",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Raised supratentorial pressure drives the uncus through the tentorial notch (compressing [[oculomotor-nerve|CN III]]) or cingulate gyrus beneath the falx cerebri (subfalcine herniation).",
-        "source": "Last's Anatomy, 12th ed. (Head & neck: meninges)",
+        "source": "StatPearls: Uncal Herniation; StatPearls: Brain Herniation; StatPearls: Subfalcine Herniation",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -169,16 +169,16 @@
       {
         "field": "course",
         "text": "Lateral corticospinal tract (motor) decussates at the medullary pyramids; dorsal columns (gracile = lower limb, cuneate = upper limb; vibration/proprioception) decussate in the lower medulla; lateral spinothalamic tract (pain/temp) decussates within 1–2 segments of entry via the anterior white commissure.",
-        "source": "Gray's Anatomy, 42nd ed. (Neuroanatomy: spinal cord)",
+        "source": "StatPearls: Neuroanatomy, Corticospinal Cord Tract; StatPearls: Brown-Séquard Syndrome; StatPearls: Neuroanatomy, Posterior Column (Dorsal Column); StatPearls: Neuroanatomy, Spinal Cord Morphology; StatPearls: Neuroanatomy, Spinothalamic Tract",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
         "text": "Hemisection (Brown–Séquard syndrome) causes ipsilateral UMN motor loss & dorsal-column loss below the lesion + contralateral pain/temperature loss starting 1–2 levels below. Anterior spinal artery occlusion spares the dorsal columns (posterior spinal arteries).",
-        "source": "Last's Anatomy, 12th ed. (Back: spinal cord)",
+        "source": "StatPearls: Brown-Séquard Syndrome; Incomplete Spinal Cord Injuries - Spine - Orthobullets; StatPearls: Anterior Spinal Artery Syndrome",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -194,16 +194,16 @@
       {
         "field": "landmarks",
         "text": "Characterised by foramina transversaria (transmitting the [[vertebral-basilar-artery|vertebral artery]] from C6 upwards — NOT C7!), bifid spinous processes (C2–C6), and the prominent non-bifid C7 spinous process (vertebra prominens). C6 Chassaignac's tubercle is the landmark for the carotid artery.",
-        "source": "Gray's Anatomy, 42nd ed. (Back: cervical vertebrae)",
+        "source": "StatPearls: Anatomy, Head and Neck: Cervical Vertebrae; StatPearls: Stellate Ganglion Block",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "Cervical nerve roots C1–C7 exit ABOVE their corresponding vertebra, whereas C8 exits below C7 (between C7 and T1); all thoracic/lumbar roots exit below their numbered pedicle.",
-        "source": "Last's Anatomy, 12th ed. (Back: vertebral column)",
+        "source": "StatPearls: Anatomy, Head and Neck: Cervical Vertebrae; StatPearls: Anatomy, Back: Lumbar Spinal Nerves (Archived)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -231,10 +231,10 @@
     "details": [
       {
         "field": "landmarks",
-        "text": "Heart-shaped vertebral bodies with costal demifacets for rib articulation and long downward-sloping spinous processes; the thoracolumbar junction (T12–L1) is the most common site of osteoporotic and traumatic burst fractures.",
-        "source": "Gray's Anatomy, 42nd ed. (Back: thoracic vertebrae)",
+        "text": "Heart-shaped vertebral bodies with costal demifacets for rib articulation and long downward-sloping spinous processes; the thoracolumbar junction (about T11–L2) is the most common site of osteoporotic compression fractures and traumatic burst fractures.",
+        "source": "Thoracic Spine (TeachMeAnatomy); StatPearls: Vertebral Compression Fractures; StatPearls: Vertebral Augmentation (StatPearls)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -256,9 +256,9 @@
       {
         "field": "action",
         "text": "Primary extensor and lateral flexor of the vertebral column ('I Love Standing': Iliocostalis lateral, Longissimus intermediate, Spinalis medial); innervated segmentally by the posterior rami of spinal nerves.",
-        "source": "Gray's Anatomy, 42nd ed. (Back: intrinsic muscles)",
+        "source": "StatPearls: Anatomy, Back; Gray's Anatomy, 1918 (near p. 399); Intrinsic Back Muscles (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -273,10 +273,10 @@
     "details": [
       {
         "field": "landmarks",
-        "text": "Keystone of the medial longitudinal arch of the foot; receives the main insertion of [[tibialis-posterior|tibialis posterior]] on its medial tuberosity and lies directly beneath the [[dorsalis-pedis-artery|dorsalis pedis artery]].",
-        "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+        "text": "Part of the medial longitudinal arch of the foot (sources name either the navicular or the talus as its keystone); receives the main insertion of [[tibialis-posterior|tibialis posterior]] on its medial tuberosity and lies directly beneath the [[dorsalis-pedis-artery|dorsalis pedis artery]].",
+        "source": "Talus and flat feet (São Paulo Medical Journal, 2026); Tarsal navicular stress fractures (2017); StatPearls: Anatomy, Bony Pelvis and Lower Limb: Tibialis Posterior Muscle; Bones of Foot: Tarsals, Metatarsals & Phalanges - 3D Model (TeachMeAnatomy); StatPearls: Anatomy, Bony Pelvis and Lower Limb: Tibial Artery; Gray's Anatomy, 1918 (near p. 637); StatPearls: Anatomy, Bony Pelvis and Lower Limb: Arches of the Foot",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -299,9 +299,9 @@
       {
         "field": "surgical_notes",
         "text": "The recessed 2nd metatarsal base forms the keystone of the tarsometatarsal (Lisfranc) joint (stabilised by the Lisfranc ligament from medial cuneiform to 2nd metatarsal base). The 5th metatarsal base is the site of [[fibularis-brevis|fibularis brevis]] avulsion (pseudo-Jones) and watershed metaphyseal-diaphyseal Jones fractures.",
-        "source": "Last's Anatomy, 12th ed. (Lower limb: foot)",
+        "source": "StatPearls: Metatarsal Fractures; StatPearls: Lisfranc Dislocation; Bones of Foot: Tarsals, Metatarsals & Phalanges - 3D Model (TeachMeAnatomy); StatPearls: 5th Metatarsal Fracture",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -320,30 +320,30 @@
       {
         "field": "origin",
         "text": "Transverse process.",
-        "source": "Wikipedia: Intertransversarii",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Transverse process above.",
-        "source": "Wikipedia: Intertransversarii",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy); StatPearls: Anatomy, Back, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Bend the trunk sideways.",
-        "source": "Wikipedia: Intertransversarii",
+        "source": "Gray's Anatomy, 1918 (near p. 402); StatPearls: Anatomy, Head and Neck, Neck Movements",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Ventral and dorsal rami of the spinal nerves.",
-        "source": "Wikipedia: Intertransversarii",
+        "source": "Gray's Anatomy, 1918 (near p. 401)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -363,30 +363,30 @@
       {
         "field": "origin",
         "text": "Spinous process.",
-        "source": "Wikipedia: Interspinales muscles",
+        "source": "Interspinales (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Neighbouring spinous process.",
-        "source": "Wikipedia: Interspinales muscles",
+        "source": "Interspinales (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Thought to sense the position of the spine.",
-        "source": "Wikipedia: Interspinales muscles",
+        "source": "Interspinales: Origin, insertion, innervation and action | Kenhub",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Posterior rami of the spinal nerves.",
-        "source": "Wikipedia: Interspinales muscles",
+        "source": "Interspinales (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -405,23 +405,23 @@
       {
         "field": "origin",
         "text": "Transverse processes of C7 to T11.",
-        "source": "Wikipedia: Levatores costarum muscles",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Upper surface of the ribs below.",
-        "source": "Wikipedia: Levatores costarum muscles",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy); Levatores costarum: Origin, insertion, innervation,action | Kenhub",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Help to raise the ribs.",
-        "source": "Wikipedia: Levatores costarum muscles",
+        "source": "StatPearls: Anatomy, Thorax, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -440,31 +440,31 @@
     "details": [
       {
         "field": "origin",
-        "text": "Sacrum, erector spinae aponeurosis, posterior superior iliac spine and iliac crest.",
-        "source": "Wikipedia: Multifidus muscle",
+        "text": "Sacrum, posterior superior iliac spine, erector spinae aponeurosis, mamillary processes of the lumbar vertebrae, transverse processes of the thoracic vertebrae and articular processes of C4 to C7.",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy); Gray's Anatomy, 1918 (near p. 400); StatPearls: Anatomy, Back, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Spinous processes.",
-        "source": "Wikipedia: Multifidus muscle",
+        "source": "StatPearls: Anatomy, Back, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Both sides extend the spine; one side bends it to the same side and rotates it to the other.",
-        "source": "Wikipedia: Multifidus muscle",
+        "source": "Multifidus: Origin, insertion, innervation, action | Kenhub",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Posterior rami of the spinal nerves.",
-        "source": "Wikipedia: Multifidus muscle",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy); Multifidus: Origin, insertion, innervation, action | Kenhub",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -482,30 +482,30 @@
       {
         "field": "origin",
         "text": "Transverse process.",
-        "source": "Wikipedia: Rotatores muscles",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Lamina above, reaching the root of the spinous process.",
-        "source": "Wikipedia: Rotatores muscles",
+        "source": "Gray's Anatomy, 1918 (near p. 400)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "Lie beneath multifidus and are most prominent in the thoracic spine.",
-        "source": "Wikipedia: Rotatores muscles",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy); Gray's Anatomy, 1918 (near p. 400)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Posterior rami of the spinal nerves.",
-        "source": "Wikipedia: Rotatores muscles",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -522,40 +522,40 @@
       {
         "relation": "innervated_by",
         "target": "intercostal-nerves",
-        "note": "Intercostal nerves T9 to T12",
-        "source": "Wikipedia: Serratus posterior inferior muscle",
+        "note": "Intercostal nerves T9 to T11 and the subcostal nerve (T12)",
+        "source": "TeachMeAnatomy: Serratus posterior inferior; StatPearls: Anatomy, Back, Extrinsic Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Spinous processes of T11 to L2.",
-        "source": "Wikipedia: Serratus posterior inferior muscle",
+        "source": "StatPearls: Anatomy, Thorax, Ribs",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Lower borders of ribs 9 to 12.",
-        "source": "Wikipedia: Serratus posterior inferior muscle",
+        "source": "StatPearls: Anatomy, Thorax, Ribs",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
-        "text": "Pulls down the lower ribs, helping breathing out.",
-        "source": "Wikipedia: Serratus posterior inferior muscle",
+        "text": "Pulls down the lower four ribs. It was traditionally said to help breathing out, but current evidence does not support this.",
+        "source": "StatPearls: Anatomy, Thorax, Ribs; StatPearls: Anatomy, Thorax, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
-        "text": "Intercostal nerves T9 to T12.",
-        "source": "Wikipedia: Serratus posterior inferior muscle",
+        "text": "Intercostal nerves T9 to T11 and the subcostal nerve (T12).",
+        "source": "TeachMeAnatomy: Serratus posterior inferior; StatPearls: Anatomy, Back, Extrinsic Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -573,39 +573,39 @@
         "relation": "innervated_by",
         "target": "intercostal-nerves",
         "note": "Intercostal nerves 2 to 5",
-        "source": "Wikipedia: Serratus posterior superior muscle",
+        "source": "StatPearls: Anatomy, Thorax, Ribs",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ],
     "details": [
       {
         "field": "origin",
         "text": "Nuchal ligament and spinous processes of C7 to T3.",
-        "source": "Wikipedia: Serratus posterior superior muscle",
+        "source": "StatPearls: Anatomy, Thorax, Ribs",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Upper borders of ribs 2 to 5.",
-        "source": "Wikipedia: Serratus posterior superior muscle",
+        "source": "StatPearls: Anatomy, Thorax, Ribs",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Raises ribs 2 to 5.",
-        "source": "Wikipedia: Serratus posterior superior muscle",
+        "source": "StatPearls: Anatomy, Thorax, Ribs",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Intercostal nerves 2 to 5.",
-        "source": "Wikipedia: Serratus posterior superior muscle",
+        "source": "StatPearls: Anatomy, Thorax, Ribs",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -623,30 +623,30 @@
       {
         "field": "origin",
         "text": "Nuchal ligament and spinous processes of C7 to T3.",
-        "source": "Wikipedia: Splenius capitis muscle",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Mastoid process and occipital bone.",
-        "source": "Wikipedia: Splenius capitis muscle",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Extends, rotates and side-bends the head.",
-        "source": "Wikipedia: Splenius capitis muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Neck Movements",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Posterior rami of C3 and C4.",
-        "source": "Wikipedia: Splenius capitis muscle",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -664,30 +664,30 @@
       {
         "field": "origin",
         "text": "Spinous processes of T3 to T6.",
-        "source": "Wikipedia: Splenius cervicis muscle",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Transverse processes of C1 to C3.",
-        "source": "Wikipedia: Splenius cervicis muscle",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy); StatPearls: Anatomy, Back, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Both sides extend the neck; one side bends and rotates it to the same side.",
-        "source": "Wikipedia: Splenius cervicis muscle",
+        "source": "StatPearls: Anatomy, Head and Neck, Neck Movements",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Posterior rami of the lower cervical nerves.",
-        "source": "Wikipedia: Splenius cervicis muscle",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -704,10 +704,10 @@
     "details": [
       {
         "field": "attachments",
-        "text": "Runs down the front of the vertebral bodies from the skull base to the sacrum. It sticks firmly to the bodies and less so to the discs.",
-        "source": "Wikipedia: Anterior longitudinal ligament",
+        "text": "Runs down the front of the vertebral bodies from the skull base to the sacrum, attached to both the bodies and the discs. Sources differ on which it holds more firmly.",
+        "source": "Craniocervical and spinal ligaments review (Polish Journal of Radiology, 2020); Anterior longitudinal ligament study (PLoS ONE, 2020); StatPearls: Anatomy, Back, Cervical Vertebrae; Gray's Anatomy, 1918 (near p. 287); Anterior Longitudinal Ligament | Complete Anatomy",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -725,16 +725,16 @@
       {
         "field": "attachments",
         "text": "Runs down the back of the vertebral bodies from the axis, narrow at the bodies and wider at the discs. It weakly resists bending forward.",
-        "source": "Wikipedia: Posterior longitudinal ligament",
+        "source": "StatPearls: Anatomy, Back, Posterior Longitudinal Ligament; Vertebral Column (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
-        "text": "It limits disc herniation in the midline. Because it is narrow, tears of the disc are almost always to the back and side.",
-        "source": "Wikipedia: Posterior longitudinal ligament; Disc herniation",
+        "text": "It limits disc herniation in the midline. Because it is narrow, discs usually herniate to the back and side.",
+        "source": "StatPearls: Anatomy, Back, Intervertebral Discs; StatPearls: Anatomy, Back, Cauda Equina; StatPearls: Thoracic Discogenic Syndrome",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -752,16 +752,16 @@
       {
         "field": "attachments",
         "text": "Yellow, elastic ligaments joining the laminae of neighbouring vertebrae. They help the spine straighten after bending.",
-        "source": "Wikipedia: Ligamenta flava",
+        "source": "Gray's Anatomy, 1918 (near p. 287)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "Their elastic fibres stop them buckling into the spinal canal when the spine extends, which would press on the cord.",
-        "source": "Wikipedia: Ligamenta flava",
+        "source": "Cervical cord compression review (2023); Gray's Anatomy, 1918 (near p. 287); Ligamenta Flava (Elsevier Complete Anatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -783,17 +783,17 @@
     "details": [
       {
         "field": "attachments",
-        "text": "The interspinous ligaments are weak sheets between the spinous processes. The supraspinous ligament runs along their tips from C7 to the sacrum. Both limit bending forward.",
-        "source": "Wikipedia: Interspinous ligament; Supraspinous ligament",
+        "text": "The interspinous ligaments are thin sheets between the spinous processes. The supraspinous ligament runs along their tips from C7 to the sacrum. Both limit bending forward.",
+        "source": "Gray's Anatomy, 1918 (near p. 287); Interspinous ligament: Anatomy, structure and function | Kenhub; StatPearls: Anatomy, Back, Lumbar Spine",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "surgical_notes",
         "text": "A midline epidural needle meets resistance at the supraspinous ligament.",
-        "source": "Wikipedia: Supraspinous ligament",
+        "source": "StatPearls: Epidural Anesthesia; StatPearls: Saddle Anesthetic Block",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -814,16 +814,16 @@
       {
         "field": "attachments",
         "text": "Runs from the external occipital protuberance to the spinous process of C7, where it carries on as the supraspinous ligament.",
-        "source": "Wikipedia: Nuchal ligament",
+        "source": "Gray's Anatomy, 1918 (near p. 287)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "landmarks",
         "text": "[[trapezius|Trapezius]] and [[splenius-capitis|splenius capitis]] attach to it.",
-        "source": "Wikipedia: Nuchal ligament",
+        "source": "Intrinsic Back Muscles (TeachMeAnatomy); Superficial Back Muscles (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -840,10 +840,10 @@
     "details": [
       {
         "field": "attachments",
-        "text": "Weak bands between neighbouring transverse processes that limit bending sideways and rotation.",
-        "source": "Wikipedia: Intertransverse ligament",
+        "text": "Bands between neighbouring transverse processes, thin and membranous in the lumbar region, that limit bending sideways and rotation.",
+        "source": "Ligamentous Components | NOF Professional Learning Center; Vertebral Column (TeachMeAnatomy); Gray's Anatomy, 1918 (near p. 291)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -911,16 +911,16 @@
       {
         "field": "articulations",
         "text": "Each disc has a tough outer ring, the anulus fibrosus, around a gel-like centre, the nucleus pulposus. Discs join the vertebrae, allow slight movement and absorb shock.",
-        "source": "Wikipedia: Intervertebral disc",
+        "source": "Vertebral Column (TeachMeAnatomy); Gray's Anatomy, 1918 (near p. 287)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "injury_deficit",
-        "text": "In a herniation the soft centre pushes out through a tear in the ring, nearly always to the back and side, causing back pain or altered feeling. MRI is the best test.",
-        "source": "Wikipedia: Disc herniation",
+        "text": "In a herniation the soft centre pushes out through a tear in the ring, usually to the back and side, causing back pain or altered feeling. MRI is the best test.",
+        "source": "Vertebral Column (TeachMeAnatomy); StatPearls: Lumbosacral Radiculopathy (Archived); StatPearls: Thoracic Discogenic Syndrome; StatPearls: Disk Herniation",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -941,30 +941,30 @@
       {
         "field": "origin",
         "text": "Angles of the third to sixth ribs.",
-        "source": "Wikipedia: Iliocostalis",
+        "source": "StatPearls: Anatomy, Back, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Posterior tubercles of the transverse processes of C4 to C6.",
-        "source": "Wikipedia: Iliocostalis",
+        "source": "StatPearls: Anatomy, Back, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Bends the neck to the same side. Both sides together extend it.",
-        "source": "Wikipedia: Iliocostalis",
+        "source": "Gray's Anatomy, 1918 (near p. 402)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Posterior rami of the lower cervical nerves (lateral branches).",
-        "source": "Gray's Anatomy, 20th ed., 1918 (Spinal nerves)",
+        "source": "Gray's Anatomy, 1918 (near p. 923)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -982,23 +982,23 @@
       {
         "field": "origin",
         "text": "Transverse processes of T1 to T5 and articular processes of the lower four cervical vertebrae.",
-        "source": "Wikipedia: Longissimus",
+        "source": "Gray's Anatomy, 1918 (near p. 399)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Back edge of the mastoid process, beneath [[splenius-capitis|splenius capitis]] and [[sternocleidomastoid|sternocleidomastoid]].",
-        "source": "Wikipedia: Longissimus",
+        "source": "Gray's Anatomy, 1918 (near p. 399)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Posterior rami of the lower cervical nerves (lateral branches).",
-        "source": "Gray's Anatomy, 20th ed., 1918 (Spinal nerves)",
+        "source": "Gray's Anatomy, 1918 (near p. 923)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1019,23 +1019,23 @@
       {
         "field": "origin",
         "text": "Transverse processes of T1 to T5.",
-        "source": "Wikipedia: Longissimus",
+        "source": "Gray's Anatomy, 1918 (near p. 399)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Posterior tubercles of the transverse processes of C2 to C6.",
-        "source": "Wikipedia: Longissimus",
+        "source": "StatPearls: Anatomy, Back, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Posterior rami of the lower cervical nerves (lateral branches).",
-        "source": "Gray's Anatomy, 20th ed., 1918 (Spinal nerves)",
+        "source": "Gray's Anatomy, 1918 (near p. 923)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1056,30 +1056,30 @@
       {
         "field": "origin",
         "text": "Transverse processes of T1 to T6.",
-        "source": "Wikipedia: Semispinalis muscles",
+        "source": "Gray's Anatomy, 1918 (near p. 400)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Spinous processes of C2 to C5. The bundle to the [[atlas-axis|axis]] is the largest.",
-        "source": "Wikipedia: Semispinalis muscles",
+        "source": "Gray's Anatomy, 1918 (near p. 400)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Both sides together help to extend the spine. One side alone turns the body to the opposite side.",
-        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the back)",
+        "source": "Gray's Anatomy, 1918 (near p. 402)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Posterior rami of the cervical nerves.",
-        "source": "Wikipedia: Semispinalis muscles",
+        "source": "Gray's Anatomy, 1918 (near p. 923); Intrinsic Back Muscles (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1097,30 +1097,30 @@
       {
         "field": "origin",
         "text": "Transverse processes of T6 to T10.",
-        "source": "Wikipedia: Semispinalis muscles",
+        "source": "Gray's Anatomy, 1918 (near p. 400)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Spinous processes of C6 to T4.",
-        "source": "Wikipedia: Semispinalis muscles",
+        "source": "Gray's Anatomy, 1918 (near p. 400)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "action",
         "text": "Both sides together help to extend the spine. One side alone turns the body to the opposite side.",
-        "source": "Gray's Anatomy, 20th ed., 1918 (Muscles of the back)",
+        "source": "Gray's Anatomy, 1918 (near p. 402)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "nerve_supply",
         "text": "Posterior rami of the upper six thoracic nerves (medial branches).",
-        "source": "Gray's Anatomy, 20th ed., 1918 (Spinal nerves)",
+        "source": "Gray's Anatomy, 1918 (near p. 923)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   },
@@ -1144,23 +1144,23 @@
       {
         "field": "origin",
         "text": "Cervicis: lower part of the [[nuchal-ligament|nuchal ligament]] and the spinous process of C7, sometimes T1 and T2. Capitis: spinous processes of C7 and T1.",
-        "source": "Wikipedia: Spinalis",
+        "source": "Gray's Anatomy, 1918 (near p. 400); StatPearls: Anatomy, Back, Muscles",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "insertion",
         "text": "Cervicis: spinous process of the [[atlas-axis|axis]], sometimes also C3 and C4. Capitis: the skull, often blending with semispinalis capitis.",
-        "source": "Wikipedia: Spinalis",
+        "source": "Gray's Anatomy, 1918 (near p. 400); Intrinsic Back Muscles (TeachMeAnatomy)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       },
       {
         "field": "variants",
-        "text": "Spinalis cervicis is not always present, and spinalis capitis is often left out of atlases because it is hard to separate.",
-        "source": "Wikipedia: Spinalis",
+        "text": "Spinalis cervicis is not always present, and spinalis capitis is usually inseparable from semispinalis capitis.",
+        "source": "Gray's Anatomy, 1918 (near p. 400)",
         "status": "draft",
-        "reviewed_by": null
+        "reviewed_by": "AI source check, 27 December 2026"
       }
     ]
   }
