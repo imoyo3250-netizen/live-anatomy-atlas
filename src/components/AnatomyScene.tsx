@@ -268,6 +268,15 @@ function useOpacityMaterial(tint: Tint, opacity: number): THREE.MeshStandardMate
   return material;
 }
 
+/** Mark left in the stencil buffer by a highlighted nerve wherever it can be seen. */
+const NERVE_IN_VIEW = 1;
+
+function markWhereInView(nerve: THREE.Material) {
+  nerve.stencilWrite = true;
+  nerve.stencilRef = NERVE_IN_VIEW;
+  nerve.stencilZPass = THREE.ReplaceStencilOp;
+}
+
 function createAtlasMaterials() {
   const mkStd = (color: string, opts: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
     new THREE.MeshStandardMaterial({
@@ -284,6 +293,10 @@ function createAtlasMaterials() {
     depthTest: true,
     depthFunc: THREE.GreaterDepth,
     depthWrite: false,
+    // Only where no highlighted nerve is already in plain view, so a nerve is never dashed over itself
+    stencilWrite: true,
+    stencilRef: NERVE_IN_VIEW,
+    stencilFunc: THREE.NotEqualStencilFunc,
     uniforms: {
       uColorA: { value: new THREE.Color('#D48904') },
       uColorB: { value: new THREE.Color('#6E4300') },
@@ -390,12 +403,16 @@ function createAtlasMaterials() {
       depthWrite: false,
     });
   }
+  for (const nerve of [primary.nerves, related.nerves]) markWhereInView(nerve);
   // A part in its own colour, not highlighted: its cut face may take the slice's own colour
   for (const l of ALL_TINTS) base[l].userData.plainColour = hoverDimmed[l].userData.plainColour = true;
   paintTendons(base.muscles, BASE_COLORS.tendons);
   paintTendons(primary.muscles, HIGHLIGHT_COLORS.tendons);
   paintTendons(related.muscles, HIGHLIGHT_COLORS.tendons);
   paintTendons(hoverDimmed.muscles, BASE_COLORS.tendons);
+
+  const quizCorrectNerve = mkStd('#E09200', { roughness: 0.28, emissive: '#804B00', emissiveIntensity: 0.45 });
+  markWhereInView(quizCorrectNerve);
 
   return {
     base,
@@ -421,7 +438,7 @@ function createAtlasMaterials() {
       depthWrite: false,
     }),
     quizCorrectMuscle: mkStd('#0F766E', { roughness: 0.46, emissive: '#073B37', emissiveIntensity: 0.28 }),
-    quizCorrectNerve: mkStd('#E09200', { roughness: 0.28, emissive: '#804B00', emissiveIntensity: 0.45 }),
+    quizCorrectNerve,
     quizWrong: mkStd('#C53644', { roughness: 0.46, emissive: '#5E1119', emissiveIntensity: 0.25 }),
     // Muscle attachment patch materials (Origins = red, Insertions = cobalt) with polygon offset
     attachOrigin: mkStd('#C53644', {
@@ -875,7 +892,8 @@ const LayerMeshBatch: React.FC<{
         }
 
         if (layer === 'nerves' && highlight.xrayNerveMeshBases.has(entry.baseName)) {
-          renderOrder = 12;
+          // After the attachment patches (14), so the marks left by markWhereInView are final
+          renderOrder = 15;
           nextOverlays.push({
             key: `xray-${entry.key}`,
             geometry: entry.geometry,
@@ -2389,7 +2407,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
       <Canvas
         dpr={[1, 1.75]}
         camera={{ fov: 36, near: 0.02, far: 30, position: [0.1, 1.15, 2.7] }}
-        gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}
+        gl={{ antialias: true, powerPreference: 'high-performance', alpha: true, stencil: true }}
         onPointerMissed={(e) => {
           if (!quizVisual.active && !selectSeveral && !e.shiftKey) onClearSelection();
         }}
