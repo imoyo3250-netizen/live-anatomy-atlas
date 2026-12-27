@@ -20,6 +20,7 @@ import {
   ALL_LAYERS,
   CARTILAGE_HOST_LAYERS,
   getForwardRelations,
+  ATTACHMENTS_MADE,
   ATTACHMENTS_REST,
   getMatchingAttachmentBases,
   getStructureById,
@@ -36,6 +37,7 @@ import type { BodySide, CameraSnapshot, LayerId, SliceState, ViewFrom, ViewScope
 import { getLimbView } from '../lib/limbViews';
 import { getCtRegion } from '../lib/ctRegions';
 import { pickLabelTarget } from '../lib/labelAnchor';
+import { attachmentMuscleName, getAttachmentKind } from '../data/attachments';
 import { bareBone, getLandmarks, isKeyLandmark, isSamePlace, landmarkKey, type Landmark } from '../data/landmarks';
 import { isInView, LandmarkDots, type LandmarkDot } from './LandmarkDots';
 import { SLICE_AXES } from '../lib/sliceAxes';
@@ -1014,14 +1016,19 @@ const AttachmentsOverlay: React.FC<{
     return cloned;
   }, [gltf.scene]);
 
+  const kindOf = (obj: THREE.Object3D) => {
+    const { originalName, muscleBase, boneParent, attachmentKind: kind } = obj.userData;
+    return muscleBase && boneParent ? getAttachmentKind({ originalName, muscleBase, boneParent, kind }) : null;
+  };
+
   useEffect(() => {
     const filterToMuscle = matchingNames.size > 0;
     rootGroup.traverse((obj) => {
       if (!(obj instanceof THREE.Mesh)) return;
       const orig = obj.userData?.originalName as string | undefined;
-      const kind = obj.userData?.attachmentKind as 'origin' | 'insertion' | undefined;
+      const kind = kindOf(obj);
       const bone = obj.userData?.boneParent as string | undefined;
-      obj.visible = scope === 'whole-body' || (bone !== undefined && isMeshInScope(bone, scope));
+      obj.visible = kind !== null && (scope === 'whole-body' || (bone !== undefined && isMeshInScope(bone, scope)));
       const isMatch = !filterToMuscle || (orig ? matchingNames.has(orig) : false);
       if (isMatch) {
         obj.material = kind === 'insertion' ? materials.attachInsertion : materials.attachOrigin;
@@ -1040,11 +1047,13 @@ const AttachmentsOverlay: React.FC<{
         if (e.nativeEvent.buttons || !(e.object instanceof THREE.Mesh) || !e.object.visible) return;
         e.stopPropagation();
         const muscle = e.object.userData?.muscleBase as string | undefined;
-        const kind = e.object.userData?.attachmentKind as string | undefined;
+        const kind = kindOf(e.object);
         const bone = (e.object.userData?.boneParent as string | undefined)?.replace(/\.[lr]$/, '');
         if (muscle && kind) {
           const prefix = kind === 'origin' ? 'Origin' : 'Insertion';
-          onHoverAttachment(`${prefix}: ${muscle}${bone ? ` (on ${bone})` : ''}`);
+          onHoverAttachment(
+            `${prefix}: ${attachmentMuscleName(muscle)}${bone ? ` (on ${bone})` : ''}${file === ATTACHMENTS_MADE.file ? '. Made for this atlas, not checked' : ''}`
+          );
         }
       }}
       onPointerOut={() => onHoverAttachment(null)}
@@ -2422,7 +2431,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
         {/* Muscle Attachment Sites (.ol / .el) — lazy-loaded when toggled on */}
         {showAttachments &&
           !quizVisual.active &&
-          [MANIFEST.attachments.file, ...(scope === 'upper-limb' ? [] : [ATTACHMENTS_REST.file])].map((file) => (
+          [MANIFEST.attachments.file, ATTACHMENTS_MADE.file, ...(scope === 'upper-limb' ? [] : [ATTACHMENTS_REST.file])].map((file) => (
             <React.Suspense key={file} fallback={null}>
               <AttachmentsOverlay
                 file={file}

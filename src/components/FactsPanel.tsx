@@ -13,6 +13,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import {
+  ATTACHMENTS_MADE,
   formatExtentLabel,
   getForwardRelations,
   getMatchingAttachmentBases,
@@ -909,6 +910,11 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
                   : `Show attachment sites on bone (${matchingAttachments.size})`}
               </span>
             </button>
+            {showAttachments && ATTACHMENTS_MADE.items.some((item) => matchingAttachments.has(item.originalName)) && (
+              <p className="mt-1.5 text-xs text-atlas-muted">
+                Some of these areas were made for this atlas and have not been checked by an anatomist.
+              </p>
+            )}
           </div>
         )}
       </div>

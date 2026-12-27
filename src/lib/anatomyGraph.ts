@@ -10,6 +10,9 @@ import brainSpineRaw from '../data/structures/brain-spine-structures.json';
 import maleManifest from '../data/generated/body-manifest.json';
 import femaleManifest from '../data/generated/female-manifest.json';
 import maleAttachments from '../data/generated/attachments-male.json';
+import { getAttachmentKind } from '../data/attachments';
+import femaleMade from '../data/generated/attachments-made-female.json';
+import maleMade from '../data/generated/attachments-made-male.json';
 import femaleAttachments from '../data/generated/attachments-female.json';
 import { IS_FEMALE } from '../data/body';
 import { HIDDEN_ON_HER, forFemaleBody } from '../data/femaleRecords';
@@ -393,6 +396,9 @@ export const ATTACHMENTS_REST = (IS_FEMALE ? femaleAttachments : maleAttachments
   items: AttachmentManifestItem[];
 };
 
+/** The ends Z-Anatomy leaves out, which we made from where our muscles meet their bones. */
+export const ATTACHMENTS_MADE = (IS_FEMALE ? femaleMade : maleMade) as typeof ATTACHMENTS_REST;
+
 /** Attachments that several muscles share, which carry the name of the shared tendon. */
 const SHARED_ATTACHMENTS: Record<string, string[]> = {
   iliopsoas: ['Iliopsoas muscle', 'Iliacus muscle', 'Psoas major muscle'],
@@ -423,8 +429,8 @@ export function getMatchingAttachmentBases(selectedStructureId: string | null): 
   if (!rec || rec.type !== 'muscle') return out;
 
   const names = new Set([rec.name, ...rec.meshes, ...(SHARED_ATTACHMENTS[rec.id] ?? [])].map(plainMuscleName));
-  for (const att of [...MANIFEST.attachments.items, ...ATTACHMENTS_REST.items]) {
-    if (names.has(plainMuscleName(att.muscleBase))) out.add(att.originalName);
+  for (const att of [...MANIFEST.attachments.items, ...ATTACHMENTS_REST.items, ...ATTACHMENTS_MADE.items]) {
+    if (names.has(plainMuscleName(att.muscleBase)) && getAttachmentKind(att)) out.add(att.originalName);
   }
   return out;
 }

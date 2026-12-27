@@ -2,8 +2,9 @@
 
 For each body: public/<folder>/body-rest/attachments.glb and src/data/generated/attachments-<body>.json.
 The source names a few areas for the wrong side or the wrong side's bone, so the side comes from where
-an area sits. Every corner is laid just above the bone the site ships, which is simpler than the source's;
-on the female body it is first carried across with the same fit as the landmarks.
+an area sits. Every corner is laid on the bone the site ships, which is simpler than the source's; on the
+female body it is first carried across with the same fit as the landmarks. The area is then drawn again as
+a part of that bone's own surface, which leaves out what spans a gap and gives it a smooth edge.
 
 Usage: blender -b --factory-startup <Startup.blend> --python-exit-code 1 --python scripts/export_attachments.py -- male|female
 """
@@ -19,6 +20,7 @@ from mathutils import Vector
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import export_landmarks as landmarks
+import make_attachments as shapes
 import export_whole_body as whole_body
 
 ROOT = landmarks.ROOT
@@ -91,7 +93,7 @@ def main():
     carries = {}
 
     def lay(point, bone):
-        """Where a corner goes on this body's bones, which way is out there, and whether it found a bone."""
+        """Where a corner goes on this body's bones, which way is out there, and the bone it found, if any."""
         gap, name = min(
             (male[n].tree.find_nearest(point)[3] - (0.0005 if n == bone else 0), n)
             for n, (low, high) in boxes.items()
@@ -102,7 +104,7 @@ def main():
         spot = point
         if body == "female":
             if name not in ship:
-                return point, Vector(), False
+                return point, Vector(), None
             if name not in carries:
                 a, b = male[name].points, ship[name].points
                 same = a.shape == b.shape and np.abs(a - b).max() < 1e-4
@@ -111,8 +113,15 @@ def main():
         hit, normal, _, away = ship[name].tree.find_nearest(spot)
         out = normal * ship[name].outwards
         if gap > REACH or away > 2 * REACH:
-            return spot, out, False
-        return hit + out * LIFT, out, True
+            return spot, out, None
+        return hit + out * LIFT, out, name
+
+    surfaces = {}
+
+    def surface(name):
+        if name not in surfaces:
+            surfaces[name] = shapes.Surface(ship[name].points, ship[name].faces)
+        return surfaces[name]
 
     exported, items, loose = [], [], []
     for source, muscle, kind, bone, points, faces in areas():
@@ -121,11 +130,27 @@ def main():
             continue
         points, faces = finer(points, faces)
         points, normals, held = zip(*(lay(p, bone) for p in points))
-        off = held.count(False) / len(held)
+        off = held.count(None) / len(held)
         if off > 0.2:
             loose.append((source, bone, f"{off:.0%} of it is off the bone"))
+        drawn = shapes.Surface(points, facing(points, normals, faces))
+        # A few areas reach over onto the next bone
+        parts = [
+            shapes.redraw(surface(name), drawn)
+            for name in sorted(set(held) - {None})
+            if name == bone or held.count(name) > 0.1 * len(held)
+        ]
+        parts = [p for p in parts if p]
+        if not parts:
+            loose.append((source, bone, "nothing left of it"))
+            continue
+        corners, triangles = [], []
+        for p in parts:
+            triangles += (p[2] + len(corners)).tolist()
+            corners += [Vector(c) for c in p[0]]
         mesh = bpy.data.meshes.new(source)
-        mesh.from_pydata(points, [], facing(points, normals, faces))
+        mesh.from_pydata(corners, [], triangles)
+        mesh.validate()
         mesh.polygons.foreach_set("use_smooth", [True] * len(mesh.polygons))
         obj = bpy.data.objects.new(f"area {source}", mesh)
         bpy.context.scene.collection.objects.link(obj)

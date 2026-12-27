@@ -50,6 +50,37 @@ def line_end(label, bone_tree, depsgraph):
     return min(ends, key=lambda v: bone_tree.find_nearest(v)[3])
 
 
+# Labels the source puts in the wrong place: (bone, name) -> where it goes on the male body, in the page's
+# coordinates (x to the body's left, y up, z to the front), left side for paired bones. The line says how it was found.
+PLACED = {
+    # The two were swapped
+    ("Femur", "Medial supracondylar line"): (0.05588, 0.493, -0.02686),
+    ("Femur", "Lateral supracondylar line"): (0.10249, 0.49147, -0.02889),
+    # Between the upper and lower mental spines
+    ("Mandible", "Genion"): (0.0, 1.506, 0.0702),
+    # On the midline, at the height the source has it
+    ("Mandible", "Mental protuberance"): (0.0, 1.49976, 0.0815),
+    # Where the source has the protuberance, to the side of the midline
+    ("Mandible", "Mental tubercle"): (-0.00871, 1.49976, 0.07752),
+    # Between the tuberosity and the lateral condyle, where the tract ends
+    ("Tibia", "Tubercle of iliotibial tract"): (0.103, 0.412, -0.009),
+    # Between the two sacral horns
+    ("Sacrum", "Sacral hiatus"): (0.0, 0.8765, -0.0905),
+    # On the back of the lateral malleolus
+    ("Fibula", "Malleolar groove of fibula"): (0.1035, 0.076, -0.062),
+    # The same opening on the other side, so that it stands apart from the foramen ovale
+    ("Sphenoid bone", "Foramen spinosum"): (-0.0292, 1.57789, 0.00824),
+}
+
+
+def placed(name, bone, point):
+    spot = PLACED.get((bare(bone), name))
+    if not spot:
+        return point
+    x, y, z = spot
+    return Vector((-x if bone.endswith(".r") else x, -z, y))
+
+
 def source_landmarks():
     """[(name, bone object name, point)] from the source file."""
     depsgraph = bpy.context.evaluated_depsgraph_get()
@@ -74,7 +105,7 @@ def source_landmarks():
         if point is None:
             without_line.append(name)
             continue
-        found.append((name, bone.name, point.copy()))
+        found.append((name, bone.name, placed(name, bone.name, point.copy())))
     return found, without_line
 
 
@@ -87,6 +118,7 @@ class Bone:
         mesh = obj.data
         mesh.calc_loop_triangles()
         self.points = np.array([obj.matrix_world @ v.co for v in mesh.vertices])
+        self.faces = np.array([t.vertices[:] for t in mesh.loop_triangles])
         self.tree = BVHTree.FromPolygons([Vector(p) for p in self.points], [list(p.vertices) for p in mesh.polygons])
         # Mirrored bones have their faces wound the other way, so their normals point inwards
         corners = self.points[[t.vertices[:] for t in mesh.loop_triangles]] - self.points.mean(0)

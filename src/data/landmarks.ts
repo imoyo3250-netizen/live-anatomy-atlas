@@ -22,14 +22,6 @@ interface Row {
 
 /** Left out because Z-Anatomy points at the wrong place. */
 export const MISPLACED = new Set([
-  'Sacrum|Sacral hiatus', // at the top of the sacrum, not above the coccyx
-  'Mandible|Genion', // at the angle of the jaw
-  'Mandible|Mental protuberance', // to one side of the midline
-  'Mandible|Mental tubercle', // nearer the midline than the protuberance
-  'Tibia|Tubercle of iliotibial tract', // below the level of the tibial tuberosity
-  'Femur|Medial supracondylar line', // swapped with the lateral one
-  'Femur|Lateral supracondylar line',
-  'Fibula|Malleolar groove of fibula', // on the tip of the malleolus, not behind it
   'Sixth rib|Crest of neck of rib', // beyond the tubercle, so not on the neck
   'Vertebra C4|Posterior tubercle of transverse process', // at the same point as the anterior one
   'Axis (C2)|Axis (C2', // the bone itself, with its name cut short
@@ -68,13 +60,13 @@ export const PIN_SETS: PinSet[] = [
   { bone: 'Sacrum', region: 'pelvis-perineum', from: 'back', names: ['Median sacral crest', 'Lateral sacral crest', 'Posterior sacral foramina', 'Superior articular process of sacrum', 'Sacral horn'] },
   { bone: 'Femur', region: 'lower-limbs', from: 'back', names: ['Greater trochanter', 'Lesser trochanter', 'Intertrochanteric crest', 'Gluteal tuberosity', 'Linea aspera'] },
   { bone: 'Femur', region: 'lower-limbs', from: 'back', names: ['Adductor tubercle', 'Medial epicondyle of femur', 'Lateral epicondyle of femur', 'Intercondylar fossa', 'Popliteal surface of femur'] },
-  { bone: 'Tibia', region: 'lower-limbs', from: 'front', names: ['Tibial tuberosity', 'Medial condyle of tibia', 'Lateral condyle of tibia', 'Anterior border of tibia', 'Medial malleolus'] },
+  { bone: 'Tibia', region: 'lower-limbs', from: 'front', names: ['Tibial tuberosity', 'Medial condyle of tibia', 'Lateral condyle of tibia', 'Anterior border of tibia', 'Medial malleolus', 'Tubercle of iliotibial tract'] },
   { bone: 'Tibia', region: 'lower-limbs', from: 'back', names: ['Posterior intercondylar area', 'Fibular articular facet', 'Soleal line', 'Malleolar groove of tibia', 'Fibular notch'] },
   { bone: 'Fibula', region: 'lower-limbs', from: 'back', names: ['Apex of head of fibula', 'Neck of fibula', 'Interosseous crest of fibula', 'Lateral malleolus'] },
   { bone: 'Talus', region: 'lower-limbs', from: 'left', names: ['Head of talus', 'Neck of talus', 'Trochlea of talus', 'Lateral process of talus', 'Posterior process of talus'] },
   { bone: 'Calcaneus', region: 'lower-limbs', from: 'right', names: ['Sustentaculum tali', 'Calcaneal tuberosity', 'Medial process of calcaneal tuberosity', 'Anterior process of calcaneus', 'Calcaneal sulcus'] },
-  { bone: 'Sphenoid bone', region: 'head-neck', from: 'top', names: ['Foramen ovale', 'Foramen rotundum', 'Foramen spinosum', 'Hypophysial fossa', 'Anterior clinoid process', 'Dorsum sellae'] },
-  { bone: 'Mandible', region: 'head-neck', from: 'front', names: ['Mental foramen', 'Mandibular symphysis', 'Oblique line of mandible', 'Base of mandible'] },
+  { bone: 'Sphenoid bone', region: 'head-neck', from: 'top', names: ['Foramen ovale', 'Foramen rotundum', 'Foramen spinosum', 'Hypophysial fossa', 'Anterior clinoid process', 'Greater wing'] },
+  { bone: 'Mandible', region: 'head-neck', from: 'front', names: ['Mental foramen', 'Mental protuberance', 'Oblique line of mandible', 'Base of mandible'] },
   { bone: 'Thyroid cartilage', region: 'head-neck', from: 'front', names: ['Laryngeal prominence', 'Oblique line of thyroid cartilage', 'Superior horn of thyroid cartilage', 'Inferior horn of thyroid cartilage'] },
   { bone: 'Atlas (C1)', region: 'back-spine', from: 'top', names: ['Anterior tubercle of atlas', 'Superior articular surface of atlas', 'Groove for vertebral artery', 'Posterior tubercle of atlas'] },
   { bone: 'Vertebra L3', region: 'back-spine', from: 'back', names: ['Spinous process', 'Transverse process', 'Lamina of vertebral arch', 'Superior articular process of vertebra', 'Pars interarticularis of vertebral arch'] },
@@ -94,7 +86,7 @@ const ALSO_KEY: Record<string, string[]> = {
   Fibula: ['Head of fibula', 'Malleolar fossa'],
   Talus: ['Medial tubercle', 'Lateral tubercle', 'Talar sulcus', 'Groove for tendon of flexor hallucis longus of talus'],
   Calcaneus: ['Lateral process of calcaneal tuberosity', 'Groove for tendon of flexor hallucis longus of calcaneus', 'Tarsal sinus'],
-  'Sphenoid bone': ['Optic canal', 'Posterior clinoid process', 'Tuberculum sellae', 'Carotid sulcus', 'Greater wing', 'Lesser wing', 'Lateral pterygoid plate', 'Medial pterygoid plate', 'Pterygoid hamulus', 'Pterygoid canal', 'Spine of sphenoid bone', 'Scaphoid fossa'],
+  'Sphenoid bone': ['Optic canal', 'Dorsum sellae', 'Posterior clinoid process', 'Tuberculum sellae', 'Carotid sulcus', 'Lesser wing', 'Lateral pterygoid plate', 'Medial pterygoid plate', 'Pterygoid hamulus', 'Pterygoid canal', 'Spine of sphenoid bone', 'Scaphoid fossa'],
   'Occipital bone': ['Foramen magnum', 'Occipital condyle', 'Hypoglossal canal', 'Condylar canal', 'Pharyngeal tubercle', 'Jugular notch of occipital bone', 'External occipital protuberance', 'Internal occipital protuberance', 'Superior nuchal line', 'Inferior nuchal line', 'Groove for transverse sinus'],
   'Frontal bone': ['Glabella', 'Supra-orbital notch', 'Frontal crest', 'Foramen caecum of frontal bone', 'Zygomatic process of frontal bone', 'Temporal line', 'Fossa for lacrimal gland', 'Frontal eminence'],
   'Parietal bone': ['Superior temporal line', 'Inferior temporal line', 'Groove for middle meningeal artery', 'Parietal eminence', 'Parietal foramen'],
