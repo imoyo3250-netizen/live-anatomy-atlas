@@ -3,6 +3,7 @@ import {
   BRACHIAL_PLEXUS_NODES,
   type PlexusLesionNode,
 } from './brachialPlexus';
+import { ROOT_INJURY_NODES } from './rootInjuries';
 import { getReverseRelations, getStructureById } from '../lib/anatomyGraph';
 import type { CuratedRegionId } from '../types/anatomy';
 
@@ -26,7 +27,7 @@ export const NERVE_MAP_REGIONS: NerveMapRegionMeta[] = [
     title: 'Brachial plexus (C5–T1)',
     subtitle: 'Upper limb · Two-way lesion map',
     description:
-      'Click any trunk, cord, or terminal branch to simulate a lesion and highlight affected muscles and nerves on the 3D upper limb.',
+      'Click any root, trunk, cord, or terminal branch to simulate a lesion and highlight affected muscles and nerves on the 3D upper limb. The skin chart below shows what goes numb.',
     defaultLesionId: 'musculocutaneous-nerve',
   },
   {
@@ -71,10 +72,11 @@ export const NERVE_MAP_REGIONS: NerveMapRegionMeta[] = [
   },
 ];
 
-const UPPER_LIMB_NODES: RegionalLesionNode[] = BRACHIAL_PLEXUS_NODES.map((n) => ({
-  ...n,
-  region: 'upper-limb',
-}));
+const UPPER_LIMB_NODES: RegionalLesionNode[] = [
+  ...BRACHIAL_PLEXUS_NODES.map((n) => ({ ...n, region: 'upper-limb' as const })),
+  // A root lights the muscles that test it, which it shares with other roots
+  ...ROOT_INJURY_NODES.map((n) => ({ ...n, region: 'upper-limb' as const, extraHighlightIds: n.testMuscleIds })),
+];
 
 const LOWER_LIMB_NODES: RegionalLesionNode[] = [
   {

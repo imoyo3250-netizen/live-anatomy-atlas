@@ -1,6 +1,10 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { BookOpen, ChevronDown, Info } from 'lucide-react';
+import { SkinChart, type SkinChartMode } from './SkinChart';
 import { SourceList } from './SourceList';
+import { isRootInjury } from '../data/armSkin';
+import { ROOT_INJURY_NODES } from '../data/rootInjuries';
+import { getStructureById } from '../lib/anatomyGraph';
 import {
   getAffectedMusclesForRegionalLesion,
   getLesionNodesForRegion,
@@ -26,6 +30,8 @@ interface Hotspot {
   lbl: string;
   lx: number;
   ly: number;
+  /** Said aloud when the diagram already prints the name beside the dot. */
+  aria?: string;
 }
 
 function renderHotspots(
@@ -45,7 +51,7 @@ function renderHotspots(
             className="cursor-pointer group"
             role="button"
             tabIndex={0}
-            aria-label={`Simulate lesion at ${pt.lbl}`}
+            aria-label={`Simulate lesion at ${pt.aria ?? pt.lbl}`}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
@@ -95,6 +101,10 @@ const RegionSvgDiagram: React.FC<{
 
   if (region === 'upper-limb') {
     const hotspots: Hotspot[] = [
+      ...[44, 76, 130, 184, 216].map((y, i) => {
+        const { id, label } = ROOT_INJURY_NODES[i];
+        return { id, x: 38, y, lbl: '', lx: 38, ly: y, aria: label };
+      }),
       { id: 'superior-trunk', x: 118, y: 60, lbl: 'Superior', lx: 95, ly: 50 },
       { id: 'inferior-trunk', x: 118, y: 200, lbl: 'Inferior', lx: 96, ly: 222 },
       { id: 'suprascapular-nerve', x: 158, y: 30, lbl: 'Suprascap.', lx: 180, ly: 34 },
@@ -472,16 +482,32 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
   const regionMeta = useMemo(() => getNerveMapRegionMeta(region), [region]);
   const regionNodes = useMemo(() => getLesionNodesForRegion(region), [region]);
 
+  // Single roots first, as the diagram reads from left to right
+  const pillNodes = useMemo(
+    () => [...regionNodes].sort((a, b) => Number(isRootInjury(b.id)) - Number(isRootInjury(a.id))),
+    [regionNodes]
+  );
+
   const activeNode = useMemo(() => {
     const found = getRegionalLesionById(selectedLesionId);
     if (found && found.region === region) return found;
     return regionNodes[0];
   }, [selectedLesionId, region, regionNodes]);
 
-  const affectedMuscles = useMemo(
-    () => (activeNode ? getAffectedMusclesForRegionalLesion(activeNode.id) : []),
-    [activeNode]
-  );
+  const rootInjury = ROOT_INJURY_NODES.find((n) => n.id === activeNode?.id);
+  const affectedMuscles = useMemo(() => {
+    const tested = ROOT_INJURY_NODES.find((n) => n.id === activeNode?.id)?.testMuscleIds;
+    if (tested) return tested.map((id) => ({ id, name: getStructureById(id)?.name ?? id, extent: undefined }));
+    return activeNode ? getAffectedMusclesForRegionalLesion(activeNode.id) : [];
+  }, [activeNode]);
+
+  const [skinMode, setSkinMode] = useState<SkinChartMode>('root');
+  const [picks, setPicks] = useState(0);
+  const selectLesion = (id: string) => {
+    setPicks((n) => n + 1);
+    onSelectLesion(id);
+  };
+  const quizzing = region === 'upper-limb' && skinMode === 'quiz';
 
   if (!activeNode) return null;
 
@@ -528,19 +554,19 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
         <RegionSvgDiagram
           region={region}
           activeNode={activeNode}
-          onSelectLesion={onSelectLesion}
+          onSelectLesion={selectLesion}
         />
       </div>
 
       {/* Quick lesion selector pills */}
       <div className="flex flex-wrap gap-1.5">
-        {regionNodes.map((node) => {
+        {pillNodes.map((node) => {
           const on = node.id === activeNode.id;
           return (
             <button
               key={node.id}
               type="button"
-              onClick={() => onSelectLesion(node.id)}
+              onClick={() => selectLesion(node.id)}
               aria-pressed={on}
               className={`rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
                 on
@@ -554,8 +580,19 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
         })}
       </div>
 
-      {/* Clinical Findings Card */}
-      <div className="rounded-lg border border-atlas-ochre/45 bg-atlas-panelSoft/70 p-3.5 space-y-3 text-xs">
+      {region === 'upper-limb' && (
+        <SkinChart
+          lesionId={activeNode.id}
+          defaultLesionId={regionMeta.defaultLesionId}
+          picks={picks}
+          mode={skinMode}
+          onChangeMode={setSkinMode}
+          onSelectLesion={selectLesion}
+        />
+      )}
+
+      {/* Clinical Findings Card, put away during the quiz so it gives no answers */}
+      {!quizzing && <div className="rounded-lg border border-atlas-ochre/45 bg-atlas-panelSoft/70 p-3.5 space-y-3 text-xs">
         <div className="space-y-1">
           <div className="flex items-center justify-between gap-2">
             <span className="font-semibold text-atlas-artery uppercase tracking-wider">
@@ -595,7 +632,7 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
         {affectedMuscles.length > 0 && (
           <div className="pt-2 border-t border-atlas-border/70 space-y-1.5">
             <div className="font-semibold text-atlas-ink">
-              Affected muscles highlighted in 3D ({affectedMuscles.length})
+              {rootInjury ? 'Muscles that test this root' : 'Affected muscles'}, highlighted in 3D ({affectedMuscles.length})
             </div>
             <div className="flex flex-wrap gap-1.5">
               {affectedMuscles.map((m) => (
@@ -619,7 +656,7 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
           <BookOpen className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
           <SourceList sources={[activeNode.source]} />
         </div>
-      </div>
+      </div>}
     </div>
   );
 };
