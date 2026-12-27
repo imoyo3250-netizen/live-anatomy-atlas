@@ -11,7 +11,7 @@ const noop = () => undefined;
 
 function litSciaticRoots(lesionId: string): string[] {
   const { container } = render(
-    <NerveMapPanel region="lower-limbs" selectedLesionId={lesionId} onChangeRegion={noop} onSelectLesion={noop} onInspectStructure={noop} />
+    <NerveMapPanel region="lower-limbs" selectedLesionId={lesionId} unlit={false} onChangeUnlit={noop} onChangeRegion={noop} onSelectLesion={noop} onInspectStructure={noop} />
   );
   const lines = [...container.querySelectorAll('[data-sciatic-root]')];
   expect(lines).toHaveLength(5);

@@ -28,7 +28,8 @@ c7_c8_front = curve([(108, 428), (101, 455), (96, 480), (88, 502)])
 back_outer = curve([(118, 262), (126, 340), (125, 420), (133, 456), (142, 476)])
 back_inner = curve([(118, 262), (114, 350), (108, 430), (97, 478), (88, 502)])
 elbow_back = curve([(200, 296), (146, 284), (118, 262)])
-t2 = P((0, 60), (98, 60), *curve([(100, 130), (92, 172), (60, 192)]), (0, 196))
+# Starts above the edge of C4, which is handed out first, so no sliver is left between them
+t2 = P((0, 40), (98, 40), *curve([(100, 130), (92, 172), (60, 192)]), (0, 196))
 ALL = box(0, 0, 300, 600)
 
 ROOTS_FRONT = [

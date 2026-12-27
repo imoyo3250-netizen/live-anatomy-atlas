@@ -157,12 +157,17 @@ function CompareFacts({ rootId, nerveId }: { rootId: string; nerveId: string }) 
   );
 }
 
-function RootOrNerveQuiz({ chart }: { chart: LimbSkin }) {
+function RootOrNerveQuiz({ chart, onChangeUnlit }: { chart: LimbSkin; onChangeUnlit: (unlit: boolean) => void }) {
   const cases = chart.cases;
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [right, setRight] = useState(0);
   const done = index >= cases.length;
+  // Every case starts with nothing lit, as a lit nerve could be one of its choices
+  useEffect(() => {
+    onChangeUnlit(true);
+    return () => onChangeUnlit(false);
+  }, [index, onChangeUnlit]);
   const restart = () => {
     setIndex(0);
     setPicked(null);
@@ -245,6 +250,7 @@ export function SkinChart({
   picks,
   mode: chosenMode,
   onChangeMode,
+  onChangeUnlit,
   onSelectLesion,
 }: {
   chart: LimbSkin;
@@ -254,6 +260,8 @@ export function SkinChart({
   picks: number;
   mode: SkinChartMode;
   onChangeMode: (mode: SkinChartMode) => void;
+  /** True as each quiz case starts and for an area with no nerve on the map, then false. Must be stable. */
+  onChangeUnlit: (unlit: boolean) => void;
   onSelectLesion: (lesionId: string) => void;
 }) {
   // The panel keeps the view from one region to the next, but the trunk has only the one
@@ -289,6 +297,14 @@ export function SkinChart({
     onChangeMode(naturalMode(numbSkinFor(lesionId)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lesionId, picks]);
+
+  // Such an area has no nerve on the map, so the one chosen before must not look like its answer
+  const extraShown = extra !== null && (mode === 'root' || mode === 'nerve');
+  useEffect(() => {
+    if (!extraShown) return;
+    onChangeUnlit(true);
+    return () => onChangeUnlit(false);
+  }, [extraShown, onChangeUnlit]);
 
   const skin = numbSkinFor(lesionId);
   const node = getRegionalLesionById(lesionId);
@@ -410,7 +426,7 @@ export function SkinChart({
         </>
       )}
 
-      {mode === 'quiz' && <RootOrNerveQuiz chart={chart} />}
+      {mode === 'quiz' && <RootOrNerveQuiz chart={chart} onChangeUnlit={onChangeUnlit} />}
 
       <details className="text-xs text-atlas-muted">
         <summary className="cursor-pointer font-medium">Where the areas come from</summary>
