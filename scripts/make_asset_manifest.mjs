@@ -18,6 +18,7 @@ export const FORMAT = 1;
 const IGNORED = new Set(['.DS_Store', 'Thumbs.db']);
 /** Only the website uses these so far. Listing them would make the app download files it cannot show. */
 const WEBSITE_ONLY = new Set(['body-rest/attachments.glb', 'body-rest/attachments.made.glb']);
+const WEBSITE_ONLY_DIRS = new Set(['ct/visible-human-female-knee', 'ct/visible-human-female-foot']);
 
 /** Paths under `root` of every file in the asset folders, with forward slashes, sorted. */
 export function listAssetFiles(root, dirs = ASSET_DIRS) {
@@ -26,8 +27,9 @@ export function listAssetFiles(root, dirs = ASSET_DIRS) {
     for (const entry of fs.readdirSync(path.join(root, rel), { withFileTypes: true })) {
       if (IGNORED.has(entry.name) || entry.name.startsWith('.')) continue;
       const child = `${rel}/${entry.name}`;
-      if (entry.isDirectory()) walk(child);
-      else if (entry.isFile() && !WEBSITE_ONLY.has(child.split('/').slice(1).join('/'))) found.push(child);
+      if (entry.isDirectory()) {
+        if (!WEBSITE_ONLY_DIRS.has(child)) walk(child);
+      } else if (entry.isFile() && !WEBSITE_ONLY.has(child.split('/').slice(1).join('/'))) found.push(child);
     }
   };
   for (const dir of dirs) {

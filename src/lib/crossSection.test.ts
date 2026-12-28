@@ -163,6 +163,13 @@ describe('spaces that are not fat', () => {
     expect(found('Lower first molar tooth', 'bones')).toEqual([false, false, false, false, false, true]);
   });
 
+  it('reach down to the soft palate behind the nose, so no fat shows above it', () => {
+    const nose = CLEAR_SPACES.find((s) => s.holds('Mucosa of nasal cavity', 'organs', false))!;
+    expect(nose.holds('Nasopharynx', 'organs', false)).toBe(true);
+    expect(nose.holds('Soft palate', 'organs', false)).toBe(true);
+    expect(nose.holds('Tongue', 'organs', false)).toBe(false);
+  });
+
   it('do not follow the nerves out of the skull, or into the thyroid gland', () => {
     expect(found('Trigeminal nerve (V)', 'nerves', true)).toEqual([false, false, false, false, false, false]);
     expect(found('Nucleus of abducens nerve', 'nerves', true)[1]).toBe(true);

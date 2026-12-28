@@ -4,19 +4,23 @@ import { ThreeEvent, useFrame, useThree } from '@react-three/fiber';
 import {
   CLEAR_SPACES,
   cutColour,
+  cutInnerSide,
   cutPart,
   hasOpenEnds,
   holdsClearSpace,
   isAirway,
   isFilledChannel,
+  isHeartChamber,
   isHollow,
   JOINED_HOLLOWS,
   prepareForSlicing,
+  readyInnerSide,
   type ClearSpace,
   type PartCut,
   type SliceablePart,
 } from '../lib/crossSection';
-import { findFatArea, findJoinedLumen, findLumen, findSpaceAround } from '../lib/cutFat';
+import { findFatArea, findLumen, findSpaceAround } from '../lib/cutFat';
+import { closeInnerLines, fillRings } from '../lib/hollowWall';
 import { isMeshInScope } from '../lib/anatomyGraph';
 import { SLICE_AXES } from '../lib/sliceAxes';
 import type { LayerId, SliceAxis } from '../types/anatomy';
@@ -223,6 +227,30 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
   const lastCenters = useRef('');
   const facePart = useRef<{ ends: number[]; entries: SliceEntry[] }>({ ends: [], entries: [] });
 
+  const getPart = (entry: SliceEntry) => {
+    let part = prepared.current.get(entry.mesh);
+    if (!part) {
+      part = prepareForSlicing(entry.geometry, entry.matrixWorld, entry.layer, entry.baseName);
+      prepared.current.set(entry.mesh, part);
+    }
+    return part;
+  };
+
+  // One hollow organ at a time while nothing else is going on, so the slider never waits for them
+  useEffect(() => {
+    if (!showsFat) return;
+    const left = entries.filter((entry) => hasOpenEnds(entry.baseName));
+    let timer = 0;
+    const next = () => {
+      const entry = left.pop();
+      if (!entry) return;
+      readyInnerSide(getPart(entry));
+      timer = window.setTimeout(next, 60);
+    };
+    timer = window.setTimeout(next, 300);
+    return () => window.clearTimeout(timer);
+  }, [entries, showsFat]);
+
   // Runs before drawing. Follows each part's live visibility and colour, so layers, highlights,
   // hiding and isolating all apply to the cut surface too.
   useFrame(() => {
@@ -251,14 +279,6 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     if (look.length === previous.length && look.every((x, i) => x === previous[i])) return;
     lastLook.current = look;
 
-    const getPart = (entry: SliceEntry) => {
-      let part = prepared.current.get(entry.mesh);
-      if (!part) {
-        part = prepareForSlicing(entry.geometry, entry.matrixWorld, entry.layer, entry.baseName);
-        prepared.current.set(entry.mesh, part);
-      }
-      return part;
-    };
     const colourOf = (entry: SliceEntry) => {
       const material = entry.mesh.material as THREE.MeshStandardMaterial;
       const own = material.userData.plainColour ? cutColour(entry.baseName) : null;
@@ -272,8 +292,11 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
       let cut = cuts.current.byMesh.get(entry.mesh);
       if (cut === undefined) {
         cut = cutPart(getPart(entry), axis, height);
-        if (cut && hasFat && cut.fill.length > 0 && cut.cavities.length === 0 && hasOpenEnds(entry.baseName)) {
-          cut.cavities = findLumen(cut.fill);
+        if (cut && hasFat && cut.fill.length > 0) {
+          if (hasOpenEnds(entry.baseName)) {
+            cut.innerLines = cutInnerSide(getPart(entry), axis, height);
+            for (const value of fillRings(closeInnerLines(cut.innerLines))) cut.cavities.push(value);
+          } else if (isHeartChamber(entry.baseName) && cut.cavities.length === 0) cut.cavities = findLumen(cut.fill);
         }
         cuts.current.byMesh.set(entry.mesh, cut);
       }
@@ -410,11 +433,11 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     const joined: Array<{ area: number[]; color: THREE.Color }> = [];
     if (fatArea.length > 0) {
       for (const organ of JOINED_HOLLOWS) {
-        const lengths = parts.filter((p) => organ.test(p.entry.baseName) && p.cut.fill.length > 0);
+        const lengths = parts.filter((p) => organ.test(p.entry.baseName) && p.cut.innerLines?.length);
         if (lengths.length < 2) continue;
         const { color: tint, strength } = colourOf(lengths[0].entry);
         joined.push({
-          area: findJoinedLumen(lengths.map((p) => p.cut.fill)),
+          area: fillRings(closeInnerLines(lengths.flatMap((p) => p.cut.innerLines!))),
           color: tint.clone().lerp(PAPER, 1 - strength).lerp(PAPER, LUMEN_FADE),
         });
       }

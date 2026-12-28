@@ -66,6 +66,13 @@ it('is not changed by files outside the asset folders', () => {
   expect(buildAssetManifest(dist).version).toBe(before);
 });
 
+it('leaves out the knee and foot CT, which only the website shows', () => {
+  const before = buildAssetManifest(dist);
+  put('ct/visible-human-female-knee/meta-male.json', '{}');
+  put('ct/visible-human-female-foot/labels.bin', 'labels');
+  expect(buildAssetManifest(dist)).toEqual(before);
+});
+
 it('writes asset-manifest.json from the command line', () => {
   const run = spawnSync(process.execPath, [script, dist], { encoding: 'utf8' });
   expect(run.status).toBe(0);

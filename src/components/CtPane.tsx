@@ -44,6 +44,8 @@ interface CtPaneProps {
   onScroll: (pixels: number) => void;
   /** Why the region is not on the scan at this level, and where to go instead. */
   missing?: string;
+  /** The model is still loading, so there is no slice to show yet. */
+  isWaiting?: boolean;
   goToLabel?: string;
   onGoToCovered: () => void;
   className?: string;
@@ -74,6 +76,7 @@ export const CtPane: React.FC<CtPaneProps> = ({
   onScroll,
   missing = 'This scan runs from the top of the head to mid-thigh.',
   goToLabel = 'Go to the abdomen',
+  isWaiting = false,
   onGoToCovered,
   className = '',
 }) => {
@@ -106,6 +109,8 @@ export const CtPane: React.FC<CtPaneProps> = ({
 
   const count = scan ? scan.size[CT_AXIS[axis]] : 0;
   const isInside = index >= 0 && index < count;
+  /** The knee and foot scans end in air on every side but the top and bottom. */
+  const isBeside = scan !== null && isDonor && axis !== 'axial' && !isInside && !isWaiting;
   const slice = useMemo(() => (scan && isInside ? cutCt(scan, axis, index) : null), [scan, axis, index, isInside]);
   /** Air all over, as between two legs. */
   const isEmpty = useMemo(() => slice !== null && slice.grey.every((g) => g < 24), [slice]);
@@ -390,17 +395,21 @@ export const CtPane: React.FC<CtPaneProps> = ({
         </div>
       )}
 
-      {isEmpty && (
+      {(isEmpty || isBeside) && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center">
           <p>This slice passes beside the scanned body, so there is nothing to show.</p>
         </div>
       )}
 
-      {scan && !isInside && (
+      {scan && !isInside && !isWaiting && !isBeside && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
-          <p>{missing}</p>
-          <button type="button" onClick={onGoToCovered} className="underline underline-offset-2">
-            {goToLabel}
+          <p>{isDonor ? 'The scan stops before this slice.' : missing}</p>
+          <button
+            type="button"
+            onClick={() => (isDonor ? onGoTo(index < 0 ? 0 : count - 1) : onGoToCovered())}
+            className="underline underline-offset-2"
+          >
+            {isDonor ? 'Go to the nearest scanned slice' : goToLabel}
           </button>
         </div>
       )}
@@ -442,10 +451,14 @@ export const CtPane: React.FC<CtPaneProps> = ({
         )}
         {/* With one line only, what to do next comes first, then a note on the outline, then the beta line */}
         <span className={`text-[11px] text-[#C9C1B2] ${isSmall && (hasMessage || !(main && note && outlineMode !== 'none')) ? 'hidden' : ''}`}>
-          {main && note && outlineMode !== 'none' ? note : isDonor ? 'A female body donor, not the model' : 'A different person from the model'}
+          {main && note && outlineMode !== 'none'
+            ? note
+            : isDonor
+            ? 'A female body donor, not the model'
+            : `A different person from the model${scan?.isTurned ? ', cut at the angle his hand lies' : ''}`}
         </span>
         {scan && selectedName && selected.length === 0 && (
-          <span className="text-[11px] text-[#C9C1B2]">{selectedName} is not outlined on this scan</span>
+          <span className="text-[11px] text-[#C9C1B2]">{selectedName} is not outlined {scan.isTurned ? 'in this view' : 'on this scan'}</span>
         )}
         {nearest && (shown.length === 0 || isSliver) && (
           <span className="rounded bg-atlas-panel px-2 py-1 text-atlas-ink">
@@ -462,7 +475,11 @@ export const CtPane: React.FC<CtPaneProps> = ({
         {scan && !(isSmall && (hasMessage || (main && note && outlineMode !== 'none'))) && (
           <span data-ct-beta className="basis-full text-[11px] text-[#C9C1B2]">
             {isSmall
-              ? `Beta: ${isDonor ? 'a body donor' : 'a different person'}, and outlines may be wrong.`
+              ? scan.isTurned
+                ? 'Beta: a different person, cut at the angle his hand lies.'
+                : `Beta: ${isDonor ? 'a body donor' : 'a different person'}, and outlines may be wrong.`
+              : scan.isTurned
+              ? 'Beta: his fingers are bent, so they may not line up.'
               : `Beta: outlines were drawn by ${isDonor ? 'AI and software' : 'software'} and may be wrong in places.`}
           </span>
         )}

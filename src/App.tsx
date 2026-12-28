@@ -1498,6 +1498,7 @@ export default function App() {
               onChangeWindow={(window) => setPickedWindow({ region: ctRegionName, window })}
               axis={sliceAxis}
               index={ctIndex}
+              isWaiting={slicePosition === null}
               selectedMeshes={selectedMeshes}
               selectedName={selectedName}
               hoveredMesh={hoveredMeshName}
