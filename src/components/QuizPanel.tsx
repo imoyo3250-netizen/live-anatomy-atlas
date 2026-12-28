@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, ChevronDown, ChevronRight, RotateCcw, Send, XCircle } from 'lucide-react';
 import { getStructureById, isInThisBody, stripSide } from '../lib/anatomyGraph';
+import { correctName } from '../lib/partNames';
 import { getNameSuggestions, matchSpotTestAnswer } from '../lib/quizEngine';
 import {
   CURATED_REGIONS,
@@ -336,13 +337,13 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
                 {attempt.correct ? (
                   <>
                     <CheckCircle2 className="w-4 h-4 text-atlas-teal shrink-0" />
-                    <span>Correct: {stripSide(attempt.submittedLabel)}</span>
+                    <span>Correct: {correctName(stripSide(attempt.submittedLabel))}</span>
                   </>
                 ) : (
                   <>
                     <XCircle className="w-4 h-4 text-atlas-artery shrink-0" />
                     <span>
-                      Not quite ({stripSide(attempt.submittedLabel)})
+                      Not quite ({correctName(stripSide(attempt.submittedLabel))})
                     </span>
                   </>
                 )}

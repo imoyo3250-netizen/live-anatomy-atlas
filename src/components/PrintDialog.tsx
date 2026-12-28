@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Download, X } from 'lucide-react';
 import { getMeshInfo } from '../lib/anatomyGraph';
+import { correctName } from '../lib/partNames';
 import {
   buildPrintFile,
   getPrintSize,
@@ -59,9 +60,9 @@ export const PrintDialog: React.FC<PrintDialogProps> = ({ parts, title, onClose 
     [prepared, hasBothSides, side]
   );
   const size = meshes.length > 0 ? getPrintSize(meshes) : null;
-  const thin = meshes.filter((m) => m.isThin).map((m) => m.name);
-  const walled = meshes.filter((m) => m.isWalled).map((m) => m.name);
-  const open = meshes.filter((m) => m.needsRepair).map((m) => m.name);
+  const thin = meshes.filter((m) => m.isThin).map((m) => correctName(m.name));
+  const walled = meshes.filter((m) => m.isWalled).map((m) => correctName(m.name));
+  const open = meshes.filter((m) => m.needsRepair).map((m) => correctName(m.name));
 
   const download = () => {
     const file = buildPrintFile(meshes, hasBothSides && side !== 'both' ? `${title} ${side}` : title, format);

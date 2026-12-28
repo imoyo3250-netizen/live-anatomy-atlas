@@ -1,5 +1,6 @@
 import { IS_FEMALE } from '../data/body';
 import femaleSources from '../data/generated/female-sources.json';
+import { correctName } from './partNames';
 import * as THREE from 'three';
 import { strToU8, zipSync } from 'three/examples/jsm/libs/fflate.module.js';
 
@@ -372,7 +373,7 @@ export function build3mf(meshes: PrintMesh[], title: string, credits: string): U
       faces.push(`<triangle v1="${mesh.triangles[t]}" v2="${mesh.triangles[t + 1]}" v3="${mesh.triangles[t + 2]}"/>`);
     }
     return (
-      `<object id="${i + 2}" type="model" name="${escapeXml(mesh.name)}" pid="1" pindex="${colors.indexOf(mesh.color)}">` +
+      `<object id="${i + 2}" type="model" name="${escapeXml(correctName(mesh.name))}" pid="1" pindex="${colors.indexOf(mesh.color)}">` +
       `<mesh><vertices>${vertices.join('')}</vertices><triangles>${faces.join('')}</triangles></mesh></object>`
     );
   });
@@ -493,7 +494,7 @@ function getFemaleCredits(meshes: PrintMesh[]): string[] {
 }
 
 export function getCreditsText(meshes: PrintMesh[], female = IS_FEMALE): string {
-  const walled = meshes.filter((m) => m.isWalled).map((m) => m.name);
+  const walled = meshes.filter((m) => m.isWalled).map((m) => correctName(m.name));
   return [
     'From the Live Anatomy Atlas: https://github.com/musi27/live-anatomy-atlas',
     '',
@@ -510,7 +511,7 @@ export function getCreditsText(meshes: PrintMesh[], female = IS_FEMALE): string 
     'If you share this file or a changed version, keep these credits and use the same licence.',
     '',
     ...(walled.length > 0 ? [`Thin surfaces given a ${WALL_MM} mm wall for printing: ${walled.join(', ')}.`, ''] : []),
-    `Parts: ${meshes.map((m) => m.name).join(', ')}.`,
+    `Parts: ${meshes.map((m) => correctName(m.name)).join(', ')}.`,
     '',
     'For education only. Not for clinical decisions, surgical planning or medical devices.',
     ...(female && meshes.some((m) => femaleSources.pilsen.includes(m.name)) ? ['', 'Pilsen pelvic model:', femaleSources.pilsenNotice] : []),

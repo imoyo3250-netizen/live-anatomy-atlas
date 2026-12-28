@@ -43,6 +43,7 @@ import { isInView, LandmarkDots, type LandmarkDot } from './LandmarkDots';
 import { SLICE_AXES } from '../lib/sliceAxes';
 import { withOwnColour } from '../lib/ownColour';
 import { rootsParts } from '../lib/rootsWording';
+import { correctName } from '../lib/partNames';
 import { CrossSection, isOnKeptSide, type ActiveSlice } from './CrossSection';
 import type { SliceExtent } from './SliceControls';
 import { SceneProgress } from './SceneStatus';
@@ -2318,8 +2319,9 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
         sublabel = rec.type.charAt(0).toUpperCase() + rec.type.slice(1);
       }
     } else if (selectedRawMeshName) {
-      label = stripSide(selectedRawMeshName);
-      targetBases.add(label);
+      const base = stripSide(selectedRawMeshName);
+      label = correctName(base);
+      targetBases.add(base);
     }
 
     const matching = findEntriesToFrame(allEntries, targetBases, scope, selectedSide);
