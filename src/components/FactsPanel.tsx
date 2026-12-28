@@ -678,7 +678,6 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
             <h2 className="text-xl font-serif font-semibold text-atlas-ink leading-snug mt-0.5">
               {correctName(displayName)}
             </h2>
-            <p className="text-xs font-mono text-atlas-muted mt-0.5">{correctName(selectedRawMeshName)}</p>
           </div>
           <div className="flex items-center gap-1 shrink-0">
             {phoneSelectSeveral}
