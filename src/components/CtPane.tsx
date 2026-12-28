@@ -31,6 +31,8 @@ interface CtPaneProps {
   mriTitle?: string;
   /** Who drew the outlines. */
   outlinedBy?: string;
+  /** The scan is narrower than the body, so its sides are not the edge of the person. */
+  isNarrow?: boolean;
   /** Contrast shown. */
   ctWindow: CtWindow;
   onChangeWindow: (next: CtWindow) => void;
@@ -69,6 +71,7 @@ export const CtPane: React.FC<CtPaneProps> = ({
   isDonor = false,
   mriTitle,
   outlinedBy = isDonor ? 'AI and software' : 'software',
+  isNarrow = false,
   ctWindow,
   onChangeWindow,
   axis,
@@ -120,7 +123,7 @@ export const CtPane: React.FC<CtPaneProps> = ({
   const count = scan ? scan.size[CT_AXIS[axis]] : 0;
   const isInside = index >= 0 && index < count;
   /** The scans of one region end in air on every side but the top and bottom. */
-  const isBeside = scan !== null && isRegional && axis !== 'axial' && !isInside && !isWaiting;
+  const isBeside = scan !== null && isRegional && !isNarrow && axis !== 'axial' && !isInside && !isWaiting;
   const slice = useMemo(() => (scan && isInside ? cutCt(scan, axis, index) : null), [scan, axis, index, isInside]);
   /** Air all over, as between two legs. */
   const isEmpty = useMemo(() => slice !== null && slice.grey.every((g) => g < 24), [slice]);

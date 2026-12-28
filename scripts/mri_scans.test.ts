@@ -6,7 +6,7 @@ import maleManifest from '../src/data/generated/body-manifest.json';
 import femaleManifest from '../src/data/generated/female-manifest.json';
 import { CT_FRAMES } from '../src/lib/ctRegions';
 import { getCtNames } from '../src/lib/ctNames';
-import { cutCt, findCtLabels, fromCtSlice, getCtSource, getCtView, toCtSlice, windowTable, type CtScan } from '../src/lib/ctScan';
+import { CT_AXIS, cutCt, findCtLabels, fromCtSlice, getCtSource, getCtView, toCtSlice, windowTable, type CtScan } from '../src/lib/ctScan';
 import { MRI_BY_BODY, MRI_SCANS, isMriSource } from '../src/lib/mriScans';
 import { buildShareableUrl, parseViewFromUrl } from '../src/lib/urlState';
 import { listAssetFiles } from './make_asset_manifest.mjs';
@@ -27,7 +27,7 @@ const SCANS = [...new Set(ENTRIES.map((e) => e.mri.source))].map((source) => {
   return { ...same[0], source, bodies: same.map((e) => e.body) };
 });
 /** Least share of outlines cut at the middle of their atlas part. Pelvic organs and vessels vary more from person to person. */
-const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'pelvis-perineum': 0.78 };
+const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'pelvis-perineum': 0.78, 'back-spine': 0.93 };
 
 describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
   const scope = region as ViewScope;
@@ -35,6 +35,8 @@ describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
   const load = (body: Body) =>
     ({ body, ...JSON.parse(fs.readFileSync(`${folder}/meta-${body}.json`, 'utf8')), hu: [0, 255], code: [0, 255], level: [], views: {}, isMri: true }) as unknown as CtScan & { body: Body };
   const scans = bodies.map(load);
+  /** Directions the scan is offered in. */
+  const axes = mri.only ? [mri.only] : AXES;
   const first = scans[0];
   const label = new Uint8Array(gunzipSync(fs.readFileSync(`${folder}/labels.bin`)));
 
@@ -97,7 +99,7 @@ describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
       scan.crop[2].forEach((slice, end) => expect(Math.abs(fromCtSlice(scan, 'axial', slice) - up[end])).toBeLessThan(0.001));
       expect(getCtView(scan, scope)).toBe(scan);
       const width = AXES.map((axis, i) => Math.abs(fromCtSlice(scan, axis, scan.crop[i][1]) - fromCtSlice(scan, axis, scan.crop[i][0])));
-      width.forEach((w, i) => expect(w / (scan.crop[i][1] - scan.crop[i][0])).toBeCloseTo(scan.mm / 1000, 3));
+      width.forEach((w, i) => i !== AXES.indexOf(mri.only!) && expect(w / (scan.crop[i][1] - scan.crop[i][0])).toBeCloseTo(scan.mm / 1000, 3));
     }
   });
 
@@ -111,7 +113,8 @@ describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
       isOn[2][Math.floor(i / (nx * ny))].add(l);
     });
     for (const scan of scans) {
-      AXES.forEach((axis, a) => {
+      axes.forEach((axis) => {
+        const a = AXES.indexOf(axis);
         const side = [0, 2, 1][a];
         const linked = scan.labels.flatMap((l, i) => {
           const { parts } = l!;
@@ -131,8 +134,8 @@ describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
 
   it('stays black past its edges', () => {
     const scan = { ...first, label, grey: new Uint8Array(label.length).fill(200) };
-    for (const axis of AXES) {
-      const slice = cutCt(scan, axis, 100);
+    for (const axis of axes) {
+      const slice = cutCt(scan, axis, Math.min(100, first.size[CT_AXIS[axis]] >> 1));
       const [u, v] = axis === 'axial' ? [0, 1] : axis === 'coronal' ? [0, 2] : [1, 2];
       expect(slice.width).toBe(first.crop[u][1] - first.crop[u][0] + 1);
       const inside = [u, v].map((k) => Math.min(first.crop[k][1], first.size[k] - 1) - Math.max(first.crop[k][0], 0) + 1);
@@ -146,7 +149,7 @@ describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
   });
 
   it('comes back from a shared link', () => {
-    const slice: SliceState = { axis: 'coronal', position: 0.01, flipped: false, flat: true, thick: false, ct: true, mri: true };
+    const slice: SliceState = { axis: mri.only ?? 'coronal', position: 0.01, flipped: false, flat: true, thick: false, ct: true, mri: true };
     vi.stubGlobal('window', { location: { origin: 'https://example.com', pathname: '/' } });
     const link = (at: ViewScope) =>
       parseViewFromUrl(new URL(buildShareableUrl({ selection: [], scope: at, visibleLayers: {} as never, showAttachments: false, isolated: false, slice, camera: null }), 'https://example.com').search).slice;
@@ -171,6 +174,20 @@ it('keeps the gluteal arteries on their own side of piriformis', () => {
       expect(middle(`${side} superior gluteal artery`), body).toBeGreaterThan(middle(`${side} inferior gluteal artery`));
     }
   }
+});
+
+it('numbers the spine from the top without a gap', () => {
+  const { labels } = JSON.parse(fs.readFileSync('public/mri/fudan-spine-male/meta-male.json', 'utf8')) as CtScan;
+  const levels = [...Array.from({ length: 5 }, (_, i) => `C${i + 3}`), ...Array.from({ length: 12 }, (_, i) => `T${i + 1}`), ...Array.from({ length: 5 }, (_, i) => `L${i + 1}`)];
+  const spine = ['Axis (C2)', ...levels.map((l) => `Vertebra ${l}`), 'Sacrum', 'Coccyx'];
+  const discs = ['C2', ...levels].map((l, i) => `Disc ${l}/${levels[i] ?? 'S1'}`);
+  const inOrder = [...spine.slice(0, 23).flatMap((v, i) => [v, discs[i]]), 'Sacrum', 'Coccyx'];
+  const middle = inOrder.map((name) => {
+    const label = labels.find((l) => l!.name === name)!;
+    expect(label, name).toBeDefined();
+    return label.lo[2] + label.hi[2];
+  });
+  middle.slice(1).forEach((m, i) => expect(m, inOrder[i + 1]).toBeLessThan(middle[i]));
 });
 
 it('is not downloaded by the app', () => {

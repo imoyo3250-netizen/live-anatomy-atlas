@@ -234,7 +234,7 @@ export default function App() {
     if (!tucksLayers) setTuckedLayersOpen(false);
   }, [tucksLayers]);
   const mriScan = MRI_SCANS[scope];
-  const showsMri = Boolean(slice?.mri && mriScan);
+  const showsMri = Boolean(slice?.mri && mriScan && (!mriScan.only || mriScan.only === slice.axis));
   const ctSource = getCtSource(scope, showsMri);
   const [ctScans, setCtScans] = useState<Partial<Record<string, CtScan>>>({});
   const wholeCtScan = ctScans[ctSource] ?? null;
@@ -1256,6 +1256,8 @@ export default function App() {
               slice={slice}
               extent={sliceExtent}
               hasMri={Boolean(mriScan)}
+              showsMri={showsMri}
+              mriOnly={mriScan?.only}
               pane={comparePane}
               onChangePane={setComparePane}
               onChange={handleChangeSlice}
@@ -1509,6 +1511,7 @@ export default function App() {
               onRetry={() => setCtFailed(false)}
               names={ctNames}
               isDonor={!showsMri && ctSource !== 'depict-044'}
+              isNarrow={showsMri && Boolean(mriScan!.only)}
               mriTitle={showsMri ? mriScan!.title : undefined}
               outlinedBy={showsMri ? mriScan!.outlinedBy : undefined}
               ctWindow={pickedWindow.window ?? getStartWindow(scope)}

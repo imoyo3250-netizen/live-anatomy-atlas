@@ -139,6 +139,18 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               resampled. The outlines were made with software, corrected by hand and reviewed by a surgeon and a radiologist; we
               smoothed, renamed and linked them, and they can be wrong.
             </p>
+            <p className="text-atlas-muted mt-1.5">
+              Spine: <strong>lumbosacral spine MRI dataset</strong>, Liu, Zhang, Zhou, Xu, Chu and Jia (
+              <a href="https://doi.org/10.6084/m9.figshare.c.7372564" target="_blank" rel="noreferrer" className="underline">
+                data
+              </a>
+              ),{' '}
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">
+                CC BY 4.0
+              </a>
+              . A healthy man; the volunteers agreed to open sharing. Cropped to the spine and evened out in brightness. We drew the
+              outlines with software, and they can be wrong.
+            </p>
           </div>
 
           <div>

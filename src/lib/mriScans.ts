@@ -1,5 +1,5 @@
 import { IS_FEMALE } from '../data/body';
-import type { ViewScope } from '../types/anatomy';
+import type { SliceAxis, ViewScope } from '../types/anatomy';
 
 const both = (name: string) => [`Right ${name}`, `Left ${name}`];
 
@@ -12,6 +12,8 @@ export interface MriScan {
   outlinedBy: string;
   /** Outlines worth naming, the most important first: a small picture has room for only some. */
   names: string[];
+  /** The one direction the scan is sharp in, when its slices are too far apart to cut it any other way. */
+  only?: SliceAxis;
 }
 
 type MriScans = Partial<Record<ViewScope, MriScan>>;
@@ -22,6 +24,11 @@ const PELVIS = [
   ...both('common and external iliac artery'), ...both('common and external iliac vein'), ...both('internal iliac artery and anterior division'), ...both('sciatic nerve'), 'Corpora cavernosa', 'Corpus spongiosum',
   ...both('ureter'), ...both('ductus deferens'), ...both('gluteus medius muscle'), ...both('gluteus minimus muscle'), ...both('obturator externus'),
   ...both('internal pudendal artery'), ...both('superior gluteal artery'), ...both('inferior gluteal artery'), ...both('S1 nerve root'), ...both('S2 nerve root'), ...both('ischio-anal fossa'), 'Vertebra L5',
+];
+
+const SPINE = [
+  'Spinal cord', 'Cauda equina', 'Sacrum', 'Coccyx', 'Axis (C2)', 'Atlas (C1)', 'Vertebra L5', 'Vertebra L1', 'Vertebra T12', 'Vertebra T1', 'Vertebra C7', 'Disc L5/S1', 'Disc L4/L5', 'Dural sac',
+  ...['L4', 'L3', 'L2', 'T11', 'T10', 'T9', 'T8', 'T7', 'T6', 'T5', 'T4', 'T3', 'T2', 'C6', 'C5', 'C4', 'C3'].map((level) => `Vertebra ${level}`),
 ];
 
 /**
@@ -46,6 +53,7 @@ export const MRI_BY_BODY: Record<'male' | 'female', MriScans> = {
   male: {
     ...SHARED,
     'pelvis-perineum': { source: 'pelvic-atlas-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software and doctors', names: PELVIS },
+    'back-spine': { source: 'fudan-spine-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software', names: SPINE, only: 'sagittal' },
   },
   female: {
     ...SHARED,
