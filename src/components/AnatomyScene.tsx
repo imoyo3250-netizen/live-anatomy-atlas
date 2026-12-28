@@ -647,6 +647,8 @@ const LayerMeshBatch: React.FC<{
   isolated: boolean;
   hiddenMeshes: Set<string>;
   highlight: HighlightResolution;
+  /** The selected part is not on the flat slice shown, so nothing fades around it. */
+  isFocusElsewhere: boolean;
   hoveredBases: Set<string>;
   quizVisual: QuizVisualState;
   materials: ReturnType<typeof createAtlasMaterials>;
@@ -670,6 +672,7 @@ const LayerMeshBatch: React.FC<{
   isolated,
   hiddenMeshes,
   highlight,
+  isFocusElsewhere,
   hoveredBases,
   quizVisual,
   materials,
@@ -907,7 +910,7 @@ const LayerMeshBatch: React.FC<{
             renderOrder = 1;
           }
         }
-      } else if (highlight.hasFocus) {
+      } else if (highlight.hasFocus && !isFocusElsewhere) {
         if (isPrimary) {
           material = materials.primary[tint];
           renderOrder = 8;
@@ -975,6 +978,7 @@ const LayerMeshBatch: React.FC<{
     isolated,
     hiddenMeshes,
     highlight,
+    isFocusElsewhere,
     hoveredBases,
     quizVisual,
     materials,
@@ -2143,6 +2147,15 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
   }, [isFlat, slice?.axis, sliceExtent, onSliceMove]);
 
   const [sliceCenters, setSliceCenters] = useState<Map<string, THREE.Vector3> | null>(null);
+  // Moving the slice off the selected part must not leave the whole picture faded around nothing
+  const isFocusElsewhere = useMemo(
+    () =>
+      isFlat &&
+      highlight.hasFocus &&
+      sliceCenters !== null &&
+      ![...sliceCenters.keys()].some((name) => highlight.primaryMeshBases.has(stripSide(name))),
+    [isFlat, highlight, sliceCenters]
+  );
 
   const regionBounds = useMemo<Partial<Record<ViewScope, RegionBound>>>(() => {
     const out: Partial<Record<ViewScope, RegionBound>> = {};
@@ -2499,6 +2512,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
               isolated={isolated}
               hiddenMeshes={hiddenMeshes}
               highlight={highlight}
+              isFocusElsewhere={isFocusElsewhere}
               hoveredBases={hoveredBases}
               quizVisual={quizVisual}
               materials={materials}
@@ -2557,6 +2571,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
                   isolated={isolated}
                   hiddenMeshes={hiddenMeshes}
                   highlight={highlight}
+                  isFocusElsewhere={isFocusElsewhere}
                   hoveredBases={hoveredBases}
                   quizVisual={quizVisual}
                   materials={materials}
@@ -2575,7 +2590,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
             entries={allEntries}
             showsFat={showsFat}
             fatFollowsVessels={getLimbView(scope)?.limb.label === 'Upper limb'}
-            fadesFat={highlight.hasFocus && !quizVisual.active}
+            fadesFat={highlight.hasFocus && !isFocusElsewhere && !quizVisual.active}
             onCentersChange={setSliceCenters}
             onSelectMesh={onSelectMesh}
             onHoverMesh={onHoverMesh}
