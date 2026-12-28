@@ -3,7 +3,7 @@ import type { SliceAxis, ViewScope } from '../types/anatomy';
 import { getTurnedHands } from './ctHand';
 import { CT_FRAMES } from './ctRegions';
 import { getLimbView } from './limbViews';
-import { MRI_SCANS, isMriSource } from './mriScans';
+import { MRI_SCANS, getJoinedSources, isMriSource } from './mriScans';
 import femaleCt from './ctScan-female.json';
 
 /** One outline on the scan, linked to the atlas parts it stands for. */
@@ -53,6 +53,8 @@ export interface CtScan extends CtMeta {
   isTurned?: true;
   /** An MRI: its stored values are the brightness to show, with no density scale. */
   isMri?: true;
+  /** Scans shown side by side as one. They keep their own volumes, and this one holds none. */
+  joined?: Array<{ scan: CtScan; /** Where its first voxel lies in this scan. */ at: number[]; /** Labels of the scans before it. */ skip: number }>;
 }
 
 /** Scan axis each slice direction moves along. */
@@ -108,7 +110,8 @@ const loading = new Map<string, Promise<CtScan>>();
 export function loadCtScan(source: string): Promise<CtScan> {
   let scan = loading.get(source);
   if (!scan) {
-    scan = fetchScan(source).catch((error) => {
+    const joins = getJoinedSources(source);
+    scan = (joins ? Promise.all(joins.map(loadCtScan)).then(([right, left]) => joinScans(right, left)) : fetchScan(source)).catch((error) => {
       loading.delete(source);
       throw error;
     });
@@ -162,6 +165,40 @@ async function fetchScan(source: string): Promise<CtScan> {
   const label = new Uint8Array(await labelBytes);
   if (label.length !== grey.length) throw new Error('labels.bin does not match the scan');
   return { ...(IS_FEMALE && !isMatched ? matchCtToFemale(meta) : meta), grey, label, ...(isMri && { isMri }) };
+}
+
+/**
+ * Two scans matched to the model, such as a right and a left knee, placed beside each other as the model's are.
+ * Both must be on the same scale. Only the heights that both cover are kept.
+ */
+export function joinScans(right: CtScan, left: CtScan): CtScan {
+  const step = right.map.map(([a, b]) => (b[1] - a[1]) / (b[0] - a[0]));
+  const shift = step.map((s, axis) => Math.round((interpolate(left.map[axis], 0) - interpolate(right.map[axis], 0)) / s));
+  // The first voxel both hold from the feet up, and the first either holds the other two ways
+  const start = shift.map((s, axis) => (axis === 2 ? Math.max(0, s) : Math.min(0, s)));
+  const size = shift.map((s, axis) => {
+    const ends = [right.size[axis], left.size[axis] + s];
+    return (axis === 2 ? Math.min(...ends) : Math.max(...ends)) - start[axis];
+  }) as CtScan['size'];
+  let skip = 0;
+  const joined = [right, left].map((scan, i) => {
+    const part = { scan, at: shift.map((s, axis) => (i === 0 ? 0 : s) - start[axis]), skip };
+    skip += scan.labels.length;
+    return part;
+  });
+  const move = (at: number[]) => (slice: number, axis: number) => Math.min(size[axis] - 1, Math.max(0, slice + at[axis]));
+  return {
+    ...right,
+    grey: new Uint8Array(0),
+    label: new Uint8Array(0),
+    size,
+    crop: size.map((n): [number, number] => [0, n - 1]),
+    map: right.map.map((pairs, axis) => [0, size[axis] - 1].map((slice): [number, number] => [slice, interpolate(pairs, slice + start[axis])])),
+    labels: joined.flatMap(({ scan, at }) =>
+      scan.labels.map((l) => l && { ...l, lo: l.lo.map(move(at)), hi: l.hi.map(move(at)), best: l.best.map(move(at)) })
+    ),
+    joined,
+  };
 }
 
 /** The scan framed and matched to the model for one region. */
@@ -266,6 +303,7 @@ export interface CtSlice {
 
 /** One slice as seen on a scan: from the feet, the front or the left, with the head or front at the top. */
 export function cutCt(scan: CtScan, axis: SliceAxis, index: number): CtSlice {
+  if (scan.joined) return cutJoined(scan, scan.joined, axis, index);
   const [nx, ny] = scan.size;
   const [uAxis, vAxis] = axis === 'axial' ? [0, 1] : axis === 'coronal' ? [0, 2] : [1, 2];
   const step = [1, nx, nx * ny];
@@ -293,6 +331,24 @@ export function cutCt(scan: CtScan, axis: SliceAxis, index: number): CtSlice {
     }
   }
   return { width, height, grey, label };
+}
+
+function cutJoined(scan: CtScan, joined: NonNullable<CtScan['joined']>, axis: SliceAxis, index: number): CtSlice {
+  const [uAxis, vAxis] = axis === 'axial' ? [0, 1] : axis === 'coronal' ? [0, 2] : [1, 2];
+  const [width, height] = [uAxis, vAxis].map((a) => scan.crop[a][1] - scan.crop[a][0] + 1);
+  const out: CtSlice = { width, height, grey: new Uint8Array(width * height), label: new Uint8Array(width * height) };
+  for (const { scan: part, at, skip } of joined) {
+    const slice = index - at[CT_AXIS[axis]];
+    if (slice < 0 || slice >= part.size[CT_AXIS[axis]]) continue;
+    const crop = scan.crop.map(([first, last], a): [number, number] => [first - at[a], last - at[a]]);
+    const { grey, label } = cutCt({ ...part, crop }, axis, slice);
+    for (let i = 0; i < grey.length; i++) {
+      // Where the edges of the two pictures overlap, one of them is air
+      if (grey[i] > out.grey[i]) out.grey[i] = grey[i];
+      if (label[i]) out.label[i] = label[i] + skip;
+    }
+  }
+  return out;
 }
 
 /** Screen brightness for each stored value in a given window. */

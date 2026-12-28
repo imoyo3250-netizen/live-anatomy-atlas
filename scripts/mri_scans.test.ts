@@ -6,8 +6,8 @@ import maleManifest from '../src/data/generated/body-manifest.json';
 import femaleManifest from '../src/data/generated/female-manifest.json';
 import { CT_FRAMES } from '../src/lib/ctRegions';
 import { getCtNames } from '../src/lib/ctNames';
-import { CT_AXIS, cutCt, findCtLabels, fromCtSlice, getCtSource, getCtView, toCtSlice, windowTable, type CtScan } from '../src/lib/ctScan';
-import { MRI_BY_BODY, MRI_SCANS, isMriSource } from '../src/lib/mriScans';
+import { CT_AXIS, cutCt, findCtLabels, fromCtSlice, getCtSource, getCtView, joinScans, toCtSlice, windowTable, type CtScan } from '../src/lib/ctScan';
+import { MRI_BY_BODY, MRI_SCANS, getJoinedSources, isMriSource } from '../src/lib/mriScans';
 import { buildShareableUrl, parseViewFromUrl } from '../src/lib/urlState';
 import { listAssetFiles } from './make_asset_manifest.mjs';
 import type { SliceAxis, SliceState, ViewScope } from '../src/types/anatomy';
@@ -16,7 +16,7 @@ const AXES: SliceAxis[] = ['sagittal', 'coronal', 'axial'];
 
 type Body = 'male' | 'female';
 const BODIES: Body[] = ['male', 'female'];
-const ENTRIES = BODIES.flatMap((body) => Object.entries(MRI_BY_BODY[body]).map(([region, mri]) => ({ region, mri, body })));
+const ENTRIES = BODIES.flatMap((body) => Object.entries(MRI_BY_BODY[body]).map(([region, mri]) => ({ region, mri, body }))).filter((e) => !e.mri.joins);
 const MESHES = {
   male: new Set(maleManifest.structures.map((s) => s.originalName)),
   female: new Set(femaleManifest.structures.map((s) => s.originalName)),
@@ -166,6 +166,64 @@ describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
     expect(link(scope)).toEqual(slice);
     expect(link('thorax')?.mri).toBeUndefined();
     expect(link('thorax')?.ct).toBe(true);
+  });
+});
+
+describe.each(BODIES)('MRI of both knees, %s', (body) => {
+  const mri = MRI_BY_BODY[body]['both-knees']!;
+  const sides = mri.joins!.map((source) => {
+    const label = new Uint8Array(gunzipSync(fs.readFileSync(`public/mri/${source}/labels.bin`)));
+    const meta = JSON.parse(fs.readFileSync(`public/mri/${source}/meta-${body}.json`, 'utf8'));
+    return { ...meta, hu: [0, 255], code: [0, 255], level: [], views: {}, isMri: true, label, grey: label } as CtScan;
+  });
+  const scan = joinScans(sides[0], sides[1]);
+
+  it('is the right and the left knee', () => {
+    expect(mri.joins).toEqual([MRI_BY_BODY[body]['right-knee']!.source, MRI_BY_BODY[body]['left-knee']!.source]);
+    expect(getCtSource('both-knees', true)).toBe(mri.source);
+    expect(getCtSource('both-knees')).toBe('visible-human-female-knee');
+    expect(isMriSource(mri.source)).toBe(true);
+    expect(getJoinedSources(mri.source)).toEqual(mri.joins);
+    expect(getCtView(scan, 'both-knees')).toBe(scan);
+    expect(scan.labels.length).toBeLessThan(256);
+    expect([...mri.names].sort()).toEqual(scan.labels.map((l) => l!.name).sort());
+  });
+
+  it('keeps every point of each knee where its own scan has it', () => {
+    for (const axis of AXES) {
+      for (const [i, side] of sides.entries()) {
+        const at = scan.joined![i].at[CT_AXIS[axis]];
+        // Half a voxel at most
+        for (const slice of [0, 200]) expect(Math.abs(fromCtSlice(scan, axis, slice + at) - fromCtSlice(side, axis, slice)), axis).toBeLessThan(0.00025);
+      }
+    }
+    scan.crop[2].forEach((slice, end) => expect(Math.abs(fromCtSlice(scan, 'axial', slice) - mri.up![body][end])).toBeLessThan(0.001));
+  });
+
+  it('shows each knee on its own side, under its own names', () => {
+    const slice = cutCt(scan, 'axial', scan.size[2] >> 1);
+    const spread = (name: string) => {
+      const id = scan.labels.findIndex((l) => l!.name === name) + 1;
+      const columns = [...slice.label].flatMap((l, i) => (l === id ? [i % slice.width] : []));
+      return { count: columns.length, middle: columns.reduce((sum, x) => sum + x, 0) / columns.length };
+    };
+    const [right, left] = ['Right tibia', 'Left tibia'].map(spread);
+    expect(right.count).toBeGreaterThan(1000);
+    expect(left.count).toBeGreaterThan(1000);
+    // The patient's right is on the left of the picture
+    expect(right.middle).toBeLessThan(slice.width / 2);
+    expect(left.middle).toBeGreaterThan(slice.width / 2);
+    for (const axis of AXES) {
+      const alone = cutCt(sides[1], axis, 180);
+      const both = cutCt(scan, axis, 180 + scan.joined![1].at[CT_AXIS[axis]]);
+      const count = (labels: Uint8Array, from: number) => labels.filter((l) => l > from).length;
+      // Its lowest or highest few millimetres are cut off, and the other knee may cover a little of its edge
+      expect(count(both.label, sides[0].labels.length) / count(alone.label, 0), axis).toBeGreaterThan(0.9);
+    }
+  });
+
+  it('finds both sides of a selected pair', () => {
+    expect(findCtLabels(scan, new Set(['Patella.r', 'Patella.l'].map((n) => scan.labels.find((l) => l!.parts.some((p) => p.mesh.endsWith(n)))!.parts[0].mesh))).map((l) => scan.labels[l - 1]!.name)).toEqual(['Right patella', 'Left patella']);
   });
 });
 

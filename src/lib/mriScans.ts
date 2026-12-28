@@ -6,6 +6,8 @@ const both = (name: string) => [`Right ${name}`, `Left ${name}`];
 export interface MriScan {
   /** Folder in public/mri, holding mri-N.webp, labels.bin and a meta file for each body it is shown beside. */
   source: string;
+  /** The right and the left scan this one is put together from. It then has no folder of its own. */
+  joins?: [string, string];
   /** Shown over the picture: the kind of image and who was scanned. */
   title: string;
   /** Who drew the outlines. */
@@ -38,6 +40,7 @@ const KNEE = (side: string) => [
   'tibial nerve', 'common fibular nerve', 'semitendinosus',
   'plantaris', 'tibialis anterior', 'tibialis posterior', 'extensor digitorum longus', 'fibularis longus', 'gracilis',
 ].map((name) => `${side} ${name}`);
+const [RIGHT_KNEE, LEFT_KNEE] = [KNEE('Right'), KNEE('Left')];
 
 /** Vertebrae are left out: each has its level written on it. */
 const SPINE = ['Spinal cord', 'Cauda equina', 'Dural sac', 'Sacrum', 'Coccyx'];
@@ -62,15 +65,24 @@ const SHARED: MriScans = {
     source: 'stanford-qdess-knee-left',
     title: 'Real MRI, healthy volunteer',
     outlinedBy: 'software',
-    names: KNEE('Left'),
+    names: LEFT_KNEE,
     up: { male: [0.350, 0.509], female: [0.348, 0.510] },
   },
   'right-knee': {
     source: 'stanford-qdess-knee',
     title: 'Real MRI, healthy volunteer',
     outlinedBy: 'software',
-    names: KNEE('Right'),
+    names: RIGHT_KNEE,
     up: { male: [0.354, 0.513], female: [0.353, 0.516] },
+  },
+  'both-knees': {
+    source: 'stanford-qdess-knees',
+    joins: ['stanford-qdess-knee', 'stanford-qdess-knee-left'],
+    title: 'Real MRI, healthy volunteer',
+    outlinedBy: 'software',
+    names: RIGHT_KNEE.flatMap((name, i) => [name, LEFT_KNEE[i]]),
+    // The stretch both scans cover
+    up: { male: [0.354, 0.509], female: [0.353, 0.510] },
   },
 };
 
@@ -90,3 +102,5 @@ export const MRI_SCANS = MRI_BY_BODY[IS_FEMALE ? 'female' : 'male'];
 
 const SOURCES = new Set(Object.values(MRI_SCANS).map((scan) => scan.source));
 export const isMriSource = (source: string) => SOURCES.has(source);
+const JOINED = new Map(Object.values(MRI_SCANS).flatMap((scan) => (scan.joins ? [[scan.source, scan.joins] as const] : [])));
+export const getJoinedSources = (source: string) => JOINED.get(source);
