@@ -161,7 +161,7 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
                 CC BY 4.0
               </a>
               . The right knee of a healthy volunteer, whose sex is not given. We reduced the grain, resampled the slices and
-              adjusted the brightness. We drew the outlines with software, and they can be wrong.
+              evened out the brightness. We drew the outlines with software, and they can be wrong.
             </p>
           </div>
 

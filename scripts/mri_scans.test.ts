@@ -131,7 +131,10 @@ describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
         });
         const hits = linked.filter(({ parts, id }) => {
           const middle = parts.reduce((sum, p) => sum + p.lo[side] + p.hi[side], 0) / parts.length / 2;
-          return isOn[a][Math.round(toCtSlice(scan, axis, middle))]?.has(id);
+          // Nerves and vessels at the knee are about 5 mm wide, and no two people have them in quite the same place
+          const spare = mri.up ? Math.round(5 / scan.mm) : 0;
+          const at = Math.round(toCtSlice(scan, axis, middle));
+          return isOn[a].slice(Math.max(at - spare, 0), at + spare + 1).some((ids) => ids.has(id));
         });
         expect(hits.length / linked.length, axis).toBeGreaterThan(LEVEL_SHARE[region]);
       });

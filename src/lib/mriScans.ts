@@ -31,9 +31,11 @@ const PELVIS = [
 /** One knee, shown beside both bodies. */
 const KNEE = [
   'femur', 'tibia', 'patella', 'fibula', 'anterior cruciate ligament', 'posterior cruciate ligament', 'medial meniscus', 'lateral meniscus',
+  'tibial collateral ligament', 'fibular collateral ligament',
   'femoral cartilage', 'tibial cartilage', 'patellar cartilage', 'patellar ligament', 'quadriceps tendon', 'infrapatellar fat pad',
   'gastrocnemius medial head', 'gastrocnemius lateral head', 'popliteus', 'soleus', 'vastus medialis', 'vastus lateralis and intermedius',
   'semimembranosus', 'biceps femoris short head', 'biceps femoris long head', 'sartorius', 'popliteal artery', 'popliteal vein',
+  'tibial nerve', 'common fibular nerve', 'semitendinosus',
   'plantaris', 'tibialis anterior', 'tibialis posterior', 'extensor digitorum longus', 'fibularis longus', 'gracilis',
 ].map((name) => `Right ${name}`);
 
