@@ -69,7 +69,7 @@ export function getCtHeights(scope: ViewScope): [number, number] | undefined {
 
 const REGION_WINDOWS: Partial<Record<ViewScope, CtWindow>> = { thorax: 'lung', 'back-spine': 'bone' };
 
-/** The contrast a region opens with. Of a limb the scan shows the bones best: only they are outlined, but for the buttock. */
+/** The contrast a region opens with. Limbs open on bone, which the scan shows best. */
 export function getStartWindow(scope: ViewScope): CtWindow {
   return getLimbView(scope) ? 'bone' : REGION_WINDOWS[scope] ?? 'soft';
 }

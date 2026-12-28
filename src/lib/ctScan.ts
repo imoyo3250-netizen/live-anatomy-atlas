@@ -45,6 +45,8 @@ export interface CtScan extends CtMeta {
   /** Both volumes run x fastest (patient's right first), then y (front first), then z (feet first). */
   grey: Uint8Array;
   label: Uint8Array;
+  /** The limb in view when only one is, so a selected pair is outlined on that side alone. */
+  side?: 'left' | 'right';
 }
 
 /** Scan axis each slice direction moves along. */
@@ -171,6 +173,7 @@ export function getCtView(scan: CtScan, scope: ViewScope): CtScan {
     crop: frame?.crop ?? view.crop,
     map: front ? [map[0], front, map[2]] : map,
     level: /^(arm|hand)/.test(name) ? [] : scan.level,
+    side: limb && limb.side !== 'both' ? limb.side : undefined,
   };
 }
 
@@ -231,7 +234,12 @@ export function findCtLabels(scan: CtScan, meshes: Set<string>): number[] {
     touching.push(i + 1);
     if (l.parts.every((p) => meshes.has(p.mesh))) whole.push(i + 1);
   });
-  return whole.length > 0 ? whole : touching;
+  const found = whole.length > 0 ? whole : touching;
+  if (!scan.side) return found;
+  // A pair picked in a view of one limb means the one in view; the far one alone is still found
+  const farSide = scan.side === 'left' ? 'Right ' : 'Left ';
+  const near = found.filter((l) => !scan.labels[l - 1]!.name.startsWith(farSide));
+  return near.length > 0 ? near : found;
 }
 
 export interface CtSlice {

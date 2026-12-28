@@ -28,10 +28,18 @@ const REGION_NAMES: Partial<Record<ViewScope, string[]>> = {
   'pelvis-perineum': [...PELVIS, ...HIPS, 'Small bowel', ...both('iliopsoas'), ...GLUTEI],
   'back-spine': ['Spinal canal', 'Sacrum', ...both('deep back muscles'), 'Aorta', 'Inferior vena cava', ...both('kidney'), ...both('iliopsoas'), ...both('hip bone')],
 };
-const KNEE = ['femur', 'tibia', 'patella', 'fibula'].flatMap(both);
+const KNEE = [
+  'femur', 'tibia', 'patella', 'fibula',
+  'vastus medialis', 'vastus lateralis', 'vastus intermedius', 'vastus lateralis and intermedius', 'semimembranosus', 'biceps femoris long head', 'biceps femoris short head',
+  'gastrocnemius medial head', 'gastrocnemius lateral head', 'soleus', 'popliteus', 'tibialis anterior', 'tibialis posterior',
+  'sartorius', 'gracilis', 'semitendinosus', 'fibularis longus', 'extensor digitorum longus', 'quadriceps tendon', 'patellar ligament', 'adductor magnus',
+].flatMap(both);
 const FOOT = [
-  'talus', 'calcaneus', 'navicular', 'cuboid', 'medial cuneiform', 'intermediate cuneiform', 'lateral cuneiform',
-  'first metatarsal', 'second metatarsal', 'third metatarsal', 'fourth metatarsal', 'fifth metatarsal', 'toe bones', 'tibia', 'fibula',
+  'talus', 'calcaneus', 'navicular', 'cuboid', 'first metatarsal', 'tibia', 'fibula', 'abductor hallucis', 'flexor digitorum brevis',
+  'medial cuneiform', 'fifth metatarsal', 'quadratus plantae', 'adductor hallucis', 'abductor digiti minimi', 'calcaneal tendon', 'flexor hallucis longus',
+  'second metatarsal', 'third metatarsal', 'fourth metatarsal', 'intermediate cuneiform', 'lateral cuneiform', 'toe bones',
+  'flexor hallucis brevis', 'soleus', 'flexor digitorum longus', 'fibularis brevis', 'tibialis anterior tendon', 'long toe extensors',
+  'tibialis posterior', 'tibialis posterior and flexor hallucis longus', 'flexor digiti minimi brevis', 'extensor digitorum brevis', 'extensor hallucis brevis',
 ].flatMap(both);
 /** The hand has no outlines of its own. */
 const LIMB_NAMES: Record<string, string[]> = {

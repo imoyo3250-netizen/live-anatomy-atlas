@@ -107,6 +107,8 @@ export const CtPane: React.FC<CtPaneProps> = ({
   const count = scan ? scan.size[CT_AXIS[axis]] : 0;
   const isInside = index >= 0 && index < count;
   const slice = useMemo(() => (scan && isInside ? cutCt(scan, axis, index) : null), [scan, axis, index, isInside]);
+  /** Air all over, as between two legs. */
+  const isEmpty = useMemo(() => slice !== null && slice.grey.every((g) => g < 24), [slice]);
   const outlines = useMemo(() => (slice ? traceOutlines(slice) : null), [slice]);
   const table = useMemo(() => (scan ? windowTable(scan, CT_WINDOWS[ctWindow]) : null), [scan, ctWindow]);
   const picture = useMemo(() => {
@@ -277,7 +279,8 @@ export const CtPane: React.FC<CtPaneProps> = ({
       />
 
       <div className="pointer-events-none absolute left-2.5 top-2.5 font-medium">
-        Real CT<span className="font-normal">{levelCaption(level)}</span>
+        Real CT{isDonor && ', female donor'}
+        <span className="font-normal">{levelCaption(level)}</span>
       </div>
 
       {scan && (
@@ -387,6 +390,12 @@ export const CtPane: React.FC<CtPaneProps> = ({
         </div>
       )}
 
+      {isEmpty && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center">
+          <p>This slice passes beside the scanned body, so there is nothing to show.</p>
+        </div>
+      )}
+
       {scan && !isInside && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
           <p>{missing}</p>
@@ -453,8 +462,8 @@ export const CtPane: React.FC<CtPaneProps> = ({
         {scan && !(isSmall && (hasMessage || (main && note && outlineMode !== 'none'))) && (
           <span data-ct-beta className="basis-full text-[11px] text-[#C9C1B2]">
             {isSmall
-              ? 'Beta: a different person, and outlines may be wrong.'
-              : 'Beta: outlines were drawn by software and may be wrong in places.'}
+              ? `Beta: ${isDonor ? 'a body donor' : 'a different person'}, and outlines may be wrong.`
+              : `Beta: outlines were drawn by ${isDonor ? 'AI and software' : 'software'} and may be wrong in places.`}
           </span>
         )}
       </div>

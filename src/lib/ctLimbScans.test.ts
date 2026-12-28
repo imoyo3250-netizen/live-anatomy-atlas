@@ -5,12 +5,12 @@ import hisKnee from '../../public/ct/visible-human-female-knee/meta-male.json';
 import herKnee from '../../public/ct/visible-human-female-knee/meta-female.json';
 import type { ViewScope } from '../types/anatomy';
 import { getCtNames } from './ctNames';
-import { fromCtSlice, getCtSource, getCtView, toCtSlice, type CtScan } from './ctScan';
+import { findCtLabels, fromCtSlice, getCtSource, getCtView, toCtSlice, widenCtView, type CtScan } from './ctScan';
 
 const AXES = [['sagittal', 0], ['coronal', 2], ['axial', 1]] as const;
 const REGIONS = [
-  ['knee', ['left-knee', 'right-knee', 'both-knees'], 8, [hisKnee, herKnee]],
-  ['foot', ['left-foot', 'right-foot', 'both-feet'], 30, [hisFoot, herFoot]],
+  ['knee', ['left-knee', 'right-knee', 'both-knees'], 50, [hisKnee, herKnee]],
+  ['foot', ['left-foot', 'right-foot', 'both-feet'], 66, [hisFoot, herFoot]],
 ] as const;
 
 describe.each(REGIONS)('CT of the %s', (region, scopes, count, metas) => {
@@ -39,6 +39,22 @@ describe.each(REGIONS)('CT of the %s', (region, scopes, count, metas) => {
     }
   });
 
+  it('outlines a selected pair only on the side in view', () => {
+    const [scan] = scans;
+    const bone = region === 'knee' ? 'Patella' : 'Talus';
+    const pair = new Set([`${bone}.l`, `${bone}.r`]);
+    const namesIn = (scope: string, meshes: Set<string>) => {
+      const view = getCtView(scan, scope as ViewScope);
+      return findCtLabels(view, meshes).map((l) => scan.labels[l - 1]!.name);
+    };
+    expect(namesIn(scopes[0], pair)).toEqual([`Left ${bone.toLowerCase()}`]);
+    expect(namesIn(scopes[1], pair)).toEqual([`Right ${bone.toLowerCase()}`]);
+    expect(namesIn(scopes[2], pair)).toHaveLength(2);
+    expect(namesIn(scopes[0], new Set([`${bone}.r`]))).toEqual([`Right ${bone.toLowerCase()}`]);
+    const left = getCtView(scan, scopes[0] as ViewScope);
+    expect(widenCtView(left, findCtLabels(left, pair))).toBe(left);
+  });
+
   it('names every outline in the key', () => {
     const names = getCtNames(scopes[2] as ViewScope);
     for (const l of scans[0].labels) expect(names).toContain(l!.name);
@@ -60,7 +76,7 @@ describe.each(REGIONS)('CT of the %s', (region, scopes, count, metas) => {
   it('puts the outlines where the female model has the bones', () => {
     const [, her] = scans;
     for (const l of her.labels) {
-      if (/tibia|fibula|femur|toe/.test(l!.name)) continue; // Cut by the edge of the scan, or many bones in one
+      if (!/patella$|talus|calcaneus|navicular|cuboid|cuneiform|metatarsal/.test(l!.name)) continue; // The rest is cut by the edge of the scan, or is muscle
       const view = getCtView(her, scopes[l!.name.startsWith('Left') ? 0 : 1] as ViewScope);
       for (const [axis, up] of AXES) {
         const i = axis === 'sagittal' ? 0 : axis === 'coronal' ? 1 : 2;

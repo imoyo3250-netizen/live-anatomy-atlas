@@ -111,7 +111,7 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
                 Courtesy of the U.S. National Library of Medicine
               </a>
               , which has not endorsed this atlas and may hold newer data. Each leg was turned to stand like the model,
-              without stretching. The bone outlines are our own, made by software, and can be wrong.
+              without stretching. The outlines are our own, drawn by AI and software, and can be wrong.
             </p>
           </div>
 
