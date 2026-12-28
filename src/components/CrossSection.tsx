@@ -37,6 +37,8 @@ export interface ActiveSlice {
   depth: number | null;
   /** Shown beside a CT scan, with the controls outside the view. */
   ct: boolean;
+  /** An MRI was asked for in place of the CT, where the region has one. */
+  mri: boolean;
 }
 
 export interface SliceEntry {

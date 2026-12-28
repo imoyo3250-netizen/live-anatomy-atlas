@@ -14,6 +14,8 @@ export interface MriScan {
   names: string[];
   /** The one direction the scan is sharp in, when its slices are too far apart to cut it any other way. */
   only?: SliceAxis;
+  /** Its lower and upper edge on each body in metres, when it shows a shorter stretch than the CT of the region. */
+  up?: Record<'male' | 'female', [number, number]>;
 }
 
 type MriScans = Partial<Record<ViewScope, MriScan>>;
@@ -25,6 +27,15 @@ const PELVIS = [
   ...both('ureter'), ...both('ductus deferens'), ...both('gluteus medius muscle'), ...both('gluteus minimus muscle'), ...both('obturator externus'),
   ...both('internal pudendal artery'), ...both('superior gluteal artery'), ...both('inferior gluteal artery'), ...both('S1 nerve root'), ...both('S2 nerve root'), ...both('ischio-anal fossa'), 'Vertebra L5',
 ];
+
+/** One knee, shown beside both bodies. */
+const KNEE = [
+  'femur', 'tibia', 'patella', 'fibula', 'anterior cruciate ligament', 'posterior cruciate ligament', 'medial meniscus', 'lateral meniscus',
+  'femoral cartilage', 'tibial cartilage', 'patellar cartilage', 'patellar ligament', 'quadriceps tendon', 'infrapatellar fat pad',
+  'gastrocnemius medial head', 'gastrocnemius lateral head', 'popliteus', 'soleus', 'vastus medialis', 'vastus lateralis and intermedius',
+  'semimembranosus', 'biceps femoris short head', 'biceps femoris long head', 'sartorius', 'popliteal artery', 'popliteal vein',
+  'plantaris', 'tibialis anterior', 'tibialis posterior', 'extensor digitorum longus', 'fibularis longus', 'gracilis',
+].map((name) => `Right ${name}`);
 
 /** Vertebrae are left out: each has its level written on it. */
 const SPINE = ['Spinal cord', 'Cauda equina', 'Dural sac', 'Sacrum', 'Coccyx'];
@@ -44,6 +55,13 @@ const SHARED: MriScans = {
       ...both('precentral gyrus'), ...both('central sulcus'), ...both('postcentral gyrus'), ...both('superior temporal gyrus'), ...both('middle frontal gyrus'),
       ...both('superior frontal gyrus'), ...both('precuneus'), ...both('cuneus'), ...both('lingual gyrus'), ...both('calcarine sulcus'),
     ],
+  },
+  'right-knee': {
+    source: 'stanford-qdess-knee',
+    title: 'Real MRI, healthy volunteer',
+    outlinedBy: 'software',
+    names: KNEE,
+    up: { male: [0.354, 0.513], female: [0.353, 0.516] },
   },
 };
 

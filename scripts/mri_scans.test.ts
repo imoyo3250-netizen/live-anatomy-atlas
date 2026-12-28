@@ -26,8 +26,11 @@ const SCANS = [...new Set(ENTRIES.map((e) => e.mri.source))].map((source) => {
   const same = ENTRIES.filter((e) => e.mri.source === source);
   return { ...same[0], source, bodies: same.map((e) => e.body) };
 });
-/** Least share of outlines cut at the middle of their atlas part. Pelvic organs and vessels vary more from person to person. */
-const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'pelvis-perineum': 0.78, 'back-spine': 0.93 };
+/**
+ * Least share of outlines cut at the middle of their atlas part. Pelvic organs, and the vessels and
+ * tendons in the middle of the knee, vary more from person to person.
+ */
+const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'pelvis-perineum': 0.78, 'back-spine': 0.93, 'right-knee': 0.75 };
 
 describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
   const scope = region as ViewScope;
@@ -95,7 +98,7 @@ describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
 
   it('shows the same heights as the model beside it', () => {
     for (const scan of scans) {
-      const up = CT_FRAMES[scope]!.up[scan.body];
+      const up = (mri.up ?? CT_FRAMES[scope]!.up)[scan.body];
       scan.crop[2].forEach((slice, end) => expect(Math.abs(fromCtSlice(scan, 'axial', slice) - up[end])).toBeLessThan(0.001));
       expect(getCtView(scan, scope)).toBe(scan);
       const width = AXES.map((axis, i) => Math.abs(fromCtSlice(scan, axis, scan.crop[i][1]) - fromCtSlice(scan, axis, scan.crop[i][0])));
@@ -119,8 +122,11 @@ describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
         const linked = scan.labels.flatMap((l, i) => {
           const { parts } = l!;
           const middle = parts.reduce((sum, p) => sum + p.lo[side] + p.hi[side], 0) / parts.length / 2;
-          // The thigh bone and the sciatic nerve have their middle below a scan of the pelvis
-          const isOnScan = parts.length > 0 && isOn[a][Math.round(toCtSlice(scan, axis, middle))];
+          // The thigh bone and the sciatic nerve have their middle below a scan of the pelvis. Muscles that run
+          // far past the knee turn on the way, so their middle says little about where they cross it
+          const [low, high] = mri.up?.[scan.body] ?? [-Infinity, Infinity];
+          const isPassing = parts.some((p) => Math.min(p.hi[1], high) - Math.max(p.lo[1], low) < (p.hi[1] - p.lo[1]) / 2);
+          const isOnScan = parts.length > 0 && !isPassing && isOn[a][Math.round(toCtSlice(scan, axis, middle))];
           return isOnScan ? [{ parts, id: i + 1 }] : [];
         });
         const hits = linked.filter(({ parts, id }) => {
@@ -140,7 +146,8 @@ describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
       expect(slice.width).toBe(first.crop[u][1] - first.crop[u][0] + 1);
       const inside = [u, v].map((k) => Math.min(first.crop[k][1], first.size[k] - 1) - Math.max(first.crop[k][0], 0) + 1);
       expect(slice.grey.filter((g) => g > 0)).toHaveLength(inside[0] * inside[1]);
-      expect(slice.grey.length).toBeGreaterThan(inside[0] * inside[1]);
+      // The knee is shown from edge to edge
+      if (!mri.up) expect(slice.grey.length).toBeGreaterThan(inside[0] * inside[1]);
     }
   });
 

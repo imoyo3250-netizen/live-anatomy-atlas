@@ -151,6 +151,18 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               . A healthy man and a healthy woman; the volunteers agreed to open sharing. Cropped to the spine and evened out in brightness. We drew the
               outlines with software, and they can be wrong.
             </p>
+            <p className="text-atlas-muted mt-1.5">
+              Knee: <strong>qDESS knee MRI data</strong>, Barbieri, Chaudhari, Moran, Gold, Hargreaves and Kogan (
+              <a href="https://zenodo.org/records/7034725" target="_blank" rel="noreferrer" className="underline">
+                data
+              </a>
+              ),{' '}
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">
+                CC BY 4.0
+              </a>
+              . The right knee of a healthy volunteer, whose sex is not given. We reduced the grain, resampled the slices and
+              adjusted the brightness. We drew the outlines with software, and they can be wrong.
+            </p>
           </div>
 
           <div>

@@ -1383,7 +1383,7 @@ const CameraRigAndPerf: React.FC<{
     const room = scope === 'brain' ? SKULL_MARGIN * 2 : 0;
     const width = extent.max[u] - extent.min[u] + room;
     // Beside the scan, coronal and sagittal slices show the same stretch of the body as the scan
-    const frame = cut.ct && v === 1 ? getCtHeights(scope) : undefined;
+    const frame = cut.ct && v === 1 ? getCtHeights(scope, cut.mri) : undefined;
     if (frame) target.setComponent(v, (frame[0] + frame[1]) / 2);
     const height = frame ? frame[1] - frame[0] : extent.max[v] - extent.min[v] + room;
     const fov = camera instanceof THREE.PerspectiveCamera ? camera.fov : 36;
@@ -2109,6 +2109,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
       keep: (slice.flipped ? -scanSide : scanSide) as 1 | -1,
       depth: slice.flat ? (slice.thick ? SLAB_THICKNESS : 0) : null,
       ct: Boolean(slice.ct),
+      mri: Boolean(slice.mri),
     };
   }, [slice, sliceExtent]);
 

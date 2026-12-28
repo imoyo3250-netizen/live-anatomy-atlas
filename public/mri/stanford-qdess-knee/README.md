@@ -1,0 +1,5 @@
+MRI of the right knee of a healthy volunteer, whose sex the dataset does not give, `sub2`, right side, first echo of a qDESS scan. Shown beside both bodies.
+From: Barbieri M, Chaudhari AS, Moran CJ, Gold GE, Hargreaves BA, Kogan F. Data from: A Method for Measuring B0 Field Inhomogeneity using Quantitative DESS (qDESS) [Data set]. Zenodo, 2022. https://zenodo.org/records/7034725 (paper: https://doi.org/10.1002/mrm.29465)
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: grain reduced by averaging matching patches of the same scan (30% original, 70% cleaned), cropped to the knee, resampled to 0.4 mm, brightness adjusted, clipped and stored as 8-bit WebP sheets. The original slices are side views, 0.3125 mm across and 1.4 mm apart, so front views and cross-sections are softer.
+Outlines: ours, not the dataset's. Drawn with software from hand-placed points and checked by eye; not validated. They may be wrong in places. Nerves and collateral ligaments are left out, and the popliteal vein is outlined only where it is clear.
