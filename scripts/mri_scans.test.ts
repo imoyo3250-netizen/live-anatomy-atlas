@@ -2,45 +2,64 @@
 import fs from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { describe, expect, it, vi } from 'vitest';
-import { getMeshInfo } from '../src/lib/anatomyGraph';
-import { getCtHeights } from '../src/lib/ctRegions';
+import maleManifest from '../src/data/generated/body-manifest.json';
+import femaleManifest from '../src/data/generated/female-manifest.json';
+import { CT_FRAMES } from '../src/lib/ctRegions';
 import { getCtNames } from '../src/lib/ctNames';
 import { cutCt, findCtLabels, fromCtSlice, getCtSource, getCtView, toCtSlice, windowTable, type CtScan } from '../src/lib/ctScan';
-import { MRI_SCANS, isMriSource } from '../src/lib/mriScans';
+import { MRI_BY_BODY, MRI_SCANS, isMriSource } from '../src/lib/mriScans';
 import { buildShareableUrl, parseViewFromUrl } from '../src/lib/urlState';
 import { listAssetFiles } from './make_asset_manifest.mjs';
 import type { SliceAxis, SliceState, ViewScope } from '../src/types/anatomy';
 
 const AXES: SliceAxis[] = ['sagittal', 'coronal', 'axial'];
 
-describe.each(Object.entries(MRI_SCANS))('MRI of the %s', (region, mri) => {
+type Body = 'male' | 'female';
+const BODIES: Body[] = ['male', 'female'];
+const ENTRIES = BODIES.flatMap((body) => Object.entries(MRI_BY_BODY[body]).map(([region, mri]) => ({ region, mri, body })));
+const MESHES = {
+  male: new Set(maleManifest.structures.map((s) => s.originalName)),
+  female: new Set(femaleManifest.structures.map((s) => s.originalName)),
+};
+/** Each scan once, with the bodies it is shown beside. */
+const SCANS = [...new Set(ENTRIES.map((e) => e.mri.source))].map((source) => {
+  const same = ENTRIES.filter((e) => e.mri.source === source);
+  return { ...same[0], source, bodies: same.map((e) => e.body) };
+});
+/** Least share of outlines cut at the middle of their atlas part. Pelvic organs and vessels vary more from person to person. */
+const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'pelvis-perineum': 0.78 };
+
+describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
   const scope = region as ViewScope;
   const folder = `public/mri/${mri.source}`;
-  const load = (body: string) =>
-    ({ ...JSON.parse(fs.readFileSync(`${folder}/meta-${body}.json`, 'utf8')), hu: [0, 255], code: [0, 255], level: [], views: {}, isMri: true }) as CtScan;
-  const [his, her] = [load('male'), load('female')];
+  const load = (body: Body) =>
+    ({ body, ...JSON.parse(fs.readFileSync(`${folder}/meta-${body}.json`, 'utf8')), hu: [0, 255], code: [0, 255], level: [], views: {}, isMri: true }) as unknown as CtScan & { body: Body };
+  const scans = bodies.map(load);
+  const first = scans[0];
   const label = new Uint8Array(gunzipSync(fs.readFileSync(`${folder}/labels.bin`)));
 
   it('is shown only when asked for', () => {
-    expect(getCtSource(scope, true)).toBe(mri.source);
+    // This suite runs as the male body
+    const isHis = bodies.includes('male');
+    expect(getCtSource(scope, true) === mri.source).toBe(isHis);
     expect(getCtSource(scope)).not.toBe(mri.source);
-    expect(isMriSource(mri.source)).toBe(true);
-    expect(getCtNames(scope, true)).toBe(mri.names);
+    expect(isMriSource(mri.source)).toBe(isHis);
+    expect(getCtNames(scope, true)).toBe(MRI_SCANS[scope]!.names);
     expect(getCtNames(scope)).not.toBe(mri.names);
   });
 
   it('has all its files, and a credit', () => {
-    const [nx, ny, nz] = his.size;
+    const [nx, ny, nz] = first.size;
     expect(label).toHaveLength(nx * ny * nz);
-    expect(her.size).toEqual(his.size);
-    expect(his.sheets * his.cols * his.rows).toBeGreaterThanOrEqual(nz);
-    for (let i = 0; i < his.sheets; i++) expect(fs.existsSync(`${folder}/mri-${i}.webp`)).toBe(true);
+    for (const scan of scans) expect(scan.size).toEqual(first.size);
+    expect(first.sheets * first.cols * first.rows).toBeGreaterThanOrEqual(nz);
+    for (let i = 0; i < first.sheets; i++) expect(fs.existsSync(`${folder}/mri-${i}.webp`)).toBe(true);
     expect(fs.existsSync(`${folder}/README.md`)).toBe(true);
     expect(fs.readFileSync('LICENSES/CREDITS.md', 'utf8')).toContain(folder);
   });
 
   it('describes the outlines that are there', () => {
-    const [nx, ny] = his.size;
+    const [nx, ny] = first.size;
     const count = new Map<number, number>();
     const low = new Map<number, number>();
     label.forEach((l, i) => {
@@ -48,7 +67,7 @@ describe.each(Object.entries(MRI_SCANS))('MRI of the %s', (region, mri) => {
       count.set(l, (count.get(l) ?? 0) + 1);
       if (!low.has(l)) low.set(l, Math.floor(i / (nx * ny)));
     });
-    for (const scan of [his, her]) {
+    for (const scan of scans) {
       expect(scan.labels).toHaveLength(count.size);
       scan.labels.forEach((l, i) => expect(l!.lo[2], l!.name).toBe(low.get(i + 1)));
       expect(new Set(scan.labels.map((l) => l!.name)).size).toBe(scan.labels.length);
@@ -56,26 +75,26 @@ describe.each(Object.entries(MRI_SCANS))('MRI of the %s', (region, mri) => {
   });
 
   it('links to parts of the atlas, on the same side', () => {
-    for (const { name, parts } of his.labels.map((l) => l!)) {
+    for (const { name, parts } of first.labels.map((l) => l!)) {
       for (const { mesh } of parts) {
-        expect(getMeshInfo(mesh), mesh).toBeTruthy();
+        for (const body of bodies) expect(MESHES[body].has(mesh), `${body} ${mesh}`).toBe(true);
         if (name.startsWith('Left ')) expect(mesh).toMatch(/\.l$/);
         if (name.startsWith('Right ')) expect(mesh).toMatch(/\.r$/);
       }
     }
-    expect(her.labels.map((l) => l!.parts.map((p) => p.mesh))).toEqual(his.labels.map((l) => l!.parts.map((p) => p.mesh)));
   });
 
   it('names only outlines it has', () => {
-    const names = his.labels.map((l) => l!.name);
+    // A list shared by two scans may name what only one of them has
+    const same = ENTRIES.filter((e) => e.mri.names === mri.names).map((e) => `public/mri/${e.mri.source}/meta-${e.body}.json`);
+    const names = same.flatMap((file) => JSON.parse(fs.readFileSync(file, 'utf8')).labels.map((l: { name: string }) => l.name));
     for (const name of mri.names) expect(names).toContain(name);
   });
 
-  it('shows the same heights as the model beside it, on both bodies', () => {
-    const up = getCtHeights(scope)!;
-    // This suite runs as the male body
-    his.crop[2].forEach((slice, end) => expect(fromCtSlice(his, 'axial', slice)).toBeCloseTo(up[end], 2));
-    for (const scan of [his, her]) {
+  it('shows the same heights as the model beside it', () => {
+    for (const scan of scans) {
+      const up = CT_FRAMES[scope]!.up[scan.body];
+      scan.crop[2].forEach((slice, end) => expect(Math.abs(fromCtSlice(scan, 'axial', slice) - up[end])).toBeLessThan(0.001));
       expect(getCtView(scan, scope)).toBe(scan);
       const width = AXES.map((axis, i) => Math.abs(fromCtSlice(scan, axis, scan.crop[i][1]) - fromCtSlice(scan, axis, scan.crop[i][0])));
       width.forEach((w, i) => expect(w / (scan.crop[i][1] - scan.crop[i][0])).toBeCloseTo(scan.mm / 1000, 3));
@@ -83,7 +102,7 @@ describe.each(Object.entries(MRI_SCANS))('MRI of the %s', (region, mri) => {
   });
 
   it('cuts through nearly every outline at the level of its atlas part', () => {
-    const [nx, ny, nz] = his.size;
+    const [nx, ny, nz] = first.size;
     const isOn = AXES.map((_, a) => Array.from({ length: [nx, ny, nz][a] }, () => new Set<number>()));
     label.forEach((l, i) => {
       if (l === 0) return;
@@ -91,32 +110,39 @@ describe.each(Object.entries(MRI_SCANS))('MRI of the %s', (region, mri) => {
       isOn[1][Math.floor(i / nx) % ny].add(l);
       isOn[2][Math.floor(i / (nx * ny))].add(l);
     });
-    for (const scan of [his, her]) {
+    for (const scan of scans) {
       AXES.forEach((axis, a) => {
-        const linked = scan.labels.flatMap((l, i) => (l!.parts.length ? [{ parts: l!.parts, id: i + 1 }] : []));
         const side = [0, 2, 1][a];
+        const linked = scan.labels.flatMap((l, i) => {
+          const { parts } = l!;
+          const middle = parts.reduce((sum, p) => sum + p.lo[side] + p.hi[side], 0) / parts.length / 2;
+          // The thigh bone and the sciatic nerve have their middle below a scan of the pelvis
+          const isOnScan = parts.length > 0 && isOn[a][Math.round(toCtSlice(scan, axis, middle))];
+          return isOnScan ? [{ parts, id: i + 1 }] : [];
+        });
         const hits = linked.filter(({ parts, id }) => {
           const middle = parts.reduce((sum, p) => sum + p.lo[side] + p.hi[side], 0) / parts.length / 2;
           return isOn[a][Math.round(toCtSlice(scan, axis, middle))]?.has(id);
         });
-        expect(hits.length / linked.length, axis).toBeGreaterThan(0.93);
+        expect(hits.length / linked.length, axis).toBeGreaterThan(LEVEL_SHARE[region]);
       });
     }
   });
 
   it('stays black past its edges', () => {
-    const scan = { ...his, label, grey: new Uint8Array(label.length).fill(200) };
+    const scan = { ...first, label, grey: new Uint8Array(label.length).fill(200) };
     for (const axis of AXES) {
       const slice = cutCt(scan, axis, 100);
       const [u, v] = axis === 'axial' ? [0, 1] : axis === 'coronal' ? [0, 2] : [1, 2];
-      expect(slice.width).toBe(his.crop[u][1] - his.crop[u][0] + 1);
-      expect(slice.grey[0]).toBe(0);
-      expect(slice.grey.filter((g) => g > 0)).toHaveLength(his.size[u] * his.size[v]);
+      expect(slice.width).toBe(first.crop[u][1] - first.crop[u][0] + 1);
+      const inside = [u, v].map((k) => Math.min(first.crop[k][1], first.size[k] - 1) - Math.max(first.crop[k][0], 0) + 1);
+      expect(slice.grey.filter((g) => g > 0)).toHaveLength(inside[0] * inside[1]);
+      expect(slice.grey.length).toBeGreaterThan(inside[0] * inside[1]);
     }
   });
 
   it('is shown as stored, whatever contrast the CT has', () => {
-    for (const window of ['soft', 'bone'] as const) expect([...windowTable(his, window)]).toEqual(Array.from({ length: 256 }, (_, i) => i));
+    for (const window of ['soft', 'bone'] as const) expect([...windowTable(first, window)]).toEqual(Array.from({ length: 256 }, (_, i) => i));
   });
 
   it('comes back from a shared link', () => {
@@ -134,6 +160,17 @@ it('finds the brainstem parts one by one', () => {
   const scan = { labels: JSON.parse(fs.readFileSync('public/mri/human-phantom-brain/meta-male.json', 'utf8')).labels } as CtScan;
   const found = (mesh: string) => findCtLabels(scan, new Set([`${mesh}.l`, `${mesh}.r`])).map((l) => scan.labels[l - 1]!.name);
   for (const part of ['Midbrain', 'Pons', 'Medulla oblongata']) expect(found(part)).toEqual([part]);
+});
+
+it('keeps the gluteal arteries on their own side of piriformis', () => {
+  // The source file has these two names swapped on the woman's left
+  for (const body of BODIES) {
+    const { labels } = JSON.parse(fs.readFileSync(`public/mri/pelvic-atlas-${body}/meta-${body}.json`, 'utf8')) as CtScan;
+    const middle = (name: string) => labels.find((l) => l!.name === name)!.best[2];
+    for (const side of ['Left', 'Right']) {
+      expect(middle(`${side} superior gluteal artery`), body).toBeGreaterThan(middle(`${side} inferior gluteal artery`));
+    }
+  }
 });
 
 it('is not downloaded by the app', () => {

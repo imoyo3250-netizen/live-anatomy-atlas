@@ -42,6 +42,7 @@ Production builds default to `base: '/live-anatomy-atlas/'` in `vite.config.ts` 
 - CT scan and its outlines: **DEPICT-RH Multimodal-HC**, participant sub-044, Hinge et al., Scientific Data 2026 (**CC BY 4.0**).
 - CT of the knee and foot: the **Visible Human Female**, courtesy of the U.S. National Library of Medicine, under its [terms](https://www.nlm.nih.gov/databases/download/terms_and_conditions.html). The outlines are our own, drawn by AI and software.
 - MRI of the brain and its outlines: the **human phantom dataset**, [Lüsebrink et al.](https://doi.org/10.24352/UB.OVGU-2020-145) (**CC0**).
+- MRI of the male and female pelvis and their outlines: **PelvicAtlas**, [Pinson et al.](https://doi.org/10.5281/zenodo.23049974) (**CC BY 4.0**), adapted.
 - The code may be used commercially under either licence, and the models under their licences, as long as they are credited (see `LICENSES/CREDITS.md`).
 - Some parts of the model are the wrong size or missing: see [Known model issues](KNOWN_MODEL_ISSUES.md). Corrections are welcome. The parts we added or corrected are in [Changes to the model](MODEL_CHANGES.md).
 - For education only, not for clinical decision-making.

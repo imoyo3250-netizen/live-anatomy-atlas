@@ -29,6 +29,8 @@ interface CtPaneProps {
   isDonor?: boolean;
   /** Set when the scan is an MRI: what it is and who was scanned. */
   mriTitle?: string;
+  /** Who drew the outlines. */
+  outlinedBy?: string;
   /** Contrast shown. */
   ctWindow: CtWindow;
   onChangeWindow: (next: CtWindow) => void;
@@ -66,6 +68,7 @@ export const CtPane: React.FC<CtPaneProps> = ({
   names,
   isDonor = false,
   mriTitle,
+  outlinedBy = isDonor ? 'AI and software' : 'software',
   ctWindow,
   onChangeWindow,
   axis,
@@ -487,7 +490,7 @@ export const CtPane: React.FC<CtPaneProps> = ({
                 : `Beta: ${isDonor ? 'a body donor' : 'a different person'}, and outlines may be wrong.`
               : scan.isTurned
               ? 'Beta: his fingers are bent, so they may not line up.'
-              : `Beta: outlines were drawn by ${isDonor ? 'AI and software' : 'software'} and may be wrong in places.`}
+              : `Beta: outlines were drawn by ${outlinedBy} and may be wrong${isMri ? '' : ' in places'}.`}
           </span>
         )}
       </div>

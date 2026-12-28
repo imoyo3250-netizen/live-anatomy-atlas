@@ -1510,6 +1510,7 @@ export default function App() {
               names={ctNames}
               isDonor={!showsMri && ctSource !== 'depict-044'}
               mriTitle={showsMri ? mriScan!.title : undefined}
+              outlinedBy={showsMri ? mriScan!.outlinedBy : undefined}
               ctWindow={pickedWindow.window ?? getStartWindow(scope)}
               onChangeWindow={(window) => setPickedWindow({ region: ctRegionName, window })}
               axis={sliceAxis}
