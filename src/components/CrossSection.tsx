@@ -13,6 +13,7 @@ import {
   isHeartChamber,
   isHollow,
   JOINED_HOLLOWS,
+  LARGE_BOWEL,
   prepareForSlicing,
   readyInnerSide,
   type ClearSpace,
@@ -20,6 +21,7 @@ import {
   type SliceablePart,
 } from '../lib/crossSection';
 import { findFatArea, findLumen, findSpaceAround } from '../lib/cutFat';
+import { drawEndWalls, type EndWall } from '../lib/endWall';
 import { closeInnerLines, fillRings } from '../lib/hollowWall';
 import { isMeshInScope } from '../lib/anatomyGraph';
 import { SLICE_AXES } from '../lib/sliceAxes';
@@ -308,8 +310,30 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     // Largest first: whatever lies inside a bigger part is painted over it
     parts.sort((a, b) => sizeOf(b) - sizeOf(a));
 
-    const fillCount = parts.reduce((n, p) => n + (p.cut.fill.length + lumenOf(p).length) / 2, 0);
-    const lineCount = parts.reduce((n, p) => n + p.cut.lines.length / 2, 0);
+    // The model has no wall where the large bowel is cut through an open end, so one is drawn in
+    const endWalls = new Map<PartCut, EndWall>();
+    if (hasFat) {
+      const bowel = parts.filter((p) => LARGE_BOWEL.test(p.entry.baseName));
+      const walls = drawEndWalls(
+        bowel.map((p) => ({ cut: p.cut, opensOut: p.entry.baseName === 'Anal canal' })),
+        parts.filter((p) => !bowel.includes(p)).map((p) => p.cut.fill)
+      );
+      walls.forEach((wall, i) => wall && endWalls.set(bowel[i].cut, wall));
+    }
+    const faceOf = (p: { entry: SliceEntry; cut: PartCut }) => {
+      const added = endWalls.get(p.cut);
+      const lumen = lumenOf(p);
+      if (!added) return { lumen, fill: p.cut.fill, lines: p.cut.lines };
+      return {
+        lumen: lumen.concat(added.space),
+        fill: p.cut.fill.concat(added.wall),
+        lines: p.cut.lines.concat(added.lines),
+      };
+    };
+    const faces = parts.map(faceOf);
+
+    const fillCount = faces.reduce((n, face) => n + (face.fill.length + face.lumen.length) / 2, 0);
+    const lineCount = faces.reduce((n, face) => n + face.lines.length / 2, 0);
     const positions = new Float32Array(fillCount * 3);
     const colors = new Float32Array(fillCount * 3);
     const linePositions = new Float32Array(lineCount * 3);
@@ -324,12 +348,12 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
     let f = 0;
     let l = 0;
 
-    for (const { entry, cut } of parts) {
+    for (const [part, { entry, cut }] of parts.entries()) {
       const material = entry.mesh.material as THREE.MeshStandardMaterial;
       const { color: plain, strength } = colourOf(entry);
       color.copy(plain).lerp(PAPER, 1 - strength);
       tendonColor.copy(material.userData.tendonColor ?? material.color).lerp(PAPER, 1 - strength);
-      const lumen = lumenOf({ entry, cut });
+      const { lumen, fill: solid, lines } = faces[part];
       lumenColor.copy(color).lerp(PAPER, isHollow(entry.baseName) ? LUMEN_FADE : 0);
       for (let i = 0; i < lumen.length; i += 2, f++) {
         positions[f * 3 + normal] = level;
@@ -337,22 +361,22 @@ export const CrossSection: React.FC<CrossSectionProps> = ({
         positions[f * 3 + v] = lumen[i + 1];
         lumenColor.toArray(colors, f * 3);
       }
-      for (let i = 0; i < cut.fill.length; i += 2, f++) {
+      for (let i = 0; i < solid.length; i += 2, f++) {
         positions[f * 3 + normal] = level;
-        positions[f * 3 + u] = cut.fill[i];
-        positions[f * 3 + v] = cut.fill[i + 1];
+        positions[f * 3 + u] = solid[i];
+        positions[f * 3 + v] = solid[i + 1];
         (cut.fillIsTendon[Math.floor(i / 6)] ? tendonColor : color).toArray(colors, f * 3);
       }
-      if (cut.fill.length + lumen.length > 0) {
+      if (solid.length + lumen.length > 0) {
         ends.push(f / 3);
         owners.push(entry);
         color.lerp(INK, 0.55 * strength);
         tendonColor.lerp(INK, 0.55 * strength);
       }
-      for (let i = 0; i < cut.lines.length; i += 2, l++) {
+      for (let i = 0; i < lines.length; i += 2, l++) {
         linePositions[l * 3 + normal] = level;
-        linePositions[l * 3 + u] = cut.lines[i];
-        linePositions[l * 3 + v] = cut.lines[i + 1];
+        linePositions[l * 3 + u] = lines[i];
+        linePositions[l * 3 + v] = lines[i + 1];
         (cut.lineIsTendon[Math.floor(i / 4)] ? tendonColor : color).toArray(lineColors, l * 3);
       }
       const center = new THREE.Vector3().setComponent(normal, level);

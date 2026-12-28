@@ -23,9 +23,10 @@ const FILLED_SAC_NAME = /^Pericardium$/;
 /** Modelled as a wall round a space. In life the space holds food, gas, bile or urine. */
 const HOLLOW_NAME =
   /^(Oesophagus|Stomach|Duodenum|Jejunum|Ileum|Caecum|Vermiform appendix|(Ascending|Transverse|Descending|Sigmoid) colon|Rectum|Anal canal|Gallbladder|Urinary bladder|Uterus|Vagina)$/;
+export const LARGE_BOWEL = /^(Caecum|(Ascending|Transverse|Descending|Sigmoid) colon|Rectum|Anal canal)$/;
 /** Organs modelled in lengths that open into each other, so what they hold runs across the joins. */
 export const JOINED_HOLLOWS = [
-  /^(Caecum|(Ascending|Transverse|Descending|Sigmoid) colon|Rectum|Anal canal)$/,
+  LARGE_BOWEL,
   /^(Oesophagus|Stomach|Duodenum)$/,
 ];
 /** Bones with a space in them that is not fat: the spinal canal, or an air sinus. */

@@ -163,11 +163,18 @@ export function fillRings(rings: InnerLine[]): number[] {
 /** Points along the inner side of a wall as flat (u, v) pairs, with the space it holds always to the same hand. */
 export type InnerLine = number[];
 
+/** Where the end of one line, by its place in the list, was joined straight across to the start of another. */
+export interface Join {
+  from: [number, number];
+  to: [number, number];
+  lines: [number, number];
+}
+
 /**
  * Joins the open lines of an inner side into rings, each end to the nearest start. The lines of several
  * lengths of one organ can be given together: what they hold runs across the joins.
  */
-export function closeInnerLines(lines: InnerLine[]): InnerLine[] {
+export function joinInnerLines(lines: InnerLine[]): Array<{ ring: InnerLine; joins: Join[] }> {
   const links: Array<[number, number, number]> = [];
   lines.forEach((a, i) =>
     lines.forEach((b, j) => links.push([Math.hypot(a[a.length - 2] - b[0], a[a.length - 1] - b[1]), i, j]))
@@ -180,15 +187,22 @@ export function closeInnerLines(lines: InnerLine[]): InnerLine[] {
     next.set(i, j);
     taken.add(j);
   }
-  const rings: InnerLine[] = [];
+  const rings: Array<{ ring: InnerLine; joins: Join[] }> = [];
   const done = new Set<number>();
   for (let start = 0; start < lines.length; start++) {
     const ring: InnerLine = [];
+    const joins: Join[] = [];
     for (let i = start; !done.has(i); i = next.get(i)!) {
       done.add(i);
       for (const value of lines[i]) ring.push(value);
+      const j = next.get(i)!;
+      joins.push({ from: lines[i].slice(-2) as Join['from'], to: lines[j].slice(0, 2) as Join['to'], lines: [i, j] });
     }
-    if (ring.length > 4) rings.push(ring);
+    if (ring.length > 4) rings.push({ ring, joins });
   }
   return rings;
+}
+
+export function closeInnerLines(lines: InnerLine[]): InnerLine[] {
+  return joinInnerLines(lines).map(({ ring }) => ring);
 }
