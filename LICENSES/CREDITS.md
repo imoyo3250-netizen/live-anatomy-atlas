@@ -54,15 +54,15 @@ The Pilsen MIT notice is in `public/models-female/PILSEN-LICENCE.txt`, and the s
 - **Human phantom dataset**, Lüsebrink et al., Otto von Guericke University Magdeburg (https://doi.org/10.24352/UB.OVGU-2020-145)
   - Scan: `sub-yv98`, session 5233, T1, a healthy man who agreed to public sharing, in `public/mri/human-phantom-brain/`
   - Licence: **CC0 1.0** (https://creativecommons.org/publicdomain/zero/1.0/)
-  - Adapted for this atlas: cut to the brain, turned without stretching, brightness evened out, compressed to 8-bit images. The dataset's FreeSurfer outlines were moved over from session 5124, the brainstem split in three, renamed and linked to atlas parts.
+  - Adapted for this atlas: cut to the brain, turned without stretching, brightness evened out, fine grain smoothed, compressed to 8-bit images. The dataset's FreeSurfer outlines were moved over from session 5124, the brainstem split in three, renamed and linked to atlas parts.
 - **PelvicAtlas** version 1.0, Pinson J, Savoye-Collet C, Tuech J-J, Lee P (https://doi.org/10.5281/zenodo.23049974)
   - Scans: T2, a healthy man in `public/mri/pelvic-atlas-male/` and a healthy woman in `public/mri/pelvic-atlas-female/`, who agreed to open sharing
   - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)
-  - Adapted for this atlas: turned without stretching, resampled to 0.8 mm, compressed to 8-bit images. The dataset's outlines were smoothed, kept to one per point, renamed and linked to atlas parts; the woman's left superior and inferior gluteal arteries, whose names are swapped in the source, were swapped back.
+  - Adapted for this atlas: turned without stretching, resampled to 0.8 mm, fine grain smoothed, compressed to 8-bit images. The dataset's outlines were smoothed, kept to one per point, renamed and linked to atlas parts; the woman's left superior and inferior gluteal arteries, whose names are swapped in the source, were swapped back.
 - **An open-access lumbosacral spine MRI dataset with enhanced spinal nerve root structure resolution**, Liu J, Zhang W, Zhou Y, Xu L, Chu Y-H, Jia F (https://doi.org/10.6084/m9.figshare.c.7372564)
   - Scans: `sub-12`, T2, a healthy man, in `public/mri/fudan-spine-male/`, and `sub-06`, T2, a healthy woman, in `public/mri/fudan-spine-female/`. The dataset says its volunteers agreed in writing to open sharing
   - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)
-  - Adapted for this atlas: cropped to the spine, brightness evened out, compressed to 8-bit images. The outlines are ours, drawn with software from hand-placed points.
+  - Adapted for this atlas: cropped to the spine, brightness evened out, fine grain smoothed, compressed to 8-bit images. The outlines are ours, drawn with software from hand-placed points.
 - **Data from: A Method for Measuring B0 Field Inhomogeneity using Quantitative DESS (qDESS)**, Barbieri M, Chaudhari AS, Moran CJ, Gold GE, Hargreaves BA, Kogan F (https://zenodo.org/records/7034725; paper https://doi.org/10.1002/mrm.29465)
   - Scan: `sub2`, right knee, first echo, a healthy volunteer whose sex is not given, in `public/mri/stanford-qdess-knee/`
   - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)

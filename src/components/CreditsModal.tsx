@@ -123,7 +123,7 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
                 data
               </a>
               ), CC0. A healthy man who agreed to his scans being shared. Cut to the brain, turned to stand like the model
-              without stretching, and evened out in brightness. The outlines were drawn by software from another scan of the
+              without stretching, evened out in brightness, and smoothed to reduce grain. The outlines were drawn by software from another scan of the
               same man, not for teaching, and can be wrong.
             </p>
             <p className="text-atlas-muted mt-1.5">
@@ -135,8 +135,8 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">
                 CC BY 4.0
               </a>
-              . A healthy man and a healthy woman who agreed to open sharing. Turned to stand like the model without stretching, and
-              resampled. The outlines were made with software, corrected by hand and reviewed by a surgeon and a radiologist; we
+              . A healthy man and a healthy woman who agreed to open sharing. Turned to stand like the model without stretching,
+              resampled, and smoothed to reduce grain. The outlines were made with software, corrected by hand and reviewed by a surgeon and a radiologist; we
               smoothed, renamed and linked them, and they can be wrong.
             </p>
             <p className="text-atlas-muted mt-1.5">
@@ -148,7 +148,7 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">
                 CC BY 4.0
               </a>
-              . A healthy man and a healthy woman; the volunteers agreed to open sharing. Cropped to the spine and evened out in brightness. We drew the
+              . A healthy man and a healthy woman; the volunteers agreed to open sharing. Cropped to the spine, evened out in brightness, and smoothed to reduce grain. We drew the
               outlines with software, and they can be wrong.
             </p>
             <p className="text-atlas-muted mt-1.5">
