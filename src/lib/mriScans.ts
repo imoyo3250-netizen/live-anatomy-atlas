@@ -26,10 +26,8 @@ const PELVIS = [
   ...both('internal pudendal artery'), ...both('superior gluteal artery'), ...both('inferior gluteal artery'), ...both('S1 nerve root'), ...both('S2 nerve root'), ...both('ischio-anal fossa'), 'Vertebra L5',
 ];
 
-const SPINE = [
-  'Spinal cord', 'Cauda equina', 'Sacrum', 'Coccyx', 'Axis (C2)', 'Atlas (C1)', 'Vertebra L5', 'Vertebra L1', 'Vertebra T12', 'Vertebra T1', 'Vertebra C7', 'Disc L5/S1', 'Disc L4/L5', 'Dural sac',
-  ...['L4', 'L3', 'L2', 'T11', 'T10', 'T9', 'T8', 'T7', 'T6', 'T5', 'T4', 'T3', 'T2', 'C6', 'C5', 'C4', 'C3'].map((level) => `Vertebra ${level}`),
-];
+/** Vertebrae are left out: each has its level written on it. */
+const SPINE = ['Spinal cord', 'Cauda equina', 'Dural sac', 'Sacrum', 'Coccyx'];
 
 /**
  * Regions with an MRI beside the CT, for each body. To add one, put its files in public/mri, add it here, and credit it
@@ -58,6 +56,7 @@ export const MRI_BY_BODY: Record<'male' | 'female', MriScans> = {
   female: {
     ...SHARED,
     'pelvis-perineum': { source: 'pelvic-atlas-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software and doctors', names: PELVIS },
+    'back-spine': { source: 'fudan-spine-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software', names: SPINE, only: 'sagittal' },
   },
 };
 export const MRI_SCANS = MRI_BY_BODY[IS_FEMALE ? 'female' : 'male'];

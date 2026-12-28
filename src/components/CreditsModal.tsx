@@ -148,7 +148,7 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">
                 CC BY 4.0
               </a>
-              . A healthy man; the volunteers agreed to open sharing. Cropped to the spine and evened out in brightness. We drew the
+              . A healthy man and a healthy woman; the volunteers agreed to open sharing. Cropped to the spine and evened out in brightness. We drew the
               outlines with software, and they can be wrong.
             </p>
           </div>

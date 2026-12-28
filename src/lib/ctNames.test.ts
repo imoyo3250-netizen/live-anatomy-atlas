@@ -86,6 +86,19 @@ describe('names on the CT', () => {
     expect(marks.map((m) => [m.text, m.name])).toEqual([['T12', null], ['C1', null]]);
   });
 
+  it('writes every level on a spine MRI, and moves the numbers instead', () => {
+    const levels = ['T7', 'T8', 'T9', 'T10', 'T11', 'T12'];
+    const shapes: Parameters<typeof draw>[0] = levels.map((l, i) => [`Vertebra ${l}`, 40, 1 + i * 9, 14, 8]);
+    const spine = { ...his, isMri: true } as CtScan;
+    const marks = mark(spine, ['Spinal canal'], [...shapes, ['Spinal canal', 54, 1, 5, 54]]);
+    expect(marks.filter((m) => m.name === null).map((m) => m.text).sort()).toEqual([...levels].sort());
+    expect(marks.filter((m) => m.name).map((m) => m.text)).toEqual(['1']);
+    // Too small for them all: those shown stay on their own bone
+    const small = mark(spine, ['Spinal canal'], [...shapes, ['Spinal canal', 54, 1, 5, 54]], { radius: 10 }).filter((m) => m.name === null);
+    expect(small.length).toBeGreaterThan(2);
+    for (const m of small) expect([m.x, m.y]).toEqual([m.at.x, m.at.y]);
+  });
+
   it('names a prostate on the male only', () => {
     const shapes: Parameters<typeof draw>[0] = [['Prostate', 40, 20, 20, 20], ['Urinary bladder', 80, 20, 20, 20]];
     const names = getCtNames('pelvis-perineum');

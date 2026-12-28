@@ -176,18 +176,20 @@ it('keeps the gluteal arteries on their own side of piriformis', () => {
   }
 });
 
-it('numbers the spine from the top without a gap', () => {
-  const { labels } = JSON.parse(fs.readFileSync('public/mri/fudan-spine-male/meta-male.json', 'utf8')) as CtScan;
+it.each([['male', 'Axis (C2)'], ['female', 'Vertebra C6']])('numbers the %s spine from %s down without a gap', (body, first) => {
+  const { labels } = JSON.parse(fs.readFileSync(`public/mri/fudan-spine-${body}/meta-${body}.json`, 'utf8')) as CtScan;
   const levels = [...Array.from({ length: 5 }, (_, i) => `C${i + 3}`), ...Array.from({ length: 12 }, (_, i) => `T${i + 1}`), ...Array.from({ length: 5 }, (_, i) => `L${i + 1}`)];
   const spine = ['Axis (C2)', ...levels.map((l) => `Vertebra ${l}`), 'Sacrum', 'Coccyx'];
   const discs = ['C2', ...levels].map((l, i) => `Disc ${l}/${levels[i] ?? 'S1'}`);
   const inOrder = [...spine.slice(0, 23).flatMap((v, i) => [v, discs[i]]), 'Sacrum', 'Coccyx'];
-  const middle = inOrder.map((name) => {
+  // The top of the woman's neck is not on her scan
+  const middle = inOrder.slice(inOrder.indexOf(first)).map((name) => {
     const label = labels.find((l) => l!.name === name)!;
     expect(label, name).toBeDefined();
     return label.lo[2] + label.hi[2];
   });
-  middle.slice(1).forEach((m, i) => expect(m, inOrder[i + 1]).toBeLessThan(middle[i]));
+  for (const l of labels) if (l!.name.startsWith('Disc ')) expect(l!.hi[0] - l!.lo[0], l!.name).toBeGreaterThanOrEqual(4);
+  middle.slice(1).forEach((m, i) => expect(m, `${i + 1} below ${first}`).toBeLessThan(middle[i]));
 });
 
 it('is not downloaded by the app', () => {

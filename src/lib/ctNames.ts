@@ -153,11 +153,12 @@ export function markCtSlice(
   const isFree = (b: Box) =>
     b.left >= bounds.left && b.right <= bounds.right && b.top >= bounds.top && b.bottom <= bounds.bottom &&
     !boxes.some((o) => b.left < o.right + 1 && b.right > o.left - 1 && b.top < o.bottom + 1 && b.bottom > o.top - 1);
-  const place = (at: { x: number; y: number }, halfWidth: number, reach: number) => {
+  const place = (at: { x: number; y: number }, halfWidth: number, reach: number, side = 1) => {
     for (let distance = 0; distance <= reach; distance += 3) {
       const turns = distance === 0 ? 1 : 16;
       for (let turn = 0; turn < turns; turn++) {
-        const x = at.x + distance * Math.cos((turn * Math.PI) / 8);
+        // Leftwards first: the front of the body in a side view
+        const x = at.x + side * distance * Math.cos((turn * Math.PI) / 8);
         const y = at.y + distance * Math.sin((turn * Math.PI) / 8);
         if (isFree(boxAt(x, y, halfWidth))) return { x, y };
       }
@@ -166,6 +167,24 @@ export function markCtSlice(
   };
   const byName = new Map<string, number>();
   scan.labels.forEach((l, i) => l && (areas.get(i + 1)?.area ?? 0) >= MIN_AREA && byName.set(l.name, i + 1));
+
+  const writeLevels = (reach: number) =>
+    scan.labels.forEach((l, i) => {
+      const text = l && vertebraLevel(l.name);
+      if (!text || names.includes(l.name) || (areas.get(i + 1)?.area ?? 0) < MIN_AREA) return;
+      const at = toScreen(points.get(i + 1)!);
+      const halfWidth = radius * (text.length > 2 ? 1.75 : 1.4);
+      const spot = place(at, halfWidth, reach, -1);
+      if (!spot) return;
+      boxes.push(boxAt(spot.x, spot.y, halfWidth));
+      marks.push({ label: i + 1, text, name: null, ...spot, at, halfWidth });
+    });
+  // On an MRI of the spine the levels matter most, so they go first
+  const heights = scan.labels.flatMap((l, i) => (scan.isMri && l && vertebraLevel(l.name) && points.has(i + 1) ? [toScreen(points.get(i + 1)!).y] : []));
+  const isSpine = heights.length > 5;
+  // One without room moves aside, unless the picture is too small for most of them: then only those that fit are written
+  const hasRoom = Math.max(...heights) - Math.min(...heights) > heights.length * radius * 1.9;
+  if (isSpine && names.length > 0) writeLevels(hasRoom ? radius * 6 : 0);
 
   let row = 0;
   let used = 0;
@@ -186,17 +205,7 @@ export function markCtSlice(
     boxes.push(boxAt(spot.x, spot.y, radius));
     marks.push({ label, text: String(++number), name: short, ...spot, at, halfWidth: radius });
   }
-  if (names.length === 0) return marks;
-  // Vertebrae carry their level, so they take no room in the key; they are dropped rather than moved
-  scan.labels.forEach((l, i) => {
-    const text = l && vertebraLevel(l.name);
-    if (!text || (areas.get(i + 1)?.area ?? 0) < MIN_AREA) return;
-    const at = toScreen(points.get(i + 1)!);
-    const halfWidth = radius * (text.length > 2 ? 1.75 : 1.4);
-    const spot = place(at, halfWidth, 0);
-    if (!spot) return;
-    boxes.push(boxAt(spot.x, spot.y, halfWidth));
-    marks.push({ label: i + 1, text, name: null, ...spot, at, halfWidth });
-  });
+  // Elsewhere vertebrae take what room is left, and are dropped rather than moved
+  if (!isSpine && names.length > 0) writeLevels(0);
   return marks;
 }

@@ -60,7 +60,7 @@ The Pilsen MIT notice is in `public/models-female/PILSEN-LICENCE.txt`, and the s
   - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)
   - Adapted for this atlas: turned without stretching, resampled to 0.8 mm, compressed to 8-bit images. The dataset's outlines were smoothed, kept to one per point, renamed and linked to atlas parts; the woman's left superior and inferior gluteal arteries, whose names are swapped in the source, were swapped back.
 - **An open-access lumbosacral spine MRI dataset with enhanced spinal nerve root structure resolution**, Liu J, Zhang W, Zhou Y, Xu L, Chu Y-H, Jia F (https://doi.org/10.6084/m9.figshare.c.7372564)
-  - Scan: `sub-12`, T2, a healthy man, in `public/mri/fudan-spine-male/`. The dataset says its volunteers agreed in writing to open sharing
+  - Scans: `sub-12`, T2, a healthy man, in `public/mri/fudan-spine-male/`, and `sub-06`, T2, a healthy woman, in `public/mri/fudan-spine-female/`. The dataset says its volunteers agreed in writing to open sharing
   - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)
   - Adapted for this atlas: cropped to the spine, brightness evened out, compressed to 8-bit images. The outlines are ours, drawn with software from hand-placed points.
 
