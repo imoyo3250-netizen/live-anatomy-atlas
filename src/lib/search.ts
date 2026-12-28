@@ -17,6 +17,7 @@ import {
   MANIFEST,
   STRUCTURE_RECORDS,
 } from './anatomyGraph';
+import { correctName } from './partNames';
 
 export interface SearchResult {
   key: string;
@@ -189,7 +190,7 @@ function buildIndex(): IndexEntry[] {
     if (seen.has(base) || getStructureForMesh(mesh.originalName, base)) continue;
     seen.add(base);
     const meshes = getMeshesForBase(base);
-    const label = base.replace(/\*/g, '').trim();
+    const label = correctName(base).replace(/\*/g, '').trim();
     const isNerve = mesh.layer === 'nerves' && /\bnerve\b/i.test(base) && !/nucleus|root/i.test(base);
     const sublabel = describe(isNerve ? 'Nerve' : KIND[mesh.layer], meshes);
     index.push({

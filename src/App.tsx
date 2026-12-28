@@ -54,6 +54,7 @@ import { useMediaQuery } from './lib/useMediaQuery';
 import { useMusclesInKneeSlice, useRegionView } from './lib/useRegionView';
 import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
 import { getLimbView, isSameLimb, keepSide } from './lib/limbViews';
+import { correctName } from './lib/partNames';
 import { getCtNames } from './lib/ctNames';
 import { getCtRegion, getStartWindow } from './lib/ctRegions';
 import { getScopeForMeshes, type SearchResult } from './lib/search';
@@ -1075,7 +1076,7 @@ export default function App() {
   const hoveredLabel = useMemo(() => {
     if (!hoveredMeshName) return null;
     const rec = getStructureForMesh(hoveredMeshName);
-    return rec ? rec.name : hoveredMeshName.replace(/\.[lr]$/, '');
+    return rec ? rec.name : correctName(stripSide(hoveredMeshName));
   }, [hoveredMeshName]);
 
   const xrayActive =

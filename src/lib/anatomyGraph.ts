@@ -17,6 +17,7 @@ import femaleAttachments from '../data/generated/attachments-female.json';
 import { IS_FEMALE } from '../data/body';
 import { HIDDEN_ON_HER, forFemaleBody } from '../data/femaleRecords';
 import { keepSide } from './limbViews';
+import { correctName } from './partNames';
 import type {
   AnatomyStructureRecord,
   AttachmentManifestItem,
@@ -235,7 +236,7 @@ export function isSameSelection(a: SelectedItem, b: SelectedItem): boolean {
 export function getSelectionLabel(item: SelectedItem): string {
   return item.kind === 'structure'
     ? getStructureById(item.id)?.name ?? item.id
-    : stripSide(item.name);
+    : correctName(stripSide(item.name));
 }
 
 /** Every mesh belonging to a selected item, on both sides. */
