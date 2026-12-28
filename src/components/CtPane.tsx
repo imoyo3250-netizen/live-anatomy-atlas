@@ -430,10 +430,10 @@ export const CtPane: React.FC<CtPaneProps> = ({
         )}
         {/* With one line only, what to do next comes first, then a note on the outline, then the beta line */}
         <span className={`text-[11px] text-[#C9C1B2] ${isSmall && (hasMessage || !(main && note && outlineMode !== 'none')) ? 'hidden' : ''}`}>
-          {main && note && outlineMode !== 'none' ? note : 'A different person from the model'}
+          {main && note && outlineMode !== 'none' ? note : `A different person from the model${scan?.isTurned ? ', cut at the angle his hand lies' : ''}`}
         </span>
         {scan && selectedName && selected.length === 0 && (
-          <span className="text-[11px] text-[#C9C1B2]">{selectedName} is not outlined on this scan</span>
+          <span className="text-[11px] text-[#C9C1B2]">{selectedName} is not outlined {scan.isTurned ? 'in this view' : 'on this scan'}</span>
         )}
         {nearest && (shown.length === 0 || isSliver) && (
           <span className="rounded bg-atlas-panel px-2 py-1 text-atlas-ink">
@@ -450,7 +450,11 @@ export const CtPane: React.FC<CtPaneProps> = ({
         {scan && !(isSmall && (hasMessage || (main && note && outlineMode !== 'none'))) && (
           <span data-ct-beta className="basis-full text-[11px] text-[#C9C1B2]">
             {isSmall
-              ? 'Beta: a different person, and outlines may be wrong.'
+              ? scan.isTurned
+                ? 'Beta: a different person, cut at the angle his hand lies.'
+                : 'Beta: a different person, and outlines may be wrong.'
+              : scan.isTurned
+              ? 'Beta: his fingers are bent, so they may not line up.'
               : 'Beta: outlines were drawn by software and may be wrong in places.'}
           </span>
         )}

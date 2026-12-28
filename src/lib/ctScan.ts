@@ -1,5 +1,6 @@
 import { IS_FEMALE } from '../data/body';
 import type { SliceAxis, ViewScope } from '../types/anatomy';
+import { getTurnedHands } from './ctHand';
 import { CT_FRAMES } from './ctRegions';
 import { getLimbView } from './limbViews';
 import femaleCt from './ctScan-female.json';
@@ -45,6 +46,8 @@ export interface CtScan extends CtMeta {
   /** Both volumes run x fastest (patient's right first), then y (front first), then z (feet first). */
   grey: Uint8Array;
   label: Uint8Array;
+  /** Cut again to line up with the model's hand, so its axes are the model's and not the body's. */
+  isTurned?: true;
 }
 
 /** Scan axis each slice direction moves along. */
@@ -141,9 +144,10 @@ async function fetchScan(): Promise<CtScan> {
 /** The scan framed and matched to the model for one region. */
 export function getCtView(scan: CtScan, scope: ViewScope): CtScan {
   const limb = getLimbView(scope);
+  if (limb?.limb.label === 'Hand') return getTurnedHands(scan, limb.side);
   let name = scope === 'head-neck' || scope === 'brain' ? 'head' : scope === 'whole-body' ? '' : 'trunk';
   if (limb) {
-    const part = { 'Upper limb': 'arm', Hand: 'hand' }[limb.limb.label] ?? 'leg';
+    const part = limb.limb.label === 'Upper limb' ? 'arm' : 'leg';
     name = limb.side === 'both' ? `${part}s` : `${part}-${limb.side}`;
   }
   const view = scan.views[name];
@@ -156,7 +160,7 @@ export function getCtView(scan: CtScan, scope: ViewScope): CtScan {
     ...scan,
     crop: frame?.crop ?? view.crop,
     map: front ? [map[0], front, map[2]] : map,
-    level: /^(arm|hand)/.test(name) ? [] : scan.level,
+    level: name.startsWith('arm') ? [] : scan.level,
   };
 }
 
@@ -186,7 +190,9 @@ function interpolate(pairs: Array<[number, number]>, value: number): number {
 
 /** Scan slice at the same landmarks as an atlas position. The two are different people. */
 export function toCtSlice(scan: CtScan, axis: SliceAxis, position: number): number {
-  return interpolate(scan.map[CT_AXIS[axis]].map(([ct, atlas]) => [atlas, ct]), position);
+  const index = interpolate(scan.map[CT_AXIS[axis]].map(([ct, atlas]) => [atlas, ct]), position);
+  // Beyond a hand is empty space, not the end of the scan
+  return scan.isTurned ? Math.min(scan.size[CT_AXIS[axis]] - 1, Math.max(0, index)) : index;
 }
 
 /** Atlas position at the same landmarks as a scan slice. */
