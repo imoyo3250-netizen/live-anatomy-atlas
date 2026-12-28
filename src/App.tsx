@@ -728,6 +728,10 @@ export default function App() {
           return;
         }
         setSelection([...selection, item]);
+      } else if (slice?.flat && selection.length === 1 && isSameSelection(selection[0], item)) {
+        // On a flat slice, choosing the selected part again unselects it
+        handleClearSelection();
+        return;
       } else {
         setSelection([item]);
       }
@@ -747,6 +751,8 @@ export default function App() {
       handleSubmitQuizAnswer,
       selection,
       selectSeveral,
+      slice?.flat,
+      handleClearSelection,
       handleRemoveFromSelection,
     ]
   );
@@ -859,6 +865,10 @@ export default function App() {
         ? { kind: 'structure', id: rec.id, side: getSide(mesh) }
         : { kind: 'mesh', name: mesh };
       if (!items.some((x) => isSameSelection(x, item))) items.push(item);
+    }
+    if (items.length === selection.length && items.every((item) => selection.some((x) => isSameSelection(x, item)))) {
+      handleClearSelection();
+      return;
     }
     setActiveTab('facts');
     setSelection(items);
