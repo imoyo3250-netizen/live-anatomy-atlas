@@ -1,4 +1,5 @@
 import { IS_FEMALE } from '../data/body';
+import { MRI_SCANS } from './mriScans';
 import { ALL_LAYERS, getMeshInfo, isInThisBody, getStructureById, isSameSelection } from './anatomyGraph';
 import { LIMB_REGIONS, REGION_OPTIONS, type CameraSnapshot, type LayerId, type SelectedItem, type SliceAxis, type SliceState, type ViewScope } from '../types/anatomy';
 
@@ -83,14 +84,15 @@ export function parseViewFromUrl(search: string): ParsedUrlState {
     if (axis === 'axial' || axis === 'coronal' || axis === 'sagittal') {
       const height = position ? Number(position) : NaN;
       // Links made before the flat view existed have no `view` and open in 3D
-      const flat = view === 'flat' || view === '5mm' || view === 'ct';
+      const flat = view === 'flat' || view === '5mm' || view === 'ct' || view === 'mri';
       out.slice = {
         axis: axis as SliceAxis,
         position: Number.isFinite(height) ? height : null,
         flipped: side === '1' && !flat,
         flat,
         thick: view === '5mm',
-        ct: view === 'ct',
+        ct: view === 'ct' || view === 'mri',
+        ...(view === 'mri' && { mri: true }),
       };
     }
   }
@@ -142,8 +144,8 @@ export function buildShareableUrl(opts: {
   if (opts.isolated) params.set('iso', '1');
 
   if (opts.slice) {
-    const { axis, position, flipped, flat, thick, ct } = opts.slice;
-    const view = ct ? ',ct' : flat ? (thick ? ',5mm' : ',flat') : '';
+    const { axis, position, flipped, flat, thick, ct, mri } = opts.slice;
+    const view = ct ? (mri && MRI_SCANS[opts.scope] ? ',mri' : ',ct') : flat ? (thick ? ',5mm' : ',flat') : '';
     params.set('cut', `${axis},${position === null ? '' : position.toFixed(4)},${flipped ? 1 : 0}${view}`);
   }
 

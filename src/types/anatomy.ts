@@ -55,6 +55,8 @@ export interface SliceState {
   thick: boolean;
   /** Show a real CT scan beside the flat slice. */
   ct?: boolean;
+  /** Show the region's MRI there instead of the CT. Kept when a region has none, which then shows its CT. */
+  mri?: boolean;
 }
 
 export type LimbSide = 'left' | 'both' | 'right';

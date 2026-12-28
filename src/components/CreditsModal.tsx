@@ -116,6 +116,19 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
           </div>
 
           <div>
+            <div className="font-semibold">MRI Scan</div>
+            <p className="text-atlas-muted mt-0.5">
+              Brain: the <strong>human phantom dataset</strong>, Lüsebrink et al., Otto von Guericke University Magdeburg (
+              <a href="https://doi.org/10.24352/UB.OVGU-2020-145" target="_blank" rel="noreferrer" className="underline">
+                data
+              </a>
+              ), CC0. A healthy man who agreed to his scans being shared. Cut to the brain, turned to stand like the model
+              without stretching, and evened out in brightness. The outlines were drawn by software from another scan of the
+              same man, not for teaching, and can be wrong.
+            </p>
+          </div>
+
+          <div>
             <div className="font-semibold">MRCS Curated Dataset</div>
             <p className="text-atlas-muted mt-0.5">
               <strong>{stats.totalRecords}</strong> curated structures across all body regions containing{' '}

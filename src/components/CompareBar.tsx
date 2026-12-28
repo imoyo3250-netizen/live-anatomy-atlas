@@ -10,6 +10,8 @@ export type ComparePane = 'both' | 'model' | 'ct';
 interface CompareBarProps {
   slice: SliceState;
   extent: SliceExtent | null;
+  /** The region has an MRI as well as a CT. */
+  hasMri: boolean;
   /** Which picture a phone shows; wider screens always show both. */
   pane: ComparePane;
   onChangePane: (pane: ComparePane) => void;
@@ -17,7 +19,7 @@ interface CompareBarProps {
 }
 
 /** One set of slice controls for the model and the scan beside it. */
-export const CompareBar: React.FC<CompareBarProps> = ({ slice, extent, pane, onChangePane, onChange }) => {
+export const CompareBar: React.FC<CompareBarProps> = ({ slice, extent, hasMri, pane, onChangePane, onChange }) => {
   const direction = SLICE_DIRECTIONS.find((d) => d.id === slice.axis)!;
   const axis = SLICE_AXES[slice.axis].normal;
   const min = extent?.min[axis] ?? 0;
@@ -30,7 +32,7 @@ export const CompareBar: React.FC<CompareBarProps> = ({ slice, extent, pane, onC
   return (
     <div
       role="group"
-      aria-label="Cross-section with CT"
+      aria-label="Cross-section with a scan"
       className="relative z-20 shrink-0 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 border-b border-atlas-border bg-atlas-panel px-2.5 py-1.5 text-xs"
     >
       <div role="group" aria-label="View" className={group}>
@@ -40,10 +42,21 @@ export const CompareBar: React.FC<CompareBarProps> = ({ slice, extent, pane, onC
         <button type="button" onClick={() => onChange({ ...slice, ct: false })} className={choice(false)}>
           Slice
         </button>
-        <button type="button" aria-pressed className={choice(true, 'bg-atlas-ochreLink text-white')}>
-          CT
-          <BetaTag isOn />
-        </button>
+        {(hasMri ? [false, true] : [false]).map((mri) => {
+          const isOn = !hasMri || mri === Boolean(slice.mri);
+          return (
+            <button
+              key={String(mri)}
+              type="button"
+              aria-pressed={isOn}
+              onClick={() => !isOn && onChange({ ...slice, mri })}
+              className={choice(isOn, 'bg-atlas-ochreLink text-white')}
+            >
+              {mri ? 'MRI' : 'CT'}
+              {isOn && <BetaTag isOn />}
+            </button>
+          );
+        })}
       </div>
       <div role="group" aria-label="Pictures" className={`${group} md:hidden`}>
         {(

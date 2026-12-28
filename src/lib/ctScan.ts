@@ -3,6 +3,7 @@ import type { SliceAxis, ViewScope } from '../types/anatomy';
 import { getTurnedHands } from './ctHand';
 import { CT_FRAMES } from './ctRegions';
 import { getLimbView } from './limbViews';
+import { MRI_SCANS, isMriSource } from './mriScans';
 import femaleCt from './ctScan-female.json';
 
 /** One outline on the scan, linked to the atlas parts it stands for. */
@@ -50,6 +51,8 @@ export interface CtScan extends CtMeta {
   side?: 'left' | 'right';
   /** Cut again to line up with the model's hand, so its axes are the model's and not the body's. */
   isTurned?: true;
+  /** An MRI: its stored values are the brightness to show, with no density scale. */
+  isMri?: true;
 }
 
 /** Scan axis each slice direction moves along. */
@@ -90,18 +93,19 @@ export function matchCtToFemale(meta: CtMeta): CtMeta {
   };
 }
 
-/** The main scan stops at mid-thigh, so the knee and the foot come from another person's. */
-export type CtSource = 'depict-044' | 'visible-human-female-knee' | 'visible-human-female-foot';
-
-export function getCtSource(scope: ViewScope): CtSource {
+/** The scan for a region: its MRI when asked for and there is one, otherwise a CT. */
+export function getCtSource(scope: ViewScope, wantsMri = false): string {
+  const mri = MRI_SCANS[scope];
+  if (wantsMri && mri) return mri.source;
+  // The main scan stops at mid-thigh, so the knee and the foot come from another person's
   const limb = getLimbView(scope)?.limb.label;
   return limb === 'Knee' ? 'visible-human-female-knee' : limb === 'Foot' ? 'visible-human-female-foot' : 'depict-044';
 }
 
-const loading = new Map<CtSource, Promise<CtScan>>();
+const loading = new Map<string, Promise<CtScan>>();
 
 /** Fetches a scan the first time it is wanted. A failed download can be tried again. */
-export function loadCtScan(source: CtSource): Promise<CtScan> {
+export function loadCtScan(source: string): Promise<CtScan> {
   let scan = loading.get(source);
   if (!scan) {
     scan = fetchScan(source).catch((error) => {
@@ -113,9 +117,11 @@ export function loadCtScan(source: CtSource): Promise<CtScan> {
   return scan;
 }
 
-async function fetchScan(source: CtSource): Promise<CtScan> {
-  const base = `${import.meta.env.BASE_URL}ct/${source}/`;
-  // The knee and the foot come already matched to each body
+async function fetchScan(source: string): Promise<CtScan> {
+  const isMri = isMriSource(source);
+  const kind = isMri ? 'mri' : 'ct';
+  const base = `${import.meta.env.BASE_URL}${kind}/${source}/`;
+  // The knee, the foot and every MRI come already matched to each body
   const isMatched = source !== 'depict-044';
   const get = async (file: string) => {
     const response = await fetch(base + file);
@@ -127,13 +133,14 @@ async function fetchScan(source: CtSource): Promise<CtScan> {
   );
   // Handled below; this only stops an early failure elsewhere from leaving it unhandled
   labelBytes.catch(() => {});
-  const meta = (await (await get(isMatched ? `meta-${IS_FEMALE ? 'female' : 'male'}.json` : 'meta.json')).json()) as CtMeta;
+  const file = (await (await get(isMatched ? `meta-${IS_FEMALE ? 'female' : 'male'}.json` : 'meta.json')).json()) as CtMeta;
+  const meta = isMri ? { ...file, hu: [0, 255], code: [0, 255], level: [], views: {} } : file;
   const [nx, ny, nz] = meta.size;
   const grey = new Uint8Array(nx * ny * nz);
   const perSheet = meta.cols * meta.rows;
   await Promise.all(
     Array.from({ length: meta.sheets }, async (_, sheet) => {
-      const image = await createImageBitmap(await (await get(`ct-${sheet}.webp`)).blob());
+      const image = await createImageBitmap(await (await get(`${kind}-${sheet}.webp`)).blob());
       const canvas = document.createElement('canvas');
       canvas.width = image.width;
       canvas.height = image.height;
@@ -154,11 +161,13 @@ async function fetchScan(source: CtSource): Promise<CtScan> {
   );
   const label = new Uint8Array(await labelBytes);
   if (label.length !== grey.length) throw new Error('labels.bin does not match the scan');
-  return { ...(IS_FEMALE && !isMatched ? matchCtToFemale(meta) : meta), grey, label };
+  return { ...(IS_FEMALE && !isMatched ? matchCtToFemale(meta) : meta), grey, label, ...(isMri && { isMri }) };
 }
 
 /** The scan framed and matched to the model for one region. */
 export function getCtView(scan: CtScan, scope: ViewScope): CtScan {
+  // Made for one region, so already framed and matched
+  if (scan.isMri) return scan;
   const limb = getLimbView(scope);
   if (limb?.limb.label === 'Hand') return getTurnedHands(scan, limb.side);
   let name = scope === 'head-neck' || scope === 'brain' ? 'head' : scope === 'whole-body' ? '' : 'trunk';
@@ -267,11 +276,18 @@ export function cutCt(scan: CtScan, axis: SliceAxis, index: number): CtSlice {
   const grey = new Uint8Array(width * height);
   const label = new Uint8Array(width * height);
   const start = index * step[CT_AXIS[axis]];
+  const [columns, rows] = [scan.size[uAxis], scan.size[vAxis]];
   let out = 0;
   for (let row = 0; row < height; row++) {
     const v = vAxis === 2 ? v1 - row : v0 + row;
+    // The frame of an MRI reaches past its edges, to show the head at the same size as the model
+    if (v < 0 || v >= rows) {
+      out += width;
+      continue;
+    }
     let from = start + v * step[vAxis] + u0 * step[uAxis];
     for (let column = 0; column < width; column++, out++, from += step[uAxis]) {
+      if (u0 + column < 0 || u0 + column >= columns) continue;
       grey[out] = scan.grey[from];
       label[out] = scan.label[from];
     }
@@ -280,7 +296,8 @@ export function cutCt(scan: CtScan, axis: SliceAxis, index: number): CtSlice {
 }
 
 /** Screen brightness for each stored value in a given window. */
-export function windowTable(scan: CtScan, { range: [low, high] }: { range: [number, number] }): Uint8ClampedArray {
+export function windowTable(scan: CtScan, window: CtWindow): Uint8ClampedArray {
+  const [low, high] = scan.isMri ? [0, 255] : CT_WINDOWS[window].range;
   const table = new Uint8ClampedArray(256);
   const pairs = scan.code.map((c, i) => [c, scan.hu[i]] as [number, number]);
   for (let i = 0; i < 256; i++) table[i] = ((interpolate(pairs, i) - low) / (high - low)) * 255;

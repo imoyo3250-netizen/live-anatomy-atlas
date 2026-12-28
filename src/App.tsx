@@ -48,7 +48,8 @@ import {
   resolveSelectionHighlights,
 } from './lib/anatomyGraph';
 import { SLICE_AXES } from './lib/sliceAxes';
-import { loadCtScan, getCtSource, getCtView, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, widenCtView, type CtLabel, type CtScan, type CtSource, type CtWindow } from './lib/ctScan';
+import { loadCtScan, getCtSource, getCtView, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, widenCtView, type CtLabel, type CtScan, type CtWindow } from './lib/ctScan';
+import { MRI_SCANS } from './lib/mriScans';
 import { getSpineLevel, levelCaption, levelRange } from './lib/spineLevels';
 import { useMediaQuery } from './lib/useMediaQuery';
 import { useMusclesInKneeSlice, useRegionView } from './lib/useRegionView';
@@ -231,15 +232,17 @@ export default function App() {
   useEffect(() => {
     if (!tucksLayers) setTuckedLayersOpen(false);
   }, [tucksLayers]);
-  const ctSource = getCtSource(scope);
-  const [ctScans, setCtScans] = useState<Partial<Record<CtSource, CtScan>>>({});
+  const mriScan = MRI_SCANS[scope];
+  const showsMri = Boolean(slice?.mri && mriScan);
+  const ctSource = getCtSource(scope, showsMri);
+  const [ctScans, setCtScans] = useState<Partial<Record<string, CtScan>>>({});
   const wholeCtScan = ctScans[ctSource] ?? null;
   const selectedMeshes = useMemo(() => new Set(selection.flatMap(getSelectionMeshes)), [selection]);
   const ctScan = useMemo(() => {
     const view = wholeCtScan && getCtView(wholeCtScan, scope);
     return view && widenCtView(view, findCtLabels(view, selectedMeshes));
   }, [wholeCtScan, scope, selectedMeshes]);
-  const ctNames = useMemo(() => getCtNames(scope), [scope]);
+  const ctNames = useMemo(() => getCtNames(scope, showsMri), [scope, showsMri]);
   /** The contrast picked by hand holds until another region opens; the other side of a limb is the same region. */
   const ctRegionName = getLimbView(scope)?.limb.label ?? scope;
   const [pickedWindow, setPickedWindow] = useState<{ region: string; window: CtWindow | null }>({ region: ctRegionName, window: null });
@@ -1241,6 +1244,7 @@ export default function App() {
             <CompareBar
               slice={slice}
               extent={sliceExtent}
+              hasMri={Boolean(mriScan)}
               pane={comparePane}
               onChangePane={setComparePane}
               onChange={handleChangeSlice}
@@ -1493,7 +1497,8 @@ export default function App() {
               failed={ctFailed}
               onRetry={() => setCtFailed(false)}
               names={ctNames}
-              isDonor={ctSource !== 'depict-044'}
+              isDonor={!showsMri && ctSource !== 'depict-044'}
+              mriTitle={showsMri ? mriScan!.title : undefined}
               ctWindow={pickedWindow.window ?? getStartWindow(scope)}
               onChangeWindow={(window) => setPickedWindow({ region: ctRegionName, window })}
               axis={sliceAxis}

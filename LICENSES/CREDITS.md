@@ -50,6 +50,12 @@ The Pilsen MIT notice is in `public/models-female/PILSEN-LICENCE.txt`, and the s
   - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)
   - Adapted for this atlas: two reconstructions joined at 1.5 mm, the table removed, the inside of the skull smoothed, compressed to 8-bit images. The dataset's TotalSegmentator outlines were cleaned of stray specks, renamed and linked to atlas parts.
 
+## MRI Scan
+- **Human phantom dataset**, Lüsebrink et al., Otto von Guericke University Magdeburg (https://doi.org/10.24352/UB.OVGU-2020-145)
+  - Scan: `sub-yv98`, session 5233, T1, a healthy man who agreed to public sharing, in `public/mri/human-phantom-brain/`
+  - Licence: **CC0 1.0** (https://creativecommons.org/publicdomain/zero/1.0/)
+  - Adapted for this atlas: cut to the brain, turned without stretching, brightness evened out, compressed to 8-bit images. The dataset's FreeSurfer outlines were moved over from session 5124, the brainstem split in three, renamed and linked to atlas parts.
+
 ## Application Source Code
 - Application code, data validation scripts, and Blender export scripts are licensed under **GPL-3.0-or-later** (version 3 of the GNU General Public License, full text in `LICENSE`, or, at your option, any later version) **or CC BY-SA 4.0** (full text in `LICENSES/CC-BY-SA-4.0.txt`), at your choice. SPDX: `GPL-3.0-or-later OR CC-BY-SA-4.0`.
 - The CC BY-SA 4.0 option is offered so that the code meets Z-Anatomy's request that apps using its models share their code under CC BY-SA.

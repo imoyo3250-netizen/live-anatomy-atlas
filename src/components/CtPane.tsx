@@ -27,6 +27,8 @@ interface CtPaneProps {
   names: string[];
   /** The scan is of a woman who gave her body to science. */
   isDonor?: boolean;
+  /** Set when the scan is an MRI: what it is and who was scanned. */
+  mriTitle?: string;
   /** Contrast shown. */
   ctWindow: CtWindow;
   onChangeWindow: (next: CtWindow) => void;
@@ -63,6 +65,7 @@ export const CtPane: React.FC<CtPaneProps> = ({
   onRetry,
   names,
   isDonor = false,
+  mriTitle,
   ctWindow,
   onChangeWindow,
   axis,
@@ -107,15 +110,19 @@ export const CtPane: React.FC<CtPaneProps> = ({
     return () => box.removeEventListener('wheel', onWheel);
   }, []);
 
+  const isMri = mriTitle !== undefined;
+  const kind = isMri ? 'MRI' : 'CT';
+  /** A scan of one region only, with nothing of the rest of the body to go to. */
+  const isRegional = isDonor || isMri;
   const count = scan ? scan.size[CT_AXIS[axis]] : 0;
   const isInside = index >= 0 && index < count;
-  /** The knee and foot scans end in air on every side but the top and bottom. */
-  const isBeside = scan !== null && isDonor && axis !== 'axial' && !isInside && !isWaiting;
+  /** The scans of one region end in air on every side but the top and bottom. */
+  const isBeside = scan !== null && isRegional && axis !== 'axial' && !isInside && !isWaiting;
   const slice = useMemo(() => (scan && isInside ? cutCt(scan, axis, index) : null), [scan, axis, index, isInside]);
   /** Air all over, as between two legs. */
   const isEmpty = useMemo(() => slice !== null && slice.grey.every((g) => g < 24), [slice]);
   const outlines = useMemo(() => (slice ? traceOutlines(slice) : null), [slice]);
-  const table = useMemo(() => (scan ? windowTable(scan, CT_WINDOWS[ctWindow]) : null), [scan, ctWindow]);
+  const table = useMemo(() => (scan ? windowTable(scan, ctWindow) : null), [scan, ctWindow]);
   const picture = useMemo(() => {
     if (!slice || !table) return null;
     const canvas = document.createElement('canvas');
@@ -260,13 +267,13 @@ export const CtPane: React.FC<CtPaneProps> = ({
   return (
     <section
       ref={boxRef}
-      aria-label="CT scan"
+      aria-label={`${kind} scan`}
       className={`relative min-h-0 min-w-0 flex-1 overflow-hidden bg-black text-xs text-[#EDE7DA] select-none ${className}`}
     >
       <canvas
         ref={canvasRef}
         role="img"
-        aria-label={`CT slice${level ? ` at about ${level === 'sacrum' ? 'the sacrum' : level}` : ''}`}
+        aria-label={`${kind} slice${level ? ` at about ${level === 'sacrum' ? 'the sacrum' : level}` : ''}`}
         className={`absolute inset-0 h-full w-full ${pointedLabel?.parts.length ? 'cursor-pointer' : ''}`}
         onPointerDown={(e) => {
           pressed.current = { x: e.clientX, y: e.clientY };
@@ -284,13 +291,13 @@ export const CtPane: React.FC<CtPaneProps> = ({
       />
 
       <div className="pointer-events-none absolute left-2.5 top-2.5 font-medium">
-        Real CT{isDonor && ', female donor'}
+        {mriTitle ?? `Real CT${isDonor ? ', female donor' : ''}`}
         <span className="font-normal">{levelCaption(level)}</span>
       </div>
 
       {scan && (
         <div className="absolute right-2 top-1.5 flex gap-1.5">
-          <select
+          {!isMri && <select
             aria-label="Scan contrast"
             value={ctWindow}
             onChange={(e) => onChangeWindow(e.target.value as CtWindow)}
@@ -301,7 +308,7 @@ export const CtPane: React.FC<CtPaneProps> = ({
                 {w.label}
               </option>
             ))}
-          </select>
+          </select>}
           <select
             aria-label="Outlines"
             value={outlineMode}
@@ -403,13 +410,13 @@ export const CtPane: React.FC<CtPaneProps> = ({
 
       {scan && !isInside && !isWaiting && !isBeside && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
-          <p>{isDonor ? 'The scan stops before this slice.' : missing}</p>
+          <p>{isRegional ? 'The scan stops before this slice.' : missing}</p>
           <button
             type="button"
-            onClick={() => (isDonor ? onGoTo(index < 0 ? 0 : count - 1) : onGoToCovered())}
+            onClick={() => (isRegional ? onGoTo(index < 0 ? 0 : count - 1) : onGoToCovered())}
             className="underline underline-offset-2"
           >
-            {isDonor ? 'Go to the nearest scanned slice' : goToLabel}
+            {isRegional ? 'Go to the nearest scanned slice' : goToLabel}
           </button>
         </div>
       )}
@@ -462,7 +469,7 @@ export const CtPane: React.FC<CtPaneProps> = ({
         )}
         {nearest && (shown.length === 0 || isSliver) && (
           <span className="rounded bg-atlas-panel px-2 py-1 text-atlas-ink">
-            {shown.length === 0 ? elsewhere ? `${selectedName} is at ${elsewhere} on this CT.` : `${selectedName} is not on this CT slice.` : `Only part of it is on this CT slice.`}{' '}
+            {shown.length === 0 ? elsewhere ? `${selectedName} is at ${elsewhere} on this ${kind}.` : `${selectedName} is not on this ${kind} slice.` : `Only part of it is on this ${kind} slice.`}{' '}
             <button
               type="button"
               onClick={() => onGoTo(nearest.best[CT_AXIS[axis]])}
