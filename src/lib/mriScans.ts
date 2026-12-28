@@ -18,6 +18,8 @@ export interface MriScan {
   only?: SliceAxis;
   /** Its lower and upper edge on each body in metres, when it shows a shorter stretch than the CT of the region. */
   up?: Record<'male' | 'female', [number, number]>;
+  /** One scan shown in several regions, each cut to the heights of its CT. */
+  perRegion?: true;
 }
 
 type MriScans = Partial<Record<ViewScope, MriScan>>;
@@ -41,6 +43,28 @@ const KNEE = (side: string) => [
   'plantaris', 'tibialis anterior', 'tibialis posterior', 'extensor digitorum longus', 'fibularis longus', 'gracilis',
 ].map((name) => `${side} ${name}`);
 const [RIGHT_KNEE, LEFT_KNEE] = [KNEE('Right'), KNEE('Left')];
+
+const LUNGS = [...['Superior', 'Middle', 'Inferior'].map((lobe) => `${lobe} lobe of right lung`), 'Superior lobe of left lung', 'Inferior lobe of left lung'];
+const THORAX = [
+  'Heart', 'Aorta', 'Pulmonary trunk', 'Superior vena cava', 'Brachiocephalic trunk', ...both('common carotid artery'), ...both('subclavian artery'), ...both('brachiocephalic vein'),
+  'Trachea and main bronchi', 'Oesophagus', 'Pulmonary veins', ...LUNGS, 'Inferior vena cava', 'Sternum', 'Spinal canal', 'Liver', 'Spleen', 'Stomach',
+  ...both('pectoralis major'), ...both('pectoralis minor'), ...both('serratus anterior'), ...both('latissimus dorsi and teres major'), ...both('trapezius'), ...both('rhomboid muscles'),
+  ...both('subscapularis'), ...both('infraspinatus and teres minor'), ...both('deep back muscles'), ...both('scapula'), ...both('clavicle'), ...both('humerus'),
+];
+/** Shared by the man and the woman, so each lacks a few. */
+const ABDOMEN = [
+  'Liver', 'Spleen', 'Pancreas', ...both('kidney'), 'Aorta', 'Inferior vena cava', 'Stomach', 'Gallbladder', 'Duodenum',
+  'Urinary bladder', 'Rectum', 'Prostate', 'Uterus', 'Seminal vesicles', ...both('ovary'), 'Vagina', 'Caecum and colon', 'Small bowel',
+  'Superior mesenteric artery', 'Portal and splenic veins', 'Left renal vein', ...both('suprarenal gland'),
+  ...both('iliac artery'), ...both('iliac vein'), 'Sacrum', 'Spinal canal', ...both('iliopsoas'), ...both('quadratus lumborum'), ...both('rectus abdominis'), ...both('lateral abdominal wall muscles'),
+  ...both('deep back muscles'), ...both('hip bone'), ...both('femur'), ...both('gluteus maximus muscle'), ...both('gluteus medius muscle'), ...both('gluteus minimus muscle'),
+  ...both('piriformis muscle'), ...both('obturator internus'), 'Heart',
+];
+/** Chest to hips of one person, shown in two regions. */
+const trunk = (source: string, title: string): MriScans => {
+  const scan = { source, title, outlinedBy: 'software', perRegion: true } as const;
+  return { thorax: { ...scan, names: THORAX }, 'abdomen-pelvis': { ...scan, names: ABDOMEN } };
+};
 
 /** Vertebrae are left out: each has its level written on it. */
 const SPINE = ['Spinal cord', 'Cauda equina', 'Dural sac', 'Sacrum', 'Coccyx'];
@@ -89,11 +113,13 @@ const SHARED: MriScans = {
 export const MRI_BY_BODY: Record<'male' | 'female', MriScans> = {
   male: {
     ...SHARED,
+    ...trunk('depict-044-male', 'Real MRI (T1, fat dark), healthy man'),
     'pelvis-perineum': { source: 'pelvic-atlas-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software and doctors', names: PELVIS },
     'back-spine': { source: 'fudan-spine-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software', names: SPINE, only: 'sagittal' },
   },
   female: {
     ...SHARED,
+    ...trunk('depict-002-female', 'Real MRI (T1, fat dark), healthy woman'),
     'pelvis-perineum': { source: 'pelvic-atlas-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software and doctors', names: PELVIS },
     'back-spine': { source: 'fudan-spine-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software', names: SPINE, only: 'sagittal' },
   },

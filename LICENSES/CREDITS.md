@@ -67,6 +67,10 @@ The Pilsen MIT notice is in `public/models-female/PILSEN-LICENCE.txt`, and the s
   - Scans: `sub2`, both knees, first echo, one healthy volunteer whose sex is not given, in `public/mri/stanford-qdess-knee/` (right) and `public/mri/stanford-qdess-knee-left/`
   - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)
   - Adapted for this atlas: grain reduced, the slices, 1.4 mm apart, resampled to 0.4 mm, brightness evened out, compressed to 8-bit images. The outlines are ours, drawn with software from hand-placed points on the right knee, then carried over to the left and corrected.
+- **DEPICT-RH Multimodal-HC** (https://huggingface.co/datasets/DEPICT-RH/Multimodal-HC), Hinge et al., Scientific Data 2026 (https://doi.org/10.1038/s41597-026-08157-4)
+  - Scans: T1 Dixon, water picture, chest to hips: participant `sub-044`, a healthy man, in `public/mri/depict-044-male/`, and participant `sub-002`, a healthy woman, in `public/mri/depict-002-female/`
+  - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)
+  - Adapted for this atlas: four blocks joined, brightness evened out, resampled to 1.3 mm, fine grain smoothed, arms and head left out, compressed to 8-bit images. The outlines combine the dataset's TotalSegmentator outlines on the MRI and on each person's CT with our own, drawn with software from hand-placed points.
 
 ## Application Source Code
 - Application code, data validation scripts, and Blender export scripts are licensed under **GPL-3.0-or-later** (version 3 of the GNU General Public License, full text in `LICENSE`, or, at your option, any later version) **or CC BY-SA 4.0** (full text in `LICENSES/CC-BY-SA-4.0.txt`), at your choice. SPDX: `GPL-3.0-or-later OR CC-BY-SA-4.0`.

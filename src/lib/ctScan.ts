@@ -1,7 +1,7 @@
 import { IS_FEMALE } from '../data/body';
 import type { SliceAxis, ViewScope } from '../types/anatomy';
 import { getTurnedHands } from './ctHand';
-import { CT_FRAMES } from './ctRegions';
+import { CT_FRAMES, getCtHeights } from './ctRegions';
 import { getLimbView } from './limbViews';
 import { MRI_SCANS, getJoinedSources, isMriSource } from './mriScans';
 import femaleCt from './ctScan-female.json';
@@ -201,10 +201,16 @@ export function joinScans(right: CtScan, left: CtScan): CtScan {
   };
 }
 
+/** The scan shown between two heights in metres. */
+export function cutToHeights(scan: CtScan, heights: [number, number]): CtScan {
+  const [low, high] = heights.map((height) => Math.round(toCtSlice(scan, 'axial', height)));
+  return { ...scan, crop: [scan.crop[0], scan.crop[1], [low, high]] };
+}
+
 /** The scan framed and matched to the model for one region. */
 export function getCtView(scan: CtScan, scope: ViewScope): CtScan {
-  // Made for one region, so already framed and matched
-  if (scan.isMri) return scan;
+  // An MRI comes matched. One made for a single region is framed too
+  if (scan.isMri) return MRI_SCANS[scope]?.perRegion ? cutToHeights(scan, getCtHeights(scope, true)!) : scan;
   const limb = getLimbView(scope);
   if (limb?.limb.label === 'Hand') return getTurnedHands(scan, limb.side);
   let name = scope === 'head-neck' || scope === 'brain' ? 'head' : scope === 'whole-body' ? '' : 'trunk';

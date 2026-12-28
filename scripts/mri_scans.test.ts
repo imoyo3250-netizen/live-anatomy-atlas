@@ -6,7 +6,7 @@ import maleManifest from '../src/data/generated/body-manifest.json';
 import femaleManifest from '../src/data/generated/female-manifest.json';
 import { CT_FRAMES } from '../src/lib/ctRegions';
 import { getCtNames } from '../src/lib/ctNames';
-import { CT_AXIS, cutCt, findCtLabels, fromCtSlice, getCtSource, getCtView, joinScans, toCtSlice, windowTable, type CtScan } from '../src/lib/ctScan';
+import { CT_AXIS, cutCt, cutToHeights, findCtLabels, fromCtSlice, getCtSource, getCtView, joinScans, toCtSlice, windowTable, type CtScan } from '../src/lib/ctScan';
 import { MRI_BY_BODY, MRI_SCANS, getJoinedSources, isMriSource } from '../src/lib/mriScans';
 import { buildShareableUrl, parseViewFromUrl } from '../src/lib/urlState';
 import { listAssetFiles } from './make_asset_manifest.mjs';
@@ -21,18 +21,19 @@ const MESHES = {
   male: new Set(maleManifest.structures.map((s) => s.originalName)),
   female: new Set(femaleManifest.structures.map((s) => s.originalName)),
 };
-/** Each scan once, with the bodies it is shown beside. */
-const SCANS = [...new Set(ENTRIES.map((e) => e.mri.source))].map((source) => {
-  const same = ENTRIES.filter((e) => e.mri.source === source);
+/** Each scan once for each region it is shown in, with the bodies it is shown beside. */
+const SCANS = [...new Set(ENTRIES.map((e) => `${e.mri.source} ${e.region}`))].map((key) => {
+  const [source, region] = key.split(' ');
+  const same = ENTRIES.filter((e) => e.mri.source === source && e.region === region);
   return { ...same[0], source, bodies: same.map((e) => e.body) };
 });
 /**
  * Least share of outlines cut at the middle of their atlas part. Pelvic organs, and the vessels and
  * tendons in the middle of the knee, vary more from person to person.
  */
-const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'pelvis-perineum': 0.78, 'back-spine': 0.93, 'left-knee': 0.75, 'right-knee': 0.75 };
+const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'pelvis-perineum': 0.78, 'back-spine': 0.93, thorax: 0.84, 'abdomen-pelvis': 0.84, 'left-knee': 0.75, 'right-knee': 0.75 };
 
-describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
+describe.each(SCANS)('MRI $source, $region', ({ region, mri, bodies }) => {
   const scope = region as ViewScope;
   const folder = `public/mri/${mri.source}`;
   const load = (body: Body) =>
@@ -83,8 +84,9 @@ describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
     for (const { name, parts } of first.labels.map((l) => l!)) {
       for (const { mesh } of parts) {
         for (const body of bodies) expect(MESHES[body].has(mesh), `${body} ${mesh}`).toBe(true);
-        if (name.startsWith('Left ')) expect(mesh).toMatch(/\.l$/);
-        if (name.startsWith('Right ')) expect(mesh).toMatch(/\.r$/);
+        // A few meshes, such as the subclavian arteries, carry the side in their name instead
+        if (name.startsWith('Left ')) expect(mesh).toMatch(/\.l$|^Left /);
+        if (name.startsWith('Right ')) expect(mesh).toMatch(/\.r$|^Right /);
       }
     }
   });
@@ -99,8 +101,11 @@ describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
   it('shows the same heights as the model beside it', () => {
     for (const scan of scans) {
       const up = (mri.up ?? CT_FRAMES[scope]!.up)[scan.body];
-      scan.crop[2].forEach((slice, end) => expect(Math.abs(fromCtSlice(scan, 'axial', slice) - up[end])).toBeLessThan(0.001));
-      expect(getCtView(scan, scope)).toBe(scan);
+      const shown = mri.perRegion ? cutToHeights(scan, up) : scan;
+      shown.crop[2].forEach((slice, end) => expect(Math.abs(fromCtSlice(scan, 'axial', slice) - up[end])).toBeLessThan(0.001));
+      if (!mri.perRegion) expect(getCtView(scan, scope)).toBe(scan);
+      // This suite runs as the male body
+      else if (scan.body === 'male') expect(getCtView(scan, scope)).toEqual(shown);
       const width = AXES.map((axis, i) => Math.abs(fromCtSlice(scan, axis, scan.crop[i][1]) - fromCtSlice(scan, axis, scan.crop[i][0])));
       width.forEach((w, i) => i !== AXES.indexOf(mri.only!) && expect(w / (scan.crop[i][1] - scan.crop[i][0])).toBeCloseTo(scan.mm / 1000, 3));
     }
@@ -149,8 +154,8 @@ describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
       expect(slice.width).toBe(first.crop[u][1] - first.crop[u][0] + 1);
       const inside = [u, v].map((k) => Math.min(first.crop[k][1], first.size[k] - 1) - Math.max(first.crop[k][0], 0) + 1);
       expect(slice.grey.filter((g) => g > 0)).toHaveLength(inside[0] * inside[1]);
-      // The knee is shown from edge to edge
-      if (!mri.up) expect(slice.grey.length).toBeGreaterThan(inside[0] * inside[1]);
+      // The knee and the trunk are shown from edge to edge
+      if (!mri.up && !mri.perRegion) expect(slice.grey.length).toBeGreaterThan(inside[0] * inside[1]);
     }
   });
 
@@ -164,8 +169,8 @@ describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
     const link = (at: ViewScope) =>
       parseViewFromUrl(new URL(buildShareableUrl({ selection: [], scope: at, visibleLayers: {} as never, showAttachments: false, isolated: false, slice, camera: null }), 'https://example.com').search).slice;
     expect(link(scope)).toEqual(slice);
-    expect(link('thorax')?.mri).toBeUndefined();
-    expect(link('thorax')?.ct).toBe(true);
+    expect(link('head-neck')?.mri).toBeUndefined();
+    expect(link('head-neck')?.ct).toBe(true);
   });
 });
 
@@ -258,6 +263,24 @@ it.each([['male', 'Axis (C2)'], ['female', 'Vertebra C6']])('numbers the %s spin
   });
   for (const l of labels) if (l!.name.startsWith('Disc ')) expect(l!.hi[0] - l!.lo[0], l!.name).toBeGreaterThanOrEqual(4);
   middle.slice(1).forEach((m, i) => expect(m, `${i + 1} below ${first}`).toBeLessThan(middle[i]));
+});
+
+it.each(BODIES)('counts the ribs and vertebrae of the trunk without a gap, %s', (body) => {
+  const source = MRI_BY_BODY[body].thorax!.source;
+  const { labels } = JSON.parse(fs.readFileSync(`public/mri/${source}/meta-${body}.json`, 'utf8')) as CtScan;
+  const find = (name: string) => {
+    const label = labels.find((l) => l!.name === name)!;
+    expect(label, name).toBeDefined();
+    return label;
+  };
+  const levels = [...Array.from({ length: 12 }, (_, i) => `T${i + 1}`), ...Array.from({ length: 5 }, (_, i) => `L${i + 1}`)];
+  const inOrder = levels.flatMap((l, i) => [`Vertebra ${l}`, `Disc ${l}/${levels[i + 1] ?? 'S1'}`]).map((name) => find(name).best[2]);
+  inOrder.slice(1).forEach((z, i) => expect(z, `${i + 1} below T1`).toBeLessThan(inOrder[i]));
+  const ribs = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
+  for (const side of ['Left', 'Right']) {
+    // The neck of a rib is level with its own vertebra
+    ribs.slice(1).forEach((rib, i) => expect(Math.abs(find(`${side} ${rib} rib`).hi[2] - find(`Vertebra T${i + 2}`).best[2]), `${side} ${rib}`).toBeLessThan(22));
+  }
 });
 
 it('is not downloaded by the app', () => {

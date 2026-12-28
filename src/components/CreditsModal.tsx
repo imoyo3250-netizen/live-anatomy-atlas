@@ -163,6 +163,18 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               . Both knees of one healthy volunteer, whose sex is not given. We reduced the grain, resampled the slices and
               evened out the brightness. We drew the outlines with software, and they can be wrong.
             </p>
+            <p className="text-atlas-muted mt-1.5">
+              Chest and abdomen: <strong>DEPICT-RH Multimodal-HC dataset</strong>, participants 044 and 002 (
+              <a href="https://doi.org/10.1038/s41597-026-08157-4" target="_blank" rel="noreferrer" className="underline">
+                Hinge et al., Scientific Data 2026
+              </a>
+              ),{' '}
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">
+                CC BY 4.0
+              </a>
+              . A healthy man, the same one as in the CT, and a healthy woman. We joined the four blocks of each scan, evened out the
+              brightness, reduced the grain, and left out the arms and head. The outlines combine the dataset&apos;s own, drawn by software, with ours, and they can be wrong.
+            </p>
           </div>
 
           <div>

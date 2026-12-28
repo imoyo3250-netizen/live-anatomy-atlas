@@ -1,0 +1,6 @@
+T1 MRI from the base of the neck to the hips of a healthy man, participant sub-044 of the DEPICT-RH Multimodal-HC dataset, the same man as the CT scan. The water picture of a Dixon scan, in which fat is dark. Taken in four blocks, each in one held breath.
+From: Hinge et al., Scientific Data 2026, https://doi.org/10.1038/s41597-026-08157-4. Files: https://huggingface.co/datasets/DEPICT-RH/Multimodal-HC
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: the four blocks joined and evened out in brightness, moved by 3 to 5 mm in most places (10 mm at most) so that they meet; resampled to 1.3 mm; fine grain smoothed; arms and everything above the neck left out; stored as 8-bit WebP sheets.
+Outlines: mostly software. Organs combine the dataset's own TotalSegmentator outlines on the two MRI pictures with those of the same person's CT, moved over to the MRI. Vertebrae were counted from the discs on the MRI and checked against the spacing on the person's own CT. Ribs, breastbone and cartilages are the CT's, fitted to the MRI. Muscles, the pelvic organs, the pulmonary trunk and a few vessels were drawn for this atlas from hand-placed points. All were then linked to atlas parts. They may be wrong in places.
+Heights are matched to the model vertebra by vertebra; the picture is not bent.
