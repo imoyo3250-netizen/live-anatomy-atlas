@@ -30,7 +30,7 @@ const SCANS = [...new Set(ENTRIES.map((e) => e.mri.source))].map((source) => {
  * Least share of outlines cut at the middle of their atlas part. Pelvic organs, and the vessels and
  * tendons in the middle of the knee, vary more from person to person.
  */
-const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'pelvis-perineum': 0.78, 'back-spine': 0.93, 'right-knee': 0.75 };
+const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'pelvis-perineum': 0.78, 'back-spine': 0.93, 'left-knee': 0.75, 'right-knee': 0.75 };
 
 describe.each(SCANS)('MRI $source', ({ region, mri, bodies }) => {
   const scope = region as ViewScope;

@@ -160,7 +160,7 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">
                 CC BY 4.0
               </a>
-              . The right knee of a healthy volunteer, whose sex is not given. We reduced the grain, resampled the slices and
+              . Both knees of one healthy volunteer, whose sex is not given. We reduced the grain, resampled the slices and
               evened out the brightness. We drew the outlines with software, and they can be wrong.
             </p>
           </div>

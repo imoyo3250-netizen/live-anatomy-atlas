@@ -64,9 +64,9 @@ The Pilsen MIT notice is in `public/models-female/PILSEN-LICENCE.txt`, and the s
   - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)
   - Adapted for this atlas: cropped to the spine, brightness evened out, fine grain smoothed, compressed to 8-bit images. The outlines are ours, drawn with software from hand-placed points.
 - **Data from: A Method for Measuring B0 Field Inhomogeneity using Quantitative DESS (qDESS)**, Barbieri M, Chaudhari AS, Moran CJ, Gold GE, Hargreaves BA, Kogan F (https://zenodo.org/records/7034725; paper https://doi.org/10.1002/mrm.29465)
-  - Scan: `sub2`, right knee, first echo, a healthy volunteer whose sex is not given, in `public/mri/stanford-qdess-knee/`
+  - Scans: `sub2`, both knees, first echo, one healthy volunteer whose sex is not given, in `public/mri/stanford-qdess-knee/` (right) and `public/mri/stanford-qdess-knee-left/`
   - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)
-  - Adapted for this atlas: grain reduced, the slices, 1.4 mm apart, resampled to 0.4 mm, brightness evened out, compressed to 8-bit images. The outlines are ours, drawn with software from hand-placed points.
+  - Adapted for this atlas: grain reduced, the slices, 1.4 mm apart, resampled to 0.4 mm, brightness evened out, compressed to 8-bit images. The outlines are ours, drawn with software from hand-placed points on the right knee, then carried over to the left and corrected.
 
 ## Application Source Code
 - Application code, data validation scripts, and Blender export scripts are licensed under **GPL-3.0-or-later** (version 3 of the GNU General Public License, full text in `LICENSE`, or, at your option, any later version) **or CC BY-SA 4.0** (full text in `LICENSES/CC-BY-SA-4.0.txt`), at your choice. SPDX: `GPL-3.0-or-later OR CC-BY-SA-4.0`.

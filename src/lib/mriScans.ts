@@ -29,7 +29,7 @@ const PELVIS = [
 ];
 
 /** One knee, shown beside both bodies. */
-const KNEE = [
+const KNEE = (side: string) => [
   'femur', 'tibia', 'patella', 'fibula', 'anterior cruciate ligament', 'posterior cruciate ligament', 'medial meniscus', 'lateral meniscus',
   'tibial collateral ligament', 'fibular collateral ligament',
   'femoral cartilage', 'tibial cartilage', 'patellar cartilage', 'patellar ligament', 'quadriceps tendon', 'infrapatellar fat pad',
@@ -37,7 +37,7 @@ const KNEE = [
   'semimembranosus', 'biceps femoris short head', 'biceps femoris long head', 'sartorius', 'popliteal artery', 'popliteal vein',
   'tibial nerve', 'common fibular nerve', 'semitendinosus',
   'plantaris', 'tibialis anterior', 'tibialis posterior', 'extensor digitorum longus', 'fibularis longus', 'gracilis',
-].map((name) => `Right ${name}`);
+].map((name) => `${side} ${name}`);
 
 /** Vertebrae are left out: each has its level written on it. */
 const SPINE = ['Spinal cord', 'Cauda equina', 'Dural sac', 'Sacrum', 'Coccyx'];
@@ -58,11 +58,18 @@ const SHARED: MriScans = {
       ...both('superior frontal gyrus'), ...both('precuneus'), ...both('cuneus'), ...both('lingual gyrus'), ...both('calcarine sulcus'),
     ],
   },
+  'left-knee': {
+    source: 'stanford-qdess-knee-left',
+    title: 'Real MRI, healthy volunteer',
+    outlinedBy: 'software',
+    names: KNEE('Left'),
+    up: { male: [0.350, 0.509], female: [0.348, 0.510] },
+  },
   'right-knee': {
     source: 'stanford-qdess-knee',
     title: 'Real MRI, healthy volunteer',
     outlinedBy: 'software',
-    names: KNEE,
+    names: KNEE('Right'),
     up: { male: [0.354, 0.513], female: [0.353, 0.516] },
   },
 };
