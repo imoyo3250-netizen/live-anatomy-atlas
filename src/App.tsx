@@ -471,6 +471,8 @@ export default function App() {
         next?.axis !== slice?.axis ||
         next?.flipped !== slice?.flipped ||
         next?.closeUp !== slice?.closeUp ||
+        // The MRI of a single joint shows it closer than the CT does
+        (Boolean(next?.mri) !== Boolean(slice?.mri) && Boolean(MRI_SCANS[scope]?.across)) ||
         (next?.flat && !slice?.flat);
       if (turned) {
         setFocusRequest(null);

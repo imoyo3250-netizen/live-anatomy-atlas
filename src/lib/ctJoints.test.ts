@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import rawMeta from '../../public/ct/depict-044/meta.json';
+import hisFoot from '../../public/ct/visible-human-female-foot/meta-male.json';
 import { LIMB_REGIONS } from '../types/anatomy';
 import { getJointBox } from './jointRegions';
 import { getCtView, toCtSlice, type CtScan } from './ctScan';
@@ -31,4 +32,15 @@ describe.each(SHOWN)('CT of the $label, $side', ({ label, side, scope }) => {
       expect(end).toBeLessThan(view.crop[2][1]);
     }
   });
+});
+
+it.each(['left-ankle', 'right-ankle', 'both-ankles'] as const)('CT of %s stops short of the toes, at the front of the model beside it', (scope) => {
+  const scan = hisFoot as unknown as CtScan;
+  const view = getCtView(scan, scope);
+  const [low, high] = getJointBox(scope)!;
+  expect(view.crop[1][0]).toBe(Math.round(toCtSlice(view, 'coronal', high[2])));
+  expect(view.crop[1][0]).toBeGreaterThan(100);
+  expect(view.crop[1][1]).toBeLessThanOrEqual(Math.round(toCtSlice(view, 'coronal', low[2])));
+  expect(view.crop[2][0]).toBeGreaterThanOrEqual(0);
+  expect(view.crop[2][1]).toBeGreaterThan(150);
 });

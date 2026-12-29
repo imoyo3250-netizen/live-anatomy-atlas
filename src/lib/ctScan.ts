@@ -277,11 +277,14 @@ export function getCtView(scan: CtScan, scope: ViewScope): CtScan {
   const map = view.map ?? scan.map;
   const front = frame?.front?.[IS_FEMALE ? 'female' : 'male'];
   const joint = getJointBox(scope);
-  // The ankle is cut from the scan of the foot, at the heights the model beside it shows
-  const [low, high] = joint ? [joint[0][1], joint[1][1]].map((height) => Math.round(toCtSlice({ ...scan, map }, 'axial', height))) : view.crop[2];
+  // The ankle is cut from the scan of the foot, to the stretch the model beside it shows: without the toes, and at its heights
+  const cut = (axis: SliceAxis, ends: number[], [first, last]: [number, number]): [number, number] => {
+    const [from, to] = ends.map((at) => Math.round(toCtSlice({ ...scan, map }, axis, at)));
+    return [Math.max(from, first), Math.min(to, last)];
+  };
   return {
     ...scan,
-    crop: frame?.crop ?? [view.crop[0], view.crop[1], [Math.max(low, view.crop[2][0]), Math.min(high, view.crop[2][1])]],
+    crop: frame?.crop ?? (joint ? [view.crop[0], cut('coronal', [joint[1][2], joint[0][2]], view.crop[1]), cut('axial', [joint[0][1], joint[1][1]], view.crop[2])] : view.crop),
     map: front ? [map[0], front, map[2]] : map,
     level: name.startsWith('arm') ? [] : scan.level,
     side: limb && limb.side !== 'both' ? limb.side : undefined,
