@@ -120,24 +120,55 @@ export function loadCtScan(source: string): Promise<CtScan> {
   return scan;
 }
 
-async function fetchScan(source: string): Promise<CtScan> {
+const outlines = new Map<string, Promise<CtScan>>();
+
+/** What a scan has outlined and where, without its pictures: a small file, enough to number the other scan alike. */
+export function loadCtOutlines(source: string): Promise<CtScan> {
+  let scan = outlines.get(source);
+  if (!scan) {
+    const joins = getJoinedSources(source);
+    scan = (
+      joins ? Promise.all(joins.map(loadCtOutlines)).then(([right, left]) => joinScans(right, left)) : fetchOutlines(source)
+    ).catch((error) => {
+      outlines.delete(source);
+      throw error;
+    });
+    outlines.set(source, scan);
+  }
+  return scan;
+}
+
+/** Where a scan's files are, and one of them. */
+function scanFiles(source: string) {
   const isMri = isMriSource(source);
   const kind = isMri ? 'mri' : 'ct';
-  const base = `${import.meta.env.BASE_URL}${kind}/${source}/`;
-  // The knee, the foot and every MRI come already matched to each body
-  const isMatched = source !== 'depict-044';
   const get = async (file: string) => {
-    const response = await fetch(base + file);
+    const response = await fetch(`${import.meta.env.BASE_URL}${kind}/${source}/${file}`);
     if (!response.ok) throw new Error(`${file}: ${response.status}`);
     return response;
   };
+  return { isMri, kind, get };
+}
+
+/** A scan with no pictures yet, matched to the body shown. */
+async function fetchOutlines(source: string): Promise<CtScan> {
+  const { isMri, get } = scanFiles(source);
+  // The knee, the foot and every MRI come already matched to each body
+  const isMatched = source !== 'depict-044';
+  const file = (await (await get(isMatched ? `meta-${IS_FEMALE ? 'female' : 'male'}.json` : 'meta.json')).json()) as CtMeta;
+  const meta = isMri ? { ...file, hu: [0, 255], code: [0, 255], level: [], views: {} } : file;
+  const matched = IS_FEMALE && !isMatched ? matchCtToFemale(meta) : meta;
+  return { ...matched, grey: new Uint8Array(0), label: new Uint8Array(0), ...(isMri && { isMri }) };
+}
+
+async function fetchScan(source: string): Promise<CtScan> {
+  const { kind, get } = scanFiles(source);
   const labelBytes = get('labels.bin').then((r) =>
     new Response(r.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
   );
   // Handled below; this only stops an early failure elsewhere from leaving it unhandled
   labelBytes.catch(() => {});
-  const file = (await (await get(isMatched ? `meta-${IS_FEMALE ? 'female' : 'male'}.json` : 'meta.json')).json()) as CtMeta;
-  const meta = isMri ? { ...file, hu: [0, 255], code: [0, 255], level: [], views: {} } : file;
+  const meta = await fetchOutlines(source);
   const [nx, ny, nz] = meta.size;
   const grey = new Uint8Array(nx * ny * nz);
   const perSheet = meta.cols * meta.rows;
@@ -164,7 +195,7 @@ async function fetchScan(source: string): Promise<CtScan> {
   );
   const label = new Uint8Array(await labelBytes);
   if (label.length !== grey.length) throw new Error('labels.bin does not match the scan');
-  return { ...(IS_FEMALE && !isMatched ? matchCtToFemale(meta) : meta), grey, label, ...(isMri && { isMri }) };
+  return { ...meta, grey, label };
 }
 
 /**

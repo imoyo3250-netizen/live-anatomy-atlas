@@ -59,15 +59,16 @@ export function getCtNames(scope: ViewScope, wantsMri = false): string[] {
 
 /**
  * One order and one set of numbers for two scans shown together, so a number means the same structure on both.
- * What both scans show on this slice comes first; the rest takes turns.
+ * Side by side, what both scans show on this slice comes first and the rest takes turns. When only one is in view
+ * they take turns throughout, so what matters most on each keeps its place where there is little room.
  */
-export function shareCtNames(axis: SliceAxis, scans: Array<{ scan: CtScan | null; index: number; names: string[] }>): { names: string[]; numbers: Map<string, number> } {
+export function shareCtNames(axis: SliceAxis, scans: Array<{ scan: CtScan | null; index: number; names: string[] }>, areTogether = true): { names: string[]; numbers: Map<string, number> } {
   const along = CT_AXIS[axis];
   const shown = scans.map(({ scan, index, names }) => {
     const here = new Set(scan?.labels.filter((l) => l && l.lo[along] <= index && index <= l.hi[along]).map((l) => l!.name));
     return names.filter((name) => here.has(name));
   });
-  const common = shown[0].filter((name) => shown.every((list) => list.includes(name)));
+  const common = !areTogether ? [] : shown[0].filter((name) => shown.every((list) => list.includes(name)));
   const rest = shown.map((list) => list.filter((name) => !common.includes(name)));
   const turns = Array.from({ length: Math.max(...rest.map((list) => list.length)) }, (_, i) => rest.flatMap((list) => list.slice(i, i + 1)));
   // Names not on this slice stay at the end: the scans keep room for the key, so they do not change size while scrolling

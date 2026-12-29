@@ -135,3 +135,10 @@ it('outlines the aorta for a card that also holds a branch with an outline of it
   const found = findCtLabels(his, new Set(['Ascending aorta', 'Aortic arch', 'Thoracic aorta', 'Brachiocephalic trunk']));
   expect(found.map((l) => his.labels[l - 1]!.name).sort()).toEqual(['Aorta', 'Brachiocephalic trunk']);
 });
+
+it('numbers a single scan by what matters most on either, whichever is in view', () => {
+  const scan = (names: string[]) => ({ labels: names.map((name) => ({ name, lo: [0, 0, 0], hi: [9, 9, 9] })) }) as unknown as CtScan;
+  const [onCt, onMri] = [['Sacrum', 'Left hip bone', 'Aorta'], ['Uterus', 'Sacrum', 'Ovary']];
+  const { names } = shareCtNames('axial', [{ scan: scan(onCt), index: 3, names: onCt }, { scan: scan(onMri), index: 3, names: onMri }], false);
+  expect(names).toEqual(['Sacrum', 'Uterus', 'Left hip bone', 'Aorta', 'Ovary']);
+});

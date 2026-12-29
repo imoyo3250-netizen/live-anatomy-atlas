@@ -259,7 +259,8 @@ export default function App() {
   };
   const selectedMeshes = useMemo(() => new Set(selection.flatMap(getSelectionMeshes)), [selection]);
   const mainScan = useRegionScan(scope, showsMri, comparesCt, selectedMeshes);
-  const secondScan = useRegionScan(scope, true, showsBoth, selectedMeshes);
+  // Beside a single scan, only what is outlined on the other one is needed, so that both are numbered alike
+  const secondScan = useRegionScan(scope, showsBoth || !showsMri, comparesCt && mriHasAxis, selectedMeshes, !showsBoth);
   /** The contrast picked by hand holds until another region opens; the other side of a limb is the same region. */
   const ctRegionName = getLimbView(scope)?.limb.label ?? scope;
   const [pickedWindow, setPickedWindow] = useState<{ region: string; window: CtWindow | null }>({ region: ctRegionName, window: null });
@@ -633,16 +634,13 @@ export default function App() {
   const scanIndex = (scan: CtScan | null) =>
     scan && slicePosition !== null ? Math.round(toCtSlice(scan, sliceAxis, slicePosition)) : -1;
   const [mainIndex, secondIndex] = [scanIndex(mainScan.scan), scanIndex(secondScan.scan)];
-  const shared = useMemo(
-    () =>
-      showsBoth
-        ? shareCtNames(sliceAxis, [
-            { scan: mainScan.scan, index: mainIndex, names: mainScan.names },
-            { scan: secondScan.scan, index: secondIndex, names: secondScan.names },
-          ])
-        : null,
-    [showsBoth, sliceAxis, mainScan.scan, mainScan.names, mainIndex, secondScan.scan, secondScan.names, secondIndex]
-  );
+  const shared = useMemo(() => {
+    if (!mriHasAxis || !mainScan.scan || !secondScan.scan) return null;
+    const main = { scan: mainScan.scan, index: mainIndex, names: mainScan.names };
+    const second = { scan: secondScan.scan, index: secondIndex, names: secondScan.names };
+    // The CT comes first whichever is in view, so the numbers stay when the scan is changed
+    return shareCtNames(sliceAxis, showsMri ? [second, main] : [main, second], showsBoth);
+  }, [mriHasAxis, showsMri, showsBoth, sliceAxis, mainScan.scan, mainScan.names, mainIndex, secondScan.scan, secondScan.names, secondIndex]);
   const handlePrint = () =>
     setPrintJob({
       parts: getShownPartsRef.current?.(selectedMeshes) ?? [],
