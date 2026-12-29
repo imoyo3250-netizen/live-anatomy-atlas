@@ -467,7 +467,11 @@ export default function App() {
       setSlice(next);
       // Going back to 3D keeps the view, so the body appears around the slice being looked at
       const turned =
-        next?.ct !== slice?.ct || next?.axis !== slice?.axis || next?.flipped !== slice?.flipped || (next?.flat && !slice?.flat);
+        next?.ct !== slice?.ct ||
+        next?.axis !== slice?.axis ||
+        next?.flipped !== slice?.flipped ||
+        next?.closeUp !== slice?.closeUp ||
+        (next?.flat && !slice?.flat);
       if (turned) {
         setFocusRequest(null);
         triggerPreset(next ? 'slice-facing' : scope);
@@ -690,6 +694,15 @@ export default function App() {
     // Only as it opens: scrolling past its edge afterwards is allowed
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [showsCloseUp, scope, sliceAxis, isPlaced]);
+  const handleToggleCloseUp = () => {
+    if (!slice) return;
+    const next = { ...slice, closeUp: !slice.closeUp };
+    // The whole spine can only be seen from the side, so going back to it from another direction turns the slice
+    const only = MRI_SCANS[scope]?.only;
+    const turns = slice.closeUp && only && only !== slice.axis;
+    // This also turns the model to face the new direction
+    handleChangeSlice(turns ? { ...next, axis: only, position: null } : next);
+  };
   const handleScrollCt = (pixels: number) => {
     if (slicePosition !== null) moveBothTo(slicePosition - pixels * 0.00005);
   };
@@ -1136,7 +1149,8 @@ export default function App() {
       mriTitle={isMri ? mriScan!.title : undefined}
       outlinedBy={isMri ? mriScan!.outlinedBy : undefined}
       closeUp={isMri && MRI_SCANS[scope]?.closeUp ? showsCloseUp : undefined}
-      onToggleCloseUp={() => setSlice((prev) => prev && { ...prev, closeUp: !prev.closeUp })}
+      closeUpButtons={MRI_SCANS[scope]?.closeUp?.buttons}
+      onToggleCloseUp={handleToggleCloseUp}
       ctWindow={pickedWindow.window ?? getStartWindow(scope)}
       onChangeWindow={(window) => setPickedWindow({ region: ctRegionName, window })}
       axis={sliceAxis}

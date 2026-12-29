@@ -48,6 +48,7 @@ Production builds default to `base: '/live-anatomy-atlas/'` in `vite.config.ts` 
 - MRI of the male and female chest, abdomen and pelvis: **DEPICT-RH Multimodal-HC**, participants sub-044 and sub-002, [Hinge et al.](https://doi.org/10.1038/s41597-026-08157-4) (**CC BY 4.0**), adapted; the outlines are partly ours.
 - MRI of the male and female hips and thighs: the same two people from **DEPICT-RH Multimodal-HC** (**CC BY 4.0**), adapted; nearly all the outlines are ours.
 - Close-up MRI of the hip joint: **Seven Tesla MRI of the pelvis of 11 volunteers**, [Fortuin et al.](https://doi.org/10.5281/zenodo.3950592) (**CC BY 4.0**), adapted, and mirrored for the right side; the outlines are ours.
+- MRI of the head and neck, also used for the close-up of the neck: **Head and Neck Anatomical and Field Map MRI Scans at 3T**, [Brierre et al.](https://doi.org/10.7910/DVN/NUUR9D) (**CC0**), adapted; the outlines are ours.
 - The code may be used commercially under either licence, and the models under their licences, as long as they are credited (see `LICENSES/CREDITS.md`).
 - Some parts of the model are the wrong size or missing: see [Known model issues](KNOWN_MODEL_ISSUES.md). Corrections are welcome. The parts we added or corrected are in [Changes to the model](MODEL_CHANGES.md).
 - For education only, not for clinical decision-making.

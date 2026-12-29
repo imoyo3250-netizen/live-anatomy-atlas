@@ -36,6 +36,8 @@ import {
 import type { BodySide, CameraSnapshot, LayerId, SliceState, ViewFrom, ViewScope } from '../types/anatomy';
 import { getLimbView } from '../lib/limbViews';
 import { getCtHeights, getCtRegion } from '../lib/ctRegions';
+import { getMri } from '../lib/mriScans';
+import { IS_FEMALE } from '../data/body';
 import { pickLabelTarget } from '../lib/labelAnchor';
 import { attachmentMuscleName, getAttachmentKind } from '../data/attachments';
 import { bareBone, getLandmarks, isKeyLandmark, isSamePlace, landmarkKey, type Landmark } from '../data/landmarks';
@@ -1383,11 +1385,22 @@ const CameraRigAndPerf: React.FC<{
       .multiplyScalar(0.5)
       .setComponent(normal, cut.height);
     const room = scope === 'brain' ? SKULL_MARGIN * 2 : 0;
-    const width = extent.max[u] - extent.min[u] + room;
+    let width = extent.max[u] - extent.min[u] + room;
     // Beside the scan, coronal and sagittal slices show the same stretch of the body as the scan
     const frame = cut.ct && v === 1 ? getCtHeights(scope, cut.mri) : undefined;
     if (frame) target.setComponent(v, (frame[0] + frame[1]) / 2);
-    const height = frame ? frame[1] - frame[0] : extent.max[v] - extent.min[v] + room;
+    let height = frame ? frame[1] - frame[0] : extent.max[v] - extent.min[v] + room;
+    // A close-up of the neck shows the neck, not the shoulders on both sides of it
+    const near = cut.ct && cut.mri === 'close-up' ? getMri(scope, cut.mri) : undefined;
+    if (near?.across && near.joint) {
+      const middle = near.joint[IS_FEMALE ? 'female' : 'male'];
+      target.setComponent(u, middle[u]);
+      width = near.across;
+      if (!frame) {
+        target.setComponent(v, middle[v]);
+        height = near.across;
+      }
+    }
     const fov = camera instanceof THREE.PerspectiveCamera ? camera.fov : 36;
     const isNarrow = size.width < 600;
     const top = cut.ct ? COMPARE_MARGIN : getSliceControlsHeight(size.width);

@@ -79,6 +79,10 @@ The Pilsen MIT notice is in `public/models-female/PILSEN-LICENCE.txt`, and the s
   - Scan: volunteer `VOL11`, left hip joint, in `public/mri/pelvis-7t-hip-left/`, and the same hip mirrored to stand for a right one in `public/mri/pelvis-7t-hip-right/`
   - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)
   - Adapted for this atlas: cut to one hip, echoes combined, brightness evened out, grain reduced, resampled to 0.44 mm, mirrored for the right side, compressed to 8-bit images. The outlines are ours, drawn with software from hand-placed points.
+- **Head and Neck Anatomical and Field Map MRI Scans at 3T**, Brierre T, Stockmann J, Guerin B, Harvard Dataverse 2026 (https://doi.org/10.7910/DVN/NUUR9D)
+  - Scan: `b0db_019`, T1, one healthy volunteer whose sex and age are not given, in `public/mri/harvard-t1-head-neck/`, and the neck of the same scan in `public/mri/harvard-t1-neck/`. The face was removed by the dataset's authors
+  - Licence: **CC0 1.0** (https://creativecommons.org/publicdomain/zero/1.0/)
+  - Adapted for this atlas: brightness evened out, grain reduced, resampled to 0.67 mm (the neck to 0.5 mm), compressed to 8-bit images. The outlines are ours, drawn with software from hand-placed points.
 
 ## Application Source Code
 - Application code, data validation scripts, and Blender export scripts are licensed under **GPL-3.0-or-later** (version 3 of the GNU General Public License, full text in `LICENSE`, or, at your option, any later version) **or CC BY-SA 4.0** (full text in `LICENSES/CC-BY-SA-4.0.txt`), at your choice. SPDX: `GPL-3.0-or-later OR CC-BY-SA-4.0`.

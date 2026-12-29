@@ -31,10 +31,13 @@ const SCANS = [...new Set(ENTRIES.map((e) => `${e.mri.source} ${e.region}`))].ma
   return { ...same[0], source, bodies: same.map((e) => e.body) };
 });
 /**
+ * The close-up of the neck has muscles, vessels and nerve roots, unlike the spine around it, and the atlas
+ * has one part for the four roots of the arm. Its vertebrae and discs have a stricter test of their own.
+ *
  * Least share of outlines cut at the middle of their atlas part. Pelvic organs, and the vessels and
  * tendons in the middle of the knee, vary more from person to person.
  */
-const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'pelvis-perineum': 0.78, 'back-spine': 0.93, thorax: 0.84, 'abdomen-pelvis': 0.84, 'left-knee': 0.75, 'right-knee': 0.75, 'lower-limbs': 0.84, 'left-lower-limb': 0.84, 'right-lower-limb': 0.84 };
+const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'head-neck': 0.84, 'pelvis-perineum': 0.78, 'back-spine': 0.93, thorax: 0.84, 'abdomen-pelvis': 0.84, 'left-knee': 0.75, 'right-knee': 0.75, 'lower-limbs': 0.84, 'left-lower-limb': 0.84, 'right-lower-limb': 0.84, 'harvard-t1-neck': 0.84 };
 
 describe.each(SCANS)('MRI $source, $region', ({ region, mri, bodies, choice }) => {
   const scope = region as ViewScope;
@@ -145,7 +148,7 @@ describe.each(SCANS)('MRI $source, $region', ({ region, mri, bodies, choice }) =
           const at = Math.round(toCtSlice(scan, axis, middle));
           return isOn[a].slice(Math.max(at - spare, 0), at + spare + 1).some((ids) => ids.has(id));
         });
-        expect(hits.length / linked.length, axis).toBeGreaterThan(LEVEL_SHARE[region]);
+        expect(hits.length / linked.length, axis).toBeGreaterThan(LEVEL_SHARE[mri.source] ?? LEVEL_SHARE[region]);
       });
     }
   });
@@ -173,8 +176,8 @@ describe.each(SCANS)('MRI $source, $region', ({ region, mri, bodies, choice }) =
     const link = (at: ViewScope) =>
       parseViewFromUrl(new URL(buildShareableUrl({ selection: [], scope: at, visibleLayers: {} as never, showAttachments: false, isolated: false, slice, camera: null }), 'https://example.com').search).slice;
     expect(link(scope)).toEqual(slice);
-    expect(link('head-neck')?.mri).toBeUndefined();
-    expect(link('head-neck')?.ct).toBe(true);
+    expect(link('right-foot')?.mri).toBeUndefined();
+    expect(link('right-foot')?.ct).toBe(true);
   });
 });
 
@@ -371,6 +374,50 @@ describe('close-up of the hip', () => {
     expect(link('lower-limbs')).toEqual(slice);
     expect(link('thorax')?.closeUp).toBeUndefined();
     expect(link('lower-limbs', { mri: false, bothScans: true })).toMatchObject({ bothScans: true, closeUp: true });
+  });
+});
+
+describe('head and neck, and the close-up of the neck', () => {
+  const meta = (source: string, body: Body) => JSON.parse(fs.readFileSync(`public/mri/${source}/meta-${body}.json`, 'utf8')) as CtScan;
+
+  it('has every vertebra and disc from C1 to T1, level with those of each body', () => {
+    const levels = ['C3', 'C4', 'C5', 'C6', 'C7', 'T1'];
+    const order = ['Atlas (C1)', 'Axis (C2)', 'Disc C2/C3', ...levels.flatMap((l, i) => [`Vertebra ${l}`, ...(levels[i + 1] ? [`Disc ${l}/${levels[i + 1]}`] : [])])];
+    for (const body of BODIES) {
+      for (const source of ['harvard-t1-head-neck', 'harvard-t1-neck']) {
+        const scan = meta(source, body);
+        const found = order.map((name) => scan.labels.find((l) => l!.name === name)!);
+        found.forEach((l, i) => expect(l, order[i]).toBeDefined());
+        const middle = found.map((l) => l.best[2]);
+        middle.slice(1).forEach((z, i) => expect(z, `${source} ${order[i + 1]}`).toBeLessThan(middle[i]));
+        for (const l of found.filter((f) => f.name.startsWith('Disc '))) {
+          const height = fromCtSlice(scan, 'axial', (l.lo[2] + l.hi[2]) / 2);
+          expect(Math.abs(height - (l.parts[0].lo[1] + l.parts[0].hi[1]) / 2), `${source} ${body} ${l.name}`).toBeLessThan(0.0075);
+        }
+      }
+    }
+  });
+
+  it('has every nerve root of the neck on its own side, each below the one before', () => {
+    const { labels, size } = meta('harvard-t1-neck', 'male');
+    for (const side of ['Right', 'Left']) {
+      const roots = ['C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8'].map((l) => labels.find((x) => x!.name === `${side} ${l} nerve root`)!);
+      roots.slice(1).forEach((r, i) => expect(r.best[2], r.name).toBeLessThan(roots[i].best[2]));
+      for (const r of roots) expect(r.best[0] < size[0] / 2, r.name).toBe(side === 'Right');
+    }
+  });
+
+  it('opens the neck in every direction, though the whole spine has one', () => {
+    for (const body of BODIES) {
+      expect(MRI_BY_BODY[body]['back-spine']!.only).toBe('sagittal');
+      expect(MRI_BY_BODY[body]['back-spine']!.closeUp!.only).toBeUndefined();
+    }
+    for (const scope of ['back-spine', 'lower-limbs'] as const) expect(MRI_SCANS[scope]!.closeUp!.buttons).toHaveLength(2);
+    // A slice at any height of the neck stays, and one further down moves up to the neck
+    expect(findJoint('back-spine', 'axial', 1.45)).toBeNull();
+    expect(findJoint('back-spine', 'axial', 1.55)).toBeNull();
+    expect(findJoint('back-spine', 'axial', 1.2)).toBe(1.484);
+    expect(findJoint('back-spine', 'sagittal', 0.01)).toBeNull();
   });
 });
 

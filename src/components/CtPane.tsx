@@ -35,8 +35,10 @@ interface CtPaneProps {
   mriTitle?: string;
   /** Who drew the outlines. */
   outlinedBy?: string;
-  /** Whether the sharper scan of the joint is shown; undefined where there is none. */
+  /** Whether the sharper scan of a smaller part is shown; undefined where there is none. */
   closeUp?: boolean;
+  /** What its button says, to open it and to go back. */
+  closeUpButtons?: [open: string, back: string];
   onToggleCloseUp?: () => void;
   /** The scan is narrower than the body, so its sides are not the edge of the person. */
   isNarrow?: boolean;
@@ -81,6 +83,7 @@ export const CtPane: React.FC<CtPaneProps> = ({
   mriTitle,
   outlinedBy = isDonor ? 'AI and software' : 'software',
   closeUp,
+  closeUpButtons,
   onToggleCloseUp,
   isNarrow = false,
   ctWindow,
@@ -342,13 +345,13 @@ export const CtPane: React.FC<CtPaneProps> = ({
         </div>
       )}
 
-      {closeUp !== undefined && (
+      {closeUp !== undefined && closeUpButtons && (
         <button
           type="button"
           onClick={onToggleCloseUp}
           className={`${select} absolute right-2 px-2 ${size.width < 480 ? 'top-9' : 'top-10'}`}
         >
-          {closeUp ? 'Whole hip and thigh' : 'Joint close-up'}
+          {closeUpButtons[closeUp ? 1 : 0]}
         </button>
       )}
 

@@ -23,10 +23,14 @@ export interface MriScan {
   perRegion?: true;
   /** One scan of both limbs, of which a view of one limb shows that side alone. */
   perSide?: true;
-  /** A sharper scan of the joint alone, from someone else, which a button on the picture swaps to. */
+  /** A sharper scan of a smaller part, from someone else, which a button on the picture swaps to. */
   closeUp?: MriScan;
-  /** Middle of the joint on each body in metres, on the left, up and to the front. A right joint is its mirror image. */
+  /** What that button says, set on the close-up: to open it, and to go back. */
+  buttons?: [open: string, back: string];
+  /** Middle of the joint, or of the neck, on each body in metres: to the left, up and to the front. A right joint is its mirror image. */
   joint?: Record<'male' | 'female', [number, number, number]>;
+  /** How much of the model to show beside it, side to side, in metres around that middle. Left out, all of its width shows. */
+  across?: number;
   /** The CT beside it is of the same person. */
   sameAsCt?: true;
 }
@@ -84,6 +88,7 @@ const hipCloseUp = (side: 'left' | 'right'): MriScan => ({
   source: `pelvis-7t-hip-${side}`,
   title: `Left hip of another person${side === 'left' ? '' : ', mirrored'}`,
   outlinedBy: 'software',
+  buttons: ['Joint close-up', 'Whole hip and thigh'],
   names: HIP(side === 'left' ? 'Left' : 'Right'),
   up: { male: [0.8397, 0.9219], female: [0.8098, 0.892] },
   joint: { male: [0.084, 0.861, -0.005], female: [0.104, 0.831, 0.001] },
@@ -112,6 +117,33 @@ const legs = (source: string, title: string, heights: [number, number], sameAsCt
 /** Vertebrae are left out: each has its level written on it. */
 const SPINE = ['Spinal cord', 'Cauda equina', 'Dural sac', 'Sacrum', 'Coccyx'];
 
+const NECK_ROOTS = ['C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8'].flatMap((level) => both(`${level} nerve root`));
+const NECK_BONES = ['Atlas (C1)', 'Axis (C2)', ...['C3', 'C4', 'C5', 'C6', 'C7', 'T1'].map((level) => `Vertebra ${level}`)];
+const NECK_DISCS = ['C2/C3', 'C3/C4', 'C4/C5', 'C5/C6', 'C6/C7', 'C7/T1'].map((level) => `Disc ${level}`);
+const NECK_MUSCLES = [
+  ...both('sternocleidomastoid'), ...both('longus colli and longus capitis'), ...both('scalenus anterior'), ...both('scalenus medius and posterior'), ...both('levator scapulae'),
+  ...both('trapezius'), ...both('splenius muscles'), ...both('semispinalis capitis'), ...both('semispinalis cervicis and multifidus'),
+  ...both('obliquus capitis inferior'), ...both('obliquus capitis superior'), ...both('rectus capitis posterior muscles'), ...both('infrahyoid muscles'),
+];
+const HEAD_NECK = [
+  'Spinal cord', 'Pituitary gland', ...both('eyeball'), ...both('optic nerve'), 'Thyroid gland', ...both('common carotid artery'), ...both('internal carotid artery'), ...both('external carotid artery'),
+  ...both('internal jugular vein'), ...both('vertebral artery'), 'Tongue', 'Pharynx', 'Air in the larynx', 'Trachea', 'Oesophagus', ...both('parotid gland'), ...both('submandibular gland'),
+  ...both('medial rectus'), ...both('lateral rectus'), ...both('superior rectus'), ...both('inferior rectus'), 'Mandible', ...both('masseter'), ...both('temporalis'), ...both('medial pterygoid'), ...both('lateral pterygoid'),
+  ...both('maxillary sinus'), 'Sphenoidal sinus', ...both('inferior nasal concha'), 'Soft palate', ...both('palatine tonsil'), 'Epiglottis', ...both('vocal fold'), 'Hyoid bone', 'Thyroid cartilage', 'Cricoid cartilage',
+  ...NECK_BONES, ...NECK_DISCS, ...NECK_MUSCLES, 'Floor of mouth muscles', ...both('digastric anterior belly'), ...NECK_ROOTS, 'Cerebrum', 'Cerebellum', 'Brainstem',
+];
+/** The neck of the person on the head and neck MRI, cut out and matched to the vertebrae. The whole spine is sharp from the side only. */
+const NECK_CLOSE_UP: MriScan = {
+  source: 'harvard-t1-neck',
+  title: 'Neck of another person (T1)',
+  outlinedBy: 'software',
+  buttons: ['Neck close-up', 'Whole spine'],
+  names: ['Spinal cord', ...NECK_BONES, ...NECK_DISCS, ...NECK_ROOTS, ...both('vertebral artery'), ...both('internal carotid artery'), ...both('internal jugular vein'), ...NECK_MUSCLES],
+  up: { male: [1.4395, 1.563], female: [1.3828, 1.5063] },
+  joint: { male: [0, 1.484, -0.009], female: [0.005, 1.427, -0.011] },
+  across: 0.18,
+};
+
 /**
  * Regions with an MRI beside the CT, for each body. To add one, put its files in public/mri, add it here, and credit it
  * in CreditsModal.tsx and LICENSES/CREDITS.md. scripts/mri_scans.test.ts checks the files of every entry.
@@ -127,6 +159,13 @@ const SHARED: MriScans = {
       ...both('precentral gyrus'), ...both('central sulcus'), ...both('postcentral gyrus'), ...both('superior temporal gyrus'), ...both('middle frontal gyrus'),
       ...both('superior frontal gyrus'), ...both('precuneus'), ...both('cuneus'), ...both('lingual gyrus'), ...both('calcarine sulcus'),
     ],
+  },
+  'head-neck': {
+    source: 'harvard-t1-head-neck',
+    title: 'Real MRI (T1), healthy volunteer',
+    outlinedBy: 'software',
+    names: HEAD_NECK,
+    up: { male: [1.4374, 1.7007], female: [1.3834, 1.6467] },
   },
   'left-knee': {
     source: 'stanford-qdess-knee-left',
@@ -159,14 +198,14 @@ export const MRI_BY_BODY: Record<'male' | 'female', MriScans> = {
     ...trunk('depict-044-male', 'Real MRI (T1, fat dark), healthy man', true),
     ...legs('depict-044-male-legs', 'Real MRI (T1, fat dark), healthy man', [0.633, 1.0133], true),
     'pelvis-perineum': { source: 'pelvic-atlas-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software and doctors', names: PELVIS },
-    'back-spine': { source: 'fudan-spine-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software', names: SPINE, only: 'sagittal' },
+    'back-spine': { source: 'fudan-spine-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software', names: SPINE, only: 'sagittal', closeUp: NECK_CLOSE_UP },
   },
   female: {
     ...SHARED,
     ...trunk('depict-002-female', 'Real MRI (T1, fat dark), healthy woman'),
     ...legs('depict-002-female-legs', 'Real MRI (T1, fat dark), healthy woman', [0.6044, 0.9825]),
     'pelvis-perineum': { source: 'pelvic-atlas-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software and doctors', names: PELVIS },
-    'back-spine': { source: 'fudan-spine-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software', names: SPINE, only: 'sagittal' },
+    'back-spine': { source: 'fudan-spine-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software', names: SPINE, only: 'sagittal', closeUp: NECK_CLOSE_UP },
   },
 };
 export const MRI_SCANS = MRI_BY_BODY[IS_FEMALE ? 'female' : 'male'];
@@ -184,11 +223,16 @@ export function getMri(scope: ViewScope, choice: MriChoice): MriScan | undefined
   return choice === 'close-up' ? scan?.closeUp ?? scan : scan;
 }
 
-/** Where to move a slice that misses the joint so that it cuts through the middle, or null when it already shows it. */
+/** Where to move a slice that misses the close-up so that it cuts through the middle, or null when it already shows it. */
 export function findJoint(scope: ViewScope, axis: SliceAxis, position: number): number | null {
-  const joint = MRI_SCANS[scope]?.closeUp?.joint?.[IS_FEMALE ? 'female' : 'male'];
+  const body = IS_FEMALE ? 'female' : 'male';
+  const closeUp = MRI_SCANS[scope]?.closeUp;
+  const joint = closeUp?.joint?.[body];
   if (!joint) return null;
   const middle = joint[axis === 'sagittal' ? 0 : axis === 'axial' ? 1 : 2];
+  const [low, high] = closeUp!.up![body];
+  // Any height on it will do, short of its last few slices
+  if (axis === 'axial') return position > low + 0.005 && position < high - 0.005 ? null : middle;
   const at = axis === 'sagittal' && getLimbView(scope)?.side === 'right' ? -middle : middle;
   return Math.abs(position - at) > 0.03 ? at : null;
 }

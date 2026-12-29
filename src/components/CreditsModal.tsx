@@ -187,6 +187,18 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               . The left hip of one volunteer, whose sex is not given, mirrored to stand for the right. We combined the echoes, evened out
               the brightness and reduced the grain. We drew the outlines with software, and they can be wrong.
             </p>
+            <p className="text-atlas-muted mt-1.5">
+              Head and neck, and the close-up of the neck: <strong>Head and Neck Anatomical and Field Map MRI Scans at 3T</strong> (
+              <a href="https://doi.org/10.7910/DVN/NUUR9D" target="_blank" rel="noreferrer" className="underline">
+                Brierre et al., 2026
+              </a>
+              ),{' '}
+              <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer" className="underline">
+                CC0
+              </a>
+              . One healthy volunteer, whose sex and age are not given, with the face removed by the authors. We evened out the brightness
+              and reduced the grain. We drew the outlines with software, and they can be wrong.
+            </p>
           </div>
 
           <div>
