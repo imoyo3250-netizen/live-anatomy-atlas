@@ -7,8 +7,8 @@ import {
   Info,
   PanelLeftClose,
   PanelLeftOpen,
-  PanelRightClose,
-  PanelRightOpen,
+  ChevronsRight,
+  ChevronsLeft,
   Share2,
   Tag,
 } from 'lucide-react';
@@ -1738,7 +1738,7 @@ export default function App() {
               title={rightPanelOpen ? 'Hide MRCS Prep panel' : 'Show MRCS Prep panel'}
               aria-label={rightPanelOpen ? 'Hide MRCS Prep panel' : 'Show MRCS Prep panel'}
             >
-              {rightPanelOpen ? <PanelRightClose className="w-4 h-4" /> : <PanelRightOpen className="w-4 h-4" />}
+              {rightPanelOpen ? <ChevronsRight className="w-4 h-4" /> : <ChevronsLeft className="w-4 h-4" />}
             </button>
           </div>
           {!rightPanelOpen && (
