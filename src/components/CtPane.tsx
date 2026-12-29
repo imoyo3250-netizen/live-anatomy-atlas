@@ -37,8 +37,8 @@ interface CtPaneProps {
   outlinedBy?: string;
   /** Which of the scans of a smaller part is shown, counted from 1, or 0 for the whole region. */
   closeUp?: number;
-  /** For each of them, what its button says to open it and to go back. */
-  closeUpButtons?: Array<[open: string, back: string]>;
+  /** For each of them, its name and that of the whole scan, for the row of buttons. */
+  closeUpButtons?: Array<[part: string, whole: string]>;
   onPickCloseUp?: (closeUp: number) => void;
   /** The scan is narrower than the body, so its sides are not the edge of the person. */
   isNarrow?: boolean;
@@ -181,7 +181,10 @@ export const CtPane: React.FC<CtPaneProps> = ({
   // while scrolling, so the scan does not change size as names come and go.
   const hasNames = names.length > 0;
   const keyRows = !hasNames ? 0 : showsNames ? (isSmall ? 2 : 3) : 1;
-  const top = isSmall ? 34 : 40;
+  const hasCloseUps = closeUpButtons.length > 0;
+  // The outline menu sits beside the row of parts where it fits, and beside the title below it otherwise
+  const isTight = size.width < 330;
+  const top = hasCloseUps ? (isSmall ? 54 : isTight ? 74 : 60) : isSmall ? 34 : 40;
   // A selection can bring a message with a button, which stands taller than the plain line
   // In a narrow pane the last line wraps
   const footer = (isSmall ? 28 : size.width < 430 ? 62 : 48) + (selectedName ? 10 : 0);
@@ -313,14 +316,34 @@ export const CtPane: React.FC<CtPaneProps> = ({
         }}
       />
 
-      {/* Stops short of the menus, so a long title wraps instead of running under them */}
-      <div className={`pointer-events-none absolute left-2.5 top-2.5 font-medium ${isMri ? 'right-[8.5rem]' : 'right-[14rem]'}`}>
+      {hasCloseUps && (
+        <div role="group" aria-label="Part shown" className="absolute left-2 top-1.5 flex rounded border border-white/25 bg-black/70 p-px text-[11px]">
+          {[closeUpButtons[0][1], ...closeUpButtons.map(([part]) => part)].map((part, i) => (
+            <button
+              key={part}
+              type="button"
+              aria-pressed={closeUp === i}
+              onClick={() => closeUp !== i && onPickCloseUp?.(i)}
+              className={`whitespace-nowrap rounded-sm px-2 py-1 ${closeUp === i ? 'bg-[#EDE7DA] font-medium text-black' : 'hover:bg-white/15'}`}
+            >
+              {part}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Stops short of the menus, so a long title wraps instead of running under them. The row of parts takes the line above it */}
+      <div
+        className={`pointer-events-none absolute left-2.5 font-medium ${
+          hasCloseUps ? `top-[2.4rem] ${isTight ? 'right-[8.5rem]' : 'right-2.5'}` : `top-2.5 ${isMri ? 'right-[8.5rem]' : 'right-[14rem]'}`
+        }`}
+      >
         {mriTitle ?? `Real CT${isDonor ? ', female donor' : ''}`}
         <span className="font-normal">{levelCaption(level)}</span>
       </div>
 
       {scan && (
-        <div className="absolute right-2 top-1.5 flex gap-1.5">
+        <div className={`absolute flex gap-1.5 right-2 ${hasCloseUps && isTight ? 'top-9' : 'top-1.5'}`}>
           {!isMri && <select
             aria-label="Scan contrast"
             value={ctWindow}
@@ -344,31 +367,6 @@ export const CtPane: React.FC<CtPaneProps> = ({
             <option value="none">No outlines</option>
           </select>
         </div>
-      )}
-
-      {closeUpButtons.length === 1 && (
-        <button
-          type="button"
-          onClick={() => onPickCloseUp?.(closeUp ? 0 : 1)}
-          className={`${select} absolute right-2 px-2 ${size.width < 480 ? 'top-9' : 'top-10'}`}
-        >
-          {closeUpButtons[0][closeUp ? 1 : 0]}
-        </button>
-      )}
-      {closeUpButtons.length > 1 && (
-        <select
-          aria-label="Part shown"
-          value={closeUp}
-          onChange={(e) => onPickCloseUp?.(Number(e.target.value))}
-          className={`${select} absolute right-2 ${size.width < 480 ? 'top-9' : 'top-10'}`}
-        >
-          <option value={0}>{closeUpButtons[0][1]}</option>
-          {closeUpButtons.map(([open], i) => (
-            <option key={open} value={i + 1}>
-              {open}
-            </option>
-          ))}
-        </select>
       )}
 
       {slice &&

@@ -23,10 +23,10 @@ export interface MriScan {
   perRegion?: true;
   /** One scan of both limbs, of which a view of one limb shows that side alone. */
   perSide?: true;
-  /** Scans of smaller parts, from other people, which a button on the picture swaps to, or a menu where there are several. */
+  /** Scans of smaller parts, from other people, which a row of buttons on the picture swaps to. */
   closeUps?: MriScan[];
-  /** What that button says, set on the close-up: to open it, and to go back. */
-  buttons?: [open: string, back: string];
+  /** What those buttons say, set on the close-up: its own, and the one for the whole scan. */
+  buttons?: [part: string, whole: string];
   /** Middle of the joint, or of the neck, on each body in metres: to the left, up and to the front. A right joint is its mirror image. */
   joint?: Record<'male' | 'female', [number, number, number]>;
   /** How much of the model to show beside it, side to side, in metres around that middle. Left out, all of its width shows. */
@@ -88,7 +88,7 @@ const hipCloseUp = (side: 'left' | 'right'): MriScan => ({
   source: `pelvis-7t-hip-${side}`,
   title: `Left hip of another person${side === 'left' ? '' : ', mirrored'}`,
   outlinedBy: 'software',
-  buttons: ['Joint close-up', 'Whole hip and thigh'],
+  buttons: ['Hip joint', 'Whole hip and thigh'],
   names: HIP(side === 'left' ? 'Left' : 'Right'),
   up: { male: [0.8397, 0.9219], female: [0.8098, 0.892] },
   joint: { male: [0.084, 0.861, -0.005], female: [0.104, 0.831, 0.001] },
@@ -131,7 +131,7 @@ const shoulderCloseUp = (side: 'left' | 'right'): MriScan => ({
   source: `totalseg-shoulder-${side}`,
   title: `Left shoulder of another person${side === 'left' ? '' : ', mirrored'}`,
   outlinedBy: 'software',
-  buttons: ['Shoulder close-up', 'Whole arm'],
+  buttons: ['Shoulder', 'Whole arm'],
   names: SHOULDER.map((name) => `${side === 'left' ? 'Left' : 'Right'} ${name}`),
   only: 'coronal',
   // Her two shoulders are not quite mirror images
@@ -172,7 +172,7 @@ const elbowCloseUp = (side: 'left' | 'right'): MriScan => ({
   source: `totalseg-elbow-${side}`,
   title: `Right elbow of another person${side === 'right' ? '' : ', mirrored'}`,
   outlinedBy: 'software',
-  buttons: ['Elbow close-up', 'Whole arm'],
+  buttons: ['Elbow', 'Whole arm'],
   names: ELBOW.map((name) => `${SIDE[side]} ${name}`),
   only: 'axial',
   up: { male: [1.047, 1.143], female: side === 'left' ? [1.037, 1.126] : [1.0265, 1.1159] },
@@ -182,7 +182,7 @@ const wristCloseUp = (side: 'left' | 'right'): MriScan => ({
   source: `totalseg-wrist-${side}`,
   title: `Right wrist of another person${side === 'right' ? '' : ', mirrored'}`,
   outlinedBy: 'software',
-  buttons: ['Wrist close-up', 'Whole hand'],
+  buttons: ['Wrist', 'Whole hand'],
   names: WRIST.map((name) => `${SIDE[side]} ${name}`),
   up: { male: [0.796, 0.907], female: side === 'left' ? [0.795, 0.914] : [0.7844, 0.9025] },
   joint: { male: [0.265, 0.843, 0.018], female: side === 'left' ? [0.26, 0.844, 0.027] : [0.241, 0.833, 0.013] },
@@ -230,7 +230,7 @@ const NECK_CLOSE_UP: MriScan = {
   source: 'harvard-t1-neck',
   title: 'Neck of another person (T1)',
   outlinedBy: 'software',
-  buttons: ['Neck close-up', 'Whole spine'],
+  buttons: ['Neck', 'Whole spine'],
   names: ['Spinal cord', ...NECK_BONES, ...NECK_DISCS, ...NECK_ROOTS, ...both('vertebral artery'), ...both('internal carotid artery'), ...both('internal jugular vein'), ...NECK_MUSCLES],
   up: { male: [1.4395, 1.563], female: [1.3828, 1.5063] },
   joint: { male: [0, 1.484, -0.009], female: [0.005, 1.427, -0.011] },

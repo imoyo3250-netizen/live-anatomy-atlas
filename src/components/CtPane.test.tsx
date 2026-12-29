@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { CtScan } from '../lib/ctScan';
 import { CtPane } from './CtPane';
@@ -30,4 +30,17 @@ it('opens with a scan that is already loaded, as on coming back to the CT', () =
       selectedMeshes={new Set()} selectedName={null} hoveredMesh={null} onPick={none} onHover={none} onGoTo={none} onScroll={none} onGoToCovered={none} />
   );
   expect(screen.getByRole('region', { name: 'CT scan' })).toBeTruthy();
+});
+
+it('shows the whole scan and every close-up in one row, with the open one marked', () => {
+  const onPickCloseUp = vi.fn();
+  render(
+    <CtPane scan={scan} failed={false} onRetry={none} names={['Heart']} ctWindow="soft" onChangeWindow={none} axis="axial" index={1}
+      mriTitle="Real MRI" closeUp={1} closeUpButtons={[['Shoulder', 'Whole arm'], ['Elbow', 'Whole arm']]} onPickCloseUp={onPickCloseUp}
+      selectedMeshes={new Set()} selectedName={null} hoveredMesh={null} onPick={none} onHover={none} onGoTo={none} onScroll={none} onGoToCovered={none} />
+  );
+  const parts = within(screen.getByRole('group', { name: 'Part shown' })).getAllByRole('button');
+  expect(parts.map((b) => [b.textContent, b.getAttribute('aria-pressed')])).toEqual([['Whole arm', 'false'], ['Shoulder', 'true'], ['Elbow', 'false']]);
+  parts.forEach((b) => fireEvent.click(b));
+  expect(onPickCloseUp.mock.calls).toEqual([[0], [2]]);
 });
