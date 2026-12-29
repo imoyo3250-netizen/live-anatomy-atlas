@@ -8,8 +8,8 @@ const VALID_SCOPES = new Set<string>([
   ...LIMB_REGIONS.flatMap((l) => Object.values(l.scopes)),
 ]);
 
-/** Slices with a real scan beside them: the CT, the MRI or both. */
-const SCAN_VIEWS = ['ct', 'mri', 'both', 'mri-close', 'both-close'];
+/** Slices with a real scan beside them: the CT, the MRI or both. A close-up of the MRI has its number, from the second on. */
+const SCAN_VIEW = /^(ct|(mri|both)(-close[2-9]?)?)$/;
 
 export interface ParsedUrlState {
   /** Selected structures in click order; the last one is the active one. */
@@ -87,17 +87,18 @@ export function parseViewFromUrl(search: string): ParsedUrlState {
     if (axis === 'axial' || axis === 'coronal' || axis === 'sagittal') {
       const height = position ? Number(position) : NaN;
       // Links made before the flat view existed have no `view` and open in 3D
-      const flat = view === 'flat' || view === '5mm' || SCAN_VIEWS.includes(view);
+      const flat = view === 'flat' || view === '5mm' || SCAN_VIEW.test(view ?? '');
+      const closeUp = view?.includes('-close') ? Number(view.split('-close')[1] || 1) : 0;
       out.slice = {
         axis: axis as SliceAxis,
         position: Number.isFinite(height) ? height : null,
         flipped: side === '1' && !flat,
         flat,
         thick: view === '5mm',
-        ct: SCAN_VIEWS.includes(view),
+        ct: SCAN_VIEW.test(view ?? ''),
         ...(view?.startsWith('mri') && { mri: true }),
         ...(view?.startsWith('both') && { bothScans: true }),
-        ...(view?.endsWith('-close') && { closeUp: true }),
+        ...(closeUp && { closeUp }),
       };
     }
   }
@@ -150,7 +151,7 @@ export function buildShareableUrl(opts: {
 
   if (opts.slice) {
     const { axis, position, flipped, flat, thick, ct, mri, bothScans, closeUp } = opts.slice;
-    const close = closeUp && MRI_SCANS[opts.scope]?.closeUp ? '-close' : '';
+    const close = closeUp && MRI_SCANS[opts.scope]?.closeUps?.[closeUp - 1] ? `-close${closeUp > 1 ? closeUp : ''}` : '';
     const view = ct ? (!MRI_SCANS[opts.scope] ? ',ct' : bothScans ? `,both${close}` : mri ? `,mri${close}` : ',ct') : flat ? (thick ? ',5mm' : ',flat') : '';
     params.set('cut', `${axis},${position === null ? '' : position.toFixed(4)},${flipped ? 1 : 0}${view}`);
   }

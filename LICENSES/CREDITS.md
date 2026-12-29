@@ -52,7 +52,7 @@ The Pilsen MIT notice is in `public/models-female/PILSEN-LICENCE.txt`, and the s
 
 ## MRI Scan
 - **Human phantom dataset**, Lüsebrink et al., Otto von Guericke University Magdeburg (https://doi.org/10.24352/UB.OVGU-2020-145)
-  - Scan: `sub-yv98`, session 5233, T1, a healthy man who agreed to public sharing, in `public/mri/human-phantom-brain/`
+  - Scan: T1 at 0.25 mm, 7 tesla, of the same healthy man, who agreed to public sharing (Lüsebrink et al., Scientific Data 2017, https://doi.org/10.5281/zenodo.5035757, CC0), shown at 0.4 mm in `public/mri/human-phantom-brain-250um/`. Its outlines were drawn on the 0.7 mm scans in this dataset and moved over
   - Licence: **CC0 1.0** (https://creativecommons.org/publicdomain/zero/1.0/)
   - Adapted for this atlas: cut to the brain, turned without stretching, brightness evened out, fine grain smoothed, compressed to 8-bit images. The dataset's FreeSurfer outlines were moved over from session 5124, the brainstem split in three, renamed and linked to atlas parts.
 - **PelvicAtlas** version 1.0, Pinson J, Savoye-Collet C, Tuech J-J, Lee P (https://doi.org/10.5281/zenodo.23049974)
@@ -75,6 +75,10 @@ The Pilsen MIT notice is in `public/models-female/PILSEN-LICENCE.txt`, and the s
   - Scans: T1 Dixon, water picture: participant `sub-044`, a healthy man, in `public/mri/depict-044-male-legs/`, and participant `sub-002`, a healthy woman, in `public/mri/depict-002-female-legs/`
   - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)
   - Adapted for this atlas: blocks joined, brightness evened out, resampled to 1.3 mm, fine grain smoothed, hands and arms left out, compressed to 8-bit images. The outlines of the thighs and hips are ours, drawn with software from hand-placed points; the pelvic organs, sacrum and iliac vessels come from the outlines of the trunk scans above.
+- **TotalSegmentator MRI dataset, version 3.0.0**, both arms (scan s1246), a left shoulder (scan s0119), a right elbow (scan s0154), a right wrist (scan s0461) and a right hand (scan s0078), Wasserthal J, Akinci D'Antonoli T (https://doi.org/10.5281/zenodo.22688334)
+  - Used for: `public/mri/totalseg-arms`; `public/mri/totalseg-shoulder-left`, and mirrored to stand for a right one in `public/mri/totalseg-shoulder-right`; `public/mri/totalseg-elbow-right`, `public/mri/totalseg-wrist-right` and `public/mri/totalseg-hand-right`, and mirrored to stand for left ones in `public/mri/totalseg-elbow-left`, `public/mri/totalseg-wrist-left` and `public/mri/totalseg-hand-left`
+  - Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  - Adapted for this atlas: cut to the arms and the trunk between them, below the chin; brightness scaled, grain reduced, resampled to 1.33 mm, compressed to 8-bit images. The outlines are ours, drawn with software from hand-placed points.
 - **Seven Tesla MRI of the pelvis of 11 volunteers** (https://doi.org/10.5281/zenodo.3950592), Fortuin et al., PLOS ONE 2020 (https://doi.org/10.1371/journal.pone.0236884)
   - Scan: volunteer `VOL11`, left hip joint, in `public/mri/pelvis-7t-hip-left/`, and the same hip mirrored to stand for a right one in `public/mri/pelvis-7t-hip-right/`
   - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)

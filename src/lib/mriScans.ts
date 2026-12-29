@@ -23,8 +23,8 @@ export interface MriScan {
   perRegion?: true;
   /** One scan of both limbs, of which a view of one limb shows that side alone. */
   perSide?: true;
-  /** A sharper scan of a smaller part, from someone else, which a button on the picture swaps to. */
-  closeUp?: MriScan;
+  /** Scans of smaller parts, from other people, which a button on the picture swaps to, or a menu where there are several. */
+  closeUps?: MriScan[];
   /** What that button says, set on the close-up: to open it, and to go back. */
   buttons?: [open: string, back: string];
   /** Middle of the joint, or of the neck, on each body in metres: to the left, up and to the front. A right joint is its mirror image. */
@@ -108,11 +108,104 @@ const legs = (source: string, title: string, heights: [number, number], sameAsCt
   const middle = ['Sacrum', 'Urinary bladder', 'Rectum'];
   return {
     // Two joints side by side would be small, so its close-up is of the left one, which is not mirrored
-    'lower-limbs': { ...scan, up, names: [...LEG.flatMap(both), ...middle], closeUp: hipCloseUp('left') },
-    'right-lower-limb': { ...scan, up, names: [...LEG.map((name) => `Right ${name}`), ...middle], closeUp: hipCloseUp('right') },
-    'left-lower-limb': { ...scan, up, names: [...LEG.map((name) => `Left ${name}`), ...middle], closeUp: hipCloseUp('left') },
+    'lower-limbs': { ...scan, up, names: [...LEG.flatMap(both), ...middle], closeUps: [hipCloseUp('left')] },
+    'right-lower-limb': { ...scan, up, names: [...LEG.map((name) => `Right ${name}`), ...middle], closeUps: [hipCloseUp('right')] },
+    'left-lower-limb': { ...scan, up, names: [...LEG.map((name) => `Left ${name}`), ...middle], closeUps: [hipCloseUp('left')] },
   };
 };
+
+const ARM = [
+  'humerus', 'scapula', 'clavicle', 'radius', 'ulna', 'deltoid', 'biceps brachii', 'brachialis', 'triceps brachii, long head', 'triceps brachii, lateral and medial heads',
+  'supraspinatus', 'infraspinatus and teres minor', 'subscapularis', 'latissimus dorsi and teres major', 'pectoralis major', 'coracobrachialis', 'brachioradialis and extensor carpi radialis',
+  'superficial flexors of forearm', 'deep flexors of forearm', 'flexor carpi ulnaris', 'extensor muscles of forearm', 'pronator teres', 'supinator', 'axillary artery and vein',
+  'neurovascular bundle of arm', 'basilic vein', 'cephalic vein', 'carpal bones', 'metacarpals', 'flexor tendons at wrist', 'pronator quadratus', 'thenar muscles and adductor pollicis',
+  'pectoralis minor', 'anconeus',
+];
+const SHOULDER = [
+  'humerus', 'scapula', 'clavicle', 'supraspinatus', 'supraspinatus tendon', 'infraspinatus', 'teres minor', 'subscapularis', 'long head of biceps tendon', 'shoulder joint cartilage',
+  'superior glenoid labrum', 'inferior glenoid labrum', 'shoulder joint capsule', 'deltoid', 'axillary nerve and posterior circumflex humeral vessels', 'axillary artery', 'axillary vein',
+  'brachial plexus', 'teres major', 'triceps brachii, long head', 'coracobrachialis and short head of biceps', 'suprascapular vessels', 'circumflex scapular vessels', 'trapezius',
+  'latissimus dorsi', 'triceps brachii, lateral head', 'serratus anterior',
+];
+const shoulderCloseUp = (side: 'left' | 'right'): MriScan => ({
+  source: `totalseg-shoulder-${side}`,
+  title: `Left shoulder of another person${side === 'left' ? '' : ', mirrored'}`,
+  outlinedBy: 'software',
+  buttons: ['Shoulder close-up', 'Whole arm'],
+  names: SHOULDER.map((name) => `${side === 'left' ? 'Left' : 'Right'} ${name}`),
+  only: 'coronal',
+  // Her two shoulders are not quite mirror images
+  up: { male: [1.303, 1.443], female: side === 'left' ? [1.263, 1.403] : [1.254, 1.393] },
+  joint: { male: [0.1665, 1.383, -0.0274], female: side === 'left' ? [0.1782, 1.343, -0.0117] : [0.1571, 1.3333, -0.025] },
+});
+const ELBOW = [
+  'humerus', 'radius', 'ulna', 'tendon of biceps brachii', 'brachial artery', 'median nerve', 'ulnar nerve', 'brachialis', 'triceps brachii', 'brachioradialis',
+  'pronator teres', 'supinator', 'radial collateral ligament', 'ulnar collateral ligament', 'extensor carpi radialis longus', 'common extensor muscles', 'anconeus',
+  'biceps brachii', 'flexor carpi radialis and palmaris longus', 'flexor digitorum superficialis', 'flexor carpi ulnaris', 'flexor digitorum profundus', 'radial artery',
+  'ulnar artery', 'radial nerve', 'superficial branch of radial nerve', 'deep branch of radial nerve', 'cephalic vein', 'basilic vein', 'median cubital vein',
+  'anular ligament of radius',
+];
+const WRIST = [
+  'scaphoid', 'lunate', 'triquetrum', 'capitate', 'hamate', 'trapezium', 'trapezoid', 'pisiform', 'median nerve', 'flexor retinaculum', 'radius', 'ulna', 'ulnar nerve',
+  'scapholunate ligament', 'articular disc of distal radio-ulnar joint', 'first metacarpal', 'second metacarpal', 'third metacarpal', 'fourth metacarpal',
+  'fifth metacarpal', 'flexor pollicis longus', 'flexor digitorum superficialis', 'flexor digitorum profundus', 'flexor carpi radialis', 'flexor carpi ulnaris',
+  'ulnar artery and superficial palmar arch', 'radial artery', 'abductor pollicis longus and extensor pollicis brevis', 'extensor carpi radialis longus and brevis',
+  'extensor pollicis longus', 'extensor digitorum and extensor indicis', 'extensor digiti minimi', 'extensor carpi ulnaris', 'pronator quadratus', 'thenar muscles',
+  'adductor pollicis', 'interossei of hand', 'hypothenar muscles', 'lumbricals of hand', 'lunotriquetral ligament',
+];
+const HAND = [
+  'first metacarpal', 'second metacarpal', 'third metacarpal', 'fourth metacarpal', 'fifth metacarpal', 'scaphoid', 'lunate', 'capitate', 'hamate', 'trapezium',
+  'median nerve', 'flexor retinaculum', 'flexor tendons of index finger', 'flexor tendons of middle finger', 'flexor tendons of ring finger',
+  'flexor tendons of little finger', 'thenar muscles', 'hypothenar muscles', 'interossei of hand', 'adductor pollicis', 'radius', 'ulna', 'triquetrum', 'pisiform',
+  'trapezoid', 'proximal phalanx of thumb', 'distal phalanx of thumb', 'proximal phalanx of index finger', 'middle phalanx of index finger',
+  'distal phalanx of index finger', 'proximal phalanx of middle finger', 'middle phalanx of middle finger', 'distal phalanx of middle finger',
+  'proximal phalanx of ring finger', 'middle phalanx of ring finger', 'distal phalanx of ring finger', 'proximal phalanx of little finger',
+  'middle phalanx of little finger', 'distal phalanx of little finger', 'flexor carpi radialis', 'flexor pollicis longus', 'flexor carpi ulnaris', 'ulnar nerve',
+  'ulnar artery', 'radial artery', 'abductor pollicis longus and extensor pollicis brevis', 'extensor carpi radialis longus and brevis',
+  'extensor digitorum and extensor indicis', 'extensor carpi ulnaris', 'flexor digitorum superficialis', 'flexor digitorum profundus',
+  'extensor tendons of index finger', 'extensor tendons of middle finger', 'extensor tendons of ring finger', 'extensor tendons of little finger', 'pronator quadratus',
+  'lumbricals of hand',
+];
+const SIDE = { left: 'Left', right: 'Right' };
+/** The three below were scanned on the right, so the left one is the mirrored copy. */
+const elbowCloseUp = (side: 'left' | 'right'): MriScan => ({
+  source: `totalseg-elbow-${side}`,
+  title: `Right elbow of another person${side === 'right' ? '' : ', mirrored'}`,
+  outlinedBy: 'software',
+  buttons: ['Elbow close-up', 'Whole arm'],
+  names: ELBOW.map((name) => `${SIDE[side]} ${name}`),
+  only: 'axial',
+  up: { male: [1.047, 1.143], female: side === 'left' ? [1.037, 1.126] : [1.0265, 1.1159] },
+  joint: { male: [0.216, 1.093, -0.036], female: side === 'left' ? [0.222, 1.08, -0.023] : [0.203, 1.07, -0.037] },
+});
+const wristCloseUp = (side: 'left' | 'right'): MriScan => ({
+  source: `totalseg-wrist-${side}`,
+  title: `Right wrist of another person${side === 'right' ? '' : ', mirrored'}`,
+  outlinedBy: 'software',
+  buttons: ['Wrist close-up', 'Whole hand'],
+  names: WRIST.map((name) => `${SIDE[side]} ${name}`),
+  up: { male: [0.796, 0.907], female: side === 'left' ? [0.795, 0.914] : [0.7844, 0.9025] },
+  joint: { male: [0.265, 0.843, 0.018], female: side === 'left' ? [0.26, 0.844, 0.027] : [0.241, 0.833, 0.013] },
+});
+const handScan = (side: 'left' | 'right'): MriScan => ({
+  source: `totalseg-hand-${side}`,
+  title: `Real MRI, hospital patient${side === 'right' ? '' : ', right hand mirrored'}`,
+  outlinedBy: 'software',
+  names: HAND.map((name) => `${SIDE[side]} ${name}`),
+  only: 'axial',
+  up: { male: [0.686, 0.881], female: side === 'left' ? [0.689, 0.882] : [0.6773, 0.8719] },
+  closeUps: [wristCloseUp(side)],
+});
+/** Both arms of one person, whose sex is not given, so shown beside both bodies. */
+const armScan = (names: string[], side: 'left' | 'right'): MriScan => ({
+  source: 'totalseg-arms',
+  title: 'Real MRI, hospital patient',
+  outlinedBy: 'software',
+  names,
+  perSide: true,
+  up: { male: [0.8226, 1.4333], female: [0.8185, 1.3876] },
+  closeUps: [shoulderCloseUp(side), elbowCloseUp(side)],
+});
 
 /** Vertebrae are left out: each has its level written on it. */
 const SPINE = ['Spinal cord', 'Cauda equina', 'Dural sac', 'Sacrum', 'Coccyx'];
@@ -150,7 +243,7 @@ const NECK_CLOSE_UP: MriScan = {
  */
 const SHARED: MriScans = {
   brain: {
-    source: 'human-phantom-brain',
+    source: 'human-phantom-brain-250um',
     title: 'Real MRI (T1), healthy man',
     outlinedBy: 'software',
     names: [
@@ -167,6 +260,18 @@ const SHARED: MriScans = {
     names: HEAD_NECK,
     up: { male: [1.4374, 1.7007], female: [1.3834, 1.6467] },
   },
+  'left-hand': handScan('left'),
+  'right-hand': handScan('right'),
+  'both-hands': {
+    ...handScan('left'),
+    source: 'totalseg-hands',
+    joins: ['totalseg-hand-right', 'totalseg-hand-left'],
+    up: { male: [0.686, 0.881], female: [0.6773, 0.8824] },
+    names: HAND.flatMap(both),
+  },
+  'both-upper-limbs': armScan(ARM.flatMap(both), 'left'),
+  'right-upper-limb': armScan(ARM.map((name) => `Right ${name}`), 'right'),
+  'upper-limb': armScan(ARM.map((name) => `Left ${name}`), 'left'),
   'left-knee': {
     source: 'stanford-qdess-knee-left',
     title: 'Real MRI, healthy volunteer',
@@ -198,35 +303,35 @@ export const MRI_BY_BODY: Record<'male' | 'female', MriScans> = {
     ...trunk('depict-044-male', 'Real MRI (T1, fat dark), healthy man', true),
     ...legs('depict-044-male-legs', 'Real MRI (T1, fat dark), healthy man', [0.633, 1.0133], true),
     'pelvis-perineum': { source: 'pelvic-atlas-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software and doctors', names: PELVIS },
-    'back-spine': { source: 'fudan-spine-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software', names: SPINE, only: 'sagittal', closeUp: NECK_CLOSE_UP },
+    'back-spine': { source: 'fudan-spine-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software', names: SPINE, only: 'sagittal', closeUps: [NECK_CLOSE_UP] },
   },
   female: {
     ...SHARED,
     ...trunk('depict-002-female', 'Real MRI (T1, fat dark), healthy woman'),
     ...legs('depict-002-female-legs', 'Real MRI (T1, fat dark), healthy woman', [0.6044, 0.9825]),
     'pelvis-perineum': { source: 'pelvic-atlas-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software and doctors', names: PELVIS },
-    'back-spine': { source: 'fudan-spine-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software', names: SPINE, only: 'sagittal', closeUp: NECK_CLOSE_UP },
+    'back-spine': { source: 'fudan-spine-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software', names: SPINE, only: 'sagittal', closeUps: [NECK_CLOSE_UP] },
   },
 };
 export const MRI_SCANS = MRI_BY_BODY[IS_FEMALE ? 'female' : 'male'];
 
-const ALL = Object.values(MRI_SCANS).flatMap((scan) => (scan.closeUp ? [scan, scan.closeUp] : [scan]));
+const ALL = Object.values(MRI_SCANS).flatMap((scan) => [scan, ...(scan.closeUps ?? [])]);
 const SOURCES = new Set(ALL.map((scan) => scan.source));
 export const isMriSource = (source: string) => SOURCES.has(source);
 const JOINED = new Map(ALL.flatMap((scan) => (scan.joins ? [[scan.source, scan.joins] as const] : [])));
 export const getJoinedSources = (source: string) => JOINED.get(source);
 
-/** Which scan of a region is wanted: the CT, its MRI, or the MRI's close-up of the joint. */
-export type MriChoice = boolean | 'close-up';
+/** Which scan of a region is wanted: the CT, its MRI, or one of the MRI's close-ups, counted from 1. */
+export type MriChoice = boolean | number;
 export function getMri(scope: ViewScope, choice: MriChoice): MriScan | undefined {
   const scan = choice ? MRI_SCANS[scope] : undefined;
-  return choice === 'close-up' ? scan?.closeUp ?? scan : scan;
+  return typeof choice === 'number' ? scan?.closeUps?.[choice - 1] ?? scan : scan;
 }
 
 /** Where to move a slice that misses the close-up so that it cuts through the middle, or null when it already shows it. */
-export function findJoint(scope: ViewScope, axis: SliceAxis, position: number): number | null {
+export function findJoint(scope: ViewScope, choice: number, axis: SliceAxis, position: number): number | null {
   const body = IS_FEMALE ? 'female' : 'male';
-  const closeUp = MRI_SCANS[scope]?.closeUp;
+  const closeUp = MRI_SCANS[scope]?.closeUps?.[choice - 1];
   const joint = closeUp?.joint?.[body];
   if (!joint) return null;
   const middle = joint[axis === 'sagittal' ? 0 : axis === 'axial' ? 1 : 2];

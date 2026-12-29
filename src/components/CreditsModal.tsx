@@ -120,7 +120,11 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
             <p className="text-atlas-muted mt-0.5">
               Brain: the <strong>human phantom dataset</strong>, Lüsebrink et al., Otto von Guericke University Magdeburg (
               <a href="https://doi.org/10.24352/UB.OVGU-2020-145" target="_blank" rel="noreferrer" className="underline">
-                data
+                outlines
+              </a>
+              ,{' '}
+              <a href="https://doi.org/10.5281/zenodo.5035757" target="_blank" rel="noreferrer" className="underline">
+                scan
               </a>
               ), CC0. A healthy man who agreed to his scans being shared. Cut to the brain, turned to stand like the model
               without stretching, evened out in brightness, and smoothed to reduce grain. The outlines were drawn by software from another scan of the
@@ -174,6 +178,18 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               </a>
               . A healthy man, the same one as in the CT, and a healthy woman. We joined the four blocks of each scan, evened out the
               brightness, reduced the grain, and left out the arms and head. The outlines combine the dataset&apos;s own, drawn by software, with ours, and they can be wrong. Those of the thighs are ours.
+            </p>
+            <p className="text-atlas-muted mt-1.5">
+              Arms and hands: <strong>TotalSegmentator MRI dataset, version 3.0.0</strong> (
+              <a href="https://doi.org/10.5281/zenodo.22688334" target="_blank" rel="noreferrer" className="underline">
+                Wasserthal and Akinci D&apos;Antonoli
+              </a>
+              ),{' '}
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">
+                CC BY 4.0
+              </a>
+              . Both arms of one hospital patient, whose sex and reason for the scan are not given, and the left shoulder of another, a woman, mirrored to stand for the right. The elbow, wrist and hand are the right ones of three more patients, mirrored to stand for the left. We left out the head, evened out the
+              brightness, reduced the grain and resampled the slices. We drew the outlines with software, and they can be wrong.
             </p>
             <p className="text-atlas-muted mt-1.5">
               Close-up of the hip joint: <strong>Seven Tesla MRI of the pelvis of 11 volunteers</strong> (

@@ -18,7 +18,7 @@ type Body = 'male' | 'female';
 const BODIES: Body[] = ['male', 'female'];
 const ENTRIES = BODIES.flatMap((body) => Object.entries(MRI_BY_BODY[body]).flatMap(([region, mri]) => [
     { region, mri, body, choice: true as MriChoice },
-    ...(mri.closeUp ? [{ region, mri: mri.closeUp, body, choice: 'close-up' as MriChoice }] : []),
+    ...(mri.closeUps ?? []).map((closeUp, i) => ({ region, mri: closeUp, body, choice: (i + 1) as MriChoice })),
   ])).filter((e) => !e.mri.joins);
 const MESHES = {
   male: new Set(maleManifest.structures.map((s) => s.originalName)),
@@ -37,7 +37,9 @@ const SCANS = [...new Set(ENTRIES.map((e) => `${e.mri.source} ${e.region}`))].ma
  * Least share of outlines cut at the middle of their atlas part. Pelvic organs, and the vessels and
  * tendons in the middle of the knee, vary more from person to person.
  */
-const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'head-neck': 0.84, 'pelvis-perineum': 0.78, 'back-spine': 0.93, thorax: 0.84, 'abdomen-pelvis': 0.84, 'left-knee': 0.75, 'right-knee': 0.75, 'lower-limbs': 0.84, 'left-lower-limb': 0.84, 'right-lower-limb': 0.84, 'harvard-t1-neck': 0.84 };
+const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'head-neck': 0.84, 'pelvis-perineum': 0.78, 'back-spine': 0.93, thorax: 0.84, 'abdomen-pelvis': 0.84, 'left-knee': 0.75, 'right-knee': 0.75, 'lower-limbs': 0.84, 'left-lower-limb': 0.84, 'right-lower-limb': 0.84, 'harvard-t1-neck': 0.84, 'totalseg-arms': 0.78, 'totalseg-shoulder-left': 0.84, 'totalseg-shoulder-right': 0.84, 'totalseg-elbow-left': 0.84, 'totalseg-elbow-right': 0.84, 'totalseg-wrist-left': 0.84, 'totalseg-wrist-right': 0.84, 'totalseg-hand-left': 0.75, 'totalseg-hand-right': 0.75 };
+/** Arms hang straighter on the scan than on the model, which holds its forearms forward: from front to back only what lies above the elbow is matched. */
+const FRONT_TO_BACK_ABOVE: Record<string, number> = { 'totalseg-arms': 1.09 };
 
 describe.each(SCANS)('MRI $source, $region', ({ region, mri, bodies, choice }) => {
   const scope = region as ViewScope;
@@ -138,7 +140,8 @@ describe.each(SCANS)('MRI $source, $region', ({ region, mri, bodies, choice }) =
           // far past the knee turn on the way, so their middle says little about where they cross it
           const [low, high] = mri.up?.[scan.body] ?? [-Infinity, Infinity];
           const isPassing = parts.some((p) => Math.min(p.hi[1], high) - Math.max(p.lo[1], low) < (p.hi[1] - p.lo[1]) / 2);
-          const isOnScan = parts.length > 0 && !isPassing && isOn[a][Math.round(toCtSlice(scan, axis, middle))];
+          const isMatched = axis !== 'coronal' || parts.reduce((sum, p) => sum + p.lo[1] + p.hi[1], 0) / parts.length / 2 > (FRONT_TO_BACK_ABOVE[mri.source] ?? -Infinity);
+          const isOnScan = parts.length > 0 && !isPassing && isMatched && isOn[a][Math.round(toCtSlice(scan, axis, middle))];
           return isOnScan ? [{ parts, id: i + 1 }] : [];
         });
         const hits = linked.filter(({ parts, id }) => {
@@ -240,7 +243,7 @@ describe.each(BODIES)('MRI of both knees, %s', (body) => {
 });
 
 it('finds the brainstem parts one by one', () => {
-  const scan = { labels: JSON.parse(fs.readFileSync('public/mri/human-phantom-brain/meta-male.json', 'utf8')).labels } as CtScan;
+  const scan = { labels: JSON.parse(fs.readFileSync('public/mri/human-phantom-brain-250um/meta-male.json', 'utf8')).labels } as CtScan;
   const found = (mesh: string) => findCtLabels(scan, new Set([`${mesh}.l`, `${mesh}.r`])).map((l) => scan.labels[l - 1]!.name);
   for (const part of ['Midbrain', 'Pons', 'Medulla oblongata']) expect(found(part)).toEqual([part]);
 });
@@ -339,26 +342,26 @@ describe('close-up of the hip', () => {
     for (const at of [0, 40 * nx * ny + 90 * nx, (nz - 1) * nx * ny]) {
       expect([...right.label.subarray(at, at + nx)]).toEqual([...left.label.subarray(at, at + nx)].reverse());
     }
-    expect(MRI_SCANS['right-lower-limb']!.closeUp!.title).toBe('Left hip of another person, mirrored');
+    expect(MRI_SCANS['right-lower-limb']!.closeUps![0].title).toBe('Left hip of another person, mirrored');
     expect(fs.readFileSync('public/mri/pelvis-7t-hip-right/README.md', 'utf8')).toContain('mirrored');
   });
 
   it('shows the left hip, not mirrored, in the view of both limbs', () => {
-    expect(MRI_SCANS['lower-limbs']!.closeUp).toEqual(MRI_SCANS['left-lower-limb']!.closeUp);
-    expect(MRI_SCANS['lower-limbs']!.closeUp!.title).toBe('Left hip of another person');
+    expect(MRI_SCANS['lower-limbs']!.closeUps![0]).toEqual(MRI_SCANS['left-lower-limb']!.closeUps![0]);
+    expect(MRI_SCANS['lower-limbs']!.closeUps![0].title).toBe('Left hip of another person');
     expect(getCtView(left, 'left-lower-limb')).toBe(left);
   });
 
   it('brings a slice that misses the joint to its middle', () => {
-    expect(findJoint('lower-limbs', 'axial', 0.7)).toBe(0.861);
-    expect(findJoint('lower-limbs', 'axial', 0.85)).toBeNull();
-    expect(findJoint('lower-limbs', 'sagittal', -0.01)).toBe(0.084);
-    expect(findJoint('left-lower-limb', 'sagittal', 0.2)).toBe(0.084);
-    expect(findJoint('right-lower-limb', 'sagittal', 0.2)).toBe(-0.084);
-    expect(findJoint('thorax', 'axial', 1.2)).toBeNull();
+    expect(findJoint('lower-limbs', 1, 'axial', 0.7)).toBe(0.861);
+    expect(findJoint('lower-limbs', 1, 'axial', 0.85)).toBeNull();
+    expect(findJoint('lower-limbs', 1, 'sagittal', -0.01)).toBe(0.084);
+    expect(findJoint('left-lower-limb', 1, 'sagittal', 0.2)).toBe(0.084);
+    expect(findJoint('right-lower-limb', 1, 'sagittal', 0.2)).toBe(-0.084);
+    expect(findJoint('thorax', 1, 'axial', 1.2)).toBeNull();
     for (const [side, scan] of [['left', left], ['right', right]] as const) {
       for (const axis of AXES) {
-        const slice = toCtSlice(scan, axis, findJoint(`${side}-lower-limb`, axis, 9)!);
+        const slice = toCtSlice(scan, axis, findJoint(`${side}-lower-limb`, 1, axis, 9)!);
         const seen = new Set(cutCt({ ...scan, grey: scan.label }, axis, Math.round(slice)).label);
         // Thigh bone, hip bone and cartilage
         for (const label of [1, 2, 3]) expect(seen.has(label), `${side} ${axis} ${label}`).toBe(true);
@@ -368,13 +371,24 @@ describe('close-up of the hip', () => {
 
   it('is kept in a shared link where there is one', () => {
     vi.stubGlobal('window', { location: { origin: 'https://example.com', pathname: '/' } });
-    const slice: SliceState = { axis: 'axial', position: 0.86, flipped: false, flat: true, thick: false, ct: true, mri: true, closeUp: true };
+    const slice: SliceState = { axis: 'axial', position: 0.86, flipped: false, flat: true, thick: false, ct: true, mri: true, closeUp: 1 };
     const link = (scope: ViewScope, extra = {}) =>
       parseViewFromUrl(new URL(buildShareableUrl({ selection: [], scope, visibleLayers: {} as never, showAttachments: false, isolated: false, slice: { ...slice, ...extra }, camera: null }), 'https://example.com').search).slice;
     expect(link('lower-limbs')).toEqual(slice);
     expect(link('thorax')?.closeUp).toBeUndefined();
-    expect(link('lower-limbs', { mri: false, bothScans: true })).toMatchObject({ bothScans: true, closeUp: true });
+    expect(link('lower-limbs', { mri: false, bothScans: true })).toMatchObject({ bothScans: true, closeUp: 1 });
   });
+});
+
+it('opens a link to any close-up of the arm', () => {
+  for (const [view, closeUp] of [['mri', undefined], ['mri-close', 1], ['mri-close2', 2], ['both-close2', 2]] as const) {
+    const slice = parseViewFromUrl(`?scope=upper-limb&cut=axial,1.0930,0,${view}`).slice!;
+    expect(slice).toMatchObject({ flat: true, ct: true });
+    expect(slice.closeUp).toBe(closeUp);
+    const url = buildShareableUrl({ selection: [], scope: 'upper-limb', visibleLayers: {} as never, showAttachments: false, isolated: false, slice, camera: null });
+    expect(new URL(url, 'https://example.com').searchParams.get('cut')).toBe(`axial,1.0930,0,${view}`);
+  }
+  expect(parseViewFromUrl('?scope=upper-limb&cut=axial,1.0930,0,nonsense').slice!.flat).toBe(false);
 });
 
 describe('head and neck, and the close-up of the neck', () => {
@@ -410,17 +424,40 @@ describe('head and neck, and the close-up of the neck', () => {
   it('opens the neck in every direction, though the whole spine has one', () => {
     for (const body of BODIES) {
       expect(MRI_BY_BODY[body]['back-spine']!.only).toBe('sagittal');
-      expect(MRI_BY_BODY[body]['back-spine']!.closeUp!.only).toBeUndefined();
+      expect(MRI_BY_BODY[body]['back-spine']!.closeUps![0].only).toBeUndefined();
     }
-    for (const scope of ['back-spine', 'lower-limbs'] as const) expect(MRI_SCANS[scope]!.closeUp!.buttons).toHaveLength(2);
+    for (const scope of ['back-spine', 'lower-limbs'] as const) expect(MRI_SCANS[scope]!.closeUps![0].buttons).toHaveLength(2);
     // A slice at any height of the neck stays, and one further down moves up to the neck
-    expect(findJoint('back-spine', 'axial', 1.45)).toBeNull();
-    expect(findJoint('back-spine', 'axial', 1.55)).toBeNull();
-    expect(findJoint('back-spine', 'axial', 1.2)).toBe(1.484);
-    expect(findJoint('back-spine', 'sagittal', 0.01)).toBeNull();
+    expect(findJoint('back-spine', 1, 'axial', 1.45)).toBeNull();
+    expect(findJoint('back-spine', 1, 'axial', 1.55)).toBeNull();
+    expect(findJoint('back-spine', 1, 'axial', 1.2)).toBe(1.484);
+    expect(findJoint('back-spine', 1, 'sagittal', 0.01)).toBeNull();
   });
 });
 
 it('is not downloaded by the app', () => {
   expect(listAssetFiles('public').some((file: string) => file.startsWith('mri/'))).toBe(false);
+});
+
+describe.each(BODIES)('MRI of both hands, %s', (body) => {
+  const mri = MRI_BY_BODY[body]['both-hands']!;
+  const sides = mri.joins!.map((source) => {
+    const label = new Uint8Array(gunzipSync(fs.readFileSync(`public/mri/${source}/labels.bin`)));
+    const meta = JSON.parse(fs.readFileSync(`public/mri/${source}/meta-${body}.json`, 'utf8'));
+    return { ...meta, hu: [0, 255], code: [0, 255], level: [], views: {}, isMri: true, label, grey: label } as CtScan;
+  });
+  const scan = joinScans(sides[0], sides[1]);
+
+  it('is the right and the left hand, each under its own names', () => {
+    expect(mri.joins).toEqual([MRI_BY_BODY[body]['right-hand']!.source, MRI_BY_BODY[body]['left-hand']!.source]);
+    expect([...mri.names].sort()).toEqual(scan.labels.map((l) => l!.name).sort());
+  });
+
+  it('keeps the whole of both hands, fingertips included', () => {
+    const count = (labels: Uint8Array) => labels.filter(Boolean).length;
+    let all = 0;
+    for (let i = 0; i < scan.size[2]; i++) all += count(cutCt(scan, 'axial', i).label);
+    expect(all).toBe(count(sides[0].label) + count(sides[1].label));
+    scan.crop[2].forEach((slice, end) => expect(Math.abs(fromCtSlice(scan, 'axial', slice) - mri.up![body][end])).toBeLessThan(0.0014));
+  });
 });

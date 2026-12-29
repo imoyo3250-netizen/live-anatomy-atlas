@@ -236,7 +236,7 @@ export default function App() {
   useEffect(() => {
     if (!tucksLayers) setTuckedLayersOpen(false);
   }, [tucksLayers]);
-  const mriChoice = slice?.closeUp ? 'close-up' : true;
+  const mriChoice = slice?.closeUp || true;
   const mriScan = getMri(scope, mriChoice);
   const mriHasAxis = Boolean(mriScan && (!mriScan.only || mriScan.only === slice?.axis));
   const fitsBothScans = useMediaQuery(FITS_THREE_PICTURES);
@@ -684,22 +684,22 @@ export default function App() {
     setSlice((prev) => prev && { ...prev, position });
   };
   // The close-up holds the joint alone, so a slice further off moves to the middle of the joint as it opens
-  const showsCloseUp = (showsMri || showsBoth) && Boolean(slice?.closeUp && MRI_SCANS[scope]?.closeUp);
+  const showsCloseUp = (showsMri || showsBoth) && Boolean(slice?.closeUp && MRI_SCANS[scope]?.closeUps?.[slice.closeUp - 1]);
   const isPlaced = slicePosition !== null;
   useEffect(() => {
     if (!showsCloseUp || slicePosition === null) return;
-    const joint = findJoint(scope, sliceAxis, slicePosition);
+    const joint = findJoint(scope, slice!.closeUp!, sliceAxis, slicePosition);
     // Not cut to the body, which may still be loading and reach no further than the feet
     if (joint !== null) setSlice((prev) => prev && { ...prev, position: joint });
     // Only as it opens: scrolling past its edge afterwards is allowed
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showsCloseUp, scope, sliceAxis, isPlaced]);
-  const handleToggleCloseUp = () => {
+  }, [showsCloseUp, slice?.closeUp, scope, sliceAxis, isPlaced]);
+  const handlePickCloseUp = (closeUp: number) => {
     if (!slice) return;
-    const next = { ...slice, closeUp: !slice.closeUp };
-    // The whole spine can only be seen from the side, so going back to it from another direction turns the slice
-    const only = MRI_SCANS[scope]?.only;
-    const turns = slice.closeUp && only && only !== slice.axis;
+    const next = { ...slice, closeUp };
+    // Some scans can only be seen from one direction, so changing to one from another direction turns the slice
+    const only = getMri(scope, closeUp || true)?.only;
+    const turns = only && only !== slice.axis;
     // This also turns the model to face the new direction
     handleChangeSlice(turns ? { ...next, axis: only, position: null } : next);
   };
@@ -1148,9 +1148,9 @@ export default function App() {
       isNarrow={isMri && Boolean(mriScan!.only)}
       mriTitle={isMri ? mriScan!.title : undefined}
       outlinedBy={isMri ? mriScan!.outlinedBy : undefined}
-      closeUp={isMri && MRI_SCANS[scope]?.closeUp ? showsCloseUp : undefined}
-      closeUpButtons={MRI_SCANS[scope]?.closeUp?.buttons}
-      onToggleCloseUp={handleToggleCloseUp}
+      closeUp={showsCloseUp ? slice!.closeUp! : 0}
+      closeUpButtons={isMri ? MRI_SCANS[scope]?.closeUps?.map((c) => c.buttons!) : undefined}
+      onPickCloseUp={handlePickCloseUp}
       ctWindow={pickedWindow.window ?? getStartWindow(scope)}
       onChangeWindow={(window) => setPickedWindow({ region: ctRegionName, window })}
       axis={sliceAxis}

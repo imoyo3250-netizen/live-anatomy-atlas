@@ -202,16 +202,18 @@ async function fetchScan(source: string): Promise<CtScan> {
 
 /**
  * Two scans matched to the model, such as a right and a left knee, placed beside each other as the model's are.
- * Both must be on the same scale. Only the heights that both cover are kept.
+ * Both must be on the same scale. Only the heights that both cover are kept, unless that would
+ * cut off more than 8 mm, such as the fingertips of the lower hand.
  */
 export function joinScans(right: CtScan, left: CtScan): CtScan {
   const step = right.map.map(([a, b]) => (b[1] - a[1]) / (b[0] - a[0]));
   const shift = step.map((s, axis) => Math.round((interpolate(left.map[axis], 0) - interpolate(right.map[axis], 0)) / s));
+  const trim = Math.abs(shift[2] * step[2]) < 0.008;
   // The first voxel both hold from the feet up, and the first either holds the other two ways
-  const start = shift.map((s, axis) => (axis === 2 ? Math.max(0, s) : Math.min(0, s)));
+  const start = shift.map((s, axis) => (axis === 2 && trim ? Math.max(0, s) : Math.min(0, s)));
   const size = shift.map((s, axis) => {
     const ends = [right.size[axis], left.size[axis] + s];
-    return (axis === 2 ? Math.min(...ends) : Math.max(...ends)) - start[axis];
+    return (axis === 2 && trim ? Math.min(...ends) : Math.max(...ends)) - start[axis];
   }) as CtScan['size'];
   let skip = 0;
   const joined = [right, left].map((scan, i) => {

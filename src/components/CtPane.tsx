@@ -35,11 +35,11 @@ interface CtPaneProps {
   mriTitle?: string;
   /** Who drew the outlines. */
   outlinedBy?: string;
-  /** Whether the sharper scan of a smaller part is shown; undefined where there is none. */
-  closeUp?: boolean;
-  /** What its button says, to open it and to go back. */
-  closeUpButtons?: [open: string, back: string];
-  onToggleCloseUp?: () => void;
+  /** Which of the scans of a smaller part is shown, counted from 1, or 0 for the whole region. */
+  closeUp?: number;
+  /** For each of them, what its button says to open it and to go back. */
+  closeUpButtons?: Array<[open: string, back: string]>;
+  onPickCloseUp?: (closeUp: number) => void;
   /** The scan is narrower than the body, so its sides are not the edge of the person. */
   isNarrow?: boolean;
   /** Contrast shown. */
@@ -82,9 +82,9 @@ export const CtPane: React.FC<CtPaneProps> = ({
   isDonor = false,
   mriTitle,
   outlinedBy = isDonor ? 'AI and software' : 'software',
-  closeUp,
-  closeUpButtons,
-  onToggleCloseUp,
+  closeUp = 0,
+  closeUpButtons = [],
+  onPickCloseUp,
   isNarrow = false,
   ctWindow,
   onChangeWindow,
@@ -346,14 +346,29 @@ export const CtPane: React.FC<CtPaneProps> = ({
         </div>
       )}
 
-      {closeUp !== undefined && closeUpButtons && (
+      {closeUpButtons.length === 1 && (
         <button
           type="button"
-          onClick={onToggleCloseUp}
+          onClick={() => onPickCloseUp?.(closeUp ? 0 : 1)}
           className={`${select} absolute right-2 px-2 ${size.width < 480 ? 'top-9' : 'top-10'}`}
         >
-          {closeUpButtons[closeUp ? 1 : 0]}
+          {closeUpButtons[0][closeUp ? 1 : 0]}
         </button>
+      )}
+      {closeUpButtons.length > 1 && (
+        <select
+          aria-label="Part shown"
+          value={closeUp}
+          onChange={(e) => onPickCloseUp?.(Number(e.target.value))}
+          className={`${select} absolute right-2 ${size.width < 480 ? 'top-9' : 'top-10'}`}
+        >
+          <option value={0}>{closeUpButtons[0][1]}</option>
+          {closeUpButtons.map(([open], i) => (
+            <option key={open} value={i + 1}>
+              {open}
+            </option>
+          ))}
+        </select>
       )}
 
       {slice &&

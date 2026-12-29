@@ -59,8 +59,8 @@ export interface SliceState {
   mri?: boolean;
   /** Show the CT and the MRI together, where the region has both and the window has room. */
   bothScans?: boolean;
-  /** Show the MRI's sharper scan of the joint alone, where the region has one. */
-  closeUp?: boolean;
+  /** Show one of the MRI's sharper scans of a smaller part, counted from 1, where the region has any. */
+  closeUp?: number;
 }
 
 export type LimbSide = 'left' | 'both' | 'right';

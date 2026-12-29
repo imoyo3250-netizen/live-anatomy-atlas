@@ -1391,7 +1391,7 @@ const CameraRigAndPerf: React.FC<{
     if (frame) target.setComponent(v, (frame[0] + frame[1]) / 2);
     let height = frame ? frame[1] - frame[0] : extent.max[v] - extent.min[v] + room;
     // A close-up of the neck shows the neck, not the shoulders on both sides of it
-    const near = cut.ct && cut.mri === 'close-up' ? getMri(scope, cut.mri) : undefined;
+    const near = cut.ct && typeof cut.mri === 'number' ? getMri(scope, cut.mri) : undefined;
     if (near?.across && near.joint) {
       const middle = near.joint[IS_FEMALE ? 'female' : 'male'];
       target.setComponent(u, middle[u]);
@@ -2125,7 +2125,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
       keep: (slice.flipped ? -scanSide : scanSide) as 1 | -1,
       depth: slice.flat ? (slice.thick ? SLAB_THICKNESS : 0) : null,
       ct: Boolean(slice.ct),
-      mri: slice.mri && slice.closeUp ? 'close-up' : Boolean(slice.mri),
+      mri: slice.mri && slice.closeUp ? slice.closeUp : Boolean(slice.mri),
     };
   }, [slice, sliceExtent]);
 

@@ -41,7 +41,7 @@ Production builds default to `base: '/live-anatomy-atlas/'` in `vite.config.ts` 
 - Female model: the male model reshaped, with parts from **BoneHub** (**CC BY 4.0**), the **Human Reference Atlas** (**CC BY 4.0**) and the **Pilsen pelvic model** (**MIT**) — see `LICENSES/CREDITS.md`.
 - CT scan and its outlines: **DEPICT-RH Multimodal-HC**, participant sub-044, Hinge et al., Scientific Data 2026 (**CC BY 4.0**).
 - CT of the knee and foot: the **Visible Human Female**, courtesy of the U.S. National Library of Medicine, under its [terms](https://www.nlm.nih.gov/databases/download/terms_and_conditions.html). The outlines are our own, drawn by AI and software.
-- MRI of the brain and its outlines: the **human phantom dataset**, [Lüsebrink et al.](https://doi.org/10.24352/UB.OVGU-2020-145) (**CC0**).
+- MRI of the brain and its outlines: the **human phantom dataset**, [Lüsebrink et al.](https://doi.org/10.24352/UB.OVGU-2020-145), and their [0.25 mm scan](https://doi.org/10.5281/zenodo.5035757) of the same man (**CC0**).
 - MRI of the male and female pelvis and their outlines: **PelvicAtlas**, [Pinson et al.](https://doi.org/10.5281/zenodo.23049974) (**CC BY 4.0**), adapted.
 - MRI of the spine: **open-access lumbosacral spine MRI dataset**, [Liu et al.](https://doi.org/10.6084/m9.figshare.c.7372564) (**CC BY 4.0**), adapted; the outlines are ours.
 - MRI of the knee: **qDESS knee data**, [Barbieri et al.](https://zenodo.org/records/7034725) (**CC BY 4.0**), adapted; the outlines are ours.
