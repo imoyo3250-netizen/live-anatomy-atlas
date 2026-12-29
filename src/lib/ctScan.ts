@@ -3,7 +3,7 @@ import type { SliceAxis, ViewScope } from '../types/anatomy';
 import { getTurnedHands } from './ctHand';
 import { CT_FRAMES, getCtHeights } from './ctRegions';
 import { getLimbView } from './limbViews';
-import { MRI_SCANS, getJoinedSources, isMriSource } from './mriScans';
+import { MRI_SCANS, getJoinedSources, getMri, isMriSource, type MriChoice } from './mriScans';
 import femaleCt from './ctScan-female.json';
 
 /** One outline on the scan, linked to the atlas parts it stands for. */
@@ -98,9 +98,9 @@ export function matchCtToFemale(meta: CtMeta): CtMeta {
 }
 
 /** The scan for a region: its MRI when asked for and there is one, otherwise a CT. */
-export function getCtSource(scope: ViewScope, wantsMri = false): string {
-  const mri = MRI_SCANS[scope];
-  if (wantsMri && mri) return mri.source;
+export function getCtSource(scope: ViewScope, wantsMri: MriChoice = false): string {
+  const mri = getMri(scope, wantsMri);
+  if (mri) return mri.source;
   // The main scan stops at mid-thigh, so the knee and the foot come from another person's
   const limb = getLimbView(scope)?.limb.label;
   return limb === 'Knee' ? 'visible-human-female-knee' : limb === 'Foot' ? 'visible-human-female-foot' : 'depict-044';
@@ -253,7 +253,9 @@ export function getCtView(scan: CtScan, scope: ViewScope): CtScan {
   const limb = getLimbView(scope);
   if (scan.isMri) {
     const mri = MRI_SCANS[scope];
-    if (mri?.perSide && limb && limb.side !== 'both') return cutToSide(scan, limb.side);
+    // A close-up of a joint holds one side only, and lies clear of the middle
+    const middle = toCtSlice(scan, 'sagittal', 0);
+    if (mri?.perSide && limb && limb.side !== 'both' && middle > 0 && middle < scan.size[0]) return cutToSide(scan, limb.side);
     return mri?.perRegion ? cutToHeights(scan, getCtHeights(scope, true)!) : scan;
   }
   if (limb?.limb.label === 'Hand') return getTurnedHands(scan, limb.side);

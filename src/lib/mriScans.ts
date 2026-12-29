@@ -1,5 +1,6 @@
 import { IS_FEMALE } from '../data/body';
 import type { SliceAxis, ViewScope } from '../types/anatomy';
+import { getLimbView } from './limbViews';
 
 const both = (name: string) => [`Right ${name}`, `Left ${name}`];
 
@@ -22,6 +23,10 @@ export interface MriScan {
   perRegion?: true;
   /** One scan of both limbs, of which a view of one limb shows that side alone. */
   perSide?: true;
+  /** A sharper scan of the joint alone, from someone else, which a button on the picture swaps to. */
+  closeUp?: MriScan;
+  /** Middle of the joint on each body in metres, on the left, up and to the front. A right joint is its mirror image. */
+  joint?: Record<'male' | 'female', [number, number, number]>;
   /** The CT beside it is of the same person. */
   sameAsCt?: true;
 }
@@ -70,6 +75,20 @@ const trunk = (source: string, title: string, sameAsCt?: true): MriScans => {
   return { thorax: { ...scan, names: THORAX }, 'abdomen-pelvis': { ...scan, names: ABDOMEN } };
 };
 
+const HIP = (side: string) => [
+  'femur', 'hip bone', 'hip joint cartilage', 'ligament of head of femur', 'hip joint capsule and labrum', 'iliopsoas', 'obturator internus',
+  'gluteus minimus muscle', 'gluteus medius muscle', 'gluteus maximus muscle', 'piriformis muscle', 'external iliac artery', 'external iliac vein',
+].map((name) => `${side} ${name}`);
+/** The left hip of one person. The right one is the same hip mirrored, as that person's own is cut off on the scan. */
+const hipCloseUp = (side: 'left' | 'right'): MriScan => ({
+  source: `pelvis-7t-hip-${side}`,
+  title: `Left hip of another person${side === 'left' ? '' : ', mirrored'}`,
+  outlinedBy: 'software',
+  names: HIP(side === 'left' ? 'Left' : 'Right'),
+  up: { male: [0.8397, 0.9219], female: [0.8098, 0.892] },
+  joint: { male: [0.084, 0.861, -0.005], female: [0.104, 0.831, 0.001] },
+});
+
 const LEG = [
   'femur', 'hip bone', 'iliopsoas', 'gluteus maximus muscle', 'gluteus medius muscle', 'gluteus minimus muscle', 'tensor fasciae latae', 'sartorius', 'rectus femoris',
   'vastus lateralis', 'vastus intermedius', 'vastus medialis', 'pectineus', 'adductor longus', 'adductor brevis', 'adductor magnus', 'gracilis',
@@ -83,9 +102,10 @@ const legs = (source: string, title: string, heights: [number, number], sameAsCt
   const up = { male: heights, female: heights };
   const middle = ['Sacrum', 'Urinary bladder', 'Rectum'];
   return {
-    'lower-limbs': { ...scan, up, names: [...LEG.flatMap(both), ...middle] },
-    'right-lower-limb': { ...scan, up, names: [...LEG.map((name) => `Right ${name}`), ...middle] },
-    'left-lower-limb': { ...scan, up, names: [...LEG.map((name) => `Left ${name}`), ...middle] },
+    // Two joints side by side would be small, so its close-up is of the left one, which is not mirrored
+    'lower-limbs': { ...scan, up, names: [...LEG.flatMap(both), ...middle], closeUp: hipCloseUp('left') },
+    'right-lower-limb': { ...scan, up, names: [...LEG.map((name) => `Right ${name}`), ...middle], closeUp: hipCloseUp('right') },
+    'left-lower-limb': { ...scan, up, names: [...LEG.map((name) => `Left ${name}`), ...middle], closeUp: hipCloseUp('left') },
   };
 };
 
@@ -151,7 +171,24 @@ export const MRI_BY_BODY: Record<'male' | 'female', MriScans> = {
 };
 export const MRI_SCANS = MRI_BY_BODY[IS_FEMALE ? 'female' : 'male'];
 
-const SOURCES = new Set(Object.values(MRI_SCANS).map((scan) => scan.source));
+const ALL = Object.values(MRI_SCANS).flatMap((scan) => (scan.closeUp ? [scan, scan.closeUp] : [scan]));
+const SOURCES = new Set(ALL.map((scan) => scan.source));
 export const isMriSource = (source: string) => SOURCES.has(source);
-const JOINED = new Map(Object.values(MRI_SCANS).flatMap((scan) => (scan.joins ? [[scan.source, scan.joins] as const] : [])));
+const JOINED = new Map(ALL.flatMap((scan) => (scan.joins ? [[scan.source, scan.joins] as const] : [])));
 export const getJoinedSources = (source: string) => JOINED.get(source);
+
+/** Which scan of a region is wanted: the CT, its MRI, or the MRI's close-up of the joint. */
+export type MriChoice = boolean | 'close-up';
+export function getMri(scope: ViewScope, choice: MriChoice): MriScan | undefined {
+  const scan = choice ? MRI_SCANS[scope] : undefined;
+  return choice === 'close-up' ? scan?.closeUp ?? scan : scan;
+}
+
+/** Where to move a slice that misses the joint so that it cuts through the middle, or null when it already shows it. */
+export function findJoint(scope: ViewScope, axis: SliceAxis, position: number): number | null {
+  const joint = MRI_SCANS[scope]?.closeUp?.joint?.[IS_FEMALE ? 'female' : 'male'];
+  if (!joint) return null;
+  const middle = joint[axis === 'sagittal' ? 0 : axis === 'axial' ? 1 : 2];
+  const at = axis === 'sagittal' && getLimbView(scope)?.side === 'right' ? -middle : middle;
+  return Math.abs(position - at) > 0.03 ? at : null;
+}

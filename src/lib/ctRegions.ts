@@ -2,7 +2,7 @@ import type { SliceAxis, ViewScope } from '../types/anatomy';
 import type { CtWindow } from './ctScan';
 import { IS_FEMALE } from '../data/body';
 import { getLimbView } from './limbViews';
-import { MRI_SCANS } from './mriScans';
+import { getMri, type MriChoice } from './mriScans';
 
 interface CtRegion {
   /** Atlas height to open at in metres, when the middle of the region is not on the scan or not worth seeing. */
@@ -63,8 +63,8 @@ const LIMB_UP: Record<string, CtFrame['up']> = {
 };
 
 /** Lower and upper edge of the model beside a coronal or sagittal scan, in metres. */
-export function getCtHeights(scope: ViewScope, wantsMri = false): [number, number] | undefined {
-  const up = (wantsMri ? MRI_SCANS[scope]?.up : undefined) ?? CT_FRAMES[scope]?.up ?? LIMB_UP[getLimbView(scope)?.limb.label ?? ''];
+export function getCtHeights(scope: ViewScope, wantsMri: MriChoice = false): [number, number] | undefined {
+  const up = getMri(scope, wantsMri)?.up ?? CT_FRAMES[scope]?.up ?? LIMB_UP[getLimbView(scope)?.limb.label ?? ''];
   return up?.[IS_FEMALE ? 'female' : 'male'];
 }
 

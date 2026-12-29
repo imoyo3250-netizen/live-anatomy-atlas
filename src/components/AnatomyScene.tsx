@@ -2112,7 +2112,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
       keep: (slice.flipped ? -scanSide : scanSide) as 1 | -1,
       depth: slice.flat ? (slice.thick ? SLAB_THICKNESS : 0) : null,
       ct: Boolean(slice.ct),
-      mri: Boolean(slice.mri),
+      mri: slice.mri && slice.closeUp ? 'close-up' : Boolean(slice.mri),
     };
   }, [slice, sliceExtent]);
 

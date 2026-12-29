@@ -75,6 +75,10 @@ The Pilsen MIT notice is in `public/models-female/PILSEN-LICENCE.txt`, and the s
   - Scans: T1 Dixon, water picture: participant `sub-044`, a healthy man, in `public/mri/depict-044-male-legs/`, and participant `sub-002`, a healthy woman, in `public/mri/depict-002-female-legs/`
   - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)
   - Adapted for this atlas: blocks joined, brightness evened out, resampled to 1.3 mm, fine grain smoothed, hands and arms left out, compressed to 8-bit images. The outlines of the thighs and hips are ours, drawn with software from hand-placed points; the pelvic organs, sacrum and iliac vessels come from the outlines of the trunk scans above.
+- **Seven Tesla MRI of the pelvis of 11 volunteers** (https://doi.org/10.5281/zenodo.3950592), Fortuin et al., PLOS ONE 2020 (https://doi.org/10.1371/journal.pone.0236884)
+  - Scan: volunteer `VOL11`, left hip joint, in `public/mri/pelvis-7t-hip-left/`, and the same hip mirrored to stand for a right one in `public/mri/pelvis-7t-hip-right/`
+  - Licence: **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/)
+  - Adapted for this atlas: cut to one hip, echoes combined, brightness evened out, grain reduced, resampled to 0.44 mm, mirrored for the right side, compressed to 8-bit images. The outlines are ours, drawn with software from hand-placed points.
 
 ## Application Source Code
 - Application code, data validation scripts, and Blender export scripts are licensed under **GPL-3.0-or-later** (version 3 of the GNU General Public License, full text in `LICENSE`, or, at your option, any later version) **or CC BY-SA 4.0** (full text in `LICENSES/CC-BY-SA-4.0.txt`), at your choice. SPDX: `GPL-3.0-or-later OR CC-BY-SA-4.0`.

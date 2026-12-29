@@ -9,7 +9,7 @@ const VALID_SCOPES = new Set<string>([
 ]);
 
 /** Slices with a real scan beside them: the CT, the MRI or both. */
-const SCAN_VIEWS = ['ct', 'mri', 'both'];
+const SCAN_VIEWS = ['ct', 'mri', 'both', 'mri-close', 'both-close'];
 
 export interface ParsedUrlState {
   /** Selected structures in click order; the last one is the active one. */
@@ -95,8 +95,9 @@ export function parseViewFromUrl(search: string): ParsedUrlState {
         flat,
         thick: view === '5mm',
         ct: SCAN_VIEWS.includes(view),
-        ...(view === 'mri' && { mri: true }),
-        ...(view === 'both' && { bothScans: true }),
+        ...(view?.startsWith('mri') && { mri: true }),
+        ...(view?.startsWith('both') && { bothScans: true }),
+        ...(view?.endsWith('-close') && { closeUp: true }),
       };
     }
   }
@@ -148,8 +149,9 @@ export function buildShareableUrl(opts: {
   if (opts.isolated) params.set('iso', '1');
 
   if (opts.slice) {
-    const { axis, position, flipped, flat, thick, ct, mri, bothScans } = opts.slice;
-    const view = ct ? (!MRI_SCANS[opts.scope] ? ',ct' : bothScans ? ',both' : mri ? ',mri' : ',ct') : flat ? (thick ? ',5mm' : ',flat') : '';
+    const { axis, position, flipped, flat, thick, ct, mri, bothScans, closeUp } = opts.slice;
+    const close = closeUp && MRI_SCANS[opts.scope]?.closeUp ? '-close' : '';
+    const view = ct ? (!MRI_SCANS[opts.scope] ? ',ct' : bothScans ? `,both${close}` : mri ? `,mri${close}` : ',ct') : flat ? (thick ? ',5mm' : ',flat') : '';
     params.set('cut', `${axis},${position === null ? '' : position.toFixed(4)},${flipped ? 1 : 0}${view}`);
   }
 

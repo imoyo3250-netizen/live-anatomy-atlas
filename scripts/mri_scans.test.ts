@@ -7,7 +7,7 @@ import femaleManifest from '../src/data/generated/female-manifest.json';
 import { CT_FRAMES } from '../src/lib/ctRegions';
 import { getCtNames } from '../src/lib/ctNames';
 import { CT_AXIS, cutCt, cutToHeights, findCtLabels, fromCtSlice, getCtSource, getCtView, joinScans, toCtSlice, windowTable, type CtScan } from '../src/lib/ctScan';
-import { MRI_BY_BODY, MRI_SCANS, getJoinedSources, isMriSource } from '../src/lib/mriScans';
+import { MRI_BY_BODY, MRI_SCANS, getJoinedSources, isMriSource, findJoint, type MriChoice } from '../src/lib/mriScans';
 import { buildShareableUrl, parseViewFromUrl } from '../src/lib/urlState';
 import { listAssetFiles } from './make_asset_manifest.mjs';
 import type { SliceAxis, SliceState, ViewScope } from '../src/types/anatomy';
@@ -16,7 +16,10 @@ const AXES: SliceAxis[] = ['sagittal', 'coronal', 'axial'];
 
 type Body = 'male' | 'female';
 const BODIES: Body[] = ['male', 'female'];
-const ENTRIES = BODIES.flatMap((body) => Object.entries(MRI_BY_BODY[body]).map(([region, mri]) => ({ region, mri, body }))).filter((e) => !e.mri.joins);
+const ENTRIES = BODIES.flatMap((body) => Object.entries(MRI_BY_BODY[body]).flatMap(([region, mri]) => [
+    { region, mri, body, choice: true as MriChoice },
+    ...(mri.closeUp ? [{ region, mri: mri.closeUp, body, choice: 'close-up' as MriChoice }] : []),
+  ])).filter((e) => !e.mri.joins);
 const MESHES = {
   male: new Set(maleManifest.structures.map((s) => s.originalName)),
   female: new Set(femaleManifest.structures.map((s) => s.originalName)),
@@ -33,7 +36,7 @@ const SCANS = [...new Set(ENTRIES.map((e) => `${e.mri.source} ${e.region}`))].ma
  */
 const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'pelvis-perineum': 0.78, 'back-spine': 0.93, thorax: 0.84, 'abdomen-pelvis': 0.84, 'left-knee': 0.75, 'right-knee': 0.75, 'lower-limbs': 0.84, 'left-lower-limb': 0.84, 'right-lower-limb': 0.84 };
 
-describe.each(SCANS)('MRI $source, $region', ({ region, mri, bodies }) => {
+describe.each(SCANS)('MRI $source, $region', ({ region, mri, bodies, choice }) => {
   const scope = region as ViewScope;
   const folder = `public/mri/${mri.source}`;
   const load = (body: Body) =>
@@ -47,10 +50,10 @@ describe.each(SCANS)('MRI $source, $region', ({ region, mri, bodies }) => {
   it('is shown only when asked for', () => {
     // This suite runs as the male body
     const isHis = bodies.includes('male');
-    expect(getCtSource(scope, true) === mri.source).toBe(isHis);
+    expect(getCtSource(scope, choice) === mri.source).toBe(isHis);
     expect(getCtSource(scope)).not.toBe(mri.source);
     expect(isMriSource(mri.source)).toBe(isHis);
-    expect(getCtNames(scope, true)).toBe(MRI_SCANS[scope]!.names);
+    if (isHis) expect(getCtNames(scope, choice)).toEqual(mri.names);
     expect(getCtNames(scope)).not.toBe(mri.names);
   });
 
@@ -316,6 +319,58 @@ describe('MRI of one lower limb', () => {
   it('follows the femoral artery down to where it shares an outline with the vein', () => {
     const found = findCtLabels(scan, new Set(['Femoral artery.r'])).map((l) => scan.labels[l - 1]!.name);
     expect(found).toEqual(['Right femoral artery', 'Right femoral artery and vein']);
+  });
+});
+
+describe('close-up of the hip', () => {
+  const load = (side: string) => ({
+    ...JSON.parse(fs.readFileSync(`public/mri/pelvis-7t-hip-${side}/meta-male.json`, 'utf8')),
+    label: new Uint8Array(gunzipSync(fs.readFileSync(`public/mri/pelvis-7t-hip-${side}/labels.bin`))),
+    hu: [0, 255], code: [0, 255], level: [], views: {}, isMri: true,
+  }) as CtScan;
+  const [right, left] = [load('right'), load('left')];
+
+  it('has the left hip mirrored for the right, and says so', () => {
+    const [nx, ny, nz] = left.size;
+    expect(right.size).toEqual(left.size);
+    for (const at of [0, 40 * nx * ny + 90 * nx, (nz - 1) * nx * ny]) {
+      expect([...right.label.subarray(at, at + nx)]).toEqual([...left.label.subarray(at, at + nx)].reverse());
+    }
+    expect(MRI_SCANS['right-lower-limb']!.closeUp!.title).toBe('Left hip of another person, mirrored');
+    expect(fs.readFileSync('public/mri/pelvis-7t-hip-right/README.md', 'utf8')).toContain('mirrored');
+  });
+
+  it('shows the left hip, not mirrored, in the view of both limbs', () => {
+    expect(MRI_SCANS['lower-limbs']!.closeUp).toEqual(MRI_SCANS['left-lower-limb']!.closeUp);
+    expect(MRI_SCANS['lower-limbs']!.closeUp!.title).toBe('Left hip of another person');
+    expect(getCtView(left, 'left-lower-limb')).toBe(left);
+  });
+
+  it('brings a slice that misses the joint to its middle', () => {
+    expect(findJoint('lower-limbs', 'axial', 0.7)).toBe(0.861);
+    expect(findJoint('lower-limbs', 'axial', 0.85)).toBeNull();
+    expect(findJoint('lower-limbs', 'sagittal', -0.01)).toBe(0.084);
+    expect(findJoint('left-lower-limb', 'sagittal', 0.2)).toBe(0.084);
+    expect(findJoint('right-lower-limb', 'sagittal', 0.2)).toBe(-0.084);
+    expect(findJoint('thorax', 'axial', 1.2)).toBeNull();
+    for (const [side, scan] of [['left', left], ['right', right]] as const) {
+      for (const axis of AXES) {
+        const slice = toCtSlice(scan, axis, findJoint(`${side}-lower-limb`, axis, 9)!);
+        const seen = new Set(cutCt({ ...scan, grey: scan.label }, axis, Math.round(slice)).label);
+        // Thigh bone, hip bone and cartilage
+        for (const label of [1, 2, 3]) expect(seen.has(label), `${side} ${axis} ${label}`).toBe(true);
+      }
+    }
+  });
+
+  it('is kept in a shared link where there is one', () => {
+    vi.stubGlobal('window', { location: { origin: 'https://example.com', pathname: '/' } });
+    const slice: SliceState = { axis: 'axial', position: 0.86, flipped: false, flat: true, thick: false, ct: true, mri: true, closeUp: true };
+    const link = (scope: ViewScope, extra = {}) =>
+      parseViewFromUrl(new URL(buildShareableUrl({ selection: [], scope, visibleLayers: {} as never, showAttachments: false, isolated: false, slice: { ...slice, ...extra }, camera: null }), 'https://example.com').search).slice;
+    expect(link('lower-limbs')).toEqual(slice);
+    expect(link('thorax')?.closeUp).toBeUndefined();
+    expect(link('lower-limbs', { mri: false, bothScans: true })).toMatchObject({ bothScans: true, closeUp: true });
   });
 });
 

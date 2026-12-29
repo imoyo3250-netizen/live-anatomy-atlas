@@ -49,7 +49,7 @@ import {
 } from './lib/anatomyGraph';
 import { SLICE_AXES } from './lib/sliceAxes';
 import { fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, type CtLabel, type CtScan, type CtWindow } from './lib/ctScan';
-import { MRI_SCANS } from './lib/mriScans';
+import { MRI_SCANS, findJoint, getMri } from './lib/mriScans';
 import { getSpineLevel, levelCaption, levelRange } from './lib/spineLevels';
 import { FITS_THREE_PICTURES, RAILS_WITH_HEIGHT } from './lib/layout';
 import { useMediaQuery } from './lib/useMediaQuery';
@@ -236,7 +236,8 @@ export default function App() {
   useEffect(() => {
     if (!tucksLayers) setTuckedLayersOpen(false);
   }, [tucksLayers]);
-  const mriScan = MRI_SCANS[scope];
+  const mriChoice = slice?.closeUp ? 'close-up' : true;
+  const mriScan = getMri(scope, mriChoice);
   const mriHasAxis = Boolean(mriScan && (!mriScan.only || mriScan.only === slice?.axis));
   const fitsBothScans = useMediaQuery(FITS_THREE_PICTURES);
   /** The CT and the MRI, both beside the model. */
@@ -258,9 +259,9 @@ export default function App() {
     else setRightPanelOpen((v) => !v);
   };
   const selectedMeshes = useMemo(() => new Set(selection.flatMap(getSelectionMeshes)), [selection]);
-  const mainScan = useRegionScan(scope, showsMri, comparesCt, selectedMeshes);
+  const mainScan = useRegionScan(scope, showsMri && mriChoice, comparesCt, selectedMeshes);
   // Beside a single scan, only what is outlined on the other one is needed, so that both are numbered alike
-  const secondScan = useRegionScan(scope, showsBoth || !showsMri, comparesCt && mriHasAxis, selectedMeshes, !showsBoth);
+  const secondScan = useRegionScan(scope, (showsBoth || !showsMri) && mriChoice, comparesCt && mriHasAxis, selectedMeshes, !showsBoth);
   /** The contrast picked by hand holds until another region opens; the other side of a limb is the same region. */
   const ctRegionName = getLimbView(scope)?.limb.label ?? scope;
   const [pickedWindow, setPickedWindow] = useState<{ region: string; window: CtWindow | null }>({ region: ctRegionName, window: null });
@@ -678,6 +679,17 @@ export default function App() {
     const position = Math.min(sliceExtent.max[sliceNormal], Math.max(sliceExtent.min[sliceNormal], next));
     setSlice((prev) => prev && { ...prev, position });
   };
+  // The close-up holds the joint alone, so a slice further off moves to the middle of the joint as it opens
+  const showsCloseUp = (showsMri || showsBoth) && Boolean(slice?.closeUp && MRI_SCANS[scope]?.closeUp);
+  const isPlaced = slicePosition !== null;
+  useEffect(() => {
+    if (!showsCloseUp || slicePosition === null) return;
+    const joint = findJoint(scope, sliceAxis, slicePosition);
+    // Not cut to the body, which may still be loading and reach no further than the feet
+    if (joint !== null) setSlice((prev) => prev && { ...prev, position: joint });
+    // Only as it opens: scrolling past its edge afterwards is allowed
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showsCloseUp, scope, sliceAxis, isPlaced]);
   const handleScrollCt = (pixels: number) => {
     if (slicePosition !== null) moveBothTo(slicePosition - pixels * 0.00005);
   };
@@ -1123,6 +1135,8 @@ export default function App() {
       isNarrow={isMri && Boolean(mriScan!.only)}
       mriTitle={isMri ? mriScan!.title : undefined}
       outlinedBy={isMri ? mriScan!.outlinedBy : undefined}
+      closeUp={isMri && MRI_SCANS[scope]?.closeUp ? showsCloseUp : undefined}
+      onToggleCloseUp={() => setSlice((prev) => prev && { ...prev, closeUp: !prev.closeUp })}
       ctWindow={pickedWindow.window ?? getStartWindow(scope)}
       onChangeWindow={(window) => setPickedWindow({ region: ctRegionName, window })}
       axis={sliceAxis}

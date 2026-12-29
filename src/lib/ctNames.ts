@@ -1,7 +1,7 @@
 import type { SliceAxis, ViewScope } from '../types/anatomy';
 import { CT_AXIS, type CtScan, type CtSlice } from './ctScan';
 import { getLimbView } from './limbViews';
-import { MRI_SCANS } from './mriScans';
+import { getMri, type MriChoice } from './mriScans';
 
 const both = (name: string) => [`Right ${name}`, `Left ${name}`];
 const LUNGS = ['Superior lobe of right lung', 'Middle lobe of right lung', 'Inferior lobe of right lung', 'Superior lobe of left lung', 'Inferior lobe of left lung'];
@@ -50,9 +50,9 @@ const LIMB_NAMES: Record<string, string[]> = {
   Foot: FOOT,
 };
 
-export function getCtNames(scope: ViewScope, wantsMri = false): string[] {
-  const mri = MRI_SCANS[scope];
-  if (wantsMri && mri) return mri.names;
+export function getCtNames(scope: ViewScope, wantsMri: MriChoice = false): string[] {
+  const mri = getMri(scope, wantsMri);
+  if (mri) return mri.names;
   const limb = getLimbView(scope)?.limb.label;
   return [...new Set(limb ? LIMB_NAMES[limb] : REGION_NAMES[scope])];
 }

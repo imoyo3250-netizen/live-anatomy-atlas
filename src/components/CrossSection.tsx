@@ -25,6 +25,7 @@ import { drawEndWalls, type EndWall } from '../lib/endWall';
 import { closeInnerLines, fillRings } from '../lib/hollowWall';
 import { isMeshInScope } from '../lib/anatomyGraph';
 import { SLICE_AXES } from '../lib/sliceAxes';
+import type { MriChoice } from '../lib/mriScans';
 import type { LayerId, SliceAxis } from '../types/anatomy';
 
 /** The plane as the scene uses it: resolved to a height inside the region being viewed. */
@@ -38,7 +39,7 @@ export interface ActiveSlice {
   /** Shown beside a CT scan, with the controls outside the view. */
   ct: boolean;
   /** An MRI was asked for in place of the CT, where the region has one. */
-  mri: boolean;
+  mri: MriChoice;
 }
 
 export interface SliceEntry {

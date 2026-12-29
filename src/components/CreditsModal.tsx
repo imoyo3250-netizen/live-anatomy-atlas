@@ -175,6 +175,18 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               . A healthy man, the same one as in the CT, and a healthy woman. We joined the four blocks of each scan, evened out the
               brightness, reduced the grain, and left out the arms and head. The outlines combine the dataset&apos;s own, drawn by software, with ours, and they can be wrong. Those of the thighs are ours.
             </p>
+            <p className="text-atlas-muted mt-1.5">
+              Close-up of the hip joint: <strong>Seven Tesla MRI of the pelvis of 11 volunteers</strong> (
+              <a href="https://doi.org/10.5281/zenodo.3950592" target="_blank" rel="noreferrer" className="underline">
+                Fortuin et al., PLOS ONE 2020
+              </a>
+              ),{' '}
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">
+                CC BY 4.0
+              </a>
+              . The left hip of one volunteer, whose sex is not given, mirrored to stand for the right. We combined the echoes, evened out
+              the brightness and reduced the grain. We drew the outlines with software, and they can be wrong.
+            </p>
           </div>
 
           <div>
