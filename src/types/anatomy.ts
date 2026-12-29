@@ -39,7 +39,19 @@ export type ViewScope =
   | 'right-knee'
   | 'left-foot'
   | 'both-feet'
-  | 'right-foot';
+  | 'right-foot'
+  | 'left-shoulder'
+  | 'both-shoulders'
+  | 'right-shoulder'
+  | 'left-elbow'
+  | 'both-elbows'
+  | 'right-elbow'
+  | 'left-hip'
+  | 'both-hips'
+  | 'right-hip'
+  | 'left-ankle'
+  | 'both-ankles'
+  | 'right-ankle';
 
 export type SliceAxis = 'axial' | 'coronal' | 'sagittal';
 
@@ -67,6 +79,8 @@ export type LimbSide = 'left' | 'both' | 'right';
 
 export interface LimbRegion {
   label: string;
+  /** Set on a joint shown on its own: the wider region it lies in. src/data/jointBoxes.json holds its place. */
+  within?: 'upper-limb' | 'lower-limbs';
   defaultSide: LimbSide;
   scopes: Record<LimbSide, ViewScope>;
 }
@@ -98,25 +112,69 @@ export const LIMB_REGIONS: LimbRegion[] = [
     defaultSide: 'left',
     scopes: { left: 'left-foot', both: 'both-feet', right: 'right-foot' },
   },
+  {
+    label: 'Shoulder',
+    within: 'upper-limb',
+    defaultSide: 'left',
+    scopes: { left: 'left-shoulder', both: 'both-shoulders', right: 'right-shoulder' },
+  },
+  {
+    label: 'Elbow',
+    within: 'upper-limb',
+    defaultSide: 'left',
+    scopes: { left: 'left-elbow', both: 'both-elbows', right: 'right-elbow' },
+  },
+  {
+    label: 'Hip',
+    within: 'lower-limbs',
+    defaultSide: 'left',
+    scopes: { left: 'left-hip', both: 'both-hips', right: 'right-hip' },
+  },
+  {
+    label: 'Ankle',
+    within: 'lower-limbs',
+    defaultSide: 'left',
+    scopes: { left: 'left-ankle', both: 'both-ankles', right: 'right-ankle' },
+  },
 ];
 
 export const LIMB_SIDES: LimbSide[] = ['left', 'both', 'right'];
 
-/** Region menu entries. Limb entries use their default side as the id. */
-export const REGION_OPTIONS: Array<{ id: ViewScope; label: string }> = [
-  { id: 'whole-body', label: 'Whole body' },
-  { id: 'upper-limb', label: 'Upper limb' },
-  { id: 'left-hand', label: 'Hand' },
-  { id: 'head-neck', label: 'Head & neck' },
-  { id: 'brain', label: 'Brain & cranial cavity' },
-  { id: 'thorax', label: 'Thorax' },
-  { id: 'abdomen-pelvis', label: 'Abdomen & pelvis' },
-  { id: 'pelvis-perineum', label: 'Pelvis & perineum' },
-  { id: 'back-spine', label: 'Back & spine' },
-  { id: 'lower-limbs', label: 'Lower limb' },
-  { id: 'left-knee', label: 'Knee' },
-  { id: 'left-foot', label: 'Foot' },
+/** Region menu entries under their headings. Limb entries use their default side as the id. */
+export const REGION_GROUPS: Array<{ heading: string | null; options: Array<{ id: ViewScope; label: string }> }> = [
+  { heading: null, options: [{ id: 'whole-body', label: 'Whole body' }] },
+  {
+    heading: 'Head and trunk',
+    options: [
+      { id: 'head-neck', label: 'Head & neck' },
+      { id: 'brain', label: 'Brain & cranial cavity' },
+      { id: 'thorax', label: 'Thorax' },
+      { id: 'abdomen-pelvis', label: 'Abdomen & pelvis' },
+      { id: 'pelvis-perineum', label: 'Pelvis & perineum' },
+      { id: 'back-spine', label: 'Back & spine' },
+    ],
+  },
+  {
+    heading: 'Upper limb',
+    options: [
+      { id: 'upper-limb', label: 'Upper limb' },
+      { id: 'left-shoulder', label: 'Shoulder' },
+      { id: 'left-elbow', label: 'Elbow' },
+      { id: 'left-hand', label: 'Hand' },
+    ],
+  },
+  {
+    heading: 'Lower limb',
+    options: [
+      { id: 'lower-limbs', label: 'Lower limb' },
+      { id: 'left-hip', label: 'Hip' },
+      { id: 'left-knee', label: 'Knee' },
+      { id: 'left-ankle', label: 'Ankle' },
+      { id: 'left-foot', label: 'Foot' },
+    ],
+  },
 ];
+export const REGION_OPTIONS = REGION_GROUPS.flatMap((group) => group.options);
 
 export type CuratedRegionId =
   | 'upper-limb'

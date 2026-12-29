@@ -42,6 +42,7 @@ describe('contrast a region opens with', () => {
     const expected: Partial<Record<ViewScope, string>> = {
       'whole-body': 'soft', 'head-neck': 'soft', brain: 'soft', 'abdomen-pelvis': 'soft', 'pelvis-perineum': 'soft',
       thorax: 'lung', 'back-spine': 'bone', 'upper-limb': 'bone', 'left-hand': 'bone', 'lower-limbs': 'bone', 'left-knee': 'bone', 'left-foot': 'bone',
+      'left-shoulder': 'bone', 'left-elbow': 'bone', 'left-hip': 'bone', 'left-ankle': 'bone',
     };
     expect(Object.fromEntries(REGION_OPTIONS.map((r) => [r.id, getStartWindow(r.id)]))).toEqual(expected);
   });

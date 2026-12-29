@@ -16,6 +16,7 @@ import maleMade from '../data/generated/attachments-made-male.json';
 import femaleAttachments from '../data/generated/attachments-female.json';
 import { IS_FEMALE } from '../data/body';
 import { HIDDEN_ON_HER, forFemaleBody } from '../data/femaleRecords';
+import { getJointScopes } from './jointRegions';
 import { keepSide } from './limbViews';
 import { correctName } from './partNames';
 import type {
@@ -139,6 +140,7 @@ function addSideRegions(mesh: ExportedStructureEntry, regs: Set<ViewScope>): voi
   if (regs.has('left-hand') || regs.has('right-hand')) regs.add('both-hands');
   if (regs.has('left-knee') || regs.has('right-knee')) regs.add('both-knees');
   if (regs.has('left-foot') || regs.has('right-foot')) regs.add('both-feet');
+  for (const scope of getJointScopes(mesh)) regs.add(scope);
 }
 
 for (const mesh of MANIFEST.structures) {

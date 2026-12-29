@@ -48,6 +48,11 @@ const LIMB_NAMES: Record<string, string[]> = {
   'Lower limb': LEG,
   Knee: KNEE,
   Foot: FOOT,
+  Shoulder: [...both('humerus'), ...both('scapula'), ...both('clavicle')],
+  // Nothing but the humerus is outlined there
+  Elbow: both('humerus'),
+  Hip: LEG,
+  Ankle: FOOT,
 };
 
 export function getCtNames(scope: ViewScope, wantsMri: MriChoice = false): string[] {

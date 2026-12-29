@@ -7,7 +7,7 @@ import femaleManifest from '../src/data/generated/female-manifest.json';
 import { CT_FRAMES } from '../src/lib/ctRegions';
 import { getCtNames } from '../src/lib/ctNames';
 import { CT_AXIS, cutCt, cutToHeights, findCtLabels, fromCtSlice, getCtSource, getCtView, joinScans, toCtSlice, windowTable, type CtScan } from '../src/lib/ctScan';
-import { MRI_BY_BODY, MRI_SCANS, getJoinedSources, isMriSource, findJoint, type MriChoice } from '../src/lib/mriScans';
+import { MRI_BY_BODY, MRI_SCANS, getJoinedSources, isMriSource, findJoint, type MriChoice, type MriScan } from '../src/lib/mriScans';
 import { buildShareableUrl, parseViewFromUrl } from '../src/lib/urlState';
 import { listAssetFiles } from './make_asset_manifest.mjs';
 import type { SliceAxis, SliceState, ViewScope } from '../src/types/anatomy';
@@ -38,7 +38,7 @@ const SCANS = [...new Set(ENTRIES.map((e) => `${e.mri.source} ${e.region}`))].ma
  * tendons in the middle of the knee, vary more from person to person. The man's feet stand closer together
  * than the model's when both of his legs are shown at once.
  */
-const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'head-neck': 0.84, 'pelvis-perineum': 0.78, 'back-spine': 0.93, thorax: 0.84, 'abdomen-pelvis': 0.84, 'left-knee': 0.75, 'right-knee': 0.75, 'lower-limbs': 0.84, 'left-lower-limb': 0.84, 'right-lower-limb': 0.84, 'harvard-t1-neck': 0.84, 'totalseg-arms': 0.78, 'totalseg-shoulder-left': 0.84, 'totalseg-shoulder-right': 0.84, 'totalseg-elbow-left': 0.84, 'totalseg-elbow-right': 0.84, 'totalseg-wrist-left': 0.84, 'totalseg-wrist-right': 0.84, 'volunteer-legs-male': 0.8, 'volunteer-feet-male': 0.84, 'volunteer-feet-female': 0.84, 'totalseg-ankle-left': 0.84, 'totalseg-ankle-right': 0.84, 'totalseg-toes-left': 0.84, 'totalseg-toes-right': 0.84, 'totalseg-hand-left': 0.75, 'totalseg-hand-right': 0.75 };
+const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'head-neck': 0.84, 'pelvis-perineum': 0.78, 'both-hips': 0.78, 'back-spine': 0.93, thorax: 0.84, 'abdomen-pelvis': 0.84, 'left-knee': 0.75, 'right-knee': 0.75, 'lower-limbs': 0.84, 'left-lower-limb': 0.84, 'right-lower-limb': 0.84, 'harvard-t1-neck': 0.84, 'totalseg-arms': 0.78, 'totalseg-shoulder-left': 0.84, 'totalseg-shoulder-right': 0.84, 'totalseg-elbow-left': 0.84, 'totalseg-elbow-right': 0.84, 'totalseg-wrist-left': 0.84, 'totalseg-wrist-right': 0.84, 'volunteer-legs-male': 0.8, 'pelvis-7t-hip-left': 0.84, 'pelvis-7t-hip-right': 0.84, 'volunteer-feet-male': 0.84, 'volunteer-feet-female': 0.84, 'totalseg-ankle-left': 0.84, 'totalseg-ankle-right': 0.84, 'totalseg-toes-left': 0.84, 'totalseg-toes-right': 0.84, 'totalseg-hand-left': 0.75, 'totalseg-hand-right': 0.75 };
 /** Arms hang straighter on the scan than on the model, which holds its forearms forward: from front to back only what lies above the elbow is matched. */
 const FRONT_TO_BACK_ABOVE: Record<string, number> = { 'totalseg-arms': 1.09 };
 
@@ -461,5 +461,47 @@ describe.each(BODIES)('MRI of both hands, %s', (body) => {
     for (let i = 0; i < scan.size[2]; i++) all += count(cutCt(scan, 'axial', i).label);
     expect(all).toBe(count(sides[0].label) + count(sides[1].label));
     scan.crop[2].forEach((slice, end) => expect(Math.abs(fromCtSlice(scan, 'axial', slice) - mri.up![body][end])).toBeLessThan(0.0014));
+  });
+});
+
+describe.each(BODIES.flatMap((body) => (['shoulder', 'elbow', 'hip', 'ankle'] as const).map((joint) => ({ body, joint }))))('MRI of a $joint in its own region, $body', ({ body, joint }) => {
+  const scans = MRI_BY_BODY[body] as Record<string, MriScan>;
+  const [left, right, pair] = [scans[`left-${joint}`], scans[`right-${joint}`], scans[`both-${joint}s`]];
+
+  it('is the same scan as the close-up of the whole limb', () => {
+    const limb = joint === 'ankle' ? 'foot' : joint === 'hip' ? 'lower-limb' : 'upper-limb';
+    const whole = scans[joint === 'shoulder' || joint === 'elbow' ? 'upper-limb' : `left-${limb}`];
+    expect(whole.closeUps!.map((c) => c.source)).toContain(left.source);
+    expect(left.closeUps).toBeUndefined();
+  });
+
+  it('says which side is a mirrored copy', () => {
+    const mirrored = [left, right].filter((s) => s.title.endsWith(`${joint} mirrored`));
+    expect(mirrored).toHaveLength(1);
+    if (joint === 'hip') expect(pair.source).toBe(scans['pelvis-perineum'].source);
+    else expect(pair.title).toContain('mirrored');
+  });
+
+  it.skipIf(joint === 'hip')('puts the two sides where their own scans have them', () => {
+    const sides = pair.joins!.map((source) => {
+      const meta = JSON.parse(fs.readFileSync(`public/mri/${source}/meta-${body}.json`, 'utf8'));
+      return { ...meta, hu: [0, 255], code: [0, 255], level: [], views: {}, isMri: true, label: new Uint8Array(0), grey: new Uint8Array(0) } as CtScan;
+    });
+    const scan = joinScans(sides[0], sides[1]);
+    expect(pair.joins).toEqual([right.source, left.source]);
+    expect([...pair.names].sort()).toEqual(scan.labels.map((l) => l!.name).sort());
+    scan.crop[2].forEach((slice, end) => expect(Math.abs(fromCtSlice(scan, 'axial', slice) - pair.up![body][end])).toBeLessThan(0.001));
+    sides.forEach((side, i) => {
+      for (const axis of AXES) {
+        const a = CT_AXIS[axis];
+        // Half a slice, and up to 2 mm because her two elbows are not quite the same size
+        const slack = Math.abs(fromCtSlice(side, axis, 1) - fromCtSlice(side, axis, 0)) / 2 + 0.0022;
+        for (const slice of [0, side.size[a] - 1]) {
+          const at = slice + scan.joined![i].at[a];
+          if (at < 0 || at >= scan.size[a]) continue;
+          expect(Math.abs(fromCtSlice(scan, axis, at) - fromCtSlice(side, axis, slice)), `${axis} ${i}`).toBeLessThan(slack);
+        }
+      }
+    });
   });
 });

@@ -4,7 +4,8 @@ import { getLayerCountsForScope } from '../lib/anatomyGraph';
 import { LAYER_COLORS } from '../data/layerColors';
 import { getMrcsStarters } from '../data/mrcsStarters';
 import { getLimbView, keepSide } from '../lib/limbViews';
-import { LIMB_SIDES, REGION_OPTIONS, type LayerId, type ViewScope } from '../types/anatomy';
+import { RegionOptions } from './RegionOptions';
+import { LIMB_SIDES, type LayerId, type ViewScope } from '../types/anatomy';
 import { BodySwitch } from './BodySwitch';
 import { LAYER_META, type LayersPanelProps } from './LayersPanel';
 
@@ -64,11 +65,7 @@ export const PhoneLayersPanel: React.FC<PhoneLayersPanelProps> = ({
             onChange={(e) => onChangeScope(keepSide(e.target.value as ViewScope, scope))}
             className="w-full h-9 truncate rounded-md border border-atlas-border bg-atlas-panel pl-2 pr-6 text-xs font-medium text-atlas-ink"
           >
-            {REGION_OPTIONS.map((opt) => (
-              <option key={opt.id} value={opt.id}>
-                {opt.label}
-              </option>
-            ))}
+            <RegionOptions />
           </select>
           <ChevronDown className="w-3.5 h-3.5 text-atlas-muted pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2" />
         </div>

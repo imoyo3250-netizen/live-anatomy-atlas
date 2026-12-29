@@ -981,7 +981,7 @@ export default function App() {
     let targetRegion: CuratedRegionId = nerveMapRegion;
     // Treat every side of a limb like its main view
     const limbView = getLimbView(scope);
-    const region = limbView ? limbView.limb.scopes[limbView.limb.defaultSide] : scope;
+    const region = limbView?.limb.within ?? (limbView ? limbView.limb.scopes[limbView.limb.defaultSide] : scope);
     if (selectedStructureId) {
       const mapped = mapStructureToRegionalLesion(selectedStructureId);
       if (mapped) {

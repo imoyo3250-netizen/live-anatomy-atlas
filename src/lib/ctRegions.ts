@@ -1,6 +1,7 @@
 import type { SliceAxis, ViewScope } from '../types/anatomy';
 import type { CtWindow } from './ctScan';
 import { IS_FEMALE } from '../data/body';
+import { getJointBox } from './jointRegions';
 import { getLimbView } from './limbViews';
 import { getMri, type MriChoice } from './mriScans';
 
@@ -64,7 +65,10 @@ const LIMB_UP: Record<string, CtFrame['up']> = {
 
 /** Lower and upper edge of the model beside a coronal or sagittal scan, in metres. */
 export function getCtHeights(scope: ViewScope, wantsMri: MriChoice = false): [number, number] | undefined {
-  const up = getMri(scope, wantsMri)?.up ?? CT_FRAMES[scope]?.up ?? LIMB_UP[getLimbView(scope)?.limb.label ?? ''];
+  const joint = getJointBox(scope);
+  const mri = getMri(scope, wantsMri);
+  if (joint && !mri) return [joint[0][1], joint[1][1]];
+  const up = mri?.up ?? CT_FRAMES[scope]?.up ?? LIMB_UP[getLimbView(scope)?.limb.label ?? ''];
   return up?.[IS_FEMALE ? 'female' : 'male'];
 }
 

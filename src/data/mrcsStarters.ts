@@ -133,6 +133,50 @@ export const REGION_STARTERS: Record<CuratedRegionId, MrcsStarter[]> = {
   ],
 };
 
+/** For a joint shown on its own. */
+export const JOINT_STARTERS: Partial<Record<ViewScope, MrcsStarter[]>> = {
+  'left-shoulder': [
+    ['supraspinatus', 'Supraspinatus'],
+    ['axillary-nerve', 'Axillary nerve'],
+    ['infraspinatus', 'Infraspinatus'],
+    ['subscapularis', 'Subscapularis'],
+    ['teres-minor', 'Teres minor'],
+    ['glenoid-labrum', 'Glenoid labrum'],
+    ['glenohumeral-ligaments', 'Glenohumeral ligaments'],
+    ['subacromial-bursa', 'Subacromial bursa'],
+  ],
+  'left-elbow': [
+    ['ulnar-nerve', 'Ulnar nerve'],
+    ['median-nerve', 'Median nerve'],
+    ['brachial-artery', 'Brachial artery'],
+    ['radial-nerve', 'Radial nerve'],
+    ['annular-ligament-radius', 'Annular ligament'],
+    ['ulnar-collateral-ligament-elbow', 'Ulnar collateral ligament'],
+    ['radial-collateral-ligament-elbow', 'Radial collateral ligament'],
+    ['median-cubital-vein', 'Median cubital vein'],
+  ],
+  'left-hip': [
+    ['sciatic-nerve', 'Sciatic nerve'],
+    ['femoral-artery', 'Femoral artery'],
+    ['iliofemoral-ligament', 'Iliofemoral ligament'],
+    ['gluteus-medius', 'Gluteus medius'],
+    ['piriformis', 'Piriformis'],
+    ['acetabular-labrum', 'Acetabular labrum'],
+    ['ligament-head-femur', 'Ligament of head of femur'],
+    ['hip-capsule', 'Hip capsule'],
+  ],
+  'left-ankle': [
+    ['atfl', 'Anterior talofibular ligament'],
+    ['deltoid-ligament', 'Deltoid ligament'],
+    ['talus', 'Talus'],
+    ['calcaneofibular-ligament', 'Calcaneofibular ligament'],
+    ['ankle-syndesmosis', 'Syndesmosis'],
+    ['flexor-retinaculum-ankle', 'Flexor retinaculum'],
+    ['tibial-nerve', 'Tibial nerve'],
+    ['posterior-tibial-artery', 'Posterior tibial artery'],
+  ],
+};
+
 /** Lists that differ on the female body. */
 export const FEMALE_REGION_STARTERS: Partial<Record<CuratedRegionId, MrcsStarter[]>> = {
   'pelvis-perineum': [
@@ -152,6 +196,7 @@ export function getMrcsStarters(scope: ViewScope, female = IS_FEMALE): MrcsStart
   const view = getLimbView(scope);
   const region = view ? view.limb.scopes[view.limb.defaultSide] : scope;
   if (region === 'whole-body') return MRCS_STARTERS;
+  if (JOINT_STARTERS[region]) return JOINT_STARTERS[region];
   const id = region as CuratedRegionId;
   return (female && FEMALE_REGION_STARTERS[id]) || REGION_STARTERS[id];
 }

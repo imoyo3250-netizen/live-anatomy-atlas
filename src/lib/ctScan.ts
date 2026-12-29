@@ -1,7 +1,9 @@
 import { IS_FEMALE } from '../data/body';
 import type { SliceAxis, ViewScope } from '../types/anatomy';
 import { getTurnedHands } from './ctHand';
+import { getCtJoint } from './ctJoints';
 import { CT_FRAMES, getCtHeights } from './ctRegions';
+import { getJointBox } from './jointRegions';
 import { getLimbView } from './limbViews';
 import { MRI_SCANS, getJoinedSources, getMri, isMriSource, type MriChoice } from './mriScans';
 import femaleCt from './ctScan-female.json';
@@ -103,7 +105,7 @@ export function getCtSource(scope: ViewScope, wantsMri: MriChoice = false): stri
   if (mri) return mri.source;
   // The main scan stops at mid-thigh, so the knee and the foot come from another person's
   const limb = getLimbView(scope)?.limb.label;
-  return limb === 'Knee' ? 'visible-human-female-knee' : limb === 'Foot' ? 'visible-human-female-foot' : 'depict-044';
+  return limb === 'Knee' ? 'visible-human-female-knee' : limb === 'Foot' || limb === 'Ankle' ? 'visible-human-female-foot' : 'depict-044';
 }
 
 const loading = new Map<string, Promise<CtScan>>();
@@ -261,9 +263,11 @@ export function getCtView(scan: CtScan, scope: ViewScope): CtScan {
     return mri?.perRegion ? cutToHeights(scan, getCtHeights(scope, true)!) : scan;
   }
   if (limb?.limb.label === 'Hand') return getTurnedHands(scan, limb.side);
+  const onItsOwn = getCtJoint(scan, scope);
+  if (onItsOwn) return onItsOwn;
   let name = scope === 'head-neck' || scope === 'brain' ? 'head' : scope === 'whole-body' ? '' : 'trunk';
   if (limb) {
-    const part = { 'Upper limb': 'arm', Knee: 'knee', Foot: 'foot' }[limb.limb.label] ?? 'leg';
+    const part = { 'Upper limb': 'arm', Knee: 'knee', Foot: 'foot', Ankle: 'foot' }[limb.limb.label] ?? 'leg';
     name = limb.side === 'both' ? (part === 'foot' ? 'feet' : `${part}s`) : `${part}-${limb.side}`;
   }
   const view = scan.views[name];
@@ -272,9 +276,12 @@ export function getCtView(scan: CtScan, scope: ViewScope): CtScan {
   const frame = CT_FRAMES[scope];
   const map = view.map ?? scan.map;
   const front = frame?.front?.[IS_FEMALE ? 'female' : 'male'];
+  const joint = getJointBox(scope);
+  // The ankle is cut from the scan of the foot, at the heights the model beside it shows
+  const [low, high] = joint ? [joint[0][1], joint[1][1]].map((height) => Math.round(toCtSlice({ ...scan, map }, 'axial', height))) : view.crop[2];
   return {
     ...scan,
-    crop: frame?.crop ?? view.crop,
+    crop: frame?.crop ?? [view.crop[0], view.crop[1], [Math.max(low, view.crop[2][0]), Math.min(high, view.crop[2][1])]],
     map: front ? [map[0], front, map[2]] : map,
     level: name.startsWith('arm') ? [] : scan.level,
     side: limb && limb.side !== 'both' ? limb.side : undefined,

@@ -33,7 +33,8 @@ import {
   getSide,
   stripSide,
 } from '../lib/anatomyGraph';
-import type { BodySide, CameraSnapshot, LayerId, SliceState, ViewFrom, ViewScope } from '../types/anatomy';
+import { LIMB_REGIONS, type BodySide, type CameraSnapshot, type LayerId, type SliceState, type ViewFrom, type ViewScope } from '../types/anatomy';
+import { getJointBox } from '../lib/jointRegions';
 import { getLimbView } from '../lib/limbViews';
 import { getCtHeights, getCtRegion } from '../lib/ctRegions';
 import { getMri } from '../lib/mriScans';
@@ -610,6 +611,19 @@ const CUT_SCOPES: Partial<Record<ViewScope, ViewScope>> = {
   'left-foot': 'left-lower-limb',
   'both-feet': 'lower-limbs',
   'right-foot': 'right-lower-limb',
+  // These two lie against the trunk
+  'left-shoulder': 'whole-body',
+  'both-shoulders': 'whole-body',
+  'right-shoulder': 'whole-body',
+  'left-hip': 'whole-body',
+  'both-hips': 'whole-body',
+  'right-hip': 'whole-body',
+  'left-elbow': 'upper-limb',
+  'both-elbows': 'both-upper-limbs',
+  'right-elbow': 'right-upper-limb',
+  'left-ankle': 'left-lower-limb',
+  'both-ankles': 'lower-limbs',
+  'right-ankle': 'right-lower-limb',
 };
 /**
  * A flat slice of the hand or knee is framed on the parts at the joint. Its long bones, muscles, nerves
@@ -618,6 +632,21 @@ const CUT_SCOPES: Partial<Record<ViewScope, ViewScope>> = {
 const JOINT_LAYERS = new Set<LayerId>(['bones', 'ligaments', 'cartilage']);
 const MAX_JOINT_PART = 0.2;
 const JOINT_MARGIN = 0.025;
+/** Which way each joint is looked at when its region opens, from the joint: the left, up and the front. */
+const JOINT_VIEWS: Partial<Record<ViewScope, [number, number, number]>> = {
+  'left-shoulder': [0.4, 0.12, 0.91],
+  'both-shoulders': [0, 0.08, 1],
+  'right-shoulder': [-0.4, 0.12, 0.91],
+  'left-elbow': [0.2, 0.1, 0.97],
+  'both-elbows': [0, 0.08, 1],
+  'right-elbow': [-0.2, 0.1, 0.97],
+  'left-hip': [0.4, 0.1, 0.91],
+  'both-hips': [0, 0.08, 1],
+  'right-hip': [-0.4, 0.1, 0.91],
+  'left-ankle': [0.6, 0.2, 0.77],
+  'both-ankles': [0, 0.2, 0.98],
+  'right-ankle': [-0.6, 0.2, 0.77],
+};
 /** The head's gaps can only be told from fat by the brain and nerves in them. */
 const HEAD_SCOPES = new Set<ViewScope>(['whole-body', 'head-neck', 'brain']);
 /** Room for the skull and scalp, in metres, which lie outside the brain a slice is framed on. */
@@ -1340,11 +1369,7 @@ const CameraRigAndPerf: React.FC<{
    * they are fitted to the width left of the on-screen Move / Rotate pad.
    */
   const getFraming = (bounds: RegionBound, framedScope: ViewScope | null) => {
-    const isPair =
-      framedScope === 'both-upper-limbs' ||
-      framedScope === 'both-hands' ||
-      framedScope === 'both-knees' ||
-      framedScope === 'both-feet';
+    const isPair = framedScope !== null && framedScope !== 'lower-limbs' && getLimbView(framedScope)?.side === 'both';
     if (!isPair || !(camera instanceof THREE.PerspectiveCamera)) {
       return { distance: bounds.fitDistance, shift: 0 };
     }
@@ -1391,10 +1416,10 @@ const CameraRigAndPerf: React.FC<{
     if (frame) target.setComponent(v, (frame[0] + frame[1]) / 2);
     let height = frame ? frame[1] - frame[0] : extent.max[v] - extent.min[v] + room;
     // A close-up of the neck shows the neck, not the shoulders on both sides of it
-    const near = cut.ct && typeof cut.mri === 'number' ? getMri(scope, cut.mri) : undefined;
+    const near = cut.ct && cut.mri ? getMri(scope, cut.mri) : undefined;
     if (near?.across && near.joint) {
       const middle = near.joint[IS_FEMALE ? 'female' : 'male'];
-      target.setComponent(u, middle[u]);
+      target.setComponent(u, middle[u] * (u === 0 && getLimbView(scope)?.side === 'right' ? -1 : 1));
       width = near.across;
       if (!frame) {
         target.setComponent(v, middle[v]);
@@ -1638,6 +1663,7 @@ const CameraRigAndPerf: React.FC<{
     else if (preset.preset === 'both-knees') offset = new THREE.Vector3(0, d * 0.12, d * 0.98);
     else if (preset.preset === 'left-foot') offset = new THREE.Vector3(d * 0.5, d * 0.38, d * 0.82);
     else if (preset.preset === 'right-foot') offset = new THREE.Vector3(-d * 0.5, d * 0.38, d * 0.82);
+    else if (JOINT_VIEWS[preset.preset as ViewScope]) offset = new THREE.Vector3(...JOINT_VIEWS[preset.preset as ViewScope]!).multiplyScalar(d);
     else if (preset.preset === 'both-feet') offset = new THREE.Vector3(0, d * 0.45, d * 0.9);
 
     if (isCardinal && slice && sliceExtent) {
@@ -2084,6 +2110,18 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
     if (!slice) return null;
     const total = new THREE.Box3();
     const box = new THREE.Box3();
+    const joint = getJointBox(scope);
+    if (joint) {
+      const [min, max] = joint;
+      const start: [number, number, number] = [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2];
+      // As below: on the left one of two, through the middle of its joint
+      const limbView = getLimbView(scope)!;
+      if (limbView.side === 'both') {
+        const [low, high] = getJointBox(limbView.limb.scopes.left)!;
+        start[0] = (low[0] + high[0]) / 2;
+      }
+      return { min, max, start };
+    }
     const isSmallRegion = Boolean(slice.flat) && ['Hand', 'Knee'].includes(getLimbView(scope)?.limb.label ?? '');
     for (const e of allEntries) {
       if (!isMeshInScope(e.originalName, scope) || !e.geometry.boundingBox) continue;
@@ -2289,6 +2327,13 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
             : 1.24;
         const b = computeBounds(pool, pad);
         if (b) out[s] = b;
+      }
+      // A joint on its own is framed on the space around it, as its bones run on to the next joint
+      for (const { scopes: sides, within } of LIMB_REGIONS) {
+        for (const s of within ? Object.values(sides) : []) {
+          const [min, max] = getJointBox(s)!;
+          out[s] = computeBoundsFromBox(new THREE.Box3(new THREE.Vector3(...min), new THREE.Vector3(...max)), 1.35);
+        }
       }
     }
 
@@ -2606,7 +2651,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
             slice={activeSlice}
             entries={allEntries}
             showsFat={showsFat}
-            fatFollowsVessels={getLimbView(scope)?.limb.label === 'Upper limb'}
+            fatFollowsVessels={['Upper limb', 'Shoulder', 'Elbow'].includes(getLimbView(scope)?.limb.label ?? '')}
             fadesFat={highlight.hasFocus && !isFocusElsewhere && !quizVisual.active}
             onCentersChange={setSliceCenters}
             onSelectMesh={onSelectMesh}

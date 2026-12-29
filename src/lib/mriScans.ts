@@ -361,19 +361,75 @@ const SHARED: MriScans = {
   },
 };
 
+const PELVIC_ATLAS: Record<'male' | 'female', MriScan> = {
+  male: { source: 'pelvic-atlas-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software and doctors', names: PELVIS },
+  female: { source: 'pelvic-atlas-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software and doctors', names: PELVIS },
+};
+/** The same heights as the Pelvis region's. */
+const PELVIC_UP: MriScan['up'] = { male: [0.747, 1.012], female: [0.727, 0.99] };
+/** The close-ups of the joints again, each as the MRI of its own region. */
+const jointScans = (joint: string, plural: string, closeUp: (side: 'left' | 'right') => MriScan, title: string, scanned: 'left' | 'right', up: MriScan['up'], frame: { across: number; middle: (side: 'left' | 'right') => MriScan['joint'] }): MriScans => {
+  const other = scanned === 'left' ? 'right' : 'left';
+  const scan = (side: 'left' | 'right'): MriScan => {
+    const { buttons, ...rest } = closeUp(side);
+    return { ...rest, across: frame.across, joint: frame.middle(side), title: `${title}${side === scanned ? '' : `, ${scanned} ${joint} mirrored`}` };
+  };
+  const [left, right] = [scan('left'), scan('right')];
+  return {
+    [`left-${joint}`]: left,
+    [`right-${joint}`]: right,
+    [`both-${plural}`]: {
+      ...left,
+      across: undefined,
+      joint: undefined,
+      title: `${title}, ${other} ${joint} mirrored`,
+      source: left.source.replace(/-left$/, 's'),
+      joins: [right.source, left.source],
+      names: left.names.flatMap((name, i) => [right.names[i], name]),
+      up,
+    },
+  };
+};
+/** Up is the scan's own heights, and middle its own middle, with the right side as the mirror of the left. */
+const JOINT_SCANS: MriScans = {
+  // Her two shoulders and elbows are at different heights, and both are kept whole
+  ...jointScans('shoulder', 'shoulders', shoulderCloseUp, 'Real MRI, hospital patient', 'left', { male: [1.3033, 1.4429], female: [1.2536, 1.403] }, {
+    across: 0.14,
+    middle: (side) => ({ male: [0.1488, 1.373, -0.026], female: side === 'left' ? [0.1605, 1.333, -0.0103] : [0.1394, 1.3234, -0.0236] }),
+  }),
+  ...jointScans('elbow', 'elbows', elbowCloseUp, 'Real MRI, hospital patient', 'right', { male: [1.047, 1.143], female: [1.0265, 1.1263] }, {
+    across: 0.112,
+    middle: (side) => ({ male: [0.229, 1.095, -0.027], female: side === 'left' ? [0.2328, 1.0816, -0.0139] : [0.214, 1.0712, -0.0277] }),
+  }),
+  ...jointScans('hip', 'hips', hipCloseUp, 'Real MRI, volunteer', 'left', { male: [0.8397, 0.9219], female: [0.8098, 0.892] }, {
+    across: 0.085,
+    middle: (side) => ({ male: [0.0769, 0.8808, -0.029], female: side === 'left' ? [0.0986, 0.8509, -0.0219] : [0.0957, 0.8509, -0.0244] }),
+  }),
+  ...jointScans('ankle', 'ankles', ankleCloseUp, 'Real MRI, hospital patient', 'left', { male: [-0.0149, 0.1237], female: [-0.0144, 0.1449] }, {
+    across: 0.1,
+    middle: (side) => ({ male: [0.0632, 0.0544, -0.0189], female: side === 'left' ? [0.0879, 0.0654, 0.0012] : [0.0845, 0.0647, -0.0111] }),
+  }),
+};
+
 export const MRI_BY_BODY: Record<'male' | 'female', MriScans> = {
   male: {
     ...SHARED,
+    ...JOINT_SCANS,
     ...trunk('depict-044-male', 'Real MRI (T1, fat dark), healthy man', true),
     ...legs('male', { both: [0.0111, 0.9847], right: [0.0104, 0.9825], left: [0.0115, 0.9823], feet: [-0.0098, 0.1713] }),
-    'pelvis-perineum': { source: 'pelvic-atlas-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software and doctors', names: PELVIS },
+    'pelvis-perineum': PELVIC_ATLAS.male,
+    // The close-ups would be two small pictures far apart, and this scan holds both hips
+    'both-hips': { ...PELVIC_ATLAS.male, up: PELVIC_UP },
     'back-spine': { source: 'fudan-spine-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software', names: SPINE, only: 'sagittal', closeUps: [NECK_CLOSE_UP] },
   },
   female: {
     ...SHARED,
+    ...JOINT_SCANS,
     ...trunk('depict-002-female', 'Real MRI (T1, fat dark), healthy woman'),
     ...legs('female', { both: [0.0142, 0.982], right: [0.0137, 0.9835], left: [0.0148, 0.9822], feet: [0.0018, 0.175] }),
-    'pelvis-perineum': { source: 'pelvic-atlas-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software and doctors', names: PELVIS },
+    'pelvis-perineum': PELVIC_ATLAS.female,
+    // The close-ups would be two small pictures far apart, and this scan holds both hips
+    'both-hips': { ...PELVIC_ATLAS.female, up: PELVIC_UP },
     'back-spine': { source: 'fudan-spine-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software', names: SPINE, only: 'sagittal', closeUps: [NECK_CLOSE_UP] },
   },
 };

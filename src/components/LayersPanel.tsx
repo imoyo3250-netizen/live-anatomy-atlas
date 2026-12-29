@@ -4,7 +4,8 @@ import { ChevronDown, Eye, EyeOff, MapPin, Scissors } from 'lucide-react';
 import { getLayerCountsForScope } from '../lib/anatomyGraph';
 import { LAYER_COLORS } from '../data/layerColors';
 import { getLimbView, keepSide } from '../lib/limbViews';
-import { LIMB_SIDES, REGION_OPTIONS, type LayerId, type ViewScope } from '../types/anatomy';
+import { RegionOptions } from './RegionOptions';
+import { LIMB_SIDES, type LayerId, type ViewScope } from '../types/anatomy';
 
 export interface LayersPanelProps {
   scope: ViewScope;
@@ -111,11 +112,7 @@ export const LayersPanel: React.FC<LayersPanelProps & { collapseButton?: React.R
             style={{ WebkitAppearance: 'none', appearance: 'none' }}
             className="w-full appearance-none rounded-md border border-atlas-border bg-atlas-panel pl-2.5 pr-8 py-1.5 text-xs font-medium text-atlas-ink hover:border-atlas-ochre cursor-pointer transition-colors"
           >
-            {REGION_OPTIONS.map((opt) => (
-              <option key={opt.id} value={opt.id}>
-                {opt.label}
-              </option>
-            ))}
+            <RegionOptions />
           </select>
           <ChevronDown className="w-3.5 h-3.5 text-atlas-muted pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" />
         </div>
