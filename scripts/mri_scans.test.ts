@@ -35,9 +35,10 @@ const SCANS = [...new Set(ENTRIES.map((e) => `${e.mri.source} ${e.region}`))].ma
  * has one part for the four roots of the arm. Its vertebrae and discs have a stricter test of their own.
  *
  * Least share of outlines cut at the middle of their atlas part. Pelvic organs, and the vessels and
- * tendons in the middle of the knee, vary more from person to person.
+ * tendons in the middle of the knee, vary more from person to person. The man's feet stand closer together
+ * than the model's when both of his legs are shown at once.
  */
-const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'head-neck': 0.84, 'pelvis-perineum': 0.78, 'back-spine': 0.93, thorax: 0.84, 'abdomen-pelvis': 0.84, 'left-knee': 0.75, 'right-knee': 0.75, 'lower-limbs': 0.84, 'left-lower-limb': 0.84, 'right-lower-limb': 0.84, 'harvard-t1-neck': 0.84, 'totalseg-arms': 0.78, 'totalseg-shoulder-left': 0.84, 'totalseg-shoulder-right': 0.84, 'totalseg-elbow-left': 0.84, 'totalseg-elbow-right': 0.84, 'totalseg-wrist-left': 0.84, 'totalseg-wrist-right': 0.84, 'totalseg-hand-left': 0.75, 'totalseg-hand-right': 0.75 };
+const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'head-neck': 0.84, 'pelvis-perineum': 0.78, 'back-spine': 0.93, thorax: 0.84, 'abdomen-pelvis': 0.84, 'left-knee': 0.75, 'right-knee': 0.75, 'lower-limbs': 0.84, 'left-lower-limb': 0.84, 'right-lower-limb': 0.84, 'harvard-t1-neck': 0.84, 'totalseg-arms': 0.78, 'totalseg-shoulder-left': 0.84, 'totalseg-shoulder-right': 0.84, 'totalseg-elbow-left': 0.84, 'totalseg-elbow-right': 0.84, 'totalseg-wrist-left': 0.84, 'totalseg-wrist-right': 0.84, 'volunteer-legs-male': 0.8, 'volunteer-feet-male': 0.84, 'volunteer-feet-female': 0.84, 'totalseg-ankle-left': 0.84, 'totalseg-ankle-right': 0.84, 'totalseg-toes-left': 0.84, 'totalseg-toes-right': 0.84, 'totalseg-hand-left': 0.75, 'totalseg-hand-right': 0.75 };
 /** Arms hang straighter on the scan than on the model, which holds its forearms forward: from front to back only what lies above the elbow is matched. */
 const FRONT_TO_BACK_ABOVE: Record<string, number> = { 'totalseg-arms': 1.09 };
 
@@ -74,15 +75,10 @@ describe.each(SCANS)('MRI $source, $region', ({ region, mri, bodies, choice }) =
 
   it('describes the outlines that are there', () => {
     const [nx, ny] = first.size;
-    const count = new Map<number, number>();
     const low = new Map<number, number>();
-    label.forEach((l, i) => {
-      if (l === 0) return;
-      count.set(l, (count.get(l) ?? 0) + 1);
-      if (!low.has(l)) low.set(l, Math.floor(i / (nx * ny)));
-    });
+    for (let i = 0; i < label.length; i++) if (label[i] !== 0 && !low.has(label[i])) low.set(label[i], Math.floor(i / (nx * ny)));
     for (const scan of scans) {
-      expect(scan.labels).toHaveLength(count.size);
+      expect(scan.labels).toHaveLength(low.size);
       scan.labels.forEach((l, i) => expect(l!.lo[2], l!.name).toBe(low.get(i + 1)));
       expect(new Set(scan.labels.map((l) => l!.name)).size).toBe(scan.labels.length);
     }
@@ -122,13 +118,17 @@ describe.each(SCANS)('MRI $source, $region', ({ region, mri, bodies, choice }) =
 
   it('cuts through nearly every outline at the level of its atlas part', () => {
     const [nx, ny, nz] = first.size;
-    const isOn = AXES.map((_, a) => Array.from({ length: [nx, ny, nz][a] }, () => new Set<number>()));
-    label.forEach((l, i) => {
-      if (l === 0) return;
-      isOn[0][i % nx].add(l);
-      isOn[1][Math.floor(i / nx) % ny].add(l);
-      isOn[2][Math.floor(i / (nx * ny))].add(l);
-    });
+    // One byte for each outline on each slice, as a set for each would take minutes to fill
+    const [byX, byY, byZ] = first.size.map((n) => new Uint8Array(n * 256));
+    for (let z = 0, i = 0; z < nz; z++) {
+      for (let y = 0; y < ny; y++) {
+        for (let x = 0; x < nx; x++, i++) {
+          const l = label[i];
+          if (l !== 0) byX[x * 256 + l] = byY[y * 256 + l] = byZ[z * 256 + l] = 1;
+        }
+      }
+    }
+    const isOn = [byX, byY, byZ].map((on, a) => Array.from({ length: first.size[a] }, (_, slice) => ({ has: (l: number) => on[slice * 256 + l] === 1 })));
     for (const scan of scans) {
       axes.forEach((axis) => {
         const a = AXES.indexOf(axis);
@@ -179,8 +179,8 @@ describe.each(SCANS)('MRI $source, $region', ({ region, mri, bodies, choice }) =
     const link = (at: ViewScope) =>
       parseViewFromUrl(new URL(buildShareableUrl({ selection: [], scope: at, visibleLayers: {} as never, showAttachments: false, isolated: false, slice, camera: null }), 'https://example.com').search).slice;
     expect(link(scope)).toEqual(slice);
-    expect(link('right-foot')?.mri).toBeUndefined();
-    expect(link('right-foot')?.ct).toBe(true);
+    expect(link('whole-body')?.mri).toBeUndefined();
+    expect(link('whole-body')?.ct).toBe(true);
   });
 });
 
@@ -293,39 +293,41 @@ it.each(BODIES)('counts the ribs and vertebrae of the trunk without a gap, %s', 
   }
 });
 
-describe('MRI of one lower limb', () => {
-  const { source, up } = MRI_BY_BODY.male['lower-limbs']!;
+describe('MRI of one foot, from the scan of both', () => {
+  const { source, up } = MRI_BY_BODY.male['both-feet']!;
   const meta = JSON.parse(fs.readFileSync(`public/mri/${source}/meta-male.json`, 'utf8'));
   const label = new Uint8Array(gunzipSync(fs.readFileSync(`public/mri/${source}/labels.bin`)));
   const scan = { ...meta, hu: [0, 255], code: [0, 255], level: [], views: {}, isMri: true, label, grey: label } as CtScan;
   const named = (name: string) => scan.labels.find((l) => l!.name === name)!;
 
   it('shows that side alone, up to the middle of the body', () => {
-    const [right, left] = (['right-lower-limb', 'left-lower-limb'] as const).map((scope) => getCtView(scan, scope));
-    expect(getCtView(scan, 'lower-limbs')).toBe(scan);
+    const [right, left] = (['right-foot', 'left-foot'] as const).map((scope) => getCtView(scan, scope));
+    expect(getCtView(scan, 'both-feet')).toBe(scan);
     expect(right.crop[0][0]).toBe(scan.crop[0][0]);
     expect(left.crop[0][1]).toBe(scan.crop[0][1]);
     expect(right.crop[0][1]).toBe(left.crop[0][0]);
     expect(Math.abs(fromCtSlice(scan, 'sagittal', left.crop[0][0]))).toBeLessThan(0.001);
     for (const view of [right, left]) expect(view.crop.slice(1)).toEqual(scan.crop.slice(1));
-    expect(up!.male[0]).toBe(meta.map[2][0][1]);
-    // The far thigh bone is out of the picture
+    expect(up!.male[0]).toBeCloseTo(meta.map[2][0][1], 3);
+    // The far heel bone is out of the picture
     const seen = new Set(cutCt(right, 'axial', 60).label);
-    expect(seen.has(scan.labels.indexOf(named('Right femur')) + 1)).toBe(true);
-    expect(seen.has(scan.labels.indexOf(named('Left femur')) + 1)).toBe(false);
+    expect(seen.has(scan.labels.indexOf(named('Right calcaneus')) + 1)).toBe(true);
+    expect(seen.has(scan.labels.indexOf(named('Left calcaneus')) + 1)).toBe(false);
   });
 
   it('outlines a selected pair on the side in view', () => {
-    const pair = new Set(['Femur.l', 'Femur.r']);
+    const pair = new Set(['Calcaneus.l', 'Calcaneus.r']);
     const names = (scope: ViewScope) => findCtLabels(getCtView(scan, scope), pair).map((l) => scan.labels[l - 1]!.name);
-    expect(names('left-lower-limb')).toEqual(['Left femur']);
-    expect(names('lower-limbs').sort()).toEqual(['Left femur', 'Right femur']);
+    expect(names('left-foot')).toEqual(['Left calcaneus']);
+    expect(names('both-feet').sort()).toEqual(['Left calcaneus', 'Right calcaneus']);
   });
+});
 
-  it('follows the femoral artery down to where it shares an outline with the vein', () => {
-    const found = findCtLabels(scan, new Set(['Femoral artery.r'])).map((l) => scan.labels[l - 1]!.name);
-    expect(found).toEqual(['Right femoral artery', 'Right femoral artery and vein']);
-  });
+it('finds the popliteal artery of the man, who has it in one outline with the vein', () => {
+  const read = (body: Body) => ({ labels: JSON.parse(fs.readFileSync(`public/mri/volunteer-legs-${body}/meta-${body}.json`, 'utf8')).labels }) as CtScan;
+  const found = (body: Body) => findCtLabels(read(body), new Set(['Popliteal artery.r'])).map((l) => read(body).labels[l - 1]!.name);
+  expect(found('male')).toEqual(['Right popliteal artery and vein']);
+  expect(found('female')).toEqual(['Right popliteal artery']);
 });
 
 describe('close-up of the hip', () => {

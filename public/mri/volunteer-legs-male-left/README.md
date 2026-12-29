@@ -1,0 +1,6 @@
+MRI of the left leg, from the hip to the toes: volunteer 9 of "Magnetic Resonance Imaging Validation of Length-Based Scaling of Musculoskeletal Models Using Opensim and Addbiomechanics for Walking", Friedrich-Alexander-Universität Erlangen-Nürnberg, scanned at 0.71 x 0.71 x 1 mm. A healthy volunteer. The files do not give this person's sex; it was read from the pelvis on the scan.
+From: Rauf N, Amon P, Stuprich C, Laun F B, Koelewijn A, https://doi.org/10.5281/zenodo.17591604
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: cut to the left leg, a little past the middle of the body, and near the top of the hip bone; the whole scan turned by 1.5 degrees about the left-right axis, and by 1.6 degrees sideways, so that the leg stands as on the model; brightness evened out; the joins between the five parts of the scan lined up by up to 3 mm; grain reduced; resampled to 1.1 mm; stored as 8-bit WebP sheets.
+Outlines: drawn for this atlas with software from hand-placed points, then linked to atlas parts. They may be wrong in places.
+Placed on the model by the hip, knee and ankle joints. Width and front to back are at true size; heights are fitted piece by piece between the joints. On the scan the foot points down more than on the model, and the ends of the toes are outside the scan.

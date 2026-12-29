@@ -168,7 +168,7 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               evened out the brightness. We drew the outlines with software, and they can be wrong.
             </p>
             <p className="text-atlas-muted mt-1.5">
-              Chest, abdomen, hips and thighs: <strong>DEPICT-RH Multimodal-HC dataset</strong>, participants 044 and 002 (
+              Chest and abdomen: <strong>DEPICT-RH Multimodal-HC dataset</strong>, participants 044 and 002 (
               <a href="https://doi.org/10.1038/s41597-026-08157-4" target="_blank" rel="noreferrer" className="underline">
                 Hinge et al., Scientific Data 2026
               </a>
@@ -177,10 +177,22 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
                 CC BY 4.0
               </a>
               . A healthy man, the same one as in the CT, and a healthy woman. We joined the four blocks of each scan, evened out the
-              brightness, reduced the grain, and left out the arms and head. The outlines combine the dataset&apos;s own, drawn by software, with ours, and they can be wrong. Those of the thighs are ours.
+              brightness, reduced the grain, and left out the arms and head. The outlines combine the dataset&apos;s own, drawn by software, with ours, and they can be wrong.
             </p>
             <p className="text-atlas-muted mt-1.5">
-              Arms and hands: <strong>TotalSegmentator MRI dataset, version 3.0.0</strong> (
+              Legs and feet: <strong>MRI Validation of Length-Based Scaling of Musculoskeletal Models</strong> (
+              <a href="https://doi.org/10.5281/zenodo.17591604" target="_blank" rel="noreferrer" className="underline">
+                Rauf et al., Friedrich-Alexander-Universität Erlangen-Nürnberg
+              </a>
+              ),{' '}
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">
+                CC BY 4.0
+              </a>
+              . A healthy man and a healthy woman. We joined the five parts of each scan, turned them slightly to stand like the model, widened the gap
+              between the legs, evened out the brightness and reduced the grain. We drew the outlines with software, and they can be wrong.
+            </p>
+            <p className="text-atlas-muted mt-1.5">
+              Arms and hands, and the close-ups of the ankle and toes: <strong>TotalSegmentator MRI dataset, version 3.0.0</strong> (
               <a href="https://doi.org/10.5281/zenodo.22688334" target="_blank" rel="noreferrer" className="underline">
                 Wasserthal and Akinci D&apos;Antonoli
               </a>
@@ -188,7 +200,7 @@ export const CreditsModal: React.FC<CreditsModalProps> = ({ open, onClose }) => 
               <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline">
                 CC BY 4.0
               </a>
-              . Both arms of one hospital patient, whose sex and reason for the scan are not given, and the left shoulder of another, a woman, mirrored to stand for the right. The elbow, wrist and hand are the right ones of three more patients, mirrored to stand for the left. We left out the head, evened out the
+              . Both arms of one hospital patient, whose sex and reason for the scan are not given, and the left shoulder of another, a woman, mirrored to stand for the right. The elbow, wrist and hand are the right ones of three more patients, mirrored to stand for the left. The ankle is a left one and the toes are right ones, from two more patients, each mirrored for the other side. We left out the head, evened out the
               brightness, reduced the grain and resampled the slices. We drew the outlines with software, and they can be wrong.
             </p>
             <p className="text-atlas-muted mt-1.5">

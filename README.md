@@ -46,7 +46,8 @@ Production builds default to `base: '/live-anatomy-atlas/'` in `vite.config.ts` 
 - MRI of the spine: **open-access lumbosacral spine MRI dataset**, [Liu et al.](https://doi.org/10.6084/m9.figshare.c.7372564) (**CC BY 4.0**), adapted; the outlines are ours.
 - MRI of the knee: **qDESS knee data**, [Barbieri et al.](https://zenodo.org/records/7034725) (**CC BY 4.0**), adapted; the outlines are ours.
 - MRI of the male and female chest, abdomen and pelvis: **DEPICT-RH Multimodal-HC**, participants sub-044 and sub-002, [Hinge et al.](https://doi.org/10.1038/s41597-026-08157-4) (**CC BY 4.0**), adapted; the outlines are partly ours.
-- MRI of the male and female hips and thighs: the same two people from **DEPICT-RH Multimodal-HC** (**CC BY 4.0**), adapted; nearly all the outlines are ours.
+- MRI of the male and female legs and feet: **leg MRI of healthy volunteers**, [Rauf et al.](https://doi.org/10.5281/zenodo.17591604) (**CC BY 4.0**), adapted; the outlines are ours.
+- MRI of the arms and hands, and close-ups of the shoulder, elbow, wrist, ankle and toes: **TotalSegmentator MRI dataset, version 3.0.0**, [Wasserthal and Akinci D'Antonoli](https://doi.org/10.5281/zenodo.22688334) (**CC BY 4.0**), adapted, and mirrored for the other side; the outlines are ours.
 - Close-up MRI of the hip joint: **Seven Tesla MRI of the pelvis of 11 volunteers**, [Fortuin et al.](https://doi.org/10.5281/zenodo.3950592) (**CC BY 4.0**), adapted, and mirrored for the right side; the outlines are ours.
 - MRI of the head and neck, also used for the close-up of the neck: **Head and Neck Anatomical and Field Map MRI Scans at 3T**, [Brierre et al.](https://doi.org/10.7910/DVN/NUUR9D) (**CC0**), adapted; the outlines are ours.
 - The code may be used commercially under either licence, and the models under their licences, as long as they are credited (see `LICENSES/CREDITS.md`).

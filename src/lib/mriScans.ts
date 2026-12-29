@@ -88,29 +88,93 @@ const hipCloseUp = (side: 'left' | 'right'): MriScan => ({
   source: `pelvis-7t-hip-${side}`,
   title: `Left hip of another person${side === 'left' ? '' : ', mirrored'}`,
   outlinedBy: 'software',
-  buttons: ['Hip joint', 'Whole hip and thigh'],
+  buttons: ['Hip joint', 'Whole leg'],
   names: HIP(side === 'left' ? 'Left' : 'Right'),
   up: { male: [0.8397, 0.9219], female: [0.8098, 0.892] },
   joint: { male: [0.084, 0.861, -0.005], female: [0.104, 0.831, 0.001] },
 });
 
+/** Hip to foot, shared by the man and the woman, so each lacks a few. */
 const LEG = [
-  'femur', 'hip bone', 'iliopsoas', 'gluteus maximus muscle', 'gluteus medius muscle', 'gluteus minimus muscle', 'tensor fasciae latae', 'sartorius', 'rectus femoris',
+  'femur', 'hip bone', 'patella', 'tibia', 'fibula', 'iliopsoas', 'gluteus maximus muscle', 'gluteus medius muscle', 'gluteus minimus muscle', 'tensor fasciae latae', 'sartorius', 'rectus femoris',
   'vastus lateralis', 'vastus intermedius', 'vastus medialis', 'pectineus', 'adductor longus', 'adductor brevis', 'adductor magnus', 'gracilis',
-  'biceps femoris', 'semitendinosus', 'semimembranosus', 'femoral artery', 'femoral vein', 'femoral artery and vein', 'sciatic nerve', 'deep femoral artery',
-  'obturator internus', 'obturator externus', 'quadratus femoris', 'piriformis muscle', 'iliac artery', 'iliac vein',
+  'biceps femoris long head', 'biceps femoris short head', 'semitendinosus', 'semimembranosus', 'femoral artery', 'femoral vein', 'popliteal artery and vein', 'popliteal artery', 'popliteal vein',
+  'sciatic nerve', 'tibial nerve', 'common fibular nerve', 'deep femoral artery', 'obturator internus', 'obturator externus', 'quadratus femoris', 'piriformis muscle', 'iliac artery', 'iliac vein',
+  'quadriceps tendon', 'patellar ligament', 'gastrocnemius medial head', 'gastrocnemius lateral head', 'soleus', 'popliteus', 'plantaris', 'great saphenous vein',
 ];
-/** Hips and thighs of one person. */
-const legs = (source: string, title: string, heights: [number, number], sameAsCt?: true): MriScans => {
-  const scan = { source, title, outlinedBy: 'software', perSide: true, sameAsCt } as const;
+const SHANK = [
+  'tibialis anterior', 'tibialis posterior', 'fibularis longus', 'fibularis brevis', 'flexor hallucis longus', 'flexor digitorum longus', 'extensor digitorum longus', 'extensor hallucis longus',
+  'posterior tibial vessels and tibial nerve', 'anterior tibial vessels', 'fibular vessels', 'small saphenous vein',
+];
+const FOOT = [
+  'talus', 'calcaneus', 'navicular', 'cuboid', 'medial cuneiform', 'intermediate cuneiform', 'lateral cuneiform', 'first metatarsal', 'second metatarsal', 'third metatarsal', 'fourth metatarsal', 'fifth metatarsal',
+  'bones of great toe', 'bones of second toe', 'bones of third toe', 'bones of fourth toe', 'bones of little toe', 'calcaneal tendon', 'plantar aponeurosis', 'abductor hallucis', 'flexor digitorum brevis',
+  'abductor digiti minimi', 'quadratus plantae', 'flexor hallucis brevis', 'adductor hallucis', 'interossei of foot', 'extensor digitorum brevis',
+];
+const MIDDLE = ['Sacrum', 'Urinary bladder', 'Rectum'];
+const WHOLE_LEG = [...LEG, ...SHANK, ...FOOT];
+const WHOLE_FOOT = [...FOOT.slice(0, 2), 'tibia', 'fibula', ...FOOT.slice(2), ...SHANK, 'soleus', 'great saphenous vein'];
+const [BOTH_LEGS, RIGHT_LEG, LEFT_LEG] = [[...WHOLE_LEG.flatMap(both), ...MIDDLE], [...WHOLE_LEG.map((name) => `Right ${name}`), ...MIDDLE], [...WHOLE_LEG.map((name) => `Left ${name}`), ...MIDDLE]];
+const [BOTH_FEET, RIGHT_FOOT, LEFT_FOOT] = [WHOLE_FOOT.flatMap(both), WHOLE_FOOT.map((name) => `Right ${name}`), WHOLE_FOOT.map((name) => `Left ${name}`)];
+
+const ANKLE = [
+  'tibia', 'fibula', 'talus', 'calcaneus', 'cartilage of ankle joint', 'calcaneal tendon', 'deltoid ligament', 'anterior talofibular ligament', 'posterior talofibular ligament', 'calcaneofibular ligament',
+  'anterior tibiofibular ligament', 'posterior tibiofibular ligament', 'interosseous talocalcaneal ligament', 'tibialis posterior', 'posterior tibial vessels and tibial nerve', 'flexor hallucis longus',
+  'flexor digitorum longus', 'tibialis posterior and flexor digitorum longus', 'fibularis longus', 'fibularis brevis', 'fibularis longus and brevis', 'navicular', 'cuboid', 'medial cuneiform',
+  'intermediate cuneiform', 'lateral cuneiform', 'first metatarsal', 'second metatarsal', 'third metatarsal', 'fourth metatarsal', 'fifth metatarsal', 'tibialis anterior', 'extensor hallucis longus',
+  'extensor digitorum longus', 'plantar aponeurosis', 'abductor hallucis', 'flexor digitorum brevis', 'quadratus plantae', 'abductor digiti minimi', 'flexor hallucis brevis and adductor hallucis',
+  'flexor digitorum longus and flexor hallucis longus', 'extensor digitorum brevis', 'soleus',
+];
+const TOES = [
+  'first metatarsal', 'second metatarsal', 'third metatarsal', 'fourth metatarsal', 'fifth metatarsal', 'proximal phalanx of great toe', 'distal phalanx of great toe', 'sesamoid bones of great toe',
+  ...['second', 'third', 'fourth'].flatMap((toe) => ['proximal', 'middle', 'distal'].map((part) => `${part} phalanx of ${toe} toe`)), 'proximal phalanx of little toe', 'middle and distal phalanges of little toe',
+  'medial cuneiform', 'intermediate cuneiform', 'lateral cuneiform', 'navicular', 'cuboid', ...['second', 'third', 'fourth', 'little'].map((toe) => `flexor tendons and plantar plate of ${toe} toe`),
+  'flexor hallucis longus', 'plantar aponeurosis', 'flexor hallucis brevis', 'adductor hallucis, oblique head', 'adductor hallucis, transverse head', 'first dorsal interosseous of foot', 'interossei of foot',
+  'abductor hallucis', 'flexor digitorum brevis', 'quadratus plantae', 'flexor digiti minimi brevis', 'abductor digiti minimi', 'flexor digitorum longus', 'flexor digitorum longus and flexor hallucis longus',
+  'extensor hallucis longus', 'extensor digitorum longus', 'extensor digitorum brevis', 'fibularis longus',
+];
+const ankleCloseUp = (side: 'left' | 'right'): MriScan => ({
+  source: `totalseg-ankle-${side}`,
+  title: `Left ankle of another person${side === 'left' ? '' : ', mirrored'}`,
+  outlinedBy: 'software',
+  buttons: ['Ankle', 'Whole foot'],
+  names: ANKLE.map((name) => `${side === 'left' ? 'Left' : 'Right'} ${name}`),
+  only: 'coronal',
+  up: { male: [-0.0149, 0.1237], female: side === 'left' ? [-0.0144, 0.1451] : [-0.0155, 0.1449] },
+  joint: { male: [0.075, 0.085, -0.032], female: side === 'left' ? [0.102, 0.099, -0.014] : [0.098, 0.096, -0.025] },
+});
+const toesCloseUp = (side: 'left' | 'right'): MriScan => ({
+  source: `totalseg-toes-${side}`,
+  title: `Right forefoot of another person${side === 'right' ? '' : ', mirrored'}`,
+  outlinedBy: 'software',
+  buttons: ['Toes', 'Whole foot'],
+  names: TOES.map((name) => `${side === 'left' ? 'Left' : 'Right'} ${name}`),
+  only: 'sagittal',
+  up: { male: [-0.0124, 0.0841], female: side === 'left' ? [-0.0049, 0.0886] : [-0.0064, 0.0901] },
+  joint: { male: [0.109, 0.019, 0.079], female: side === 'left' ? [0.133, 0.028, 0.102] : [0.131, 0.027, 0.089] },
+});
+
+/** Hips to feet of one person. One leg has a sharper file of its own, and so do the feet, turned to stand like the model's. */
+const legs = (body: 'male' | 'female', up: Record<'both' | 'right' | 'left' | 'feet', [number, number]>): MriScans => {
   // Each is shown beside one body only
-  const up = { male: heights, female: heights };
-  const middle = ['Sacrum', 'Urinary bladder', 'Rectum'];
+  const scan = (part: string, names: string[], heights: [number, number], closeUps: MriScan[]): MriScan => ({
+    source: `volunteer-${part}`,
+    title: `Real MRI, healthy ${body === 'male' ? 'man' : 'woman'}`,
+    outlinedBy: 'software',
+    names,
+    up: { male: heights, female: heights },
+    closeUps,
+  });
+  const foot = (names: string[], side: 'left' | 'right') => ({ ...scan(`feet-${body}`, names, up.feet, [ankleCloseUp(side), toesCloseUp(side)]), perSide: true }) as const;
   return {
     // Two joints side by side would be small, so its close-up is of the left one, which is not mirrored
-    'lower-limbs': { ...scan, up, names: [...LEG.flatMap(both), ...middle], closeUps: [hipCloseUp('left')] },
-    'right-lower-limb': { ...scan, up, names: [...LEG.map((name) => `Right ${name}`), ...middle], closeUps: [hipCloseUp('right')] },
-    'left-lower-limb': { ...scan, up, names: [...LEG.map((name) => `Left ${name}`), ...middle], closeUps: [hipCloseUp('left')] },
+    'lower-limbs': scan(`legs-${body}`, BOTH_LEGS, up.both, [hipCloseUp('left')]),
+    // Each file reaches a little past the middle, where the edge of the other leg would show
+    'right-lower-limb': { ...scan(`legs-${body}-right`, RIGHT_LEG, up.right, [hipCloseUp('right')]), perSide: true },
+    'left-lower-limb': { ...scan(`legs-${body}-left`, LEFT_LEG, up.left, [hipCloseUp('left')]), perSide: true },
+    'both-feet': foot(BOTH_FEET, 'left'),
+    'right-foot': foot(RIGHT_FOOT, 'right'),
+    'left-foot': foot(LEFT_FOOT, 'left'),
   };
 };
 
@@ -301,14 +365,14 @@ export const MRI_BY_BODY: Record<'male' | 'female', MriScans> = {
   male: {
     ...SHARED,
     ...trunk('depict-044-male', 'Real MRI (T1, fat dark), healthy man', true),
-    ...legs('depict-044-male-legs', 'Real MRI (T1, fat dark), healthy man', [0.633, 1.0133], true),
+    ...legs('male', { both: [0.0111, 0.9847], right: [0.0104, 0.9825], left: [0.0115, 0.9823], feet: [-0.0098, 0.1713] }),
     'pelvis-perineum': { source: 'pelvic-atlas-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software and doctors', names: PELVIS },
     'back-spine': { source: 'fudan-spine-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software', names: SPINE, only: 'sagittal', closeUps: [NECK_CLOSE_UP] },
   },
   female: {
     ...SHARED,
     ...trunk('depict-002-female', 'Real MRI (T1, fat dark), healthy woman'),
-    ...legs('depict-002-female-legs', 'Real MRI (T1, fat dark), healthy woman', [0.6044, 0.9825]),
+    ...legs('female', { both: [0.0142, 0.982], right: [0.0137, 0.9835], left: [0.0148, 0.9822], feet: [0.0018, 0.175] }),
     'pelvis-perineum': { source: 'pelvic-atlas-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software and doctors', names: PELVIS },
     'back-spine': { source: 'fudan-spine-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software', names: SPINE, only: 'sagittal', closeUps: [NECK_CLOSE_UP] },
   },
