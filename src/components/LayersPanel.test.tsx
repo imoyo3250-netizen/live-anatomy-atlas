@@ -24,7 +24,7 @@ function Harness({ phone }: { phone: boolean }) {
   return (
     <>
       <output>{Object.values(visible).filter(Boolean).length}</output>
-      {phone ? <PhoneLayersPanel {...props} onSelectStructure={none} onBrowseAll={none} /> : <LayersPanel {...props} />}
+      {phone ? <PhoneLayersPanel {...props} onSelectStructure={none} onBrowseAll={none} /> : <LayersPanel {...props} onOpenCredits={none} />}
     </>
   );
 }
@@ -61,5 +61,16 @@ describe.each(['pad', 'row', 'icons'] as const)('Undo and Reset over the 3D view
     expect(show({ canUndo: true, hiddenCount: 1 })).toEqual(['undo', 'reset']);
     const reset = screen.getByRole('button', { name: 'Reset view' });
     expect(shape === 'icons' ? reset.querySelector('span') : reset.textContent === 'Reset *').toBeTruthy();
+  });
+});
+
+describe('fading a layer', () => {
+  it('shows the percentage in place of the eye until the slider is let go', () => {
+    render(<Harness phone={false} />);
+    const slider = screen.getByRole('slider', { name: 'Muscles opacity' });
+    fireEvent.change(slider, { target: { value: '45' } });
+    expect(screen.queryByRole('button', { name: 'Hide Muscles' })).toBeNull();
+    fireEvent.pointerUp(slider);
+    expect(screen.getByRole('button', { name: 'Hide Muscles' })).toBeTruthy();
   });
 });

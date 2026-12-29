@@ -1240,16 +1240,11 @@ export default function App() {
         {layersOpen && (
           <aside
             aria-label="Layers"
-            className={`hidden md:flex md:flex-col w-64 shrink-0 border-r border-atlas-border p-3.5 overflow-y-auto atlas-scroll justify-between gap-4 ${
+            className={`hidden md:block w-64 shrink-0 border-r border-atlas-border p-3.5 overflow-y-auto atlas-scroll ${
               tucksLayers ? 'absolute inset-y-0 left-0 z-30 bg-atlas-panelSoft shadow-lg' : 'bg-atlas-panelSoft/55'
             }`}
           >
-            <LayersPanel {...layersProps} />
-            <div className="pt-3 border-t border-atlas-border text-xs text-atlas-muted leading-relaxed">
-              {IS_FEMALE
-                ? 'Model: Z-Anatomy, BodyParts3D, BoneHub, Human Reference Atlas and Pilsen pelvic model (see Credits). CC BY-SA 4.0.'
-                : 'Model: Z-Anatomy (CC BY-SA 4.0) & BodyParts3D.'}
-            </div>
+            <LayersPanel {...layersProps} onOpenCredits={() => setCreditsOpen(true)} />
           </aside>
         )}
 

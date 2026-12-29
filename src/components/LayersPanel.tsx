@@ -1,5 +1,5 @@
 import { BodySwitch } from './BodySwitch';
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { ChevronDown, Eye, EyeOff, MapPin, Scissors } from 'lucide-react';
 import { getLayerCountsForScope } from '../lib/anatomyGraph';
 import { LAYER_COLORS } from '../data/layerColors';
@@ -36,7 +36,25 @@ export const LAYER_META: Array<{ id: LayerId; label: string }> = [
   { id: 'organs', label: 'Organs' },
 ];
 
-export const LayersPanel: React.FC<LayersPanelProps> = ({
+/** Names short enough to share a line with their slider. */
+const SHORT_LABELS: Partial<Record<LayerId, string>> = { ligaments: 'Joints' };
+
+const SHORTCUTS: Array<[string, string[]]> = [
+  ['Rotate 3D', ['←↑↓→']],
+  ['Move around', ['WASD']],
+  ['Zoom in / out', ['Q / E']],
+  ['Select several', ['Shift+click']],
+  ['Hide · Undo', ['H', 'U']],
+  ['Views · Clear', ['1–4', 'Esc']],
+];
+
+const toggle = (on: boolean) =>
+  `flex items-center gap-1.5 rounded-md border px-2.5 py-2 text-xs font-medium text-atlas-ink transition-colors ${
+    on ? 'border-atlas-ochre bg-amber-50' : 'border-atlas-border bg-atlas-panel hover:border-atlas-ochre'
+  }`;
+
+/** The layer controls beside the 3D view on computers and tablets, small enough to show without scrolling. */
+export const LayersPanel: React.FC<LayersPanelProps & { onOpenCredits: () => void }> = ({
   scope,
   visibleLayers,
   layerOpacity,
@@ -50,7 +68,10 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
   onToggleAttachments,
   onToggleSlice,
   onSwitchBody,
+  onOpenCredits,
 }) => {
+  /** The layer being faded, which shows its percentage in place of its eye */
+  const [fading, setFading] = useState<LayerId | null>(null);
   const layerCounts = useMemo(() => getLayerCountsForScope(scope), [scope]);
   const limbView = getLimbView(scope);
   const menuValue = limbView ? limbView.limb.scopes[limbView.limb.defaultSide] : scope;
@@ -64,23 +85,14 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
   );
 
   return (
-    <div className="space-y-3.5">
-      <div className="space-y-1.5">
-        <div className="text-xs uppercase tracking-wider font-medium text-atlas-muted">Body</div>
-        <BodySwitch disabled={!sliceAvailable} onSwitch={onSwitchBody} />
-      </div>
+    <div className="space-y-2.5">
+      <BodySwitch disabled={!sliceAvailable} onSwitch={onSwitchBody} />
 
       {/* Region View Dropdown */}
       <div className="space-y-1.5">
-        <label
-          htmlFor="region-view-select"
-          className="block text-xs uppercase tracking-wider font-medium text-atlas-muted"
-        >
-          Region view
-        </label>
         <div className="relative">
           <select
-            id="region-view-select"
+            aria-label="Region view"
             value={menuValue}
             onChange={(e) => onChangeScope(keepSide(e.target.value as ViewScope, scope))}
             style={{ WebkitAppearance: 'none', appearance: 'none' }}
@@ -122,44 +134,18 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
         )}
       </div>
 
-      {/* Muscle Attachment Sites toggle */}
-      <button
-        type="button"
-        onClick={onToggleAttachments}
-        aria-pressed={showAttachments}
-        className={`w-full flex items-center justify-between gap-2 rounded-md border px-2.5 py-2 text-xs font-medium transition-colors ${
-          showAttachments
-            ? 'border-atlas-ochre bg-amber-50/70 text-atlas-ink'
-            : 'border-atlas-border bg-atlas-panel text-atlas-ink hover:border-atlas-ochre'
-        }`}
-      >
-        <span className="flex items-center gap-2">
+      <div className="flex gap-2">
+        <button type="button" onClick={onToggleAttachments} aria-pressed={showAttachments} title="Bone attachments" className={`flex-1 ${toggle(showAttachments)}`}>
           <MapPin className="w-3.5 h-3.5 text-atlas-ochre shrink-0" />
-          <span>Bone attachments</span>
-        </span>
-        <span className="font-mono text-xs text-atlas-muted">
-          {showAttachments ? 'ON' : 'OFF'}
-        </span>
-      </button>
-
-      {sliceAvailable && (
-        <button
-          type="button"
-          onClick={onToggleSlice}
-          aria-pressed={sliceOn}
-          className={`w-full flex items-center justify-between gap-2 rounded-md border px-2.5 py-2 text-xs font-medium transition-colors ${
-            sliceOn
-              ? 'border-atlas-ochre bg-amber-50/70 text-atlas-ink'
-              : 'border-atlas-border bg-atlas-panel text-atlas-ink hover:border-atlas-ochre'
-          }`}
-        >
-          <span className="flex items-center gap-2">
-            <Scissors className="w-3.5 h-3.5 text-atlas-ochre shrink-0" />
-            <span>Cross-section</span>
-          </span>
-          <span className="font-mono text-xs text-atlas-muted">{sliceOn ? 'ON' : 'OFF'}</span>
+          Attachments
         </button>
-      )}
+        {sliceAvailable && (
+          <button type="button" onClick={onToggleSlice} aria-pressed={sliceOn} title="Cross-section" className={`flex-1 ${toggle(sliceOn)}`}>
+            <Scissors className="w-3.5 h-3.5 text-atlas-ochre shrink-0" />
+            Slice
+          </button>
+        )}
+      </div>
 
       {/* Anatomical Layers & Opacity */}
       <div className="space-y-1.5">
@@ -182,62 +168,57 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
           </span>
         </div>
 
-        <div className="space-y-1.5">
+        <div className="rounded-md border border-atlas-border/80 bg-atlas-panel divide-y divide-atlas-border/50">
           {LAYER_META.map(({ id, label }) => {
             const count = getLayerCount(id);
             if (count === 0) return null;
             const on = visibleLayers[id];
-            const op = layerOpacity[id];
+            const percent = Math.round(layerOpacity[id] * 100);
 
             return (
-              <div
-                key={id}
-                className="rounded-md border border-atlas-border/80 bg-atlas-panel px-2.5 py-1.5 space-y-1"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onToggleLayer(id)}
-                    aria-pressed={on}
-                    className="flex items-center gap-2 text-xs font-medium text-atlas-ink hover:text-atlas-ochreLink min-w-0"
-                  >
-                    <span
-                      className="w-2.5 h-2.5 rounded-full shrink-0 border border-black/10"
-                      style={{ backgroundColor: LAYER_COLORS[id], opacity: on ? 1 : 0.3 }}
-                    />
-                    <span className={`truncate ${on ? '' : 'line-through text-atlas-muted'}`}>
-                      {label}
-                    </span>
-                    <span className="text-xs font-mono text-atlas-muted shrink-0">({count})</span>
-                  </button>
+              <div key={id} className="flex h-8 items-center gap-2 px-2.5">
+                <button
+                  type="button"
+                  onClick={() => onToggleLayer(id)}
+                  aria-pressed={on}
+                  title={`${label}: ${count.toLocaleString()} parts`}
+                  className="flex h-full w-[84px] shrink-0 items-center gap-2 text-xs font-medium text-atlas-ink hover:text-atlas-ochreLink"
+                >
+                  <span
+                    className="w-2.5 h-2.5 rounded-full shrink-0 border border-black/10"
+                    style={{ backgroundColor: LAYER_COLORS[id], opacity: on ? 1 : 0.3 }}
+                  />
+                  <span className={on ? '' : 'line-through text-atlas-muted'}>{SHORT_LABELS[id] ?? label}</span>
+                </button>
+                {on && (
+                  <input
+                    type="range"
+                    aria-label={`${label} opacity`}
+                    title={`${percent}%`}
+                    min={15}
+                    max={100}
+                    value={percent}
+                    onChange={(e) => {
+                      setFading(id);
+                      onChangeOpacity(id, Number(e.target.value) / 100);
+                    }}
+                    onPointerUp={() => setFading(null)}
+                    onKeyUp={() => setFading(null)}
+                    onBlur={() => setFading(null)}
+                    className="min-w-0 flex-1 h-1.5 accent-atlas-ochre cursor-pointer"
+                  />
+                )}
+                {on && fading === id ? (
+                  <span className="w-[30px] shrink-0 text-right text-xs font-mono text-atlas-muted">{percent}%</span>
+                ) : (
                   <button
                     type="button"
                     onClick={() => onToggleLayer(id)}
                     aria-label={`${on ? 'Hide' : 'Show'} ${label}`}
-                    className="text-atlas-muted hover:text-atlas-ink p-0.5 shrink-0"
+                    className="ml-auto flex h-full w-[30px] shrink-0 items-center justify-end p-0.5 text-atlas-muted hover:text-atlas-ink"
                   >
                     {on ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
                   </button>
-                </div>
-
-                {on && (
-                  <div className="flex items-center gap-2">
-                    <label htmlFor={`opacity-${id}`} className="sr-only">
-                      {label} opacity
-                    </label>
-                    <input
-                      id={`opacity-${id}`}
-                      type="range"
-                      min={15}
-                      max={100}
-                      value={Math.round(op * 100)}
-                      onChange={(e) => onChangeOpacity(id, Number(e.target.value) / 100)}
-                      className="w-full h-1.5 accent-atlas-ochre cursor-pointer"
-                    />
-                    <span className="text-xs font-mono text-atlas-muted w-8 text-right">
-                      {Math.round(op * 100)}%
-                    </span>
-                  </div>
                 )}
               </div>
             );
@@ -245,59 +226,27 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
         </div>
       </div>
 
-      {/* Controls & keyboard shortcuts (below layers) */}
-      <div className="rounded-md border border-atlas-border/80 bg-atlas-panel p-2.5 space-y-1.5 text-xs">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-atlas-muted">
-          Controls &amp; shortcuts
-        </div>
-        <div className="space-y-1 text-atlas-muted">
-          <div className="flex items-center justify-between gap-1.5">
-            <span>Rotate 3D</span>
-            <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-[11px] text-atlas-ink">
-              ←↑↓→
-            </kbd>
+      <div className="relative text-xs text-atlas-muted">
+        <details onToggle={(e) => e.currentTarget.open && e.currentTarget.scrollIntoView({ block: 'nearest' })}>
+          <summary className="w-fit cursor-pointer py-1 hover:text-atlas-ink">Shortcuts</summary>
+          <div className="mt-1 space-y-1 rounded-md border border-atlas-border/80 bg-atlas-panel p-2.5">
+            {SHORTCUTS.map(([action, keys]) => (
+              <div key={action} className="flex items-center justify-between gap-1.5">
+                <span>{action}</span>
+                <span className="inline-flex items-center gap-1">
+                  {keys.map((key) => (
+                    <kbd key={key} className="rounded border border-atlas-border bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-[11px] text-atlas-ink">
+                      {key}
+                    </kbd>
+                  ))}
+                </span>
+              </div>
+            ))}
           </div>
-          <div className="flex items-center justify-between gap-1.5">
-            <span>Move around</span>
-            <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-[11px] text-atlas-ink">
-              WASD
-            </kbd>
-          </div>
-          <div className="flex items-center justify-between gap-1.5">
-            <span>Zoom in / out</span>
-            <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-[11px] text-atlas-ink">
-              Q / E
-            </kbd>
-          </div>
-          <div className="flex items-center justify-between gap-1.5">
-            <span>Select several</span>
-            <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-[11px] text-atlas-ink">
-              Shift+click
-            </kbd>
-          </div>
-          <div className="flex items-center justify-between gap-1.5">
-            <span>Hide · Undo</span>
-            <span className="inline-flex items-center gap-1">
-              <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-[11px] text-atlas-ink">
-                H
-              </kbd>
-              <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-[11px] text-atlas-ink">
-                U
-              </kbd>
-            </span>
-          </div>
-          <div className="flex items-center justify-between gap-1.5">
-            <span>Views · Clear</span>
-            <span className="inline-flex items-center gap-1">
-              <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1 py-0.5 font-mono text-[11px] text-atlas-ink">
-                1–4
-              </kbd>
-              <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1 py-0.5 font-mono text-[11px] text-atlas-ink">
-                Esc
-              </kbd>
-            </span>
-          </div>
-        </div>
+        </details>
+        <button type="button" onClick={onOpenCredits} className="absolute right-0 top-0 py-1 underline underline-offset-2 hover:text-atlas-ink">
+          Model credits
+        </button>
       </div>
     </div>
   );
