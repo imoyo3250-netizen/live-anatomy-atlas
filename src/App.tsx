@@ -1173,7 +1173,16 @@ export default function App() {
     <div className="h-screen supports-[height:100dvh]:h-dvh w-screen flex flex-col overflow-hidden bg-atlas-paper text-atlas-ink">
       {/* Top Header */}
       <header className="relative h-12 shrink-0 border-b border-atlas-border bg-atlas-panel px-3 sm:px-4 flex items-center justify-between gap-2 z-30">
-        <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex items-center gap-3 min-w-0">
+          <a
+            href="https://musi.live/"
+            target="_blank"
+            rel="noopener"
+            className="hidden min-[680px]:inline-flex shrink-0 items-center gap-2 pr-3 border-r border-atlas-border text-base leading-6 font-semibold tracking-tight whitespace-nowrap text-atlas-ink"
+          >
+            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#C26B4A]" />
+            musi.live
+          </a>
           <h1 className="font-serif text-base sm:text-lg font-semibold tracking-tight truncate">
             Live Anatomy Atlas
           </h1>
@@ -1226,16 +1235,6 @@ export default function App() {
             <Info className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Credits</span>
           </button>
-
-          <a
-            href="https://musi.live/"
-            target="_blank"
-            rel="noopener"
-            className="hidden sm:inline-flex items-center gap-2 ml-2 text-base font-semibold tracking-tight whitespace-nowrap text-atlas-ink"
-          >
-            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#C26B4A]" />
-            musi.live
-          </a>
         </div>
       </header>
 
