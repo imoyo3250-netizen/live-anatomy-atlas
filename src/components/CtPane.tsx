@@ -25,6 +25,10 @@ interface CtPaneProps {
   onRetry: () => void;
   /** Structures to number in this region, the most important first. */
   names: string[];
+  /** Numbers for those names agreed with the scan beside this one. */
+  numbers?: Map<string, number>;
+  /** Who was scanned, when it is not simply someone other than the model. */
+  person?: string;
   /** The scan is of a woman who gave her body to science. */
   isDonor?: boolean;
   /** Set when the scan is an MRI: what it is and who was scanned. */
@@ -68,6 +72,8 @@ export const CtPane: React.FC<CtPaneProps> = ({
   failed,
   onRetry,
   names,
+  numbers,
+  person,
   isDonor = false,
   mriTitle,
   outlinedBy = isDonor ? 'AI and software' : 'software',
@@ -169,7 +175,8 @@ export const CtPane: React.FC<CtPaneProps> = ({
   const keyRows = !hasNames ? 0 : showsNames ? (isSmall ? 2 : 3) : 1;
   const top = isSmall ? 34 : 40;
   // A selection can bring a message with a button, which stands taller than the plain line
-  const footer = (isSmall ? 28 : 48) + (selectedName ? 10 : 0);
+  // In a narrow pane the last line wraps
+  const footer = (isSmall ? 28 : size.width < 430 ? 62 : 48) + (selectedName ? 10 : 0);
   const bottom = footer + keyRows * KEY_ROW;
   const fit = slice
     ? Math.min((size.width - 36) / slice.width, (size.height - top - bottom) / slice.height)
@@ -189,7 +196,8 @@ export const CtPane: React.FC<CtPaneProps> = ({
 
   const isAboveSacrum = axis === 'axial' && Boolean(scan?.level[index]) && scan!.level[index] !== 'sacrum';
   const marks = useMemo(() => {
-    if (!scan || !slice || !outlines || !showsNames) return [];
+    // Not measured yet, as when the pane opens with a scan already loaded
+    if (!scan || !slice || !outlines || !showsNames || size.width === 0) return [];
     const pen = document.createElement('canvas').getContext('2d')!;
     pen.font = `500 11px ${getComputedStyle(boxRef.current!).fontFamily}`;
     const tagHalf = tagSpot && Math.min(96, pen.measureText(selectedName ?? '').width * 0.6 + 8);
@@ -201,8 +209,9 @@ export const CtPane: React.FC<CtPaneProps> = ({
       rowWidth: size.width - 20,
       reserved: HIDE_WIDTH,
       measure: (name) => Math.ceil(pen.measureText(name).width) + 30,
+      numbers,
     });
-  }, [scan, slice, outlines, showsNames, names, isAboveSacrum, left, down, scale, isSmall, top, bottom, keyRows, size, hasTag, tagSpot?.left, tagSpot?.top, selectedName]);
+  }, [scan, slice, outlines, showsNames, names, numbers, isAboveSacrum, left, down, scale, isSmall, top, bottom, keyRows, size, hasTag, tagSpot?.left, tagSpot?.top, selectedName]);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -466,6 +475,8 @@ export const CtPane: React.FC<CtPaneProps> = ({
         <span className={`text-[11px] text-[#C9C1B2] ${isSmall && (hasMessage || !(main && note && outlineMode !== 'none')) ? 'hidden' : ''}`}>
           {main && note && outlineMode !== 'none'
             ? note
+            : person
+            ? person
             : isDonor
             ? 'A female body donor, not the model'
             : `A different person from the model${scan?.isTurned ? ', cut at the angle his hand lies' : ''}`}

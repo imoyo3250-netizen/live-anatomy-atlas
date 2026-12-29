@@ -14,6 +14,10 @@ interface CompareBarProps {
   hasMri: boolean;
   /** The MRI is the scan beside the model now. */
   showsMri: boolean;
+  /** The window has room for the model and both scans. */
+  fitsBoth: boolean;
+  /** Both scans are beside the model now. */
+  showsBoth: boolean;
   /** The one direction the MRI can be cut in, if it has only one. */
   mriOnly?: SliceAxis;
   /** Which picture a phone shows; wider screens always show both. */
@@ -23,7 +27,7 @@ interface CompareBarProps {
 }
 
 /** One set of slice controls for the model and the scan beside it. */
-export const CompareBar: React.FC<CompareBarProps> = ({ slice, extent, hasMri, showsMri, mriOnly, pane, onChangePane, onChange }) => {
+export const CompareBar: React.FC<CompareBarProps> = ({ slice, extent, hasMri, showsMri, fitsBoth, showsBoth, mriOnly, pane, onChangePane, onChange }) => {
   const direction = SLICE_DIRECTIONS.find((d) => d.id === slice.axis)!;
   const axis = SLICE_AXES[slice.axis].normal;
   const min = extent?.min[axis] ?? 0;
@@ -32,6 +36,10 @@ export const CompareBar: React.FC<CompareBarProps> = ({ slice, extent, hasMri, s
   const group = 'inline-flex shrink-0 rounded-md border border-atlas-border p-0.5';
   const choice = (isOn: boolean, onColour = 'bg-atlas-ink text-atlas-panel') =>
     `rounded px-2 py-1.5 rails:py-1 font-medium transition-colors ${isOn ? onColour : 'text-atlas-muted hover:text-atlas-ink'}`;
+
+  const isTied = (showsMri || showsBoth) && mriOnly !== undefined;
+  /** Turns to the only direction the MRI has. */
+  const forMri = mriOnly && mriOnly !== slice.axis ? { axis: mriOnly, position: null } : {};
 
   return (
     <div
@@ -47,14 +55,14 @@ export const CompareBar: React.FC<CompareBarProps> = ({ slice, extent, hasMri, s
           Slice
         </button>
         {(hasMri ? [false, true] : [false]).map((mri) => {
-          const isOn = !hasMri || mri === showsMri;
+          const isOn = !showsBoth && (!hasMri || mri === showsMri);
           return (
             <button
               key={String(mri)}
               type="button"
               aria-pressed={isOn}
               onClick={() =>
-                !isOn && onChange({ ...slice, mri, ...(mri && mriOnly && mriOnly !== slice.axis && { axis: mriOnly, position: null }) })
+                !isOn && onChange({ ...slice, mri, bothScans: false, ...(mri && forMri) })
               }
               className={choice(isOn, 'bg-atlas-ochreLink text-white')}
             >
@@ -63,6 +71,18 @@ export const CompareBar: React.FC<CompareBarProps> = ({ slice, extent, hasMri, s
             </button>
           );
         })}
+        {hasMri && fitsBoth && (
+          <button
+            type="button"
+            aria-pressed={showsBoth}
+            title="Compare with the CT and the MRI together"
+            onClick={() => !showsBoth && onChange({ ...slice, mri: false, bothScans: true, ...forMri })}
+            className={choice(showsBoth, 'bg-atlas-ochreLink text-white')}
+          >
+            CT + MRI
+            {showsBoth && <BetaTag isOn />}
+          </button>
+        )}
       </div>
       <div role="group" aria-label="Pictures" className={`${group} rails:hidden`}>
         {(
@@ -91,8 +111,8 @@ export const CompareBar: React.FC<CompareBarProps> = ({ slice, extent, hasMri, s
           <button
             key={d.id}
             type="button"
-            disabled={showsMri && mriOnly !== undefined && d.id !== mriOnly}
-            title={showsMri && mriOnly !== undefined && d.id !== mriOnly ? 'This MRI has no view from here. The CT does.' : undefined}
+            disabled={isTied && d.id !== mriOnly}
+            title={isTied && d.id !== mriOnly ? 'This MRI has no view from here. The CT does.' : undefined}
             aria-pressed={d.id === slice.axis}
             onClick={() => d.id !== slice.axis && onChange({ ...slice, axis: d.id, position: null })}
             className={`${choice(d.id === slice.axis)} disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-atlas-muted`}

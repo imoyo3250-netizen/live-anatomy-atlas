@@ -32,3 +32,25 @@ describe('selected side', () => {
     expect(isSameSelection(left, { ...left, side: 'r' })).toBe(true);
   });
 });
+
+describe('scans in a shared link', () => {
+  const link = (slice: object, scope: 'thorax' | 'whole-body') => {
+    vi.stubGlobal('window', { location: { origin: 'http://localhost', pathname: '/', search: '' } });
+    const url = buildShareableUrl({
+      selection: [], scope, visibleLayers: {} as never, showAttachments: false, isolated: false, camera: null,
+      slice: { axis: 'axial', position: 1.2, flipped: false, flat: true, thick: false, ct: true, ...slice },
+    });
+    return parseViewFromUrl(new URL(url).search).slice;
+  };
+
+  it('keeps the CT, the MRI or both', () => {
+    expect(link({ bothScans: true }, 'thorax')).toMatchObject({ ct: true, bothScans: true });
+    expect(link({ mri: true }, 'thorax')).toMatchObject({ ct: true, mri: true });
+    expect(link({}, 'thorax')?.bothScans).toBeUndefined();
+  });
+
+  it('is the CT alone where there is no MRI', () => {
+    expect(link({ bothScans: true }, 'whole-body')).toMatchObject({ ct: true });
+    expect(link({ bothScans: true }, 'whole-body')?.bothScans).toBeUndefined();
+  });
+});

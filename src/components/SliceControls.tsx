@@ -19,6 +19,12 @@ export const SLICE_DIRECTIONS: Array<{ id: SliceAxis; label: string; low: string
   { id: 'sagittal', label: 'Sagittal', low: 'Right', high: 'Left' },
 ];
 
+const SCANS = [
+  { id: 'ct', label: 'CT', title: 'Compare with a real CT scan', mri: false, bothScans: false },
+  { id: 'mri', label: 'MRI', title: 'Compare with a real MRI', mri: true, bothScans: false },
+  { id: 'both', label: 'CT + MRI', title: 'Compare with the CT and the MRI together', mri: false, bothScans: true },
+];
+
 interface SliceControlsProps {
   slice: SliceState;
   extent: SliceExtent | null;
@@ -26,6 +32,8 @@ interface SliceControlsProps {
   level: string | null;
   /** The region has an MRI as well as a CT. */
   hasMri?: boolean;
+  /** The window has room for the model and both scans. */
+  fitsBoth?: boolean;
   /** The one direction the MRI can be cut in, if it has only one. */
   mriOnly?: SliceAxis;
   onChange: (next: SliceState) => void;
@@ -39,6 +47,7 @@ export const SliceControls: React.FC<SliceControlsProps> = ({
   extent,
   level,
   hasMri = false,
+  fitsBoth = false,
   mriOnly,
   onChange,
   onFaceSlice,
@@ -68,7 +77,7 @@ export const SliceControls: React.FC<SliceControlsProps> = ({
           </div>
         )}
       </div>
-      <div className="slice-bar">
+      <div className={`slice-bar ${hasMri && fitsBoth ? 'slice-bar-wide' : ''}`}>
         <div className="flex flex-wrap items-center justify-between gap-1.5">
           <div role="group" aria-label="View" className="inline-flex rounded-md border border-atlas-border p-0.5">
             {[false, true].map((flat) => (
@@ -83,30 +92,33 @@ export const SliceControls: React.FC<SliceControlsProps> = ({
                 {flat ? 'Slice' : '3D'}
               </button>
             ))}
-            {(hasMri ? [false, true] : [false]).map((mri) => (
-              <button
-                key={mri ? 'mri' : 'ct'}
-                type="button"
-                aria-pressed={false}
-                title={`Compare with a real ${mri ? 'MRI' : 'CT scan'}`}
-                onClick={() =>
-                  onChange({
-                    ...slice,
-                    flat: true,
-                    thick: false,
-                    flipped: false,
-                    ct: true,
-                    mri,
-                    ...(mri && mriOnly && mriOnly !== slice.axis && { axis: mriOnly, position: null }),
-                  })
-                }
-                className={choice(false)}
-              >
-                {mri ? 'MRI' : 'CT'}
-                {/* With two scans there is room for the tag only beside the one that is open */}
-                {!hasMri && <BetaTag />}
-              </button>
-            ))}
+            {SCANS.filter((scan) => hasMri || scan.id === 'ct').map(({ id, label, title, mri, bothScans }) =>
+              bothScans && !fitsBoth ? null : (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={false}
+                  title={title}
+                  onClick={() =>
+                    onChange({
+                      ...slice,
+                      flat: true,
+                      thick: false,
+                      flipped: false,
+                      ct: true,
+                      mri,
+                      bothScans,
+                      ...((mri || bothScans) && mriOnly && mriOnly !== slice.axis && { axis: mriOnly, position: null }),
+                    })
+                  }
+                  className={choice(false)}
+                >
+                  {label}
+                  {/* With more than one scan there is room for the tag only beside the one that is open */}
+                  {!hasMri && <BetaTag />}
+                </button>
+              )
+            )}
           </div>
           <div className="flex items-center gap-1">
             {slice.flat ? (

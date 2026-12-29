@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import rawMeta from '../../public/ct/depict-044/meta.json';
 import { REGION_OPTIONS } from '../types/anatomy';
-import { findDeepestPoints, getCtNames, markCtSlice, shortCtName, type MarkLayout } from './ctNames';
-import { getCtSource, matchCtToFemale, type CtScan, type CtSlice } from './ctScan';
+import { findDeepestPoints, getCtNames, markCtSlice, shortCtName, type MarkLayout, shareCtNames } from './ctNames';
+import { findCtLabels, getCtSource, matchCtToFemale, type CtScan, type CtSlice } from './ctScan';
 
 const meta = rawMeta as unknown as Parameters<typeof matchCtToFemale>[0];
 const his = meta as CtScan;
@@ -112,4 +112,26 @@ describe('names on the CT', () => {
     expect(shortCtName('Colon', true)).toBe('Colon');
     expect(shortCtName('Colon', false)).toBe('Colon and rectum');
   });
+});
+
+describe('numbers shared by two scans', () => {
+  const scan = (levels: Record<string, [number, number]>) =>
+    ({ labels: Object.entries(levels).map(([name, [lo, hi]]) => ({ name, lo: [0, 0, lo], hi: [9, 9, hi] })) }) as unknown as CtScan;
+  const ct = { scan: scan({ Liver: [0, 9], Heart: [5, 9], Aorta: [0, 9], Colon: [0, 2] }), index: 6, names: ['Heart', 'Liver', 'Aorta', 'Colon'] };
+  const mri = { scan: scan({ Sternum: [0, 9], Aorta: [0, 9], Heart: [0, 9] }), index: 3, names: ['Heart', 'Sternum', 'Aorta'] };
+
+  it('starts with what both show, then takes turns, then what this slice misses', () => {
+    const { names, numbers } = shareCtNames('axial', [ct, mri]);
+    expect(names).toEqual(['Heart', 'Aorta', 'Liver', 'Sternum', 'Colon']);
+    expect([...numbers.values()]).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it('works while a scan is still loading', () => {
+    expect(shareCtNames('axial', [ct, { scan: null, index: -1, names: mri.names }]).names.slice(0, 3)).toEqual(['Heart', 'Liver', 'Aorta']);
+  });
+});
+
+it('outlines the aorta for a card that also holds a branch with an outline of its own', () => {
+  const found = findCtLabels(his, new Set(['Ascending aorta', 'Aortic arch', 'Thoracic aorta', 'Brachiocephalic trunk']));
+  expect(found.map((l) => his.labels[l - 1]!.name).sort()).toEqual(['Aorta', 'Brachiocephalic trunk']);
 });

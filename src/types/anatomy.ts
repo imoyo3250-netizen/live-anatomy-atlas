@@ -57,6 +57,8 @@ export interface SliceState {
   ct?: boolean;
   /** Show the region's MRI there instead of the CT. Kept when a region has none, which then shows its CT. */
   mri?: boolean;
+  /** Show the CT and the MRI together, where the region has both and the window has room. */
+  bothScans?: boolean;
 }
 
 export type LimbSide = 'left' | 'both' | 'right';

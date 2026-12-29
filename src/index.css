@@ -92,6 +92,9 @@
   .slice-bar {
     @apply mx-auto w-[22rem] space-y-2;
   }
+  .slice-bar-wide {
+    @apply w-[26rem];
+  }
   .slice-direction {
     @apply px-2;
   }

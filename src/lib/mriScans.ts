@@ -20,6 +20,8 @@ export interface MriScan {
   up?: Record<'male' | 'female', [number, number]>;
   /** One scan shown in several regions, each cut to the heights of its CT. */
   perRegion?: true;
+  /** The CT beside it is of the same person. */
+  sameAsCt?: true;
 }
 
 type MriScans = Partial<Record<ViewScope, MriScan>>;
@@ -61,8 +63,8 @@ const ABDOMEN = [
   ...both('piriformis muscle'), ...both('obturator internus'), 'Heart',
 ];
 /** Chest to hips of one person, shown in two regions. */
-const trunk = (source: string, title: string): MriScans => {
-  const scan = { source, title, outlinedBy: 'software', perRegion: true } as const;
+const trunk = (source: string, title: string, sameAsCt?: true): MriScans => {
+  const scan = { source, title, outlinedBy: 'software', perRegion: true, sameAsCt } as const;
   return { thorax: { ...scan, names: THORAX }, 'abdomen-pelvis': { ...scan, names: ABDOMEN } };
 };
 
@@ -113,7 +115,7 @@ const SHARED: MriScans = {
 export const MRI_BY_BODY: Record<'male' | 'female', MriScans> = {
   male: {
     ...SHARED,
-    ...trunk('depict-044-male', 'Real MRI (T1, fat dark), healthy man'),
+    ...trunk('depict-044-male', 'Real MRI (T1, fat dark), healthy man', true),
     'pelvis-perineum': { source: 'pelvic-atlas-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software and doctors', names: PELVIS },
     'back-spine': { source: 'fudan-spine-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software', names: SPINE, only: 'sagittal' },
   },

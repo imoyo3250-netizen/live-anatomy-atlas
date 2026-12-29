@@ -48,16 +48,17 @@ import {
   resolveSelectionHighlights,
 } from './lib/anatomyGraph';
 import { SLICE_AXES } from './lib/sliceAxes';
-import { loadCtScan, getCtSource, getCtView, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, widenCtView, type CtLabel, type CtScan, type CtWindow } from './lib/ctScan';
+import { fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, type CtLabel, type CtScan, type CtWindow } from './lib/ctScan';
 import { MRI_SCANS } from './lib/mriScans';
 import { getSpineLevel, levelCaption, levelRange } from './lib/spineLevels';
-import { RAILS_WITH_HEIGHT } from './lib/layout';
+import { FITS_THREE_PICTURES, RAILS_WITH_HEIGHT } from './lib/layout';
 import { useMediaQuery } from './lib/useMediaQuery';
 import { useMusclesInKneeSlice, useRegionView } from './lib/useRegionView';
 import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
 import { getLimbView, isSameLimb, keepSide } from './lib/limbViews';
 import { correctName } from './lib/partNames';
-import { getCtNames } from './lib/ctNames';
+import { shareCtNames } from './lib/ctNames';
+import { useRegionScan, type RegionScan } from './lib/useRegionScan';
 import { getCtRegion, getStartWindow } from './lib/ctRegions';
 import { getScopeForMeshes, type SearchResult } from './lib/search';
 import { CARRIED, IS_FEMALE, carryAcross } from './data/body';
@@ -232,26 +233,37 @@ export default function App() {
   const isTabletWide = useMediaQuery('(max-width: 1279px)');
   const tucksLayers = comparesCt && isTabletWide;
   const [tuckedLayersOpen, setTuckedLayersOpen] = useState(false);
-  const layersOpen = tucksLayers ? tuckedLayersOpen : desktopLayersOpen;
   useEffect(() => {
     if (!tucksLayers) setTuckedLayersOpen(false);
   }, [tucksLayers]);
   const mriScan = MRI_SCANS[scope];
-  const showsMri = Boolean(slice?.mri && mriScan && (!mriScan.only || mriScan.only === slice.axis));
-  const ctSource = getCtSource(scope, showsMri);
-  const [ctScans, setCtScans] = useState<Partial<Record<string, CtScan>>>({});
-  const wholeCtScan = ctScans[ctSource] ?? null;
+  const mriHasAxis = Boolean(mriScan && (!mriScan.only || mriScan.only === slice?.axis));
+  const fitsBothScans = useMediaQuery(FITS_THREE_PICTURES);
+  /** The CT and the MRI, both beside the model. */
+  const showsBoth = Boolean(comparesCt && fitsBothScans && slice?.bothScans && mriHasAxis);
+  const showsMri = Boolean(!showsBoth && slice?.mri && mriHasAxis);
+  // Three pictures need the width, so the side panels start closed and are as they were afterwards
+  const [openBesideBoth, setOpenBesideBoth] = useState({ layers: false, right: false });
+  useEffect(() => {
+    if (!showsBoth) setOpenBesideBoth({ layers: false, right: false });
+  }, [showsBoth]);
+  const layersOpen = showsBoth ? openBesideBoth.layers : tucksLayers ? tuckedLayersOpen : desktopLayersOpen;
+  const isRightOpen = showsBoth ? openBesideBoth.right : rightPanelOpen;
+  const toggleLayersPanel = () => {
+    if (showsBoth) setOpenBesideBoth((v) => ({ ...v, layers: !v.layers }));
+    else (tucksLayers ? setTuckedLayersOpen : setDesktopLayersOpen)((v) => !v);
+  };
+  const toggleRightPanel = () => {
+    if (showsBoth) setOpenBesideBoth((v) => ({ ...v, right: !v.right }));
+    else setRightPanelOpen((v) => !v);
+  };
   const selectedMeshes = useMemo(() => new Set(selection.flatMap(getSelectionMeshes)), [selection]);
-  const ctScan = useMemo(() => {
-    const view = wholeCtScan && getCtView(wholeCtScan, scope);
-    return view && widenCtView(view, findCtLabels(view, selectedMeshes));
-  }, [wholeCtScan, scope, selectedMeshes]);
-  const ctNames = useMemo(() => getCtNames(scope, showsMri), [scope, showsMri]);
+  const mainScan = useRegionScan(scope, showsMri, comparesCt, selectedMeshes);
+  const secondScan = useRegionScan(scope, true, showsBoth, selectedMeshes);
   /** The contrast picked by hand holds until another region opens; the other side of a limb is the same region. */
   const ctRegionName = getLimbView(scope)?.limb.label ?? scope;
   const [pickedWindow, setPickedWindow] = useState<{ region: string; window: CtWindow | null }>({ region: ctRegionName, window: null });
   if (pickedWindow.region !== ctRegionName) setPickedWindow({ region: ctRegionName, window: null });
-  const [ctFailed, setCtFailed] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
 
@@ -604,18 +616,6 @@ export default function App() {
     setQuizAnswers({});
   }, []);
 
-  useEffect(() => {
-    if (!comparesCt || wholeCtScan || ctFailed) return;
-    let wanted = true;
-    loadCtScan(ctSource).then(
-      (scan) => wanted && setCtScans((prev) => ({ ...prev, [ctSource]: scan })),
-      () => wanted && setCtFailed(true)
-    );
-    return () => {
-      wanted = false;
-    };
-  }, [comparesCt, wholeCtScan, ctSource, ctFailed]);
-
   const sliceAxis = slice?.axis ?? 'axial';
   const sliceNormal = SLICE_AXES[sliceAxis].normal;
   const slicePosition = sliceExtent
@@ -630,10 +630,19 @@ export default function App() {
       ? getSpineLevel(slicePosition)
       : null;
   const ctRegion = getCtRegion(scope, sliceAxis);
-  const ctIndex =
-    ctScan && slicePosition !== null
-      ? Math.round(toCtSlice(ctScan, sliceAxis, slicePosition))
-      : -1;
+  const scanIndex = (scan: CtScan | null) =>
+    scan && slicePosition !== null ? Math.round(toCtSlice(scan, sliceAxis, slicePosition)) : -1;
+  const [mainIndex, secondIndex] = [scanIndex(mainScan.scan), scanIndex(secondScan.scan)];
+  const shared = useMemo(
+    () =>
+      showsBoth
+        ? shareCtNames(sliceAxis, [
+            { scan: mainScan.scan, index: mainIndex, names: mainScan.names },
+            { scan: secondScan.scan, index: secondIndex, names: secondScan.names },
+          ])
+        : null,
+    [showsBoth, sliceAxis, mainScan.scan, mainScan.names, mainIndex, secondScan.scan, secondScan.names, secondIndex]
+  );
   const handlePrint = () =>
     setPrintJob({
       parts: getShownPartsRef.current?.(selectedMeshes) ?? [],
@@ -651,28 +660,26 @@ export default function App() {
 
   /** Nearest cut through the selection on the model when the current slice misses it, otherwise null. */
   const missedOnModel = useMemo(() => {
-    if (!comparesCt || !ctScan || slicePosition === null) return null;
-    const parts = findCtLabels(ctScan, selectedMeshes)
-      .flatMap((l) => ctScan.labels[l - 1]!.parts)
+    if (!comparesCt || slicePosition === null) return null;
+    const parts = [mainScan.scan, showsBoth ? secondScan.scan : null]
+      .flatMap((scan) => (scan ? findCtLabels(scan, selectedMeshes).flatMap((l) => scan.labels[l - 1]!.parts) : []))
       .filter((p) => selectedMeshes.has(p.mesh));
     if (parts.length === 0 || parts.some((p) => partReaches(p, sliceAxis, slicePosition))) return null;
     const cuts = parts.map((part) => ({ part, cut: nearestCut(part, sliceAxis, slicePosition) }));
     return cuts.sort((a, b) => Math.abs(a.cut - slicePosition) - Math.abs(b.cut - slicePosition))[0];
-  }, [comparesCt, ctScan, slicePosition, selectedMeshes, sliceAxis]);
+  }, [comparesCt, showsBoth, mainScan.scan, secondScan.scan, slicePosition, selectedMeshes, sliceAxis]);
 
   const elsewhereOnModel =
     spineLevel && missedOnModel
       ? levelRange(getSpineLevel(missedOnModel.part.hi[1]), getSpineLevel(missedOnModel.part.lo[1]), spineLevel)
       : '';
 
-  /** The model and the scan always stay at the same level. */
+  /** The model and its scans always stay at the same level. */
   const moveBothTo = (next: number) => {
     if (!sliceExtent) return;
     const position = Math.min(sliceExtent.max[sliceNormal], Math.max(sliceExtent.min[sliceNormal], next));
     setSlice((prev) => prev && { ...prev, position });
   };
-  const goToCtSlice = (index: number) => ctScan && moveBothTo(fromCtSlice(ctScan, sliceAxis, index));
-
   const handleScrollCt = (pixels: number) => {
     if (slicePosition !== null) moveBothTo(slicePosition - pixels * 0.00005);
   };
@@ -1099,6 +1106,46 @@ export default function App() {
     (!quizVisual.active && highlight.xrayNerveMeshBases.size > 0) ||
     (quizVisual.active && quizVisual.answered && !quizVisual.pins);
 
+  const scanPane = ({ source, scan, failed, retry, names }: RegionScan, index: number, isMri: boolean) => (
+    <CtPane
+      key={showsBoth && isMri ? 'second' : 'main'}
+      scan={scan}
+      failed={failed}
+      onRetry={retry}
+      names={shared?.names ?? names}
+      numbers={shared?.numbers}
+      person={
+        showsBoth && isMri
+          ? mriScan!.sameAsCt
+            ? 'The same man as on the CT, on a separate scan, so levels may differ'
+            : 'A different person from the model and from the CT'
+          : undefined
+      }
+      isDonor={!isMri && source !== 'depict-044'}
+      isNarrow={isMri && Boolean(mriScan!.only)}
+      mriTitle={isMri ? mriScan!.title : undefined}
+      outlinedBy={isMri ? mriScan!.outlinedBy : undefined}
+      ctWindow={pickedWindow.window ?? getStartWindow(scope)}
+      onChangeWindow={(window) => setPickedWindow({ region: ctRegionName, window })}
+      axis={sliceAxis}
+      index={index}
+      isWaiting={slicePosition === null}
+      selectedMeshes={selectedMeshes}
+      selectedName={selectedName}
+      hoveredMesh={hoveredMeshName}
+      onPick={handlePickCt}
+      onHover={setHoveredMeshName}
+      onGoTo={(next) => scan && moveBothTo(fromCtSlice(scan, sliceAxis, next))}
+      onScroll={handleScrollCt}
+      missing={ctRegion?.missing}
+      goToLabel={ctRegion?.goTo}
+      onGoToCovered={() =>
+        ctRegion?.start !== undefined ? moveBothTo(ctRegion.start) : handleChangeScope('abdomen-pelvis')
+      }
+      className={showsBoth && isMri ? 'border-l border-white/30' : comparePane === 'model' ? 'phone:hidden' : ''}
+    />
+  );
+
   const layersToggle = (
     <CollapseButton
       ref={layersToggleRef}
@@ -1106,7 +1153,7 @@ export default function App() {
       panel="layers"
       open={layersOpen}
       onToggle={() => {
-        (tucksLayers ? setTuckedLayersOpen : setDesktopLayersOpen)((v) => !v);
+        toggleLayersPanel();
         // The button moves to the strip and back, so keyboard users are taken along with it
         requestAnimationFrame(() => layersToggleRef.current?.focus());
       }}
@@ -1273,6 +1320,8 @@ export default function App() {
               extent={sliceExtent}
               hasMri={Boolean(mriScan)}
               showsMri={showsMri}
+              fitsBoth={fitsBothScans}
+              showsBoth={showsBoth}
               mriOnly={mriScan?.only}
               pane={comparePane}
               onChangePane={setComparePane}
@@ -1391,6 +1440,7 @@ export default function App() {
                   extent={sliceExtent}
                   level={spineLevel}
                   hasMri={Boolean(mriScan)}
+                  fitsBoth={fitsBothScans}
                   mriOnly={mriScan?.only}
                   onChange={handleChangeSlice}
                   onFaceSlice={() => triggerPreset('slice-facing')}
@@ -1540,36 +1590,8 @@ export default function App() {
             </div>
           </div>
 
-          {comparesCt && (
-            <CtPane
-              scan={ctScan}
-              failed={ctFailed}
-              onRetry={() => setCtFailed(false)}
-              names={ctNames}
-              isDonor={!showsMri && ctSource !== 'depict-044'}
-              isNarrow={showsMri && Boolean(mriScan!.only)}
-              mriTitle={showsMri ? mriScan!.title : undefined}
-              outlinedBy={showsMri ? mriScan!.outlinedBy : undefined}
-              ctWindow={pickedWindow.window ?? getStartWindow(scope)}
-              onChangeWindow={(window) => setPickedWindow({ region: ctRegionName, window })}
-              axis={sliceAxis}
-              index={ctIndex}
-              isWaiting={slicePosition === null}
-              selectedMeshes={selectedMeshes}
-              selectedName={selectedName}
-              hoveredMesh={hoveredMeshName}
-              onPick={handlePickCt}
-              onHover={setHoveredMeshName}
-              onGoTo={goToCtSlice}
-              onScroll={handleScrollCt}
-              missing={ctRegion?.missing}
-              goToLabel={ctRegion?.goTo}
-              onGoToCovered={() =>
-                ctRegion?.start !== undefined ? moveBothTo(ctRegion.start) : handleChangeScope('abdomen-pelvis')
-              }
-              className={comparePane === 'model' ? 'phone:hidden' : ''}
-            />
-          )}
+          {comparesCt && scanPane(mainScan, mainIndex, showsMri)}
+          {showsBoth && scanPane(secondScan, secondIndex, true)}
           </div>
 
           {/* Mobile Bottom Sheet */}
@@ -1690,15 +1712,15 @@ export default function App() {
         <aside
           aria-label="Facts, Nerve map, and Quiz sidebar"
           className={`hidden rails:flex rails:flex-col shrink-0 border-l border-atlas-border bg-atlas-panel transition-all duration-200 ${
-            !rightPanelOpen ? 'w-12' : activeTab === 'nerve-map' ? 'w-[450px] lg:w-[510px]' : 'w-96'
+            !isRightOpen ? 'w-12' : activeTab === 'nerve-map' ? 'w-[450px] lg:w-[510px]' : 'w-96'
           }`}
         >
           <div
             className={`shrink-0 min-h-[51px] pt-3 pb-2.5 border-b border-atlas-border flex items-center gap-3.5 ${
-              rightPanelOpen ? 'pl-4 pr-2' : 'justify-center'
+              isRightOpen ? 'pl-4 pr-2' : 'justify-center'
             }`}
           >
-            {rightPanelOpen && (
+            {isRightOpen && (
               <>
                 <h2 className="pb-1 pr-3.5 border-r border-atlas-border font-serif text-lg leading-6 font-semibold whitespace-nowrap text-atlas-ink">
                   MRCS Prep
@@ -1749,19 +1771,19 @@ export default function App() {
             <CollapseButton
               side="right"
               panel="MRCS Prep"
-              open={rightPanelOpen}
-              onToggle={() => setRightPanelOpen((v) => !v)}
-              className={`-my-1 ${rightPanelOpen ? 'ml-auto' : ''}`}
+              open={isRightOpen}
+              onToggle={toggleRightPanel}
+              className={`-my-1 ${isRightOpen ? 'ml-auto' : ''}`}
             />
           </div>
-          {!rightPanelOpen && (
+          {!isRightOpen && (
             <span className="mt-4 self-center font-serif text-base font-semibold text-atlas-ink [writing-mode:vertical-rl]">
               MRCS Prep
             </span>
           )}
 
           {/* Only hidden while closed, so whatever was open in it is still open afterwards */}
-          <div className={`flex-1 overflow-y-auto p-4 atlas-scroll ${rightPanelOpen ? '' : 'hidden'}`}>
+          <div className={`flex-1 overflow-y-auto p-4 atlas-scroll ${isRightOpen ? '' : 'hidden'}`}>
             {activeTab === 'facts' ? (
               <FactsPanel
                 scope={scope}

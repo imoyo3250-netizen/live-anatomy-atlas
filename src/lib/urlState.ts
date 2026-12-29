@@ -8,6 +8,9 @@ const VALID_SCOPES = new Set<string>([
   ...LIMB_REGIONS.flatMap((l) => Object.values(l.scopes)),
 ]);
 
+/** Slices with a real scan beside them: the CT, the MRI or both. */
+const SCAN_VIEWS = ['ct', 'mri', 'both'];
+
 export interface ParsedUrlState {
   /** Selected structures in click order; the last one is the active one. */
   selection?: SelectedItem[];
@@ -84,15 +87,16 @@ export function parseViewFromUrl(search: string): ParsedUrlState {
     if (axis === 'axial' || axis === 'coronal' || axis === 'sagittal') {
       const height = position ? Number(position) : NaN;
       // Links made before the flat view existed have no `view` and open in 3D
-      const flat = view === 'flat' || view === '5mm' || view === 'ct' || view === 'mri';
+      const flat = view === 'flat' || view === '5mm' || SCAN_VIEWS.includes(view);
       out.slice = {
         axis: axis as SliceAxis,
         position: Number.isFinite(height) ? height : null,
         flipped: side === '1' && !flat,
         flat,
         thick: view === '5mm',
-        ct: view === 'ct' || view === 'mri',
+        ct: SCAN_VIEWS.includes(view),
         ...(view === 'mri' && { mri: true }),
+        ...(view === 'both' && { bothScans: true }),
       };
     }
   }
@@ -144,8 +148,8 @@ export function buildShareableUrl(opts: {
   if (opts.isolated) params.set('iso', '1');
 
   if (opts.slice) {
-    const { axis, position, flipped, flat, thick, ct, mri } = opts.slice;
-    const view = ct ? (mri && MRI_SCANS[opts.scope] ? ',mri' : ',ct') : flat ? (thick ? ',5mm' : ',flat') : '';
+    const { axis, position, flipped, flat, thick, ct, mri, bothScans } = opts.slice;
+    const view = ct ? (!MRI_SCANS[opts.scope] ? ',ct' : bothScans ? ',both' : mri ? ',mri' : ',ct') : flat ? (thick ? ',5mm' : ',flat') : '';
     params.set('cut', `${axis},${position === null ? '' : position.toFixed(4)},${flipped ? 1 : 0}${view}`);
   }
 

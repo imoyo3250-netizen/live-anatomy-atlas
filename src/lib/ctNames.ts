@@ -1,5 +1,5 @@
-import type { ViewScope } from '../types/anatomy';
-import type { CtScan, CtSlice } from './ctScan';
+import type { SliceAxis, ViewScope } from '../types/anatomy';
+import { CT_AXIS, type CtScan, type CtSlice } from './ctScan';
 import { getLimbView } from './limbViews';
 import { MRI_SCANS } from './mriScans';
 
@@ -55,6 +55,24 @@ export function getCtNames(scope: ViewScope, wantsMri = false): string[] {
   if (wantsMri && mri) return mri.names;
   const limb = getLimbView(scope)?.limb.label;
   return [...new Set(limb ? LIMB_NAMES[limb] : REGION_NAMES[scope])];
+}
+
+/**
+ * One order and one set of numbers for two scans shown together, so a number means the same structure on both.
+ * What both scans show on this slice comes first; the rest takes turns.
+ */
+export function shareCtNames(axis: SliceAxis, scans: Array<{ scan: CtScan | null; index: number; names: string[] }>): { names: string[]; numbers: Map<string, number> } {
+  const along = CT_AXIS[axis];
+  const shown = scans.map(({ scan, index, names }) => {
+    const here = new Set(scan?.labels.filter((l) => l && l.lo[along] <= index && index <= l.hi[along]).map((l) => l!.name));
+    return names.filter((name) => here.has(name));
+  });
+  const common = shown[0].filter((name) => shown.every((list) => list.includes(name)));
+  const rest = shown.map((list) => list.filter((name) => !common.includes(name)));
+  const turns = Array.from({ length: Math.max(...rest.map((list) => list.length)) }, (_, i) => rest.flatMap((list) => list.slice(i, i + 1)));
+  // Names not on this slice stay at the end: the scans keep room for the key, so they do not change size while scrolling
+  const names = [...new Set([...common, ...turns.flat(), ...scans.flatMap((s) => s.names)])];
+  return { names, numbers: new Map(names.map((name, i) => [name, i + 1])) };
 }
 
 const LOBES: Record<string, string> = { Superior: 'upper', Middle: 'middle', Inferior: 'lower' };
@@ -128,6 +146,8 @@ export interface MarkLayout {
   reserved: number;
   /** Width of a name in the key, with its number and the gap after it. */
   measure: (name: string) => number;
+  /** Numbers agreed with another scan; without them the names are counted as they are placed. */
+  numbers?: Map<string, number>;
 }
 
 /** Slivers smaller than this many voxels are not worth a number. */
@@ -144,7 +164,7 @@ export function markCtSlice(
   areas: Map<number, { area: number }>,
   isAboveSacrum: boolean,
   toScreen: (point: { x: number; y: number }) => { x: number; y: number },
-  { radius, bounds, taken, rows, rowWidth, reserved, measure }: MarkLayout
+  { radius, bounds, taken, rows, rowWidth, reserved, measure, numbers }: MarkLayout
 ): CtMark[] {
   const points = findDeepestPoints(slice);
   const marks: CtMark[] = [];
@@ -203,7 +223,7 @@ export function markCtSlice(
     if (!spot) continue;
     [row, used] = [nextRow, nextUsed];
     boxes.push(boxAt(spot.x, spot.y, radius));
-    marks.push({ label, text: String(++number), name: short, ...spot, at, halfWidth: radius });
+    marks.push({ label, text: String(numbers?.get(name) ?? ++number), name: short, ...spot, at, halfWidth: radius });
   }
   // Elsewhere vertebrae take what room is left, and are dropped rather than moved
   if (!isSpine && names.length > 0) writeLevels(0);
