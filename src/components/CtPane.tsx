@@ -313,7 +313,8 @@ export const CtPane: React.FC<CtPaneProps> = ({
         }}
       />
 
-      <div className="pointer-events-none absolute left-2.5 top-2.5 font-medium">
+      {/* Stops short of the menus, so a long title wraps instead of running under them */}
+      <div className={`pointer-events-none absolute left-2.5 top-2.5 font-medium ${isMri ? 'right-[8.5rem]' : 'right-[14rem]'}`}>
         {mriTitle ?? `Real CT${isDonor ? ', female donor' : ''}`}
         <span className="font-normal">{levelCaption(level)}</span>
       </div>
