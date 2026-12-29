@@ -39,14 +39,22 @@ export const LAYER_META: Array<{ id: LayerId; label: string }> = [
 /** Names short enough to share a line with their slider. */
 const SHORT_LABELS: Partial<Record<LayerId, string>> = { ligaments: 'Joints' };
 
-const SHORTCUTS: Array<[string, string[]]> = [
-  ['Rotate 3D', ['←↑↓→']],
-  ['Move around', ['WASD']],
-  ['Zoom in / out', ['Q / E']],
-  ['Select several', ['Shift+click']],
-  ['Hide · Undo', ['H', 'U']],
-  ['Views · Clear', ['1–4', 'Esc']],
+/** Two to a line. */
+const SHORTCUTS = [
+  ['Rotate', '←↑↓→'],
+  ['Move', 'WASD'],
+  ['Zoom', 'Q / E'],
+  ['Views', '1–4'],
+  ['Hide', 'H'],
+  ['Undo', 'U'],
 ];
+
+const Shortcut = ({ action, keys, title }: { action: string; keys: string; title?: string }) => (
+  <div title={title} className="flex items-center justify-between gap-1.5 whitespace-nowrap">
+    <span>{action}</span>
+    <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1 font-mono text-[11px] leading-[17px] text-atlas-ink">{keys}</kbd>
+  </div>
+);
 
 const toggle = (on: boolean) =>
   `flex items-center gap-1.5 rounded-md border px-2.5 py-2 text-xs font-medium text-atlas-ink transition-colors ${
@@ -54,7 +62,7 @@ const toggle = (on: boolean) =>
   }`;
 
 /** The layer controls beside the 3D view on computers and tablets, small enough to show without scrolling. */
-export const LayersPanel: React.FC<LayersPanelProps & { onOpenCredits: () => void }> = ({
+export const LayersPanel: React.FC<LayersPanelProps> = ({
   scope,
   visibleLayers,
   layerOpacity,
@@ -68,7 +76,6 @@ export const LayersPanel: React.FC<LayersPanelProps & { onOpenCredits: () => voi
   onToggleAttachments,
   onToggleSlice,
   onSwitchBody,
-  onOpenCredits,
 }) => {
   /** The layer being faded, which shows its percentage in place of its eye */
   const [fading, setFading] = useState<LayerId | null>(null);
@@ -226,28 +233,20 @@ export const LayersPanel: React.FC<LayersPanelProps & { onOpenCredits: () => voi
         </div>
       </div>
 
-      <div className="relative text-xs text-atlas-muted">
-        <details onToggle={(e) => e.currentTarget.open && e.currentTarget.scrollIntoView({ block: 'nearest' })}>
-          <summary className="w-fit cursor-pointer py-1 hover:text-atlas-ink">Shortcuts</summary>
-          <div className="mt-1 space-y-1 rounded-md border border-atlas-border/80 bg-atlas-panel p-2.5">
+      <details open className="text-xs text-atlas-muted">
+        <summary className="w-fit cursor-pointer py-1 hover:text-atlas-ink">Shortcuts</summary>
+        <div className="space-y-1 rounded-md border border-atlas-border/80 bg-atlas-panel px-2 py-1.5">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-1">
             {SHORTCUTS.map(([action, keys]) => (
-              <div key={action} className="flex items-center justify-between gap-1.5">
-                <span>{action}</span>
-                <span className="inline-flex items-center gap-1">
-                  {keys.map((key) => (
-                    <kbd key={key} className="rounded border border-atlas-border bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-[11px] text-atlas-ink">
-                      {key}
-                    </kbd>
-                  ))}
-                </span>
-              </div>
+              <Shortcut key={action} action={action} keys={keys} />
             ))}
           </div>
-        </details>
-        <button type="button" onClick={onOpenCredits} className="absolute right-0 top-0 py-1 underline underline-offset-2 hover:text-atlas-ink">
-          Model credits
-        </button>
-      </div>
+          <div className="flex justify-between">
+            <Shortcut action="Clear" keys="Esc" />
+            <Shortcut action="Select more" keys="⇧ click" title="Shift+click selects several parts" />
+          </div>
+        </div>
+      </details>
     </div>
   );
 };

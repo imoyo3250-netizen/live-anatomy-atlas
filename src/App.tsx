@@ -1244,7 +1244,7 @@ export default function App() {
               tucksLayers ? 'absolute inset-y-0 left-0 z-30 bg-atlas-panelSoft shadow-lg' : 'bg-atlas-panelSoft/55'
             }`}
           >
-            <LayersPanel {...layersProps} onOpenCredits={() => setCreditsOpen(true)} />
+            <LayersPanel {...layersProps} />
           </aside>
         )}
 

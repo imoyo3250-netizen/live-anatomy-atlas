@@ -24,7 +24,7 @@ function Harness({ phone }: { phone: boolean }) {
   return (
     <>
       <output>{Object.values(visible).filter(Boolean).length}</output>
-      {phone ? <PhoneLayersPanel {...props} onSelectStructure={none} onBrowseAll={none} /> : <LayersPanel {...props} onOpenCredits={none} />}
+      {phone ? <PhoneLayersPanel {...props} onSelectStructure={none} onBrowseAll={none} /> : <LayersPanel {...props} />}
     </>
   );
 }
