@@ -5,10 +5,6 @@ import {
   ChevronUp,
   Crosshair,
   Info,
-  PanelLeftClose,
-  PanelLeftOpen,
-  ChevronsRight,
-  ChevronsLeft,
   Share2,
   Tag,
 } from 'lucide-react';
@@ -16,6 +12,7 @@ import type { PrintPart } from './lib/printExport';
 import type { CameraPreset, QuizVisualState } from './components/AnatomyScene';
 import { BodyMap } from './components/BodyMap';
 import { SceneBoundary, SceneLoading } from './components/SceneStatus';
+import { CollapseButton } from './components/CollapseButton';
 import { CompareBar, type ComparePane } from './components/CompareBar';
 import { CreditsModal } from './components/CreditsModal';
 import { CtPane } from './components/CtPane';
@@ -210,6 +207,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<SidebarTab>('facts');
   const [desktopLayersOpen, setDesktopLayersOpen] = useState(true);
   const [rightPanelOpen, setRightPanelOpen] = useState(true);
+  const layersToggleRef = useRef<HTMLButtonElement>(null);
   /** On phones Layers and Facts share the 'facts' tab, so the rest of the app treats them alike */
   const [phoneLayersTab, setPhoneLayersTab] = useState(() => selection.length === 0);
   const phoneDragStart = useRef<number | null>(null);
@@ -1098,6 +1096,19 @@ export default function App() {
     (!quizVisual.active && highlight.xrayNerveMeshBases.size > 0) ||
     (quizVisual.active && quizVisual.answered && !quizVisual.pins);
 
+  const layersToggle = (
+    <CollapseButton
+      ref={layersToggleRef}
+      side="left"
+      panel="layers"
+      open={layersOpen}
+      onToggle={() => {
+        (tucksLayers ? setTuckedLayersOpen : setDesktopLayersOpen)((v) => !v);
+        // The button moves to the strip and back, so keyboard users are taken along with it
+        requestAnimationFrame(() => layersToggleRef.current?.focus());
+      }}
+    />
+  );
   const layersProps: LayersPanelProps = {
     scope,
     visibleLayers,
@@ -1163,20 +1174,6 @@ export default function App() {
       {/* Top Header */}
       <header className="relative h-12 shrink-0 border-b border-atlas-border bg-atlas-panel px-3 sm:px-4 flex items-center justify-between gap-2 z-30">
         <div className="flex items-center gap-2.5 min-w-0">
-          <button
-            type="button"
-            onClick={() => (tucksLayers ? setTuckedLayersOpen : setDesktopLayersOpen)((v) => !v)}
-            className="hidden rails:inline-flex items-center justify-center p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre"
-            title={layersOpen ? 'Hide layers panel' : 'Show layers panel'}
-            aria-label={layersOpen ? 'Hide layers panel' : 'Show layers panel'}
-          >
-            {layersOpen ? (
-              <PanelLeftClose className="w-4 h-4" />
-            ) : (
-              <PanelLeftOpen className="w-4 h-4" />
-            )}
-          </button>
-
           <h1 className="font-serif text-base sm:text-lg font-semibold tracking-tight truncate">
             Live Anatomy Atlas
           </h1>
@@ -1245,6 +1242,16 @@ export default function App() {
       {/* Main Content Area */}
       <div className="flex-1 min-h-0 flex relative overflow-hidden">
         {/* Desktop Left Rail: Scope + Attachments + 8 Layers */}
+        {(!layersOpen || tucksLayers) && (
+          <div className="hidden rails:flex w-12 shrink-0 flex-col border-r border-atlas-border bg-atlas-panelSoft/55">
+            {!layersOpen && (
+              <>
+                <div className="flex h-[51px] shrink-0 items-center justify-center border-b border-atlas-border">{layersToggle}</div>
+                <span className="mt-4 self-center font-serif text-base font-semibold text-atlas-ink [writing-mode:vertical-rl]">Layers</span>
+              </>
+            )}
+          </div>
+        )}
         {layersOpen && (
           <aside
             aria-label="Layers"
@@ -1252,7 +1259,7 @@ export default function App() {
               tucksLayers ? 'absolute inset-y-0 left-0 z-30 bg-atlas-panelSoft shadow-lg' : 'bg-atlas-panelSoft/55'
             }`}
           >
-            <LayersPanel {...layersProps} />
+            <LayersPanel {...layersProps} collapseButton={layersToggle} />
           </aside>
         )}
 
@@ -1729,17 +1736,13 @@ export default function App() {
                 </div>
               </>
             )}
-            <button
-              type="button"
-              onClick={() => setRightPanelOpen((v) => !v)}
-              className={`-my-1 inline-flex shrink-0 items-center justify-center p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre ${
-                rightPanelOpen ? 'ml-auto' : ''
-              }`}
-              title={rightPanelOpen ? 'Hide MRCS Prep panel' : 'Show MRCS Prep panel'}
-              aria-label={rightPanelOpen ? 'Hide MRCS Prep panel' : 'Show MRCS Prep panel'}
-            >
-              {rightPanelOpen ? <ChevronsRight className="w-4 h-4" /> : <ChevronsLeft className="w-4 h-4" />}
-            </button>
+            <CollapseButton
+              side="right"
+              panel="MRCS Prep"
+              open={rightPanelOpen}
+              onToggle={() => setRightPanelOpen((v) => !v)}
+              className={`-my-1 ${rightPanelOpen ? 'ml-auto' : ''}`}
+            />
           </div>
           {!rightPanelOpen && (
             <span className="mt-4 self-center font-serif text-base font-semibold text-atlas-ink [writing-mode:vertical-rl]">

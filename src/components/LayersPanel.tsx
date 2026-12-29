@@ -62,7 +62,8 @@ const toggle = (on: boolean) =>
   }`;
 
 /** The layer controls beside the 3D view on computers and tablets, small enough to show without scrolling. */
-export const LayersPanel: React.FC<LayersPanelProps> = ({
+export const LayersPanel: React.FC<LayersPanelProps & { collapseButton?: React.ReactNode }> = ({
+  collapseButton,
   scope,
   visibleLayers,
   layerOpacity,
@@ -93,7 +94,12 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
 
   return (
     <div className="space-y-2.5">
-      <BodySwitch disabled={!sliceAvailable} onSwitch={onSwitchBody} />
+      <div className="flex items-center gap-2">
+        <div className="min-w-0 flex-1">
+          <BodySwitch disabled={!sliceAvailable} onSwitch={onSwitchBody} />
+        </div>
+        {collapseButton}
+      </div>
 
       {/* Region View Dropdown */}
       <div className="space-y-1.5">
