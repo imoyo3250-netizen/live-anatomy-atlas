@@ -1390,6 +1390,8 @@ export default function App() {
                   slice={slice}
                   extent={sliceExtent}
                   level={spineLevel}
+                  hasMri={Boolean(mriScan)}
+                  mriOnly={mriScan?.only}
                   onChange={handleChangeSlice}
                   onFaceSlice={() => triggerPreset('slice-facing')}
                   onClose={() => handleChangeSlice(null)}

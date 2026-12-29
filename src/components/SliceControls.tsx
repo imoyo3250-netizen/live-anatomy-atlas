@@ -24,6 +24,10 @@ interface SliceControlsProps {
   extent: SliceExtent | null;
   /** Vertebra the slice passes through, or null where that means nothing, such as in a hand. */
   level: string | null;
+  /** The region has an MRI as well as a CT. */
+  hasMri?: boolean;
+  /** The one direction the MRI can be cut in, if it has only one. */
+  mriOnly?: SliceAxis;
   onChange: (next: SliceState) => void;
   onFaceSlice: () => void;
   onClose: () => void;
@@ -34,6 +38,8 @@ export const SliceControls: React.FC<SliceControlsProps> = ({
   slice,
   extent,
   level,
+  hasMri = false,
+  mriOnly,
   onChange,
   onFaceSlice,
   onClose,
@@ -77,16 +83,30 @@ export const SliceControls: React.FC<SliceControlsProps> = ({
                 {flat ? 'Slice' : '3D'}
               </button>
             ))}
-            <button
-              type="button"
-              aria-pressed={false}
-              title="Compare with a real CT scan"
-              onClick={() => onChange({ ...slice, flat: true, thick: false, flipped: false, ct: true })}
-              className={choice(false)}
-            >
-              CT
-              <BetaTag />
-            </button>
+            {(hasMri ? [false, true] : [false]).map((mri) => (
+              <button
+                key={mri ? 'mri' : 'ct'}
+                type="button"
+                aria-pressed={false}
+                title={`Compare with a real ${mri ? 'MRI' : 'CT scan'}`}
+                onClick={() =>
+                  onChange({
+                    ...slice,
+                    flat: true,
+                    thick: false,
+                    flipped: false,
+                    ct: true,
+                    mri,
+                    ...(mri && mriOnly && mriOnly !== slice.axis && { axis: mriOnly, position: null }),
+                  })
+                }
+                className={choice(false)}
+              >
+                {mri ? 'MRI' : 'CT'}
+                {/* With two scans there is room for the tag only beside the one that is open */}
+                {!hasMri && <BetaTag />}
+              </button>
+            ))}
           </div>
           <div className="flex items-center gap-1">
             {slice.flat ? (
