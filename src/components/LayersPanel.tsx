@@ -233,8 +233,8 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
         </div>
       </div>
 
-      <details open className="text-xs text-atlas-muted">
-        <summary className="w-fit cursor-pointer py-1 hover:text-atlas-ink">Shortcuts</summary>
+      <div className="space-y-1.5 text-xs text-atlas-muted">
+        <div className="uppercase tracking-wider font-medium">Shortcuts</div>
         <div className="space-y-1 rounded-md border border-atlas-border/80 bg-atlas-panel px-2 py-1.5">
           <div className="grid grid-cols-2 gap-x-4 gap-y-1">
             {SHORTCUTS.map(([action, keys]) => (
@@ -246,7 +246,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
             <Shortcut action="Select more" keys="⇧ click" title="Shift+click selects several parts" />
           </div>
         </div>
-      </details>
+      </div>
     </div>
   );
 };
