@@ -15,12 +15,12 @@ function Harness({ phone }: { phone: boolean }) {
   const [visible, setVisible] = useState(all(true));
   const props = {
     scope: 'thorax', visibleLayers: visible, layerOpacity: all(1), showAttachments: false, sliceOn: false,
-    sliceAvailable: true, hiddenCount: 0, isolated: false, canUndo: false,
+    sliceAvailable: true,
     onToggleLayer: (l: string) => setVisible((v) => ({ ...v, [l]: !v[l] })),
     onShowAllLayers: (on: boolean) => setVisible(all(on)),
     onChangeScope: none, onChangeOpacity: none, onToggleAttachments: none, onToggleSlice: none,
-    onUndo: none, onResetAll: none, onSwitchBody: none,
-  } as unknown as LayersPanelProps & UndoResetProps;
+    onSwitchBody: none,
+  } as unknown as LayersPanelProps;
   return (
     <>
       <output>{Object.values(visible).filter(Boolean).length}</output>
@@ -45,11 +45,11 @@ describe.each([false, true])('all layers button (phone: %s)', (phone) => {
   });
 });
 
-describe('Undo and Reset over the 3D view', () => {
+describe.each(['pad', 'row', 'icons'] as const)('Undo and Reset over the 3D view (%s)', (shape) => {
   const show = (props: Partial<UndoResetProps>) => {
     const pressed: string[] = [];
     render(
-      <UndoReset hiddenCount={0} isolated={false} canUndo={false} {...props} onUndo={() => pressed.push('undo')} onResetAll={() => pressed.push('reset')} />
+      <UndoReset shape={shape} hiddenCount={0} isolated={false} canUndo={false} {...props} onUndo={() => pressed.push('undo')} onResetAll={() => pressed.push('reset')} />
     );
     screen.getAllByRole('button').forEach((b) => fireEvent.click(b));
     return pressed;
@@ -59,6 +59,7 @@ describe('Undo and Reset over the 3D view', () => {
     expect(show({})).toEqual(['reset']);
     cleanup();
     expect(show({ canUndo: true, hiddenCount: 1 })).toEqual(['undo', 'reset']);
-    expect(screen.getByText('Reset *')).toBeTruthy();
+    const reset = screen.getByRole('button', { name: 'Reset view' });
+    expect(shape === 'icons' ? reset.querySelector('span') : reset.textContent === 'Reset *').toBeTruthy();
   });
 });

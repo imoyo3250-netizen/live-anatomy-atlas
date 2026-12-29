@@ -1117,11 +1117,15 @@ export default function App() {
     onUndo: handleUndo,
     onResetAll: handleResetAll,
   };
+  const fitsUndoUnderPad = useMediaQuery('(min-width: 768px) and (min-height: 501px)');
 
   const showsPhoneLayers = activeTab === 'facts' && phoneLayersTab;
   const phoneTab: PhoneTab = showsPhoneLayers ? 'layers' : activeTab;
   // Layers fits its contents, so it opens no further than half
   const phoneSnap = showsPhoneLayers && mobileSheetSnap === 'full' ? 'half' : mobileSheetSnap;
+
+  // The quiz prompt takes that corner, and a full panel leaves the body too little room
+  const showsUndoIcons = activeTab !== 'quiz' && phoneSnap !== 'full';
 
   const openPhoneTab = (tab: PhoneTab) => {
     if (tab === 'nerve-map') handleEnterNerveMap();
@@ -1303,16 +1307,30 @@ export default function App() {
                   onPickPin={handlePickPin}
                   onClearSelection={handleClearSelection}
                   onManualCameraMove={handleManualCameraMove}
-                  belowPad={<UndoReset {...undoResetProps} />}
+                  belowPad={fitsUndoUnderPad && <UndoReset {...undoResetProps} shape="pad" />}
                 />
               </Suspense>
             </SceneBoundary>
 
+            {fitsUndoUnderPad
+              ? comparesCt && (
+                  <div className="absolute right-2.5 top-2.5 z-10">
+                    <UndoReset {...undoResetProps} shape="row" />
+                  </div>
+                )
+              : showsUndoIcons && (
+                  // A phone on its side does show the Move / Rotate pad, on the right, so the left corner is the free one
+                  <div
+                    className={`absolute right-3 z-10 ${
+                      comparesCt ? 'top-3' : `[@media(max-height:500px)]:right-auto [@media(max-height:500px)]:left-3 ${slice ? 'below-slice-bar' : 'top-3'}`
+                    }`}
+                  >
+                    <UndoReset {...undoResetProps} shape="icons" />
+                  </div>
+                )}
+
             {comparesCt && (
               <>
-                <div className="absolute right-2.5 top-2.5 z-10">
-                  <UndoReset {...undoResetProps} row />
-                </div>
                 <div className="pointer-events-none absolute left-2.5 top-2.5 z-10 text-xs font-medium">
                   Atlas model
                   {spineLevel && <span className="font-normal">{levelCaption(spineLevel)}</span>}
@@ -1588,7 +1606,6 @@ export default function App() {
               {showsPhoneLayers ? (
                 <PhoneLayersPanel
                   {...layersProps}
-                  {...undoResetProps}
                   onSelectStructure={(id) => selectStructureById(id, true)}
                   onBrowseAll={() => setPhoneLayersTab(false)}
                 />

@@ -9,26 +9,32 @@ export interface UndoResetProps {
   onResetAll: () => void;
 }
 
-const button =
-  'h-7 inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded border border-atlas-border bg-atlas-panelSoft text-xs font-medium text-atlas-ink transition-colors hover:border-atlas-ochre hover:text-atlas-ochreLink disabled:opacity-40 disabled:pointer-events-none';
+interface Props extends UndoResetProps {
+  /**
+   * `pad` sits under the Move / Rotate pad. `row` is for the view beside a scan, where that pad is hidden.
+   * `icons` is for phones, which have no pad, with buttons big enough for a finger.
+   */
+  shape: 'pad' | 'row' | 'icons';
+}
 
-/**
- * Undo and Reset over the 3D view. Phones have their own in the bottom panel. `row` puts them side by side, for the
- * view beside a scan, where the Move / Rotate pad they otherwise sit under is hidden.
- */
-export const UndoReset: React.FC<UndoResetProps & { row?: boolean }> = ({ hiddenCount, isolated, canUndo, onUndo, onResetAll, row }) => (
-  <div
-    className={`hidden md:flex gap-1 rounded-lg border border-atlas-border bg-atlas-panel/95 shadow-sm select-none ${
-      row ? 'p-1' : 'flex-col w-[92px] p-1.5'
-    }`}
-  >
-    <button type="button" onClick={onUndo} disabled={!canUndo} title="Undo hide (U)" className={`${button} ${row ? 'px-2' : 'px-1'}`}>
-      <Undo2 className="w-3.5 h-3.5" />
-      Undo
-    </button>
-    <button type="button" onClick={onResetAll} title="Show everything again and re-centre" className={`${button} ${row ? 'px-2' : 'px-1'}`}>
-      <RotateCcw className="w-3.5 h-3.5" />
-      Reset{hiddenCount > 0 || isolated ? ' *' : ''}
-    </button>
-  </div>
-);
+const BOX = { pad: 'flex-col w-[92px] p-1.5', row: 'p-1', icons: 'flex-col [@media(max-height:500px)]:flex-row p-1' };
+const BUTTON = { pad: 'h-7 px-1', row: 'h-7 px-2', icons: 'h-9 w-9' };
+
+/** Undo and Reset over the 3D view. */
+export const UndoReset: React.FC<Props> = ({ hiddenCount, isolated, canUndo, onUndo, onResetAll, shape }) => {
+  const changed = hiddenCount > 0 || isolated;
+  const named = shape !== 'icons';
+  const button = `${BUTTON[shape]} relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded border border-atlas-border bg-atlas-panelSoft text-xs font-medium text-atlas-ink transition-colors hover:border-atlas-ochre hover:text-atlas-ochreLink disabled:opacity-40 disabled:pointer-events-none`;
+  return (
+    <div className={`flex gap-1 rounded-lg border border-atlas-border bg-atlas-panel/95 shadow-sm select-none ${BOX[shape]}`}>
+      <button type="button" onClick={onUndo} disabled={!canUndo} title="Undo hide (U)" aria-label="Undo hide" className={button}>
+        <Undo2 className="w-3.5 h-3.5" />
+        {named && 'Undo'}
+      </button>
+      <button type="button" onClick={onResetAll} title="Show everything again and re-centre" aria-label="Reset view" className={button}>
+        <RotateCcw className="w-3.5 h-3.5" />
+        {named ? `Reset${changed ? ' *' : ''}` : changed && <span className="absolute right-1 top-1 w-1.5 h-1.5 rounded-full bg-atlas-ochre" />}
+      </button>
+    </div>
+  );
+};
