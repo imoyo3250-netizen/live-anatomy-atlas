@@ -7,6 +7,8 @@ import {
   Info,
   PanelLeftClose,
   PanelLeftOpen,
+  PanelRightClose,
+  PanelRightOpen,
   Share2,
   Tag,
 } from 'lucide-react';
@@ -207,6 +209,7 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState<SidebarTab>('facts');
   const [desktopLayersOpen, setDesktopLayersOpen] = useState(true);
+  const [rightPanelOpen, setRightPanelOpen] = useState(true);
   /** On phones Layers and Facts share the 'facts' tab, so the rest of the app treats them alike */
   const [phoneLayersTab, setPhoneLayersTab] = useState(() => selection.length === 0);
   const phoneDragStart = useRef<number | null>(null);
@@ -1670,57 +1673,82 @@ export default function App() {
         <aside
           aria-label="Facts, Nerve map, and Quiz sidebar"
           className={`hidden rails:flex rails:flex-col shrink-0 border-l border-atlas-border bg-atlas-panel transition-all duration-200 ${
-            activeTab === 'nerve-map' ? 'w-[450px] lg:w-[510px]' : 'w-96'
+            !rightPanelOpen ? 'w-12' : activeTab === 'nerve-map' ? 'w-[450px] lg:w-[510px]' : 'w-96'
           }`}
         >
-          <div className="shrink-0 px-4 pt-3 pb-2.5 border-b border-atlas-border flex items-center gap-3.5">
-            <h2 className="pb-1 pr-3.5 border-r border-atlas-border font-serif text-lg leading-6 font-semibold whitespace-nowrap text-atlas-ink">
-              MRCS Prep
-            </h2>
-            <div className="flex items-center gap-4 whitespace-nowrap" role="tablist">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'facts'}
-                onClick={() => setActiveTab('facts')}
-                className={`pb-1 text-sm font-medium border-b-2 transition-colors ${
-                  activeTab === 'facts'
-                    ? 'border-atlas-ochre text-atlas-ink'
-                    : 'border-transparent text-atlas-muted hover:text-atlas-ink'
-                }`}
-              >
-                Facts
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'nerve-map'}
-                onClick={handleEnterNerveMap}
-                className={`pb-1 text-sm font-medium border-b-2 transition-colors ${
-                  activeTab === 'nerve-map'
-                    ? 'border-atlas-ochre text-atlas-ink'
-                    : 'border-transparent text-atlas-muted hover:text-atlas-ink'
-                }`}
-              >
-                Nerve map
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'quiz'}
-                onClick={handleEnterQuiz}
-                className={`pb-1 text-sm font-medium border-b-2 transition-colors ${
-                  activeTab === 'quiz'
-                    ? 'border-atlas-teal text-atlas-ink'
-                    : 'border-transparent text-atlas-muted hover:text-atlas-ink'
-                }`}
-              >
-                Quiz
-              </button>
-            </div>
+          <div
+            className={`shrink-0 min-h-[51px] pt-3 pb-2.5 border-b border-atlas-border flex items-center gap-3.5 ${
+              rightPanelOpen ? 'pl-4 pr-2' : 'justify-center'
+            }`}
+          >
+            {rightPanelOpen && (
+              <>
+                <h2 className="pb-1 pr-3.5 border-r border-atlas-border font-serif text-lg leading-6 font-semibold whitespace-nowrap text-atlas-ink">
+                  MRCS Prep
+                </h2>
+                <div className="flex items-center gap-4 whitespace-nowrap" role="tablist">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'facts'}
+                    onClick={() => setActiveTab('facts')}
+                    className={`pb-1 text-sm font-medium border-b-2 transition-colors ${
+                      activeTab === 'facts'
+                        ? 'border-atlas-ochre text-atlas-ink'
+                        : 'border-transparent text-atlas-muted hover:text-atlas-ink'
+                    }`}
+                  >
+                    Facts
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'nerve-map'}
+                    onClick={handleEnterNerveMap}
+                    className={`pb-1 text-sm font-medium border-b-2 transition-colors ${
+                      activeTab === 'nerve-map'
+                        ? 'border-atlas-ochre text-atlas-ink'
+                        : 'border-transparent text-atlas-muted hover:text-atlas-ink'
+                    }`}
+                  >
+                    Nerve map
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'quiz'}
+                    onClick={handleEnterQuiz}
+                    className={`pb-1 text-sm font-medium border-b-2 transition-colors ${
+                      activeTab === 'quiz'
+                        ? 'border-atlas-teal text-atlas-ink'
+                        : 'border-transparent text-atlas-muted hover:text-atlas-ink'
+                    }`}
+                  >
+                    Quiz
+                  </button>
+                </div>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={() => setRightPanelOpen((v) => !v)}
+              className={`-my-1 inline-flex shrink-0 items-center justify-center p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre ${
+                rightPanelOpen ? 'ml-auto' : ''
+              }`}
+              title={rightPanelOpen ? 'Hide MRCS Prep panel' : 'Show MRCS Prep panel'}
+              aria-label={rightPanelOpen ? 'Hide MRCS Prep panel' : 'Show MRCS Prep panel'}
+            >
+              {rightPanelOpen ? <PanelRightClose className="w-4 h-4" /> : <PanelRightOpen className="w-4 h-4" />}
+            </button>
           </div>
+          {!rightPanelOpen && (
+            <span className="mt-4 self-center font-serif text-base font-semibold text-atlas-ink [writing-mode:vertical-rl]">
+              MRCS Prep
+            </span>
+          )}
 
-          <div className="flex-1 overflow-y-auto p-4 atlas-scroll">
+          {/* Only hidden while closed, so whatever was open in it is still open afterwards */}
+          <div className={`flex-1 overflow-y-auto p-4 atlas-scroll ${rightPanelOpen ? '' : 'hidden'}`}>
             {activeTab === 'facts' ? (
               <FactsPanel
                 scope={scope}
