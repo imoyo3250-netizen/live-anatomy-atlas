@@ -238,7 +238,8 @@ export function findCtLabels(scan: CtScan, meshes: Set<string>): number[] {
   scan.labels.forEach((l, i) => {
     if (!l?.parts.some((p) => meshes.has(p.mesh))) return;
     touching.push(i + 1);
-    if (l.parts.every((p) => meshes.has(p.mesh))) whole.push(i + 1);
+    // The aorta is one outline for several parts, so a card with some of them and a branch still means it
+    if (l.byLevel || l.parts.every((p) => meshes.has(p.mesh))) whole.push(i + 1);
   });
   const found = whole.length > 0 ? whole : touching;
   if (!scan.side) return found;

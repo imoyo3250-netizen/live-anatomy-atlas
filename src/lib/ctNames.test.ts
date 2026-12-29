@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import rawMeta from '../../public/ct/depict-044/meta.json';
 import { REGION_OPTIONS } from '../types/anatomy';
 import { findDeepestPoints, getCtNames, markCtSlice, shortCtName, type MarkLayout } from './ctNames';
-import { getCtSource, matchCtToFemale, type CtScan, type CtSlice } from './ctScan';
+import { findCtLabels, getCtSource, matchCtToFemale, type CtScan, type CtSlice } from './ctScan';
 
 const meta = rawMeta as unknown as Parameters<typeof matchCtToFemale>[0];
 const his = meta as CtScan;
@@ -99,4 +99,9 @@ describe('names on the CT', () => {
     expect(shortCtName('Colon', true)).toBe('Colon');
     expect(shortCtName('Colon', false)).toBe('Colon and rectum');
   });
+});
+
+it('outlines the aorta for a card that also holds a branch with an outline of its own', () => {
+  const found = findCtLabels(his, new Set(['Ascending aorta', 'Aortic arch', 'Thoracic aorta', 'Brachiocephalic trunk']));
+  expect(found.map((l) => his.labels[l - 1]!.name).sort()).toEqual(['Aorta', 'Brachiocephalic trunk']);
 });

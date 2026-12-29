@@ -176,7 +176,8 @@ export const CtPane: React.FC<CtPaneProps> = ({
 
   const isAboveSacrum = axis === 'axial' && Boolean(scan?.level[index]) && scan!.level[index] !== 'sacrum';
   const marks = useMemo(() => {
-    if (!scan || !slice || !outlines || !showsNames) return [];
+    // Not measured yet, as when the pane opens with a scan already loaded
+    if (!scan || !slice || !outlines || !showsNames || size.width === 0) return [];
     const pen = document.createElement('canvas').getContext('2d')!;
     pen.font = `500 11px ${getComputedStyle(boxRef.current!).fontFamily}`;
     const tagHalf = tagSpot && Math.min(96, pen.measureText(selectedName ?? '').width * 0.6 + 8);
