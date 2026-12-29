@@ -27,7 +27,7 @@ export const NERVE_MAP_REGIONS: NerveMapRegionMeta[] = [
     title: 'Brachial plexus (C5–T1)',
     subtitle: 'Upper limb · Two-way lesion map',
     description:
-      'Click any root, trunk, cord, or terminal branch to simulate a lesion and highlight affected muscles and nerves on the 3D upper limb. The skin chart below shows what goes numb.',
+      'Click any root, trunk, cord, or terminal branch to simulate a lesion and highlight affected muscles and nerves on the 3D upper limb. The skin chart shows what goes numb.',
     defaultLesionId: 'musculocutaneous-nerve',
   },
   {
@@ -35,7 +35,7 @@ export const NERVE_MAP_REGIONS: NerveMapRegionMeta[] = [
     title: 'Lumbosacral plexus (L2–S3)',
     subtitle: 'Lower limb · Two-way lesion map',
     description:
-      'Click any root or branch to simulate a lower-limb nerve injury and light up affected compartments on the 3D model. The skin chart below shows what goes numb.',
+      'Click any root or branch to simulate a lower-limb nerve injury and light up affected compartments on the 3D model. The skin chart shows what goes numb.',
     defaultLesionId: 'common-fibular-nerve',
   },
   {
@@ -51,7 +51,7 @@ export const NERVE_MAP_REGIONS: NerveMapRegionMeta[] = [
     title: 'Mediastinal & thoracic wall nerves',
     subtitle: 'Thorax · Surgical nerve map',
     description:
-      'Click a thoracic nerve pathway (vagus/RLN, phrenic–diaphragm, intercostal VAN, or sympathetic chain) to simulate thoracic surgical injury. The skin chart below shows each root’s band.',
+      'Click a thoracic nerve pathway (vagus/RLN, phrenic–diaphragm, intercostal VAN, or sympathetic chain) to simulate thoracic surgical injury. The skin chart shows each root’s band.',
     defaultLesionId: 'thorax-vagus-rln',
   },
   {
@@ -59,7 +59,7 @@ export const NERVE_MAP_REGIONS: NerveMapRegionMeta[] = [
     title: 'Inguinal, pelvic floor & cauda equina nerves',
     subtitle: 'Abdomen & pelvis · Hernia & pelvic map',
     description:
-      'Click an inguinal, pelvic, or lumbar root pathway to review hernia-repair, colorectal, and spinal emergency deficits. The skin chart below shows each root’s band.',
+      'Click an inguinal, pelvic, or lumbar root pathway to review hernia-repair, colorectal, and spinal emergency deficits. The skin chart shows each root’s band.',
     defaultLesionId: 'ilioinguinal-nerve',
   },
   {
@@ -67,7 +67,7 @@ export const NERVE_MAP_REGIONS: NerveMapRegionMeta[] = [
     title: 'Spinal cord tracts & cauda equina',
     subtitle: 'Back & spine · Spinal trauma map',
     description:
-      'Click a spinal cord tract or cauda equina lesion syndrome to review MRCS spinal trauma deficits and highlight the spinal column in 3D. The skin chart below shows each root’s band.',
+      'Click a spinal cord tract or cauda equina lesion syndrome to review MRCS spinal trauma deficits and highlight the spinal column in 3D. The skin chart shows each root’s band.',
     defaultLesionId: 'spine-brown-sequard',
   },
 ];
