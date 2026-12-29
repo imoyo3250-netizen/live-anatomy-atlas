@@ -20,6 +20,8 @@ export interface MriScan {
   up?: Record<'male' | 'female', [number, number]>;
   /** One scan shown in several regions, each cut to the heights of its CT. */
   perRegion?: true;
+  /** One scan of both limbs, of which a view of one limb shows that side alone. */
+  perSide?: true;
   /** The CT beside it is of the same person. */
   sameAsCt?: true;
 }
@@ -66,6 +68,25 @@ const ABDOMEN = [
 const trunk = (source: string, title: string, sameAsCt?: true): MriScans => {
   const scan = { source, title, outlinedBy: 'software', perRegion: true, sameAsCt } as const;
   return { thorax: { ...scan, names: THORAX }, 'abdomen-pelvis': { ...scan, names: ABDOMEN } };
+};
+
+const LEG = [
+  'femur', 'hip bone', 'iliopsoas', 'gluteus maximus muscle', 'gluteus medius muscle', 'gluteus minimus muscle', 'tensor fasciae latae', 'sartorius', 'rectus femoris',
+  'vastus lateralis', 'vastus intermedius', 'vastus medialis', 'pectineus', 'adductor longus', 'adductor brevis', 'adductor magnus', 'gracilis',
+  'biceps femoris', 'semitendinosus', 'semimembranosus', 'femoral artery', 'femoral vein', 'femoral artery and vein', 'sciatic nerve', 'deep femoral artery',
+  'obturator internus', 'obturator externus', 'quadratus femoris', 'piriformis muscle', 'iliac artery', 'iliac vein',
+];
+/** Hips and thighs of one person. */
+const legs = (source: string, title: string, heights: [number, number], sameAsCt?: true): MriScans => {
+  const scan = { source, title, outlinedBy: 'software', perSide: true, sameAsCt } as const;
+  // Each is shown beside one body only
+  const up = { male: heights, female: heights };
+  const middle = ['Sacrum', 'Urinary bladder', 'Rectum'];
+  return {
+    'lower-limbs': { ...scan, up, names: [...LEG.flatMap(both), ...middle] },
+    'right-lower-limb': { ...scan, up, names: [...LEG.map((name) => `Right ${name}`), ...middle] },
+    'left-lower-limb': { ...scan, up, names: [...LEG.map((name) => `Left ${name}`), ...middle] },
+  };
 };
 
 /** Vertebrae are left out: each has its level written on it. */
@@ -116,12 +137,14 @@ export const MRI_BY_BODY: Record<'male' | 'female', MriScans> = {
   male: {
     ...SHARED,
     ...trunk('depict-044-male', 'Real MRI (T1, fat dark), healthy man', true),
+    ...legs('depict-044-male-legs', 'Real MRI (T1, fat dark), healthy man', [0.633, 1.0133], true),
     'pelvis-perineum': { source: 'pelvic-atlas-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software and doctors', names: PELVIS },
     'back-spine': { source: 'fudan-spine-male', title: 'Real MRI (T2), healthy man', outlinedBy: 'software', names: SPINE, only: 'sagittal' },
   },
   female: {
     ...SHARED,
     ...trunk('depict-002-female', 'Real MRI (T1, fat dark), healthy woman'),
+    ...legs('depict-002-female-legs', 'Real MRI (T1, fat dark), healthy woman', [0.6044, 0.9825]),
     'pelvis-perineum': { source: 'pelvic-atlas-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software and doctors', names: PELVIS },
     'back-spine': { source: 'fudan-spine-female', title: 'Real MRI (T2), healthy woman', outlinedBy: 'software', names: SPINE, only: 'sagittal' },
   },

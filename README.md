@@ -46,6 +46,7 @@ Production builds default to `base: '/live-anatomy-atlas/'` in `vite.config.ts` 
 - MRI of the spine: **open-access lumbosacral spine MRI dataset**, [Liu et al.](https://doi.org/10.6084/m9.figshare.c.7372564) (**CC BY 4.0**), adapted; the outlines are ours.
 - MRI of the knee: **qDESS knee data**, [Barbieri et al.](https://zenodo.org/records/7034725) (**CC BY 4.0**), adapted; the outlines are ours.
 - MRI of the male and female chest, abdomen and pelvis: **DEPICT-RH Multimodal-HC**, participants sub-044 and sub-002, [Hinge et al.](https://doi.org/10.1038/s41597-026-08157-4) (**CC BY 4.0**), adapted; the outlines are partly ours.
+- MRI of the male and female hips and thighs: the same two people from **DEPICT-RH Multimodal-HC** (**CC BY 4.0**), adapted; nearly all the outlines are ours.
 - The code may be used commercially under either licence, and the models under their licences, as long as they are credited (see `LICENSES/CREDITS.md`).
 - Some parts of the model are the wrong size or missing: see [Known model issues](KNOWN_MODEL_ISSUES.md). Corrections are welcome. The parts we added or corrected are in [Changes to the model](MODEL_CHANGES.md).
 - For education only, not for clinical decision-making.

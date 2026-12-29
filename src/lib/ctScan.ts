@@ -13,6 +13,8 @@ export interface CtLabel {
   note: string;
   /** Parts follow one another along the body (aorta), so a tap picks the one at that level. */
   byLevel: boolean;
+  /** A stretch where several parts share one outline, though each has one of its own at other levels. */
+  shares?: boolean;
   /** Slice with the largest area, and the extent, along the scan's x, y and z. */
   best: number[];
   /** Voxels on that slice, per axis. */
@@ -238,11 +240,22 @@ export function cutToHeights(scan: CtScan, heights: [number, number]): CtScan {
   return { ...scan, crop: [scan.crop[0], scan.crop[1], [low, high]] };
 }
 
+/** One limb of a scan of both. */
+export function cutToSide(scan: CtScan, side: 'left' | 'right'): CtScan {
+  const middle = Math.round(toCtSlice(scan, 'sagittal', 0));
+  const [first, last] = scan.crop[0];
+  return { ...scan, crop: [side === 'right' ? [first, middle] : [middle, last], scan.crop[1], scan.crop[2]], side };
+}
+
 /** The scan framed and matched to the model for one region. */
 export function getCtView(scan: CtScan, scope: ViewScope): CtScan {
   // An MRI comes matched. One made for a single region is framed too
-  if (scan.isMri) return MRI_SCANS[scope]?.perRegion ? cutToHeights(scan, getCtHeights(scope, true)!) : scan;
   const limb = getLimbView(scope);
+  if (scan.isMri) {
+    const mri = MRI_SCANS[scope];
+    if (mri?.perSide && limb && limb.side !== 'both') return cutToSide(scan, limb.side);
+    return mri?.perRegion ? cutToHeights(scan, getCtHeights(scope, true)!) : scan;
+  }
   if (limb?.limb.label === 'Hand') return getTurnedHands(scan, limb.side);
   let name = scope === 'head-neck' || scope === 'brain' ? 'head' : scope === 'whole-body' ? '' : 'trunk';
   if (limb) {
@@ -322,7 +335,7 @@ export function findCtLabels(scan: CtScan, meshes: Set<string>): number[] {
     if (!l?.parts.some((p) => meshes.has(p.mesh))) return;
     touching.push(i + 1);
     // The aorta is one outline for several parts, so a card with some of them and a branch still means it
-    if (l.byLevel || l.parts.every((p) => meshes.has(p.mesh))) whole.push(i + 1);
+    if (l.byLevel || l.shares || l.parts.every((p) => meshes.has(p.mesh))) whole.push(i + 1);
   });
   const found = whole.length > 0 ? whole : touching;
   if (!scan.side) return found;

@@ -31,7 +31,7 @@ const SCANS = [...new Set(ENTRIES.map((e) => `${e.mri.source} ${e.region}`))].ma
  * Least share of outlines cut at the middle of their atlas part. Pelvic organs, and the vessels and
  * tendons in the middle of the knee, vary more from person to person.
  */
-const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'pelvis-perineum': 0.78, 'back-spine': 0.93, thorax: 0.84, 'abdomen-pelvis': 0.84, 'left-knee': 0.75, 'right-knee': 0.75 };
+const LEVEL_SHARE: Record<string, number> = { brain: 0.93, 'pelvis-perineum': 0.78, 'back-spine': 0.93, thorax: 0.84, 'abdomen-pelvis': 0.84, 'left-knee': 0.75, 'right-knee': 0.75, 'lower-limbs': 0.84, 'left-lower-limb': 0.84, 'right-lower-limb': 0.84 };
 
 describe.each(SCANS)('MRI $source, $region', ({ region, mri, bodies }) => {
   const scope = region as ViewScope;
@@ -103,7 +103,8 @@ describe.each(SCANS)('MRI $source, $region', ({ region, mri, bodies }) => {
       const up = (mri.up ?? CT_FRAMES[scope]!.up)[scan.body];
       const shown = mri.perRegion ? cutToHeights(scan, up) : scan;
       shown.crop[2].forEach((slice, end) => expect(Math.abs(fromCtSlice(scan, 'axial', slice) - up[end])).toBeLessThan(0.001));
-      if (!mri.perRegion) expect(getCtView(scan, scope)).toBe(scan);
+      if (mri.perSide && scope !== 'lower-limbs') expect(shown.crop).toEqual(scan.crop);
+      else if (!mri.perRegion) expect(getCtView(scan, scope)).toBe(scan);
       // This suite runs as the male body
       else if (scan.body === 'male') expect(getCtView(scan, scope)).toEqual(shown);
       const width = AXES.map((axis, i) => Math.abs(fromCtSlice(scan, axis, scan.crop[i][1]) - fromCtSlice(scan, axis, scan.crop[i][0])));
@@ -281,6 +282,41 @@ it.each(BODIES)('counts the ribs and vertebrae of the trunk without a gap, %s', 
     // The neck of a rib is level with its own vertebra
     ribs.slice(1).forEach((rib, i) => expect(Math.abs(find(`${side} ${rib} rib`).hi[2] - find(`Vertebra T${i + 2}`).best[2]), `${side} ${rib}`).toBeLessThan(22));
   }
+});
+
+describe('MRI of one lower limb', () => {
+  const { source, up } = MRI_BY_BODY.male['lower-limbs']!;
+  const meta = JSON.parse(fs.readFileSync(`public/mri/${source}/meta-male.json`, 'utf8'));
+  const label = new Uint8Array(gunzipSync(fs.readFileSync(`public/mri/${source}/labels.bin`)));
+  const scan = { ...meta, hu: [0, 255], code: [0, 255], level: [], views: {}, isMri: true, label, grey: label } as CtScan;
+  const named = (name: string) => scan.labels.find((l) => l!.name === name)!;
+
+  it('shows that side alone, up to the middle of the body', () => {
+    const [right, left] = (['right-lower-limb', 'left-lower-limb'] as const).map((scope) => getCtView(scan, scope));
+    expect(getCtView(scan, 'lower-limbs')).toBe(scan);
+    expect(right.crop[0][0]).toBe(scan.crop[0][0]);
+    expect(left.crop[0][1]).toBe(scan.crop[0][1]);
+    expect(right.crop[0][1]).toBe(left.crop[0][0]);
+    expect(Math.abs(fromCtSlice(scan, 'sagittal', left.crop[0][0]))).toBeLessThan(0.001);
+    for (const view of [right, left]) expect(view.crop.slice(1)).toEqual(scan.crop.slice(1));
+    expect(up!.male[0]).toBe(meta.map[2][0][1]);
+    // The far thigh bone is out of the picture
+    const seen = new Set(cutCt(right, 'axial', 60).label);
+    expect(seen.has(scan.labels.indexOf(named('Right femur')) + 1)).toBe(true);
+    expect(seen.has(scan.labels.indexOf(named('Left femur')) + 1)).toBe(false);
+  });
+
+  it('outlines a selected pair on the side in view', () => {
+    const pair = new Set(['Femur.l', 'Femur.r']);
+    const names = (scope: ViewScope) => findCtLabels(getCtView(scan, scope), pair).map((l) => scan.labels[l - 1]!.name);
+    expect(names('left-lower-limb')).toEqual(['Left femur']);
+    expect(names('lower-limbs').sort()).toEqual(['Left femur', 'Right femur']);
+  });
+
+  it('follows the femoral artery down to where it shares an outline with the vein', () => {
+    const found = findCtLabels(scan, new Set(['Femoral artery.r'])).map((l) => scan.labels[l - 1]!.name);
+    expect(found).toEqual(['Right femoral artery', 'Right femoral artery and vein']);
+  });
 });
 
 it('is not downloaded by the app', () => {
