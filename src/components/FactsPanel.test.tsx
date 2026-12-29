@@ -83,3 +83,16 @@ describe('structure page', () => {
     expect(screen.getByRole('button', { name: /^Sources/ }).getAttribute('aria-expanded')).toBe('true');
   });
 });
+
+it('starts the quiz from the start page, and has no such button once a structure is chosen', () => {
+  let started = 0;
+  const quiz = handlers.onStartQuiz;
+  handlers.onStartQuiz = () => void started++;
+  show(null);
+  fireEvent.click(screen.getByRole('button', { name: 'Start MRCS quiz' }));
+  handlers.onStartQuiz = quiz;
+  expect(started).toBe(1);
+  cleanup();
+  show('biceps-brachii');
+  expect(screen.queryByRole('button', { name: 'Start MRCS quiz' })).toBeNull();
+});

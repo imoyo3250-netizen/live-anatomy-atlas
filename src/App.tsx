@@ -1458,7 +1458,7 @@ export default function App() {
               <div className="flex flex-wrap items-center justify-end gap-2 ml-auto">
                 {/* Camera view presets (Front, Back, Lateral, Medial) right next to key hints */}
                 {!showsFlatSlice && <div
-                  className={`${slice && activeTab !== 'quiz' ? '' : 'camera-views'} pointer-events-auto rounded-md border border-atlas-border bg-atlas-panel p-0.5 text-xs shadow-sm ${
+                  className={`${slice && activeTab !== 'quiz' ? '' : 'camera-views'} view-bar pointer-events-auto rounded-md border border-atlas-border bg-atlas-panel p-0.5 text-xs shadow-sm ${
                     mobileSheetSnap === 'full' && !showsPhoneLayers ? 'hidden md:inline-flex' : 'inline-flex'
                   }`}
                   role="group"
@@ -1491,8 +1491,8 @@ export default function App() {
                   })}
                 </div>}
 
-                {/* Desktop / tablet keyboard navigation hint */}
-                <div className={`hidden ${comparesCt ? '' : 'sm:flex'} items-center gap-2 rounded-md border border-atlas-border bg-atlas-panel px-2.5 py-1 text-xs text-atlas-muted shadow-sm`}>
+                {/* Keyboard hints. A tablet has no room for them between the panels, and lists them under Shortcuts */}
+                <div className={`hidden ${comparesCt ? '' : 'sm:flex md:hidden lg:flex'} items-center gap-2 rounded-md border border-atlas-border bg-atlas-panel px-2.5 py-1 text-xs text-atlas-muted shadow-sm`}>
                   <span className="inline-flex items-center gap-1">
                     <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1 py-0.5 font-mono text-[11px] leading-none text-atlas-ink">
                       {showsFlatSlice ? 'Scroll' : '←↑↓→'}

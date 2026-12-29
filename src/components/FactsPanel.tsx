@@ -571,7 +571,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
 
   if (!record && !selectedRawMeshName) {
     return (
-      <div className="space-y-4">
+      <div className="facts-start flex flex-col gap-4">
         <div className="space-y-2.5">
           <div>
             <h2 className="text-xl font-serif font-semibold text-atlas-ink leading-snug">
@@ -677,12 +677,11 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
           </ul>
         </div>
 
-        <div className="pt-2 border-t border-atlas-border flex items-center justify-between gap-2 text-xs text-atlas-muted">
-          <span>Ready to test yourself?</span>
+        <div className="quiz-start">
           <button
             type="button"
             onClick={onStartQuiz}
-            className="font-medium text-atlas-teal underline underline-offset-2 hover:text-atlas-ink"
+            className="w-full rounded-md bg-atlas-teal px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
           >
             Start MRCS quiz
           </button>

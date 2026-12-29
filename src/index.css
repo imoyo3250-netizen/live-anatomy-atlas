@@ -142,9 +142,32 @@
     @apply flex-col items-stretch;
   }
 }
+/* A small tablet has so little between the side panels that a row would lie over the right one */
+@media (min-width: 768px) and (max-width: 899px) and (min-height: 501px) {
+  .view-bar {
+    @apply flex-col items-stretch;
+  }
+}
 .phone-chip-row {
   scrollbar-width: none;
 }
 .phone-chip-row::-webkit-scrollbar {
   display: none;
+}
+
+/* The start page's quiz button stays at the bottom of the right panel while the list scrolls behind it.
+   A phone's panel is too low for that, so there it comes after the list. */
+@media (min-width: 768px) and (min-height: 501px) {
+  .facts-start {
+    min-height: 100%;
+  }
+  /* The margins undo the panel's 1rem padding, so nothing shows beside or under the bar */
+  .quiz-start {
+    position: sticky;
+    bottom: -1rem;
+    margin: auto -1rem -1rem;
+    padding: 0.625rem 1rem;
+    border-top: 1px solid theme('colors.atlas.border');
+    background: theme('colors.atlas.panel');
+  }
 }
