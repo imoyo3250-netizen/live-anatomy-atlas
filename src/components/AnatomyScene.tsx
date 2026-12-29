@@ -157,6 +157,8 @@ interface AnatomySceneProps {
   onClearSelection: () => void;
   onManualCameraMove?: () => void;
   onFpsUpdate?: (fps: number) => void;
+  /** Shown under the Move / Rotate pad. */
+  belowPad?: React.ReactNode;
   /** Filled in with a way to read the parts that are showing, for 3D printing. */
   getShownPartsRef?: React.MutableRefObject<((names: Set<string>) => PrintPart[]) | null>;
 }
@@ -1908,6 +1910,7 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
   onPickPin,
   onClearSelection,
   onManualCameraMove,
+  belowPad,
   onFpsUpdate,
   getShownPartsRef,
 }) => {
@@ -2818,6 +2821,8 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
             <div />
           </div>
         </div>}
+
+        {belowPad}
       </div>
 
       {/* Surgical Atlas lateral leader-line + arrowhead overlay */}

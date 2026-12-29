@@ -7,8 +7,9 @@ import { getLimbView, keepSide } from '../lib/limbViews';
 import { LIMB_SIDES, REGION_OPTIONS, type LayerId, type ViewScope } from '../types/anatomy';
 import { BodySwitch } from './BodySwitch';
 import { LAYER_META, type LayersPanelProps } from './LayersPanel';
+import type { UndoResetProps } from './UndoReset';
 
-interface PhoneLayersPanelProps extends LayersPanelProps {
+interface PhoneLayersPanelProps extends LayersPanelProps, UndoResetProps {
   onSelectStructure: (structureId: string) => void;
   onBrowseAll: () => void;
 }

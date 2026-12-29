@@ -21,6 +21,7 @@ import { FactsPanel } from './components/FactsPanel';
 import { SliceControls, type SliceExtent } from './components/SliceControls';
 import { LayersPanel, type LayersPanelProps } from './components/LayersPanel';
 import { PhoneLayersPanel } from './components/PhoneLayersPanel';
+import { UndoReset, type UndoResetProps } from './components/UndoReset';
 import { PhoneSearch, TopBarSearch } from './components/StructureSearch';
 import { NerveMapPanel } from './components/NerveMapPanel';
 import { QuizPanel } from './components/QuizPanel';
@@ -1100,9 +1101,6 @@ export default function App() {
     showAttachments,
     sliceOn: slice !== null,
     sliceAvailable: activeTab !== 'quiz',
-    hiddenCount: hiddenMeshes.size,
-    isolated,
-    canUndo: hiddenHistory.length > 0,
     onChangeScope: handleChangeScope,
     onToggleLayer: (layer) => setVisibleLayers((prev) => ({ ...prev, [layer]: !prev[layer] })),
     onShowAllLayers: (on) =>
@@ -1110,9 +1108,14 @@ export default function App() {
     onChangeOpacity: (layer, value) => setLayerOpacity((prev) => ({ ...prev, [layer]: value })),
     onToggleAttachments: () => setShowAttachments((v) => !v),
     onToggleSlice: handleToggleSlice,
+    onSwitchBody: handleSwitchBody,
+  };
+  const undoResetProps: UndoResetProps = {
+    hiddenCount: hiddenMeshes.size,
+    isolated,
+    canUndo: hiddenHistory.length > 0,
     onUndo: handleUndo,
     onResetAll: handleResetAll,
-    onSwitchBody: handleSwitchBody,
   };
 
   const showsPhoneLayers = activeTab === 'facts' && phoneLayersTab;
@@ -1300,12 +1303,16 @@ export default function App() {
                   onPickPin={handlePickPin}
                   onClearSelection={handleClearSelection}
                   onManualCameraMove={handleManualCameraMove}
+                  belowPad={<UndoReset {...undoResetProps} />}
                 />
               </Suspense>
             </SceneBoundary>
 
             {comparesCt && (
               <>
+                <div className="absolute right-2.5 top-2.5 z-10">
+                  <UndoReset {...undoResetProps} row />
+                </div>
                 <div className="pointer-events-none absolute left-2.5 top-2.5 z-10 text-xs font-medium">
                   Atlas model
                   {spineLevel && <span className="font-normal">{levelCaption(spineLevel)}</span>}
@@ -1581,6 +1588,7 @@ export default function App() {
               {showsPhoneLayers ? (
                 <PhoneLayersPanel
                   {...layersProps}
+                  {...undoResetProps}
                   onSelectStructure={(id) => selectStructureById(id, true)}
                   onBrowseAll={() => setPhoneLayersTab(false)}
                 />

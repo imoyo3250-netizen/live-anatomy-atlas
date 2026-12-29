@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { LAYER_META, LayersPanel, type LayersPanelProps } from './LayersPanel';
 import { PhoneLayersPanel } from './PhoneLayersPanel';
+import { UndoReset, type UndoResetProps } from './UndoReset';
 
 afterEach(cleanup);
 
@@ -19,7 +20,7 @@ function Harness({ phone }: { phone: boolean }) {
     onShowAllLayers: (on: boolean) => setVisible(all(on)),
     onChangeScope: none, onChangeOpacity: none, onToggleAttachments: none, onToggleSlice: none,
     onUndo: none, onResetAll: none, onSwitchBody: none,
-  } as unknown as LayersPanelProps;
+  } as unknown as LayersPanelProps & UndoResetProps;
   return (
     <>
       <output>{Object.values(visible).filter(Boolean).length}</output>
@@ -41,5 +42,23 @@ describe.each([false, true])('all layers button (phone: %s)', (phone) => {
     expect(shown()).toBe(0);
     press('Show all layers');
     expect(shown()).toBe(LAYER_META.length);
+  });
+});
+
+describe('Undo and Reset over the 3D view', () => {
+  const show = (props: Partial<UndoResetProps>) => {
+    const pressed: string[] = [];
+    render(
+      <UndoReset hiddenCount={0} isolated={false} canUndo={false} {...props} onUndo={() => pressed.push('undo')} onResetAll={() => pressed.push('reset')} />
+    );
+    screen.getAllByRole('button').forEach((b) => fireEvent.click(b));
+    return pressed;
+  };
+
+  it('offers Undo only when something can be undone, and marks Reset when parts are hidden', () => {
+    expect(show({})).toEqual(['reset']);
+    cleanup();
+    expect(show({ canUndo: true, hiddenCount: 1 })).toEqual(['undo', 'reset']);
+    expect(screen.getByText('Reset *')).toBeTruthy();
   });
 });

@@ -1,6 +1,6 @@
 import { BodySwitch } from './BodySwitch';
 import React, { useMemo } from 'react';
-import { ChevronDown, Eye, EyeOff, MapPin, RotateCcw, Scissors, Undo2 } from 'lucide-react';
+import { ChevronDown, Eye, EyeOff, MapPin, Scissors } from 'lucide-react';
 import { getLayerCountsForScope } from '../lib/anatomyGraph';
 import { LAYER_COLORS } from '../data/layerColors';
 import { getLimbView, keepSide } from '../lib/limbViews';
@@ -14,9 +14,6 @@ export interface LayersPanelProps {
   sliceOn: boolean;
   /** Cross-sections would give away quiz answers' positions, so they are off there */
   sliceAvailable: boolean;
-  hiddenCount: number;
-  isolated: boolean;
-  canUndo: boolean;
   onChangeScope: (scope: ViewScope) => void;
   onToggleLayer: (layer: LayerId) => void;
   /** Turns every layer on, or every layer off */
@@ -24,8 +21,6 @@ export interface LayersPanelProps {
   onChangeOpacity: (layer: LayerId, value: number) => void;
   onToggleAttachments: () => void;
   onToggleSlice: () => void;
-  onUndo: () => void;
-  onResetAll: () => void;
   onSwitchBody: () => void;
 }
 
@@ -48,17 +43,12 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
   showAttachments,
   sliceOn,
   sliceAvailable,
-  hiddenCount,
-  isolated,
-  canUndo,
   onChangeScope,
   onToggleLayer,
   onShowAllLayers,
   onChangeOpacity,
   onToggleAttachments,
   onToggleSlice,
-  onUndo,
-  onResetAll,
   onSwitchBody,
 }) => {
   const layerCounts = useMemo(() => getLayerCountsForScope(scope), [scope]);
@@ -253,27 +243,6 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
             );
           })}
         </div>
-      </div>
-
-      {/* Undo / Reset */}
-      <div className="flex items-center gap-2 pt-1">
-        <button
-          type="button"
-          onClick={onUndo}
-          disabled={!canUndo}
-          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md border border-atlas-border bg-atlas-panel px-2.5 py-1.5 text-xs font-medium text-atlas-ink disabled:opacity-40 hover:border-atlas-ochre"
-        >
-          <Undo2 className="w-3.5 h-3.5" />
-          Undo
-        </button>
-        <button
-          type="button"
-          onClick={onResetAll}
-          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-md border border-atlas-border bg-atlas-panel px-2.5 py-1.5 text-xs font-medium text-atlas-ink hover:border-atlas-ochre"
-        >
-          <RotateCcw className="w-3.5 h-3.5" />
-          Reset{hiddenCount > 0 || isolated ? ' *' : ''}
-        </button>
       </div>
 
       {/* Controls & keyboard shortcuts (below layers) */}
