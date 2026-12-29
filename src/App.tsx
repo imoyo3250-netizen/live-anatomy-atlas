@@ -1176,6 +1176,10 @@ export default function App() {
           <h1 className="font-serif text-base sm:text-lg font-semibold tracking-tight truncate">
             Live Anatomy Atlas
           </h1>
+          {/* From tablets up it is the title of the right panel. The narrowest phones have no room for it */}
+          <span className="hidden min-[375px]:inline md:hidden shrink-0 whitespace-nowrap rounded-full border border-atlas-ochre/60 bg-atlas-ochre/10 px-2 py-0.5 text-[11px] font-semibold leading-4 text-atlas-ochreLink">
+            MRCS Prep
+          </span>
         </div>
 
         {/* Hidden in the quiz, where it would give answers away */}
@@ -1668,8 +1672,11 @@ export default function App() {
             activeTab === 'nerve-map' ? 'w-[450px] lg:w-[510px]' : 'w-96'
           }`}
         >
-          <div className="shrink-0 px-4 pt-3 pb-2.5 border-b border-atlas-border flex items-center justify-between gap-2">
-            <div className="flex items-center gap-4" role="tablist">
+          <div className="shrink-0 px-4 pt-3 pb-2.5 border-b border-atlas-border flex items-center gap-3.5">
+            <h2 className="pb-1 pr-3.5 border-r border-atlas-border font-serif text-lg leading-6 font-semibold whitespace-nowrap text-atlas-ink">
+              MRCS Prep
+            </h2>
+            <div className="flex items-center gap-4 whitespace-nowrap" role="tablist">
               <button
                 type="button"
                 role="tab"
