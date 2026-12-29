@@ -29,7 +29,7 @@ export const SceneProgress: React.FC<{ percent: number; isEmpty: boolean; isInBa
       className={`pointer-events-none absolute z-10 text-atlas-muted ${
         isEmpty
           ? 'inset-0 flex items-center justify-center text-sm'
-          : 'left-2.5 bottom-2.5 md:bottom-24 rounded-md border border-atlas-border bg-atlas-panel/95 px-2 py-1 text-xs'
+          : 'left-2.5 bottom-2.5 rails:bottom-24 rounded-md border border-atlas-border bg-atlas-panel/95 px-2 py-1 text-xs'
       }`}
     >
       <span className="flex items-center gap-2">

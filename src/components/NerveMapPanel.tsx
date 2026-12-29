@@ -570,15 +570,18 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
 
       {/* Interactive Regional SVG Diagram */}
       <div className="rounded-lg border border-atlas-border bg-atlas-paper/75 p-2.5 overflow-x-auto">
-        <RegionSvgDiagram
-          region={region}
-          activeNode={unlit ? null : activeNode}
-          onSelectLesion={selectLesion}
-        />
+        {/* Across an upright tablet it would grow until it filled the panel */}
+        <div className="mx-auto max-w-[480px]">
+          <RegionSvgDiagram
+            region={region}
+            activeNode={unlit ? null : activeNode}
+            onSelectLesion={selectLesion}
+          />
+        </div>
       </div>
 
       {/* The points are small for a finger, so phones also have a row of buttons. It scrolls sideways */}
-      <div className="md:hidden flex gap-1.5 overflow-x-auto" role="group" aria-label="Injuries">
+      <div className="rails:hidden flex gap-1.5 overflow-x-auto" role="group" aria-label="Injuries">
         {pillNodes.map((node) => {
           const on = !unlit && node.id === activeNode.id;
           return (

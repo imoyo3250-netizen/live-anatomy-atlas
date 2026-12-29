@@ -1,3 +1,10 @@
+import plugin from 'tailwindcss/plugin';
+
+// Where the page has its side panels. Everywhere else it has the phone layout: the body on top and one panel
+// below, which also suits a tablet held upright. src/index.css and src/lib/layout.ts use the same sizes.
+const RAILS = '(min-width: 1024px), (min-width: 768px) and (orientation: landscape)';
+const PHONE = '(max-width: 767.98px), (max-width: 1023.98px) and (orientation: portrait)';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
@@ -30,5 +37,10 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(({ addVariant }) => {
+      addVariant('rails', `@media ${RAILS}`);
+      addVariant('phone', `@media ${PHONE}`);
+    }),
+  ],
 };

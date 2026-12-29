@@ -51,6 +51,7 @@ import {
 import { SLICE_AXES } from './lib/sliceAxes';
 import { loadCtScan, getCtSource, getCtView, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, widenCtView, type CtLabel, type CtScan, type CtSource, type CtWindow } from './lib/ctScan';
 import { getSpineLevel, levelCaption, levelRange } from './lib/spineLevels';
+import { RAILS_WITH_HEIGHT } from './lib/layout';
 import { useMediaQuery } from './lib/useMediaQuery';
 import { useMusclesInKneeSlice, useRegionView } from './lib/useRegionView';
 import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
@@ -1117,7 +1118,7 @@ export default function App() {
     onUndo: handleUndo,
     onResetAll: handleResetAll,
   };
-  const fitsUndoUnderPad = useMediaQuery('(min-width: 768px) and (min-height: 501px)');
+  const fitsUndoUnderPad = useMediaQuery(RAILS_WITH_HEIGHT);
 
   const showsPhoneLayers = activeTab === 'facts' && phoneLayersTab;
   const phoneTab: PhoneTab = showsPhoneLayers ? 'layers' : activeTab;
@@ -1162,7 +1163,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => (tucksLayers ? setTuckedLayersOpen : setDesktopLayersOpen)((v) => !v)}
-            className="hidden md:inline-flex items-center justify-center p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre"
+            className="hidden rails:inline-flex items-center justify-center p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre"
             title={layersOpen ? 'Hide layers panel' : 'Show layers panel'}
             aria-label={layersOpen ? 'Hide layers panel' : 'Show layers panel'}
           >
@@ -1176,8 +1177,8 @@ export default function App() {
           <h1 className="font-serif text-base sm:text-lg font-semibold tracking-tight truncate">
             Live Anatomy Atlas
           </h1>
-          {/* From tablets up it is the title of the right panel. The narrowest phones have no room for it */}
-          <span className="hidden min-[375px]:inline md:hidden shrink-0 whitespace-nowrap rounded-full border border-atlas-ochre/60 bg-atlas-ochre/10 px-2 py-0.5 text-[11px] font-semibold leading-4 text-atlas-ochreLink">
+          {/* With side panels it is the title of the right one. The narrowest phones have no room for it */}
+          <span className="hidden phone:min-[375px]:inline shrink-0 whitespace-nowrap rounded-full border border-atlas-ochre/60 bg-atlas-ochre/10 px-2 py-0.5 text-[11px] font-semibold leading-4 text-atlas-ochreLink">
             MRCS Prep
           </span>
         </div>
@@ -1244,7 +1245,7 @@ export default function App() {
         {layersOpen && (
           <aside
             aria-label="Layers"
-            className={`hidden md:block w-64 shrink-0 border-r border-atlas-border p-3.5 overflow-y-auto atlas-scroll ${
+            className={`hidden rails:block w-64 shrink-0 border-r border-atlas-border p-3.5 overflow-y-auto atlas-scroll ${
               tucksLayers ? 'absolute inset-y-0 left-0 z-30 bg-atlas-panelSoft shadow-lg' : 'bg-atlas-panelSoft/55'
             }`}
           >
@@ -1266,7 +1267,7 @@ export default function App() {
           <div className={comparesCt ? 'flex-1 min-h-0 flex flex-col lg:flex-row' : 'contents'}>
           <div
             className={`scene-area flex-1 relative min-h-0 ${
-              comparesCt ? `min-w-0 ${comparePane === 'ct' ? 'max-md:hidden' : ''}` : ''
+              comparesCt ? `min-w-0 ${comparePane === 'ct' ? 'phone:hidden' : ''}` : ''
             }`}
           >
             <SceneBoundary>
@@ -1337,7 +1338,7 @@ export default function App() {
                 {slicePosition !== null && (
                   <div
                     className={`absolute left-2.5 top-8 z-10 w-16 rounded-md border border-atlas-border bg-atlas-panel/95 p-1.5 ${
-                      comparePane === 'both' ? 'max-md:hidden' : ''
+                      comparePane === 'both' ? 'phone:hidden' : ''
                     }`}
                   >
                     <BodyMap
@@ -1399,7 +1400,7 @@ export default function App() {
 
             {/* Isolate Mode Active Banner */}
             {isolated && highlight.hasFocus && !quizVisual.active && (
-              <div className={`absolute ${comparesCt ? 'top-9 max-md:left-3 md:left-[5.5rem]' : slice && activeTab !== 'quiz' ? 'below-slice-map' : 'top-3'} left-3 z-10 inline-flex items-center gap-2 rounded-md border border-atlas-ochre/60 bg-atlas-panel/95 px-2.5 py-1 text-xs text-atlas-ink shadow-sm`}>
+              <div className={`absolute ${comparesCt ? 'top-9 phone:left-3 rails:left-[5.5rem]' : slice && activeTab !== 'quiz' ? 'below-slice-map' : 'top-3'} left-3 z-10 inline-flex items-center gap-2 rounded-md border border-atlas-ochre/60 bg-atlas-panel/95 px-2.5 py-1 text-xs text-atlas-ink shadow-sm`}>
                 <Crosshair className="w-3.5 h-3.5 text-atlas-ochre" />
                 <span className="font-medium">Isolated</span>
                 <button
@@ -1459,7 +1460,7 @@ export default function App() {
                 {/* Camera view presets (Front, Back, Lateral, Medial) right next to key hints */}
                 {!showsFlatSlice && <div
                   className={`${slice && activeTab !== 'quiz' ? '' : 'camera-views'} view-bar pointer-events-auto rounded-md border border-atlas-border bg-atlas-panel p-0.5 text-xs shadow-sm ${
-                    mobileSheetSnap === 'full' && !showsPhoneLayers ? 'hidden md:inline-flex' : 'inline-flex'
+                    mobileSheetSnap === 'full' && !showsPhoneLayers ? 'hidden rails:inline-flex' : 'inline-flex'
                   }`}
                   role="group"
                   aria-label="Camera views"
@@ -1479,7 +1480,7 @@ export default function App() {
                         type="button"
                         aria-pressed={isActive}
                         onClick={() => triggerPreset(preset)}
-                        className={`px-2 py-2 md:py-1 rounded transition-colors font-medium ${
+                        className={`px-2 py-2 rails:py-1 rounded transition-colors font-medium ${
                           isActive
                             ? 'bg-atlas-ink text-atlas-panel shadow-xs'
                             : 'text-atlas-ink/85 hover:bg-atlas-panelSoft hover:text-atlas-ink'
@@ -1491,8 +1492,8 @@ export default function App() {
                   })}
                 </div>}
 
-                {/* Keyboard hints. A tablet has no room for them between the panels, and lists them under Shortcuts */}
-                <div className={`hidden ${comparesCt ? '' : 'sm:flex md:hidden lg:flex'} items-center gap-2 rounded-md border border-atlas-border bg-atlas-panel px-2.5 py-1 text-xs text-atlas-muted shadow-sm`}>
+                {/* Keyboard hints, where there is room and most likely a keyboard */}
+                <div className={`hidden ${comparesCt ? '' : 'lg:flex'} items-center gap-2 rounded-md border border-atlas-border bg-atlas-panel px-2.5 py-1 text-xs text-atlas-muted shadow-sm`}>
                   <span className="inline-flex items-center gap-1">
                     <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1 py-0.5 font-mono text-[11px] leading-none text-atlas-ink">
                       {showsFlatSlice ? 'Scroll' : '←↑↓→'}
@@ -1546,7 +1547,7 @@ export default function App() {
               onGoToCovered={() =>
                 ctRegion?.start !== undefined ? moveBothTo(ctRegion.start) : handleChangeScope('abdomen-pelvis')
               }
-              className={comparePane === 'model' ? 'max-md:hidden' : ''}
+              className={comparePane === 'model' ? 'phone:hidden' : ''}
             />
           )}
           </div>
@@ -1554,7 +1555,7 @@ export default function App() {
           {/* Mobile Bottom Sheet */}
           <section
             aria-label="Anatomy details and quiz"
-            className={`md:hidden shrink-0 border-t border-atlas-border bg-atlas-panel flex flex-col pb-[env(safe-area-inset-bottom)] transition-all duration-200 ${mobileSheetHeightClass}`}
+            className={`rails:hidden shrink-0 border-t border-atlas-border bg-atlas-panel flex flex-col pb-[env(safe-area-inset-bottom)] transition-all duration-200 ${mobileSheetHeightClass}`}
           >
             <div
               className="shrink-0 touch-none px-3 py-1.5 border-b border-atlas-border flex items-center justify-between gap-2"
@@ -1668,7 +1669,7 @@ export default function App() {
         {/* Desktop Right Sidebar: Facts | Nerve map | Quiz */}
         <aside
           aria-label="Facts, Nerve map, and Quiz sidebar"
-          className={`hidden md:flex md:flex-col shrink-0 border-l border-atlas-border bg-atlas-panel transition-all duration-200 ${
+          className={`hidden rails:flex rails:flex-col shrink-0 border-l border-atlas-border bg-atlas-panel transition-all duration-200 ${
             activeTab === 'nerve-map' ? 'w-[450px] lg:w-[510px]' : 'w-96'
           }`}
         >

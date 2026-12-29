@@ -137,13 +137,13 @@
  * Phones have room beside the legs, so the camera views stack there and leave the feet clear.
  * With a cross-section on they stay in a row: the view is framed to leave the bottom edge free.
  */
-@media (max-width: 767px) and (min-height: 501px) {
+@media (max-width: 767.98px) and (min-height: 501px), (max-width: 1023.98px) and (min-height: 501px) and (orientation: portrait) {
   .camera-views {
     @apply flex-col items-stretch;
   }
 }
-/* A small tablet has so little between the side panels that a row would lie over the right one */
-@media (min-width: 768px) and (max-width: 899px) and (min-height: 501px) {
+/* A small window has so little between the side panels that a row would lie over the right one */
+@media (min-width: 768px) and (max-width: 899px) and (min-height: 501px) and (orientation: landscape) {
   .view-bar {
     @apply flex-col items-stretch;
   }
@@ -157,7 +157,7 @@
 
 /* The start page's quiz button stays at the bottom of the right panel while the list scrolls behind it.
    A phone's panel is too low for that, so there it comes after the list. */
-@media (min-width: 768px) and (min-height: 501px) {
+@media (min-width: 1024px) and (min-height: 501px), (min-width: 768px) and (orientation: landscape) and (min-height: 501px) {
   .facts-start {
     min-height: 100%;
   }

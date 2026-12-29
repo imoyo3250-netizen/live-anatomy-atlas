@@ -170,7 +170,7 @@ export const TopBarSearch: React.FC<StructureSearchProps> = ({ onSelect }) => {
   }, []);
 
   return (
-    <div className="hidden md:flex flex-1 max-w-[420px] mx-3">
+    <div className="hidden rails:flex flex-1 max-w-[420px] mx-3">
       <SearchField inputRef={inputRef} onSelect={onSelect} />
     </div>
   );
@@ -182,7 +182,7 @@ export const PhoneSearch: React.FC<StructureSearchProps> = ({ onSelect }) => {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="flex md:hidden">
+    <div className="flex rails:hidden">
       <button
         type="button"
         // Focusing inside the tap is what makes iPhones show the keyboard, so the field is always there
