@@ -4,3 +4,4 @@ Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Changes: cut to one hip joint; echoes combined; brightness evened out; grain reduced; resampled to 0.44 mm; mirrored; stored as 8-bit WebP sheets.
 Outlines: drawn for this atlas with software from hand-placed points, then linked to atlas parts. They may be wrong in places.
 Placed on the model by the centre of the femoral head, at its true size.
+Preview: preview.webp is a smaller, softer copy of the scan, shown only until the scan itself has loaded.

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { percentLoaded, trackDownloads } from './loadProgress';
+import { percentLoaded, trackDownloads, whenModelsAreQuiet } from './loadProgress';
 
 const file = (url: string, bytes: number, isReady = false) => ({ url, bytes, isReady });
 
@@ -28,4 +28,22 @@ it('wraps a loader once and still passes progress on', () => {
   loader.load('a.glb', () => {}, onProgress, () => {});
   load.mock.calls[0][2]({ loaded: 5 });
   expect(onProgress).toHaveBeenCalledWith({ loaded: 5 });
+});
+
+it('waits for the models before starting anything else', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] });
+  const loader = { load: (_url: string, _onLoad: unknown, onProgress?: (e: ProgressEvent) => void) => onProgress?.({ loaded: 1 } as ProgressEvent) };
+  trackDownloads(loader);
+  const run = vi.fn();
+  const calledOff = vi.fn();
+  whenModelsAreQuiet(run);
+  whenModelsAreQuiet(calledOff)();
+  vi.advanceTimersByTime(900);
+  loader.load('b.glb', () => {});
+  vi.advanceTimersByTime(900);
+  expect(run).not.toHaveBeenCalled();
+  vi.advanceTimersByTime(200);
+  expect(run).toHaveBeenCalledTimes(1);
+  expect(calledOff).not.toHaveBeenCalled();
+  vi.useRealTimers();
 });

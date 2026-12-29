@@ -4,3 +4,4 @@ Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Changes: brightness evened out; grain reduced; stored as 8-bit WebP sheets. The slices are shown as scanned, with none made up in between, so there is only a front view.
 Outlines: drawn for this atlas with software from hand-placed points, then linked to atlas parts. They may be wrong in places.
 Placed on each model by the centre of the humeral head, at its true size. The slices follow the shoulder blade, about 45 degrees off a true front view, so parts away from the joint match the model only roughly.
+Preview: preview.webp is a smaller, softer copy of the scan, shown only until the scan itself has loaded.

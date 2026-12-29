@@ -3,3 +3,4 @@ From: Barbieri M, Chaudhari AS, Moran CJ, Gold GE, Hargreaves BA, Kogan F. Data 
 Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Changes: grain reduced by averaging matching patches of the same scan, then lightly smoothed with edges kept; cropped to the knee, resampled to 0.4 mm, brightness evened out, clipped and stored as 8-bit WebP sheets. The original slices are side views, 0.3125 mm across and 1.4 mm apart, so front views and cross-sections are softer.
 Outlines: ours, not the dataset's. Drawn with software from hand-placed points and checked by eye; not validated. They may be wrong in places. The two nerves, the collateral ligaments, the semitendinosus tendon and the lower popliteal vein are faint in places and stop where they could not be followed. Only the superficial part of the tibial collateral ligament is outlined.
+Preview: preview.webp is a smaller, softer copy of the scan, shown only until the scan itself has loaded.

@@ -47,8 +47,9 @@ import {
   stripSide,
   resolveSelectionHighlights,
 } from './lib/anatomyGraph';
+import { whenModelsAreQuiet } from './lib/loadProgress';
 import { SLICE_AXES } from './lib/sliceAxes';
-import { fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, type CtLabel, type CtScan, type CtWindow } from './lib/ctScan';
+import { fromCtSlice, nearestCut, partCentre, partReaches, prefetchCtScan, toCtSlice, findCtLabels, type CtLabel, type CtScan, type CtWindow } from './lib/ctScan';
 import { MRI_SCANS, findJoint, getMri } from './lib/mriScans';
 import { getSpineLevel, levelCaption, levelRange } from './lib/spineLevels';
 import { FITS_THREE_PICTURES, RAILS_WITH_HEIGHT } from './lib/layout';
@@ -262,6 +263,14 @@ export default function App() {
   const mainScan = useRegionScan(scope, showsMri && mriChoice, comparesCt, selectedMeshes);
   // Beside a single scan, only what is outlined on the other one is needed, so that both are numbered alike
   const secondScan = useRegionScan(scope, (showsBoth || !showsMri) && mriChoice, comparesCt && mriHasAxis, selectedMeshes, !showsBoth);
+  // Slicing a region is the step before its MRI, so that starts downloading once what is on screen has loaded
+  const nextMri = slice && activeTab !== 'quiz' && !showsBoth && !showsMri && (!comparesCt || mainScan.scan) ? mriScan?.source : undefined;
+  useEffect(() => {
+    // Not for someone who has asked their browser to save data
+    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (!nextMri || connection?.saveData) return;
+    return whenModelsAreQuiet(() => prefetchCtScan(nextMri).catch(() => {}));
+  }, [nextMri]);
   /** The contrast picked by hand holds until another region opens; the other side of a limb is the same region. */
   const ctRegionName = getLimbView(scope)?.limb.label ?? scope;
   const [pickedWindow, setPickedWindow] = useState<{ region: string; window: CtWindow | null }>({ region: ctRegionName, window: null });

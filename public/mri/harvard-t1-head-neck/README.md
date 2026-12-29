@@ -4,3 +4,4 @@ Licence: CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
 Changes: cut to the head and neck; brightness evened out; grain reduced; resampled to 0.67 mm, which makes it smoother but adds no detail; stored as 8-bit WebP sheets.
 Outlines: drawn for this atlas with software from hand-placed points, then linked to atlas parts. They may be wrong in places. The skull, larynx, oesophagus and small muscles are the least certain.
 Placed on each model at its true size, by the skull, jaw and neck.
+Preview: preview.webp is a smaller, softer copy of the scan, shown only until the scan itself has loaded.

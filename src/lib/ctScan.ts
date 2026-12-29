@@ -33,6 +33,8 @@ interface CtMeta {
   cols: number;
   rows: number;
   sheets: number;
+  /** The small copy shown while a big scan loads, all on one sheet: how many voxels each of its own stands for, per axis. */
+  preview?: { factor: [number, number, number]; cols: number; rows: number };
   hu: number[];
   code: number[];
   /** Index is the voxel value minus one; null where this person has nothing under that label. */
@@ -57,6 +59,8 @@ export interface CtScan extends CtMeta {
   isTurned?: true;
   /** An MRI: its stored values are the brightness to show, with no density scale. */
   isMri?: true;
+  /** The small copy, while the scan itself is still loading: `grey` and `label` are empty until then. */
+  soft?: { grey: Uint8Array; size: number[]; factor: number[] };
   /** Scans shown side by side as one. They keep their own volumes, and this one holds none. */
   joined?: Array<{ scan: CtScan; /** Where its first voxel lies in this scan. */ at: number[]; /** Labels of the scans before it. */ skip: number }>;
 }
@@ -124,6 +128,35 @@ export function loadCtScan(source: string): Promise<CtScan> {
   return scan;
 }
 
+const softScans = new Map<string, Promise<CtScan | null>>();
+
+/** The small copy of a big scan, to show while the scan loads. Null for one without: those are small themselves. */
+export function loadSoftScan(source: string): Promise<CtScan | null> {
+  let scan = softScans.get(source);
+  if (!scan) {
+    const joins = getJoinedSources(source);
+    scan = (
+      joins ? Promise.all(joins.map(loadSoftScan)).then(([right, left]) => right && left && joinScans(right, left)) : fetchSoftScan(source)
+    ).catch(() => {
+      // The scan itself is on its way, and says so if it fails too
+      softScans.delete(source);
+      return null;
+    });
+    softScans.set(source, scan);
+  }
+  return scan;
+}
+
+/** Downloads a scan's files without opening them, so that it shows sooner if it is asked for. */
+export async function prefetchCtScan(source: string): Promise<void> {
+  const joins = getJoinedSources(source);
+  if (joins) return void (await Promise.all(joins.map(prefetchCtScan)));
+  if (loading.has(source)) return;
+  const meta = await fetchOutlines(source);
+  // One after the other, to leave room for whatever is on screen
+  for (const file of scanFileNames(source, meta)) if (!loading.has(source)) await getFile(source, file);
+}
+
 const outlines = new Map<string, Promise<CtScan>>();
 
 /** What a scan has outlined and where, without its pictures: a small file, enough to number the other scan alike. */
@@ -142,63 +175,96 @@ export function loadCtOutlines(source: string): Promise<CtScan> {
   return scan;
 }
 
-/** Where a scan's files are, and one of them. */
-function scanFiles(source: string) {
-  const isMri = isMriSource(source);
-  const kind = isMri ? 'mri' : 'ct';
-  const get = async (file: string) => {
-    const response = await fetch(`${import.meta.env.BASE_URL}${kind}/${source}/${file}`);
-    if (!response.ok) throw new Error(`${file}: ${response.status}`);
-    return response;
-  };
-  return { isMri, kind, get };
+const files = new Map<string, Promise<Blob>>();
+
+/** One of a scan's files, still packed. It is kept until the scan is opened, or for good when small. */
+function getFile(source: string, file: string): Promise<Blob> {
+  const path = `${isMriSource(source) ? 'mri' : 'ct'}/${source}/${file}`;
+  let blob = files.get(path);
+  if (!blob) {
+    blob = fetch(`${import.meta.env.BASE_URL}${path}`).then((response) => {
+      if (!response.ok) throw new Error(`${file}: ${response.status}`);
+      return response.blob();
+    });
+    // A failed download can be tried again
+    blob.catch(() => files.delete(path));
+    files.set(path, blob);
+  }
+  return blob;
+}
+
+/** The files a scan's pictures and outlines are in, the small copy first. */
+function scanFileNames(source: string, meta: CtMeta): string[] {
+  const sheets = Array.from({ length: meta.sheets }, (_, sheet) => `${isMriSource(source) ? 'mri' : 'ct'}-${sheet}.webp`);
+  return [...(meta.preview ? ['preview.webp'] : []), 'labels.bin', ...sheets];
+}
+
+/** The brightness of every pixel of a sheet, four bytes each. */
+async function readSheet(blob: Blob): Promise<ImageData> {
+  const image = await createImageBitmap(blob);
+  const canvas = document.createElement('canvas');
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const context = canvas.getContext('2d', { willReadFrequently: true })!;
+  context.drawImage(image, 0, 0);
+  image.close();
+  return context.getImageData(0, 0, canvas.width, canvas.height);
+}
+
+/** Copies slices laid out in columns on a sheet into a volume, from slice `first` on. */
+function unpackSheet({ data, width }: ImageData, [nx, ny, nz]: number[], cols: number, rows: number, first: number, grey: Uint8Array) {
+  for (let i = 0; i < cols * rows && first + i < nz; i++) {
+    const left = (i % cols) * nx;
+    const top = Math.floor(i / cols) * ny;
+    let out = (first + i) * nx * ny;
+    for (let y = 0; y < ny; y++) {
+      let from = ((top + y) * width + left) * 4;
+      for (let x = 0; x < nx; x++, from += 4) grey[out++] = data[from];
+    }
+  }
 }
 
 /** A scan with no pictures yet, matched to the body shown. */
 async function fetchOutlines(source: string): Promise<CtScan> {
-  const { isMri, get } = scanFiles(source);
+  const isMri = isMriSource(source);
   // The knee, the foot and every MRI come already matched to each body
   const isMatched = source !== 'depict-044';
-  const file = (await (await get(isMatched ? `meta-${IS_FEMALE ? 'female' : 'male'}.json` : 'meta.json')).json()) as CtMeta;
+  const file = JSON.parse(await (await getFile(source, isMatched ? `meta-${IS_FEMALE ? 'female' : 'male'}.json` : 'meta.json')).text()) as CtMeta;
   const meta = isMri ? { ...file, hu: [0, 255], code: [0, 255], level: [], views: {} } : file;
   const matched = IS_FEMALE && !isMatched ? matchCtToFemale(meta) : meta;
   return { ...matched, grey: new Uint8Array(0), label: new Uint8Array(0), ...(isMri && { isMri }) };
 }
 
-async function fetchScan(source: string): Promise<CtScan> {
-  const { kind, get } = scanFiles(source);
-  const labelBytes = get('labels.bin').then((r) =>
-    new Response(r.body!.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
-  );
-  // Handled below; this only stops an early failure elsewhere from leaving it unhandled
-  labelBytes.catch(() => {});
+async function fetchSoftScan(source: string): Promise<CtScan | null> {
   const meta = await fetchOutlines(source);
+  if (!meta.preview) return null;
+  const { factor, cols, rows } = meta.preview;
+  const size = meta.size.map((n, axis) => Math.ceil(n / factor[axis]));
+  const grey = new Uint8Array(size[0] * size[1] * size[2]);
+  unpackSheet(await readSheet(await getFile(source, 'preview.webp')), size, cols, rows, 0, grey);
+  return { ...meta, soft: { grey, size, factor } };
+}
+
+async function fetchScan(source: string): Promise<CtScan> {
+  const meta = await fetchOutlines(source);
+  // The small copy has the line to itself, so that there is soon something to see
+  await loadSoftScan(source);
   const [nx, ny, nz] = meta.size;
   const grey = new Uint8Array(nx * ny * nz);
-  const perSheet = meta.cols * meta.rows;
-  await Promise.all(
-    Array.from({ length: meta.sheets }, async (_, sheet) => {
-      const image = await createImageBitmap(await (await get(`${kind}-${sheet}.webp`)).blob());
-      const canvas = document.createElement('canvas');
-      canvas.width = image.width;
-      canvas.height = image.height;
-      const context = canvas.getContext('2d', { willReadFrequently: true })!;
-      context.drawImage(image, 0, 0);
-      image.close();
-      const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
-      for (let i = 0; i < perSheet && sheet * perSheet + i < nz; i++) {
-        const left = (i % meta.cols) * nx;
-        const top = Math.floor(i / meta.cols) * ny;
-        let out = (sheet * perSheet + i) * nx * ny;
-        for (let y = 0; y < ny; y++) {
-          let from = ((top + y) * canvas.width + left) * 4;
-          for (let x = 0; x < nx; x++, from += 4) grey[out++] = data[from];
-        }
-      }
-    })
-  );
-  const label = new Uint8Array(await labelBytes);
+  const [labelFile, ...sheets] = scanFileNames(source, meta).filter((file) => file !== 'preview.webp');
+  const [label] = await Promise.all([
+    getFile(source, labelFile)
+      .then((blob) => new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
+      .then((bytes) => new Uint8Array(bytes)),
+    ...sheets.map(async (file, sheet) => {
+      const image = await readSheet(await getFile(source, file));
+      unpackSheet(image, meta.size, meta.cols, meta.rows, sheet * meta.cols * meta.rows, grey);
+    }),
+  ]);
   if (label.length !== grey.length) throw new Error('labels.bin does not match the scan');
+  // Opened now, so the packed files can go
+  const folder = `${isMriSource(source) ? 'mri' : 'ct'}/${source}/`;
+  for (const file of [labelFile, ...sheets]) files.delete(folder + file);
   return { ...meta, grey, label };
 }
 
@@ -366,9 +432,56 @@ export interface CtSlice {
   label: Uint8Array;
 }
 
+/** Where a line of a scan's voxels falls in its small copy: the two nearest there, and the share of the second. */
+function softSteps(first: number, count: number, factor: number, size: number) {
+  return Array.from({ length: count }, (_, i) => {
+    const at = Math.min(size - 1, Math.max(0, (first + i + 0.5) / factor - 0.5));
+    const low = Math.floor(at);
+    return { low, high: Math.min(size - 1, low + 1), share: at - low };
+  });
+}
+
+/** A slice of the small copy, blended up to the size of the same slice of the scan. */
+function cutSoft(scan: CtScan, soft: NonNullable<CtScan['soft']>, axis: SliceAxis, index: number): CtSlice {
+  const [uAxis, vAxis] = axis === 'axial' ? [0, 1] : axis === 'coronal' ? [0, 2] : [1, 2];
+  const wAxis = CT_AXIS[axis];
+  const [width, height] = [uAxis, vAxis].map((a) => scan.crop[a][1] - scan.crop[a][0] + 1);
+  const step = [1, soft.size[0], soft.size[0] * soft.size[1]];
+  const along = (a: number, first: number, count: number) => softSteps(first, count, soft.factor[a], soft.size[a]);
+  const [w] = along(wAxis, index, 1);
+  const us = along(uAxis, scan.crop[uAxis][0], width);
+  const vs = along(vAxis, scan.crop[vAxis][0], height);
+  const grey = new Uint8Array(width * height);
+  // The slice first, at the small size
+  const plane = new Float32Array(soft.size[uAxis] * soft.size[vAxis]);
+  for (let v = 0, i = 0; v < soft.size[vAxis]; v++) {
+    for (let u = 0; u < soft.size[uAxis]; u++, i++) {
+      const at = u * step[uAxis] + v * step[vAxis];
+      plane[i] = soft.grey[at + w.low * step[wAxis]] * (1 - w.share) + soft.grey[at + w.high * step[wAxis]] * w.share;
+    }
+  }
+  for (let row = 0; row < height; row++) {
+    const line = vAxis === 2 ? height - 1 - row : row;
+    const v = scan.crop[vAxis][0] + line;
+    if (v < 0 || v >= scan.size[vAxis]) continue;
+    const { low, high, share } = vs[line];
+    const [top, bottom] = [low * soft.size[uAxis], high * soft.size[uAxis]];
+    for (let column = 0; column < width; column++) {
+      const u = scan.crop[uAxis][0] + column;
+      if (u < 0 || u >= scan.size[uAxis]) continue;
+      const s = us[column];
+      const above = plane[top + s.low] * (1 - s.share) + plane[top + s.high] * s.share;
+      const below = plane[bottom + s.low] * (1 - s.share) + plane[bottom + s.high] * s.share;
+      grey[row * width + column] = Math.round(above * (1 - share) + below * share);
+    }
+  }
+  return { width, height, grey, label: new Uint8Array(width * height) };
+}
+
 /** One slice as seen on a scan: from the feet, the front or the left, with the head or front at the top. */
 export function cutCt(scan: CtScan, axis: SliceAxis, index: number): CtSlice {
   if (scan.joined) return cutJoined(scan, scan.joined, axis, index);
+  if (scan.soft) return cutSoft(scan, scan.soft, axis, index);
   const [nx, ny] = scan.size;
   const [uAxis, vAxis] = axis === 'axial' ? [0, 1] : axis === 'coronal' ? [0, 2] : [1, 2];
   const step = [1, nx, nx * ny];

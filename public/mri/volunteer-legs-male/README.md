@@ -4,3 +4,4 @@ Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Changes: cut near the top of the hip bones; the whole scan turned by 1.5 degrees about the left-right axis, so that the legs stand as on the model; brightness evened out; the joins between the five parts of the scan lined up by up to 3 mm; grain reduced; resampled to 1.32 mm; stored as 8-bit WebP sheets.
 Outlines: drawn for this atlas with software from hand-placed points, then linked to atlas parts. They may be wrong in places.
 Placed on the model by the hip, knee and ankle joints. Width and front to back are at true size, with the gap between the legs widened; heights are fitted piece by piece between the joints. On the scan the feet point down more than on the model, and the ends of the toes are outside the scan.
+Preview: preview.webp is a smaller, softer copy of the scan, shown only until the scan itself has loaded.

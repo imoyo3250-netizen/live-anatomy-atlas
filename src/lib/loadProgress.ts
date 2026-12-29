@@ -5,9 +5,11 @@ const received = new Map<string, number>();
 const listeners = new Set<() => void>();
 let version = 0;
 let isQueued = false;
+let lastReport = -Infinity;
 
 function report(url: string, bytes: number) {
   received.set(url, bytes);
+  lastReport = performance.now();
   if (isQueued) return;
   isQueued = true;
   // Several files report many times a second: redraw at most five times
@@ -16,6 +18,21 @@ function report(url: string, bytes: number) {
     version += 1;
     listeners.forEach((listener) => listener());
   }, 200);
+}
+
+const QUIET = 1000;
+
+/** Runs something once no model has been arriving for a second, so that it does not slow the body down. Returns a way to call it off. */
+export function whenModelsAreQuiet(run: () => void): () => void {
+  const asked = performance.now();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const check = () => {
+    const left = Math.max(asked, lastReport) + QUIET - performance.now();
+    if (left <= 0) run();
+    else timer = setTimeout(check, left);
+  };
+  check();
+  return () => clearTimeout(timer);
 }
 
 interface ModelLoader {

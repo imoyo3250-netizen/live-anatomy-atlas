@@ -283,7 +283,9 @@ export const CtPane: React.FC<CtPaneProps> = ({
     shown.length > 0 &&
     shown.every((l) => outlines!.get(l)!.area < 0.35 * scan!.labels[l - 1]!.area[CT_AXIS[axis]]);
 
-  const hasMessage = isSliver || (selectedName !== null && shown.length === 0);
+  /** Only the small copy is here yet, and it has no outlines to talk about. */
+  const isSoft = Boolean(scan?.soft);
+  const hasMessage = !isSoft && (isSliver || (selectedName !== null && shown.length === 0));
   const level = (scan && axis === 'axial' && isInside && scan.level[index]) || '';
   const elsewhere =
     level && nearest ? levelRange(scan!.level[nearest.hi[2]] ?? '', scan!.level[nearest.lo[2]] ?? '', level) : '';
@@ -471,6 +473,11 @@ export const CtPane: React.FC<CtPaneProps> = ({
       <div className="pointer-events-none absolute inset-x-2.5 bottom-1.5 flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
         {slice && hasNames && (
           <div role="group" aria-label="Names on this slice" className="flex basis-full flex-wrap items-center text-[11px] font-medium">
+            {isSoft && (
+              <span role="status" style={{ height: KEY_ROW }} className="flex items-center gap-1.5">
+                <Loader2 className="h-3 w-3 animate-spin" /> Loading the sharp scan
+              </span>
+            )}
             {marks.map((m) => {
               if (!m.name) return null;
               const label = scan!.labels[m.label - 1]!;
@@ -516,7 +523,7 @@ export const CtPane: React.FC<CtPaneProps> = ({
         {scan && selectedName && selected.length === 0 && (
           <span className="text-[11px] text-[#C9C1B2]">{selectedName} is not outlined {scan.isTurned ? 'in this view' : 'on this scan'}</span>
         )}
-        {nearest && (shown.length === 0 || isSliver) && (
+        {nearest && !isSoft && (shown.length === 0 || isSliver) && (
           <span className="rounded bg-atlas-panel px-2 py-1 text-atlas-ink">
             {shown.length === 0 ? elsewhere ? `${selectedName} is at ${elsewhere} on this ${kind}.` : `${selectedName} is not on this ${kind} slice.` : `Only part of it is on this ${kind} slice.`}{' '}
             <button

@@ -4,3 +4,4 @@ Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Changes: brightness evened out; grain reduced; turned to the pose of the model's hand; resampled to 0.39 mm; stored as 8-bit WebP sheets.
 Outlines: drawn for this atlas with software from hand-placed points, then linked to atlas parts. They may be wrong in places.
 Placed on each model by its wrist bones, metacarpals, radius and ulna, scaled to that model's wrist bones. This person's wrist is bent sideways by about 10 degrees more than the model's, so the two ends of the scan lie further off than its middle.
+Preview: preview.webp is a smaller, softer copy of the scan, shown only until the scan itself has loaded.
