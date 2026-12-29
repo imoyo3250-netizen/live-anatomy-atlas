@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { BookOpen, ChevronDown, Info } from 'lucide-react';
+import { ChevronDown, Info } from 'lucide-react';
 import { SkinChart, type SkinChartMode } from './SkinChart';
 import { SourceList } from './SourceList';
 import { isRootInjury, SKIN_CHARTS } from '../data/skinCharts';
@@ -33,13 +33,11 @@ interface Hotspot {
   lbl: string;
   lx: number;
   ly: number;
-  /** Said aloud when the diagram already prints the name beside the dot. */
-  aria?: string;
 }
 
 /** A dot on each root line. The diagram prints the root's name itself. */
 const rootHotspots = (nodes: RootInjuryNode[], ys: number[]): Hotspot[] =>
-  nodes.map(({ id, label }, i) => ({ id, x: 38, y: ys[i], lbl: '', lx: 38, ly: ys[i], aria: label }));
+  nodes.map(({ id }, i) => ({ id, x: 38, y: ys[i], lbl: '', lx: 38, ly: ys[i] }));
 
 function renderHotspots(
   points: Hotspot[],
@@ -51,6 +49,12 @@ function renderHotspots(
     <>
       {points.map((pt) => {
         const isSelected = activeId === pt.id;
+        const name = getRegionalLesionById(pt.id)?.label ?? pt.lbl;
+        // The name counts as well as the dot, so there is more to aim at. A root's name is printed to its left
+        const labelWidth = pt.lbl.length * 6.6;
+        const [left, right] = pt.lbl
+          ? [Math.min(pt.x - 11, pt.lx - 3), Math.max(pt.x + 11, pt.lx + labelWidth + 3)]
+          : [6, pt.x + 12];
         return (
           <g
             key={pt.id}
@@ -58,7 +62,9 @@ function renderHotspots(
             className="cursor-pointer group"
             role="button"
             tabIndex={0}
-            aria-label={`Simulate lesion at ${pt.aria ?? pt.lbl}`}
+            aria-label={`Simulate lesion at ${name}`}
+            aria-pressed={isSelected}
+            data-lesion={pt.id}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
@@ -66,7 +72,9 @@ function renderHotspots(
               }
             }}
           >
+            <title>{name}</title>
             <circle cx={pt.x} cy={pt.y} r="12" fill="transparent" />
+            <rect x={left} y={(pt.lbl ? Math.min(pt.y, pt.ly - 4) : pt.y) - 13} width={right - left} height={26 + (pt.lbl ? Math.abs(pt.y - pt.ly + 4) : 0)} fill="transparent" />
             <circle
               cx={pt.x}
               cy={pt.y}
@@ -516,6 +524,8 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
     onSelectLesion(id);
   };
   const skinChart = SKIN_CHARTS[region];
+  const [view, setView] = useState<'findings' | 'skin'>('findings');
+  const showsSkin = !!skinChart && view === 'skin';
   const quizzing = !!skinChart?.cases.length && skinMode === 'quiz';
 
   if (!activeNode) return null;
@@ -560,15 +570,18 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
 
       {/* Interactive Regional SVG Diagram */}
       <div className="rounded-lg border border-atlas-border bg-atlas-paper/75 p-2.5 overflow-x-auto">
-        <RegionSvgDiagram
-          region={region}
-          activeNode={unlit ? null : activeNode}
-          onSelectLesion={selectLesion}
-        />
+        {/* Across an upright tablet it would grow until it filled the panel */}
+        <div className="mx-auto max-w-[480px]">
+          <RegionSvgDiagram
+            region={region}
+            activeNode={unlit ? null : activeNode}
+            onSelectLesion={selectLesion}
+          />
+        </div>
       </div>
 
-      {/* Quick lesion selector pills */}
-      <div className="flex flex-wrap gap-1.5">
+      {/* The points are small for a finger, so phones also have a row of buttons. It scrolls sideways */}
+      <div className="rails:hidden flex gap-1.5 overflow-x-auto" role="group" aria-label="Injuries">
         {pillNodes.map((node) => {
           const on = !unlit && node.id === activeNode.id;
           return (
@@ -577,7 +590,7 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
               type="button"
               onClick={() => selectLesion(node.id)}
               aria-pressed={on}
-              className={`rounded-md border px-2 py-1 text-xs font-medium transition-colors ${
+              className={`shrink-0 rounded-md border px-2.5 py-2 text-xs font-medium transition-colors ${
                 on
                   ? 'border-atlas-artery bg-rose-50 text-atlas-artery'
                   : 'border-atlas-border bg-atlas-panel text-atlas-ink hover:border-atlas-ochre'
@@ -590,21 +603,55 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
       </div>
 
       {skinChart && (
-        <SkinChart
-          key={region}
-          chart={skinChart}
-          lesionId={activeNode.id}
-          defaultLesionId={regionMeta.defaultLesionId}
-          picks={picks}
-          mode={skinMode}
-          onChangeMode={setSkinMode}
-          onChangeUnlit={onChangeUnlit}
-          onSelectLesion={selectLesion}
-        />
+        <div className="flex rounded-md border border-atlas-border bg-atlas-panelSoft p-0.5" role="group" aria-label="Under the diagram">
+          {([['findings', 'Findings'], ['skin', 'Skin chart']] as const).map(([id, name]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={view === id}
+              onClick={() => setView(id)}
+              className={`flex-1 rounded px-2 py-1.5 text-xs font-medium transition-colors ${view === id ? 'bg-atlas-panel text-atlas-ink shadow-sm' : 'text-atlas-muted hover:text-atlas-ink'}`}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Kept in the page while Findings shows, so a skin quiz is not lost by looking away */}
+      {skinChart && (
+        <div hidden={!showsSkin}>
+          <SkinChart
+            key={region}
+            chart={skinChart}
+            lesionId={activeNode.id}
+            defaultLesionId={regionMeta.defaultLesionId}
+            picks={picks}
+            mode={skinMode}
+            onChangeMode={setSkinMode}
+            onChangeUnlit={onChangeUnlit}
+            onSelectLesion={selectLesion}
+          />
+        </div>
+      )}
+
+      {!showsSkin && (quizzing || unlit) && (
+        <div className="rounded-lg border border-atlas-border bg-atlas-panelSoft/70 p-3.5 space-y-2 text-xs text-atlas-muted">
+          <p>
+            {quizzing
+              ? 'The findings are put away while the skin quiz is open, so they give no answers.'
+              : 'The patch of skin you chose has no nerve on this map. Pick a point on the diagram to see its findings.'}
+          </p>
+          {quizzing && (
+            <button type="button" onClick={() => setSkinMode('root')} className="font-medium text-atlas-ochreLink underline underline-offset-2">
+              Leave the quiz
+            </button>
+          )}
+        </div>
       )}
 
       {/* Clinical Findings Card, put away during the quiz so it gives no answers, and while nothing is lit */}
-      {!quizzing && !unlit && <div className="rounded-lg border border-atlas-ochre/45 bg-atlas-panelSoft/70 p-3.5 space-y-3 text-xs">
+      {!showsSkin && !quizzing && !unlit && <div className="rounded-lg border border-atlas-ochre/45 bg-atlas-panelSoft/70 p-3.5 space-y-3 text-xs">
         <div className="space-y-1">
           <div className="flex items-center justify-between gap-2">
             <span className="font-semibold text-atlas-artery uppercase tracking-wider">
@@ -664,10 +711,12 @@ export const NerveMapPanel: React.FC<NerveMapPanelProps> = ({
           </div>
         )}
 
-        <div className="pt-2 border-t border-atlas-border/70 flex items-start gap-1.5 text-atlas-muted">
-          <BookOpen className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
-          <SourceList sources={[activeNode.source]} />
-        </div>
+        <details className="pt-2 border-t border-atlas-border/70 text-atlas-muted">
+          <summary className="cursor-pointer font-medium">Sources</summary>
+          <div className="mt-1.5">
+            <SourceList sources={[activeNode.source]} />
+          </div>
+        </details>
       </div>}
     </div>
   );

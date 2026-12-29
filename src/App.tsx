@@ -5,8 +5,6 @@ import {
   ChevronUp,
   Crosshair,
   Info,
-  PanelLeftClose,
-  PanelLeftOpen,
   Share2,
   Tag,
 } from 'lucide-react';
@@ -14,6 +12,7 @@ import type { PrintPart } from './lib/printExport';
 import type { CameraPreset, QuizVisualState } from './components/AnatomyScene';
 import { BodyMap } from './components/BodyMap';
 import { SceneBoundary, SceneLoading } from './components/SceneStatus';
+import { CollapseButton } from './components/CollapseButton';
 import { CompareBar, type ComparePane } from './components/CompareBar';
 import { CreditsModal } from './components/CreditsModal';
 import { CtPane } from './components/CtPane';
@@ -21,6 +20,7 @@ import { FactsPanel } from './components/FactsPanel';
 import { SliceControls, type SliceExtent } from './components/SliceControls';
 import { LayersPanel, type LayersPanelProps } from './components/LayersPanel';
 import { PhoneLayersPanel } from './components/PhoneLayersPanel';
+import { UndoReset, type UndoResetProps } from './components/UndoReset';
 import { PhoneSearch, TopBarSearch } from './components/StructureSearch';
 import { NerveMapPanel } from './components/NerveMapPanel';
 import { QuizPanel } from './components/QuizPanel';
@@ -51,6 +51,7 @@ import { SLICE_AXES } from './lib/sliceAxes';
 import { loadCtScan, getCtSource, getCtView, fromCtSlice, nearestCut, partCentre, partReaches, toCtSlice, findCtLabels, widenCtView, type CtLabel, type CtScan, type CtWindow } from './lib/ctScan';
 import { MRI_SCANS } from './lib/mriScans';
 import { getSpineLevel, levelCaption, levelRange } from './lib/spineLevels';
+import { RAILS_WITH_HEIGHT } from './lib/layout';
 import { useMediaQuery } from './lib/useMediaQuery';
 import { useMusclesInKneeSlice, useRegionView } from './lib/useRegionView';
 import { buildAllQuizQuestions, filterQuizQuestions } from './lib/quizEngine';
@@ -206,6 +207,8 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState<SidebarTab>('facts');
   const [desktopLayersOpen, setDesktopLayersOpen] = useState(true);
+  const [rightPanelOpen, setRightPanelOpen] = useState(true);
+  const layersToggleRef = useRef<HTMLButtonElement>(null);
   /** On phones Layers and Facts share the 'facts' tab, so the rest of the app treats them alike */
   const [phoneLayersTab, setPhoneLayersTab] = useState(() => selection.length === 0);
   const phoneDragStart = useRef<number | null>(null);
@@ -1096,6 +1099,19 @@ export default function App() {
     (!quizVisual.active && highlight.xrayNerveMeshBases.size > 0) ||
     (quizVisual.active && quizVisual.answered && !quizVisual.pins);
 
+  const layersToggle = (
+    <CollapseButton
+      ref={layersToggleRef}
+      side="left"
+      panel="layers"
+      open={layersOpen}
+      onToggle={() => {
+        (tucksLayers ? setTuckedLayersOpen : setDesktopLayersOpen)((v) => !v);
+        // The button moves to the strip and back, so keyboard users are taken along with it
+        requestAnimationFrame(() => layersToggleRef.current?.focus());
+      }}
+    />
+  );
   const layersProps: LayersPanelProps = {
     scope,
     visibleLayers,
@@ -1103,9 +1119,6 @@ export default function App() {
     showAttachments,
     sliceOn: slice !== null,
     sliceAvailable: activeTab !== 'quiz',
-    hiddenCount: hiddenMeshes.size,
-    isolated,
-    canUndo: hiddenHistory.length > 0,
     onChangeScope: handleChangeScope,
     onToggleLayer: (layer) => setVisibleLayers((prev) => ({ ...prev, [layer]: !prev[layer] })),
     onShowAllLayers: (on) =>
@@ -1113,15 +1126,24 @@ export default function App() {
     onChangeOpacity: (layer, value) => setLayerOpacity((prev) => ({ ...prev, [layer]: value })),
     onToggleAttachments: () => setShowAttachments((v) => !v),
     onToggleSlice: handleToggleSlice,
-    onUndo: handleUndo,
-    onResetAll: handleResetAll,
     onSwitchBody: handleSwitchBody,
   };
+  const undoResetProps: UndoResetProps = {
+    hiddenCount: hiddenMeshes.size,
+    isolated,
+    canUndo: hiddenHistory.length > 0,
+    onUndo: handleUndo,
+    onResetAll: handleResetAll,
+  };
+  const fitsUndoUnderPad = useMediaQuery(RAILS_WITH_HEIGHT);
 
   const showsPhoneLayers = activeTab === 'facts' && phoneLayersTab;
   const phoneTab: PhoneTab = showsPhoneLayers ? 'layers' : activeTab;
   // Layers fits its contents, so it opens no further than half
   const phoneSnap = showsPhoneLayers && mobileSheetSnap === 'full' ? 'half' : mobileSheetSnap;
+
+  // The quiz prompt takes that corner, and a full panel leaves the body too little room
+  const showsUndoIcons = activeTab !== 'quiz' && phoneSnap !== 'full';
 
   const openPhoneTab = (tab: PhoneTab) => {
     if (tab === 'nerve-map') handleEnterNerveMap();
@@ -1154,24 +1176,23 @@ export default function App() {
     <div className="h-screen supports-[height:100dvh]:h-dvh w-screen flex flex-col overflow-hidden bg-atlas-paper text-atlas-ink">
       {/* Top Header */}
       <header className="relative h-12 shrink-0 border-b border-atlas-border bg-atlas-panel px-3 sm:px-4 flex items-center justify-between gap-2 z-30">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <button
-            type="button"
-            onClick={() => (tucksLayers ? setTuckedLayersOpen : setDesktopLayersOpen)((v) => !v)}
-            className="hidden md:inline-flex items-center justify-center p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre"
-            title={layersOpen ? 'Hide layers panel' : 'Show layers panel'}
-            aria-label={layersOpen ? 'Hide layers panel' : 'Show layers panel'}
+        <div className="flex items-center gap-3 min-w-0">
+          <a
+            href="https://musi.live/"
+            target="_blank"
+            rel="noopener"
+            className="hidden min-[680px]:inline-flex shrink-0 items-center gap-2 pr-3 border-r border-atlas-border text-base leading-6 font-semibold tracking-tight whitespace-nowrap text-atlas-ink"
           >
-            {layersOpen ? (
-              <PanelLeftClose className="w-4 h-4" />
-            ) : (
-              <PanelLeftOpen className="w-4 h-4" />
-            )}
-          </button>
-
+            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#C26B4A]" />
+            musi.live
+          </a>
           <h1 className="font-serif text-base sm:text-lg font-semibold tracking-tight truncate">
             Live Anatomy Atlas
           </h1>
+          {/* With side panels it is the title of the right one. The narrowest phones have no room for it */}
+          <span className="hidden phone:min-[375px]:inline shrink-0 whitespace-nowrap rounded-full border border-atlas-ochre/60 bg-atlas-ochre/10 px-2 py-0.5 text-[11px] font-semibold leading-4 text-atlas-ochreLink">
+            MRCS Prep
+          </span>
         </div>
 
         {/* Hidden in the quiz, where it would give answers away */}
@@ -1217,35 +1238,30 @@ export default function App() {
             <Info className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Credits</span>
           </button>
-
-          <a
-            href="https://musi.live/"
-            target="_blank"
-            rel="noopener"
-            className="hidden sm:inline-flex items-center gap-2 ml-2 text-base font-semibold tracking-tight whitespace-nowrap text-atlas-ink"
-          >
-            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#C26B4A]" />
-            musi.live
-          </a>
         </div>
       </header>
 
       {/* Main Content Area */}
       <div className="flex-1 min-h-0 flex relative overflow-hidden">
         {/* Desktop Left Rail: Scope + Attachments + 8 Layers */}
+        {(!layersOpen || tucksLayers) && (
+          <div className="hidden rails:flex w-12 shrink-0 flex-col border-r border-atlas-border bg-atlas-panelSoft/55">
+            {!layersOpen && (
+              <>
+                <div className="flex h-[51px] shrink-0 items-center justify-center border-b border-atlas-border">{layersToggle}</div>
+                <span className="mt-4 self-center font-serif text-base font-semibold text-atlas-ink [writing-mode:vertical-rl]">Layers</span>
+              </>
+            )}
+          </div>
+        )}
         {layersOpen && (
           <aside
             aria-label="Layers"
-            className={`hidden md:flex md:flex-col w-64 shrink-0 border-r border-atlas-border p-3.5 overflow-y-auto atlas-scroll justify-between gap-4 ${
+            className={`hidden rails:block w-64 shrink-0 border-r border-atlas-border p-3.5 overflow-y-auto atlas-scroll ${
               tucksLayers ? 'absolute inset-y-0 left-0 z-30 bg-atlas-panelSoft shadow-lg' : 'bg-atlas-panelSoft/55'
             }`}
           >
-            <LayersPanel {...layersProps} />
-            <div className="pt-3 border-t border-atlas-border text-xs text-atlas-muted leading-relaxed">
-              {IS_FEMALE
-                ? 'Model: Z-Anatomy, BodyParts3D, BoneHub, Human Reference Atlas and Pilsen pelvic model (see Credits). CC BY-SA 4.0.'
-                : 'Model: Z-Anatomy (CC BY-SA 4.0) & BodyParts3D.'}
-            </div>
+            <LayersPanel {...layersProps} collapseButton={layersToggle} />
           </aside>
         )}
 
@@ -1266,7 +1282,7 @@ export default function App() {
           <div className={comparesCt ? 'flex-1 min-h-0 flex flex-col lg:flex-row' : 'contents'}>
           <div
             className={`scene-area flex-1 relative min-h-0 ${
-              comparesCt ? `min-w-0 ${comparePane === 'ct' ? 'max-md:hidden' : ''}` : ''
+              comparesCt ? `min-w-0 ${comparePane === 'ct' ? 'phone:hidden' : ''}` : ''
             }`}
           >
             <SceneBoundary>
@@ -1306,9 +1322,27 @@ export default function App() {
                   onPickPin={handlePickPin}
                   onClearSelection={handleClearSelection}
                   onManualCameraMove={handleManualCameraMove}
+                  belowPad={fitsUndoUnderPad && <UndoReset {...undoResetProps} shape="pad" />}
                 />
               </Suspense>
             </SceneBoundary>
+
+            {fitsUndoUnderPad
+              ? comparesCt && (
+                  <div className="absolute right-2.5 top-2.5 z-10">
+                    <UndoReset {...undoResetProps} shape="row" />
+                  </div>
+                )
+              : showsUndoIcons && (
+                  // A phone on its side does show the Move / Rotate pad, on the right, so the left corner is the free one
+                  <div
+                    className={`absolute right-3 z-10 ${
+                      comparesCt ? 'top-3' : `[@media(max-height:500px)]:right-auto [@media(max-height:500px)]:left-3 ${slice ? 'below-slice-bar' : 'top-3'}`
+                    }`}
+                  >
+                    <UndoReset {...undoResetProps} shape="icons" />
+                  </div>
+                )}
 
             {comparesCt && (
               <>
@@ -1319,7 +1353,7 @@ export default function App() {
                 {slicePosition !== null && (
                   <div
                     className={`absolute left-2.5 top-8 z-10 w-16 rounded-md border border-atlas-border bg-atlas-panel/95 p-1.5 ${
-                      comparePane === 'both' ? 'max-md:hidden' : ''
+                      comparePane === 'both' ? 'phone:hidden' : ''
                     }`}
                   >
                     <BodyMap
@@ -1381,7 +1415,7 @@ export default function App() {
 
             {/* Isolate Mode Active Banner */}
             {isolated && highlight.hasFocus && !quizVisual.active && (
-              <div className={`absolute ${comparesCt ? 'top-9 max-md:left-3 md:left-[5.5rem]' : slice && activeTab !== 'quiz' ? 'below-slice-map' : 'top-3'} left-3 z-10 inline-flex items-center gap-2 rounded-md border border-atlas-ochre/60 bg-atlas-panel/95 px-2.5 py-1 text-xs text-atlas-ink shadow-sm`}>
+              <div className={`absolute ${comparesCt ? 'top-9 phone:left-3 rails:left-[5.5rem]' : slice && activeTab !== 'quiz' ? 'below-slice-map' : 'top-3'} left-3 z-10 inline-flex items-center gap-2 rounded-md border border-atlas-ochre/60 bg-atlas-panel/95 px-2.5 py-1 text-xs text-atlas-ink shadow-sm`}>
                 <Crosshair className="w-3.5 h-3.5 text-atlas-ochre" />
                 <span className="font-medium">Isolated</span>
                 <button
@@ -1440,8 +1474,8 @@ export default function App() {
               <div className="flex flex-wrap items-center justify-end gap-2 ml-auto">
                 {/* Camera view presets (Front, Back, Lateral, Medial) right next to key hints */}
                 {!showsFlatSlice && <div
-                  className={`${slice && activeTab !== 'quiz' ? '' : 'camera-views'} pointer-events-auto rounded-md border border-atlas-border bg-atlas-panel p-0.5 text-xs shadow-sm ${
-                    mobileSheetSnap === 'full' && !showsPhoneLayers ? 'hidden md:inline-flex' : 'inline-flex'
+                  className={`${slice && activeTab !== 'quiz' ? '' : 'camera-views'} view-bar pointer-events-auto rounded-md border border-atlas-border bg-atlas-panel p-0.5 text-xs shadow-sm ${
+                    mobileSheetSnap === 'full' && !showsPhoneLayers ? 'hidden rails:inline-flex' : 'inline-flex'
                   }`}
                   role="group"
                   aria-label="Camera views"
@@ -1461,7 +1495,7 @@ export default function App() {
                         type="button"
                         aria-pressed={isActive}
                         onClick={() => triggerPreset(preset)}
-                        className={`px-2 py-2 md:py-1 rounded transition-colors font-medium ${
+                        className={`px-2 py-2 rails:py-1 rounded transition-colors font-medium ${
                           isActive
                             ? 'bg-atlas-ink text-atlas-panel shadow-xs'
                             : 'text-atlas-ink/85 hover:bg-atlas-panelSoft hover:text-atlas-ink'
@@ -1473,8 +1507,8 @@ export default function App() {
                   })}
                 </div>}
 
-                {/* Desktop / tablet keyboard navigation hint */}
-                <div className={`hidden ${comparesCt ? '' : 'sm:flex'} items-center gap-2 rounded-md border border-atlas-border bg-atlas-panel px-2.5 py-1 text-xs text-atlas-muted shadow-sm`}>
+                {/* Keyboard hints, where there is room and most likely a keyboard */}
+                <div className={`hidden ${comparesCt ? '' : 'lg:flex'} items-center gap-2 rounded-md border border-atlas-border bg-atlas-panel px-2.5 py-1 text-xs text-atlas-muted shadow-sm`}>
                   <span className="inline-flex items-center gap-1">
                     <kbd className="rounded border border-atlas-border bg-atlas-panelSoft px-1 py-0.5 font-mono text-[11px] leading-none text-atlas-ink">
                       {showsFlatSlice ? 'Scroll' : '←↑↓→'}
@@ -1531,7 +1565,7 @@ export default function App() {
               onGoToCovered={() =>
                 ctRegion?.start !== undefined ? moveBothTo(ctRegion.start) : handleChangeScope('abdomen-pelvis')
               }
-              className={comparePane === 'model' ? 'max-md:hidden' : ''}
+              className={comparePane === 'model' ? 'phone:hidden' : ''}
             />
           )}
           </div>
@@ -1539,7 +1573,7 @@ export default function App() {
           {/* Mobile Bottom Sheet */}
           <section
             aria-label="Anatomy details and quiz"
-            className={`md:hidden shrink-0 border-t border-atlas-border bg-atlas-panel flex flex-col pb-[env(safe-area-inset-bottom)] transition-all duration-200 ${mobileSheetHeightClass}`}
+            className={`rails:hidden shrink-0 border-t border-atlas-border bg-atlas-panel flex flex-col pb-[env(safe-area-inset-bottom)] transition-all duration-200 ${mobileSheetHeightClass}`}
           >
             <div
               className="shrink-0 touch-none px-3 py-1.5 border-b border-atlas-border flex items-center justify-between gap-2"
@@ -1653,55 +1687,79 @@ export default function App() {
         {/* Desktop Right Sidebar: Facts | Nerve map | Quiz */}
         <aside
           aria-label="Facts, Nerve map, and Quiz sidebar"
-          className={`hidden md:flex md:flex-col shrink-0 border-l border-atlas-border bg-atlas-panel transition-all duration-200 ${
-            activeTab === 'nerve-map' ? 'w-[450px] lg:w-[510px]' : 'w-96'
+          className={`hidden rails:flex rails:flex-col shrink-0 border-l border-atlas-border bg-atlas-panel transition-all duration-200 ${
+            !rightPanelOpen ? 'w-12' : activeTab === 'nerve-map' ? 'w-[450px] lg:w-[510px]' : 'w-96'
           }`}
         >
-          <div className="shrink-0 px-4 pt-3 pb-2.5 border-b border-atlas-border flex items-center justify-between gap-2">
-            <div className="flex items-center gap-4" role="tablist">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'facts'}
-                onClick={() => setActiveTab('facts')}
-                className={`pb-1 text-sm font-medium border-b-2 transition-colors ${
-                  activeTab === 'facts'
-                    ? 'border-atlas-ochre text-atlas-ink'
-                    : 'border-transparent text-atlas-muted hover:text-atlas-ink'
-                }`}
-              >
-                Facts
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'nerve-map'}
-                onClick={handleEnterNerveMap}
-                className={`pb-1 text-sm font-medium border-b-2 transition-colors ${
-                  activeTab === 'nerve-map'
-                    ? 'border-atlas-ochre text-atlas-ink'
-                    : 'border-transparent text-atlas-muted hover:text-atlas-ink'
-                }`}
-              >
-                Nerve map
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === 'quiz'}
-                onClick={handleEnterQuiz}
-                className={`pb-1 text-sm font-medium border-b-2 transition-colors ${
-                  activeTab === 'quiz'
-                    ? 'border-atlas-teal text-atlas-ink'
-                    : 'border-transparent text-atlas-muted hover:text-atlas-ink'
-                }`}
-              >
-                Quiz
-              </button>
-            </div>
+          <div
+            className={`shrink-0 min-h-[51px] pt-3 pb-2.5 border-b border-atlas-border flex items-center gap-3.5 ${
+              rightPanelOpen ? 'pl-4 pr-2' : 'justify-center'
+            }`}
+          >
+            {rightPanelOpen && (
+              <>
+                <h2 className="pb-1 pr-3.5 border-r border-atlas-border font-serif text-lg leading-6 font-semibold whitespace-nowrap text-atlas-ink">
+                  MRCS Prep
+                </h2>
+                <div className="flex items-center gap-4 whitespace-nowrap" role="tablist">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'facts'}
+                    onClick={() => setActiveTab('facts')}
+                    className={`pb-1 text-sm font-medium border-b-2 transition-colors ${
+                      activeTab === 'facts'
+                        ? 'border-atlas-ochre text-atlas-ink'
+                        : 'border-transparent text-atlas-muted hover:text-atlas-ink'
+                    }`}
+                  >
+                    Facts
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'nerve-map'}
+                    onClick={handleEnterNerveMap}
+                    className={`pb-1 text-sm font-medium border-b-2 transition-colors ${
+                      activeTab === 'nerve-map'
+                        ? 'border-atlas-ochre text-atlas-ink'
+                        : 'border-transparent text-atlas-muted hover:text-atlas-ink'
+                    }`}
+                  >
+                    Nerve map
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === 'quiz'}
+                    onClick={handleEnterQuiz}
+                    className={`pb-1 text-sm font-medium border-b-2 transition-colors ${
+                      activeTab === 'quiz'
+                        ? 'border-atlas-teal text-atlas-ink'
+                        : 'border-transparent text-atlas-muted hover:text-atlas-ink'
+                    }`}
+                  >
+                    Quiz
+                  </button>
+                </div>
+              </>
+            )}
+            <CollapseButton
+              side="right"
+              panel="MRCS Prep"
+              open={rightPanelOpen}
+              onToggle={() => setRightPanelOpen((v) => !v)}
+              className={`-my-1 ${rightPanelOpen ? 'ml-auto' : ''}`}
+            />
           </div>
+          {!rightPanelOpen && (
+            <span className="mt-4 self-center font-serif text-base font-semibold text-atlas-ink [writing-mode:vertical-rl]">
+              MRCS Prep
+            </span>
+          )}
 
-          <div className="flex-1 overflow-y-auto p-4 atlas-scroll">
+          {/* Only hidden while closed, so whatever was open in it is still open afterwards */}
+          <div className={`flex-1 overflow-y-auto p-4 atlas-scroll ${rightPanelOpen ? '' : 'hidden'}`}>
             {activeTab === 'facts' ? (
               <FactsPanel
                 scope={scope}

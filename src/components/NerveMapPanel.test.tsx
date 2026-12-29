@@ -41,3 +41,15 @@ it.each(NERVE_MAP_REGIONS.map((r) => r.id))('keeps the column headings of the %s
   // The page's font is about half as wide as it is tall. jsdom cannot measure text
   headings.slice(1).forEach((next, i) => expect(next.from - headings[i].from, headings[i].text).toBeGreaterThan(headings[i].text.length * 6.5));
 });
+
+it.each(NERVE_MAP_REGIONS.map((r) => r.id))('has a point on the %s diagram for every injury', (region) => {
+  const { container } = render(
+    <NerveMapPanel region={region} selectedLesionId="" unlit={false} onChangeUnlit={noop} onChangeRegion={noop} onSelectLesion={noop} onInspectStructure={noop} />
+  );
+  const points = [...container.querySelectorAll('[data-lesion]')];
+  expect(points.map((p) => p.getAttribute('data-lesion')).sort()).toEqual(getLesionNodesForRegion(region).map((n) => n.id).sort());
+  for (const p of points) {
+    expect(p.getAttribute('tabindex')).toBe('0');
+    expect(p.getAttribute('aria-label')).toMatch(/^Simulate lesion at .{2,}/);
+  }
+});

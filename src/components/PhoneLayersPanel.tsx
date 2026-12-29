@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, Eye, EyeOff, MapPin, RotateCcw, Scissors, Undo2 } from 'lucide-react';
+import { ChevronDown, Eye, EyeOff, MapPin, Scissors } from 'lucide-react';
 import { getLayerCountsForScope } from '../lib/anatomyGraph';
 import { LAYER_COLORS } from '../data/layerColors';
 import { getMrcsStarters } from '../data/mrcsStarters';
@@ -29,17 +29,12 @@ export const PhoneLayersPanel: React.FC<PhoneLayersPanelProps> = ({
   showAttachments,
   sliceOn,
   sliceAvailable,
-  hiddenCount,
-  isolated,
-  canUndo,
   onChangeScope,
   onToggleLayer,
   onShowAllLayers,
   onChangeOpacity,
   onToggleAttachments,
   onToggleSlice,
-  onUndo,
-  onResetAll,
   onSwitchBody,
   onSelectStructure,
   onBrowseAll,
@@ -187,15 +182,6 @@ export const PhoneLayersPanel: React.FC<PhoneLayersPanelProps> = ({
             className="flex-1 min-w-0 h-1.5 accent-atlas-ochre disabled:opacity-40"
           />
           <span className="w-9 text-right font-mono">{percent}%</span>
-          <button type="button" onClick={onUndo} disabled={!canUndo} aria-label="Undo hide" className={`${control} ${plain} w-9`}>
-            <Undo2 className="w-3.5 h-3.5" />
-          </button>
-          <button type="button" onClick={onResetAll} aria-label="Reset view" className={`${control} ${plain} relative w-9`}>
-            <RotateCcw className="w-3.5 h-3.5" />
-            {(hiddenCount > 0 || isolated) && (
-              <span className="absolute right-1 top-1 w-1.5 h-1.5 rounded-full bg-atlas-ochre" />
-            )}
-          </button>
         </div>
       )}
 

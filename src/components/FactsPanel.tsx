@@ -10,7 +10,8 @@ import {
   Link2,
   MapPin,
   Printer,
-  RotateCcw,
+  X,
+  type LucideIcon,
 } from 'lucide-react';
 import {
   ATTACHMENTS_MADE,
@@ -28,6 +29,7 @@ import {
 } from '../lib/anatomyGraph';
 import {
   CURATED_REGIONS,
+  type AnatomyStructureRecord,
   type CuratedRegionId,
   type DetailField,
   type SelectedItem,
@@ -397,6 +399,78 @@ function originNote(meshes: string[]): string {
 
 const REGION_LABELS = new Map(CURATED_REGIONS.map((r) => [r.id, r.label]));
 
+const LINK = 'font-medium text-atlas-ochreLink underline decoration-atlas-ochre/60 underline-offset-2 hover:text-atlas-ink';
+
+/** Each linked structure on its own line, with its note. */
+const LinkedRecords: React.FC<{
+  items: Array<{ record: AnatomyStructureRecord; note?: string }>;
+  onSelectStructure: (id: string) => void;
+}> = ({ items, onSelectStructure }) => (
+  <>
+    {items.map(({ record, note }) => (
+      <div key={record.id}>
+        <button type="button" onClick={() => onSelectStructure(record.id)} className={`${LINK} text-left`}>
+          {record.name}
+        </button>
+        {note ? <span className="text-atlas-muted"> — {note}</span> : null}
+      </div>
+    ))}
+  </>
+);
+
+/** Linked structures on one line, with a dot between them. */
+const LinkedNames: React.FC<{ items: AnatomyStructureRecord[]; onSelectStructure: (id: string) => void }> = ({
+  items,
+  onSelectStructure,
+}) => (
+  <div className="flex flex-wrap gap-x-2 gap-y-1">
+    {items.map((record, i) => (
+      <span key={record.id}>
+        <button type="button" onClick={() => onSelectStructure(record.id)} className={LINK}>
+          {record.name}
+        </button>
+        {i < items.length - 1 ? <span className="text-atlas-muted"> ·</span> : null}
+      </span>
+    ))}
+  </div>
+);
+
+const LABEL_COLOURS: Record<string, string> = { 'Nerve supply': 'text-green-700', 'Blood supply': 'text-atlas-artery' };
+
+const FactLabel: React.FC<{ children: string }> = ({ children }) => (
+  <dt className={`font-bold ${LABEL_COLOURS[children] ?? 'text-atlas-ink'}`}>{children}</dt>
+);
+
+const FactRow: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
+  <div className="py-2">
+    <FactLabel>{label}</FactLabel>
+    <dd className="text-atlas-ink leading-relaxed space-y-1">{children}</dd>
+  </div>
+);
+
+const IconButton: React.FC<{
+  label: string;
+  title?: string;
+  icon: LucideIcon;
+  pressed?: boolean;
+  onClick: () => void;
+}> = ({ label, title = label, icon: Icon, pressed, onClick }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    aria-pressed={pressed}
+    aria-label={label}
+    title={title}
+    className={`p-1.5 rounded border transition-colors ${
+      pressed
+        ? 'border-atlas-ochre bg-amber-50 text-atlas-ochreLink'
+        : 'border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre'
+    }`}
+  >
+    <Icon className="w-3.5 h-3.5" />
+  </button>
+);
+
 export const FactsPanel: React.FC<FactsPanelProps> = ({
   scope,
   selectedStructureId,
@@ -418,6 +492,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
   onPrint,
 }) => {
   const [showSources, setShowSources] = useState(false);
+  const [showParts, setShowParts] = useState(false);
   const [directoryRegion, setDirectoryRegion] = useState<'all' | CuratedRegionId>('all');
   const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
 
@@ -496,22 +571,13 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
 
   if (!record && !selectedRawMeshName) {
     return (
-      <div className="space-y-4">
-        <div className="space-y-2">
-          <p className="text-xs uppercase tracking-wider font-medium text-atlas-muted">
-            Whole body · All 5 MRCS regions
-          </p>
-          <h2 className="text-xl font-serif font-semibold text-atlas-ink leading-snug">
-            Select any structure on the body
-          </h2>
-          <p className="text-sm text-atlas-muted leading-relaxed">
-            Click or tap any muscle, nerve, vessel, bone, organ, or lymph group to inspect its clinical relationships. Selecting a muscle highlights its innervating nerve through overlying tissue; selecting a nerve lights up every muscle it supplies.
-          </p>
-        </div>
-
-        <div className="rounded-lg border border-atlas-border bg-atlas-panelSoft/70 p-3.5 space-y-2.5">
-          <div className="text-xs font-semibold uppercase tracking-wider text-atlas-muted">
-            High-yield MRCS starting points
+      <div className="facts-start flex flex-col gap-4">
+        <div className="space-y-2.5">
+          <div>
+            <h2 className="text-xl font-serif font-semibold text-atlas-ink leading-snug">
+              Select any structure on the body
+            </h2>
+            <p className="text-xs text-atlas-muted">Or start with one of these:</p>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {getMrcsStarters(scope).map(([id, label]) => (
@@ -611,12 +677,11 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
           </ul>
         </div>
 
-        <div className="pt-2 border-t border-atlas-border flex items-center justify-between gap-2 text-xs text-atlas-muted">
-          <span>Ready to test yourself?</span>
+        <div className="quiz-start">
           <button
             type="button"
             onClick={onStartQuiz}
-            className="font-medium text-atlas-teal underline underline-offset-2 hover:text-atlas-ink"
+            className="w-full rounded-md bg-atlas-teal px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
           >
             Start MRCS quiz
           </button>
@@ -626,41 +691,37 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
   }
 
   const groupSize = selection.length;
-  // With one structure the bar holds only its button, which phones show as an icon beside the name instead
-  const barIsOnlyButton = groupSize <= 1 && !selectSeveral;
-  const selectionBar = (
-    <div className={barIsOnlyButton ? 'hidden md:block' : undefined}>
-      <SelectionBar
-        selection={selection}
-        selectSeveral={selectSeveral}
-        onToggleSelectSeveral={onToggleSelectSeveral}
-        onActivate={onActivateSelected}
-        onRemove={onRemoveSelected}
-        onPrint={onPrint}
+  const groupName = (name: string) => (groupSize > 1 ? `${groupSize} structures` : name);
+  // The bar is for a group. With one structure, its two buttons sit beside the name with the others
+  const showsBar = groupSize > 1 || selectSeveral;
+  const selectionBar = showsBar && (
+    <SelectionBar
+      selection={selection}
+      selectSeveral={selectSeveral}
+      onToggleSelectSeveral={onToggleSelectSeveral}
+      onActivate={onActivateSelected}
+      onRemove={onRemoveSelected}
+      onPrint={onPrint}
+    />
+  );
+  const actions = (name: string) => (
+    <div className="flex items-center gap-1 shrink-0">
+      {!showsBar && (
+        <>
+          <IconButton label="Select several" icon={CopyPlus} onClick={onToggleSelectSeveral} />
+          <IconButton label="Export for 3D printing" icon={Printer} onClick={onPrint} />
+        </>
+      )}
+      <IconButton
+        label={isolated ? 'Exit isolate view' : `Isolate ${groupName(name)}`}
+        title={isolated ? 'Exit isolate view' : `Isolate ${groupName(name)}${record ? ' and linked structures' : ''}`}
+        icon={Crosshair}
+        pressed={isolated}
+        onClick={onToggleIsolate}
       />
+      <IconButton label={`Hide ${groupName(name)}`} title={`Hide ${groupName(name)} (H)`} icon={EyeOff} onClick={onHideCurrent} />
+      <IconButton label="Clear selection" icon={X} onClick={onClearSelection} />
     </div>
-  );
-  const phoneSelectSeveral = barIsOnlyButton && (
-    <button
-      type="button"
-      onClick={onToggleSelectSeveral}
-      title="Select several"
-      aria-label="Select several"
-      className="md:hidden p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink"
-    >
-      <CopyPlus className="w-3.5 h-3.5" />
-    </button>
-  );
-  const phonePrint = barIsOnlyButton && (
-    <button
-      type="button"
-      onClick={onPrint}
-      title="Export for 3D printing"
-      aria-label="Export for 3D printing"
-      className="md:hidden p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink"
-    >
-      <Printer className="w-3.5 h-3.5" />
-    </button>
   );
 
   // Fallback for additional Z-Anatomy meshes outside the 261 curated MRCS records
@@ -670,51 +731,16 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
     return (
       <div className="flex flex-col gap-4">
         {selectionBar}
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <span className="inline-block text-xs uppercase tracking-wider font-medium text-atlas-muted">
+        <div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs uppercase tracking-wider font-medium text-atlas-muted">
               {info?.layer ?? 'Structure'} · {info?.side ?? 'body'} · 3D mesh
             </span>
-            <h2 className="text-xl font-serif font-semibold text-atlas-ink leading-snug mt-0.5">
-              {correctName(displayName)}
-            </h2>
+            {actions('structure')}
           </div>
-          <div className="flex items-center gap-1 shrink-0">
-            {phoneSelectSeveral}
-            {phonePrint}
-            <button
-              type="button"
-              onClick={onToggleIsolate}
-              aria-pressed={isolated}
-              className={`p-1.5 rounded border text-xs ${
-                isolated
-                  ? 'border-atlas-ochre bg-amber-50 text-atlas-ochreLink'
-                  : 'border-atlas-border text-atlas-muted hover:text-atlas-ink'
-              }`}
-              title={isolated ? 'Exit isolate' : groupSize > 1 ? `Isolate ${groupSize} structures` : 'Isolate structure'}
-              aria-label={isolated ? 'Exit isolate' : groupSize > 1 ? `Isolate ${groupSize} structures` : 'Isolate structure'}
-            >
-              <Crosshair className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={onHideCurrent}
-              className="p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink"
-              title={groupSize > 1 ? `Hide ${groupSize} structures (H)` : 'Hide structure (H)'}
-              aria-label={groupSize > 1 ? `Hide ${groupSize} structures` : 'Hide structure'}
-            >
-              <EyeOff className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={onClearSelection}
-              className="p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink"
-              title="Clear selection"
-              aria-label="Clear selection"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-            </button>
-          </div>
+          <h2 className="text-xl font-serif font-semibold text-atlas-ink leading-snug mt-0.5">
+            {correctName(displayName)}
+          </h2>
         </div>
 
         <LandmarkList {...landmarks} bases={[displayName]} />
@@ -777,78 +803,33 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
 
   const regionName = REGION_LABELS.get(rec.region) ?? rec.region;
 
-  return (
-    <div className="flex flex-col gap-4">
-      {selectionBar}
-      {/* Header */}
-      <div className="space-y-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="text-xs uppercase tracking-wider font-medium text-atlas-muted">
-              {rec.type} · {regionName}
-            </span>
-          </div>
-          <div className="flex items-center gap-1">
-            {phoneSelectSeveral}
-            {phonePrint}
-            <button
-              type="button"
-              onClick={onToggleIsolate}
-              aria-pressed={isolated}
-              className={`p-1.5 rounded border transition-colors ${
-                isolated
-                  ? 'border-atlas-ochre bg-amber-50 text-atlas-ochreLink'
-                  : 'border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre'
-              }`}
-              title={
-                isolated
-                  ? 'Exit isolate view'
-                  : `Isolate ${groupSize > 1 ? `${groupSize} structures` : rec.name} and linked structures`
-              }
-              aria-label={
-                isolated
-                  ? 'Exit isolate view'
-                  : `Isolate ${groupSize > 1 ? `${groupSize} structures` : rec.name}`
-              }
-            >
-              <Crosshair className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={onHideCurrent}
-              className="p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre"
-              title={`Hide ${groupSize > 1 ? `${groupSize} structures` : rec.name} (H)`}
-              aria-label={`Hide ${groupSize > 1 ? `${groupSize} structures` : rec.name}`}
-            >
-              <EyeOff className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={onClearSelection}
-              className="p-1.5 rounded border border-atlas-border text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre"
-              title="Clear selection"
-              aria-label="Clear selection"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-            </button>
-          </div>
+  const has = (field: DetailField) => rec.details.some((d) => d.field === field);
+  // A few structures have two facts under one heading
+  const text = (field: DetailField) =>
+    rec.details
+      .filter((d) => d.field === field)
+      .map((d) => (
+        <div key={d.text}>
+          <RichText text={d.text} onSelectStructure={onSelectStructure} />
         </div>
+      ));
+  const links = (items: Array<{ record: AnatomyStructureRecord; note?: string }>) => (
+    <LinkedRecords items={items} onSelectStructure={onSelectStructure} />
+  );
+  const targets = (relations: ReturnType<typeof getForwardRelations>) =>
+    relations.map(({ targetRecord, fact }) => ({ record: targetRecord, note: fact.note }));
+  const names = (items: AnatomyStructureRecord[]) => (
+    <LinkedNames items={items} onSelectStructure={onSelectStructure} />
+  );
 
-        <h2 className="text-2xl font-serif font-semibold text-atlas-ink leading-tight">{rec.name}</h2>
-        {rec.latinName && <div className="text-xs italic text-atlas-muted">{rec.latinName}</div>}
-        {(femaleOriginNote(rec.meshes) || rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m) || MOVED_FOR_ATLAS.has(m) || REPLACED_FOR_ATLAS.has(m) || COMPLETED_FOR_ATLAS.has(m))) && (
-          <p className="text-xs text-atlas-muted leading-relaxed">{femaleOriginNote(rec.meshes) ?? originNote(rec.meshes)}</p>
-        )}
-
-        {rec.meshes.some((m) => SHOWN_WHEN_SELECTED.has(m)) && (
-          <p className="text-xs text-atlas-muted leading-relaxed">
-            It would hide the parts it covers, so it shows only while it is selected.
-          </p>
-        )}
-
-        {/* Primary nerve subtitle for muscles */}
+  // The facts most often looked up, in boxes under the name
+  const keyFacts: Array<[string, React.ReactNode]> = [];
+  if (innervatedBy.length > 0 || has('nerve_supply')) {
+    keyFacts.push([
+      'Nerve supply',
+      <>
         {innervatedBy.length > 0 && (
-          <div className="pt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             {innervatedBy.map(({ targetRecord, fact }) => (
               <span
                 key={`${targetRecord.id}-${fact.extent ?? 'full'}`}
@@ -858,7 +839,7 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectStructure(targetRecord.id)}
-                  className="font-medium text-atlas-ochreLink underline decoration-atlas-ochre/70 underline-offset-2 hover:text-atlas-ink whitespace-nowrap"
+                  className="font-medium text-atlas-ochreLink underline decoration-atlas-ochre/70 underline-offset-2 hover:text-atlas-ink text-left"
                 >
                   {targetRecord.name}
                 </button>
@@ -867,12 +848,12 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
                   return (
                     <>
                       {roots.nerve && (
-                        <span className="font-mono text-atlas-muted whitespace-nowrap">
+                        <span className="font-mono text-atlas-muted">
                           ({roots.nerve}){roots.muscle ? ',' : ''}
                         </span>
                       )}
                       {roots.muscle && (
-                        <span className="font-mono text-atlas-muted whitespace-nowrap">{roots.muscle} to this muscle</span>
+                        <span className="font-mono text-atlas-muted">{roots.muscle} to this muscle</span>
                       )}
                     </>
                   );
@@ -889,34 +870,116 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
             ))}
           </div>
         )}
+        {text('nerve_supply')}
+      </>,
+    ]);
+  }
+  if (has('roots')) keyFacts.push(['Roots', text('roots')]);
+  if (continuationOf.length > 0) keyFacts.push(['Origin', links(targets(continuationOf))]);
+  if (suppliedBy.length > 0 || has('blood_supply')) {
+    keyFacts.push([
+      'Blood supply',
+      <>
+        {suppliedBy.length > 0 && links(targets(suppliedBy))}
+        {text('blood_supply')}
+      </>,
+    ]);
+  }
+  if (drainsTo.length > 0) keyFacts.push([rec.type === 'lymph' ? 'Next nodes' : 'Drains into', links(targets(drainsTo))]);
 
-        {/* Quick bone attachment reveal for muscles that have exported .ol/.el patches */}
-        {rec.type === 'muscle' && matchingAttachments.size > 0 && (
-          <div className="pt-1">
-            <button
-              type="button"
-              onClick={onShowMuscleAttachments}
-              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
-                showAttachments
-                  ? 'border-atlas-ochre bg-amber-50 text-atlas-ink'
-                  : 'border-atlas-border bg-atlas-panelSoft text-atlas-ink hover:border-atlas-ochre'
-              }`}
-            >
-              <MapPin className="w-3.5 h-3.5 text-atlas-ochre" />
-              <span>
-                {showAttachments
-                  ? `Showing ${matchingAttachments.size} bone attachment(s)`
-                  : `Show attachment sites on bone (${matchingAttachments.size})`}
-              </span>
-            </button>
-            {showAttachments && ATTACHMENTS_MADE.items.some((item) => matchingAttachments.has(item.originalName)) && (
-              <p className="mt-1.5 text-xs text-atlas-muted">
-                Some of these areas were made for this atlas.
-              </p>
-            )}
-          </div>
+  // What matters in theatre comes first. A structure with no surgical note leads with what its injury does
+  const lead = (['surgical_notes', 'injury_deficit'] as const).find(has);
+  const hasEnds = has('origin') && has('insertion');
+  const inOwnPlace = new Set<DetailField>(['nerve_supply', 'roots', 'blood_supply']);
+  if (lead) inOwnPlace.add(lead);
+  if (has('injury_deficit')) inOwnPlace.add('injury_deficit');
+  if (hasEnds) inOwnPlace.add('origin').add('insertion').add('action');
+
+  const attachmentSites = rec.type === 'muscle' && matchingAttachments.size > 0 && (
+    <div>
+      <button
+        type="button"
+        onClick={onShowMuscleAttachments}
+        className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+          showAttachments
+            ? 'border-atlas-ochre bg-amber-50 text-atlas-ink'
+            : 'border-atlas-border bg-atlas-panelSoft text-atlas-ink hover:border-atlas-ochre'
+        }`}
+      >
+        <MapPin className="w-3.5 h-3.5 text-atlas-ochre" />
+        <span>
+          {showAttachments
+            ? `Showing ${matchingAttachments.size} bone attachment(s)`
+            : `Show attachment sites on bone (${matchingAttachments.size})`}
+        </span>
+      </button>
+      {showAttachments && ATTACHMENTS_MADE.items.some((item) => matchingAttachments.has(item.originalName)) && (
+        <p className="mt-1.5 text-xs text-atlas-muted">
+          Some of these areas were made for this atlas.
+        </p>
+      )}
+    </div>
+  );
+
+  const rows: Array<[string, React.ReactNode]> = [];
+  if (lead === 'surgical_notes' && has('injury_deficit')) rows.push([FIELD_LABELS.injury_deficit, text('injury_deficit')]);
+  if (nervesAtRiskOnBone.length > 0) {
+    rows.push(['Nerves at risk', links(nervesAtRiskOnBone.map(({ sourceRecord, fact }) => ({ record: sourceRecord, note: fact.note })))]);
+  }
+  if (bonesAtRiskForNerve.length > 0) rows.push(['Fracture risk', links(targets(bonesAtRiskForNerve))]);
+  if (hasEnds && has('action')) rows.push([FIELD_LABELS.action, text('action')]);
+  const rowsAfterEnds: Array<[string, React.ReactNode]> = [];
+  for (const field of new Set(rec.details.map((d) => d.field))) if (!inOwnPlace.has(field)) rowsAfterEnds.push([FIELD_LABELS[field], text(field)]);
+  if (arteryBranches.length > 0) rowsAfterEnds.push(['Continuations', names(arteryBranches.map((r) => r.sourceRecord))]);
+  if (musclesFedByArtery.length > 0) rowsAfterEnds.push(['Supplies', names(musclesFedByArtery.map((r) => r.sourceRecord))]);
+  if (tributaries.length > 0) {
+    rowsAfterEnds.push([rec.type === 'lymph' ? 'Receives from' : 'Tributaries', names(tributaries.map((r) => r.sourceRecord))]);
+  }
+
+  const parts = getShownMeshes(rec);
+
+  return (
+    <div className="flex flex-col gap-3">
+      {selectionBar}
+      {/* Header */}
+      <div className="space-y-1">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs uppercase tracking-wider font-medium text-atlas-muted">
+            {rec.type} · {regionName}
+          </span>
+          {actions(rec.name)}
+        </div>
+
+        <h2 className="text-2xl font-serif font-semibold text-atlas-ink leading-tight">{rec.name}</h2>
+        {rec.latinName && <div className="text-xs italic text-atlas-muted">{rec.latinName}</div>}
+        {(femaleOriginNote(rec.meshes) || rec.meshes.some((m) => BUILT_FOR_ATLAS.has(m) || MOVED_FOR_ATLAS.has(m) || REPLACED_FOR_ATLAS.has(m) || COMPLETED_FOR_ATLAS.has(m))) && (
+          <p className="text-xs text-atlas-muted leading-relaxed">{femaleOriginNote(rec.meshes) ?? originNote(rec.meshes)}</p>
+        )}
+
+        {rec.meshes.some((m) => SHOWN_WHEN_SELECTED.has(m)) && (
+          <p className="text-xs text-atlas-muted leading-relaxed">
+            It would hide the parts it covers, so it shows only while it is selected.
+          </p>
         )}
       </div>
+
+      {keyFacts.length > 0 && (
+        <dl className={`grid gap-2 text-xs ${innervatedBy.length > 1 ? '' : 'grid-cols-2'}`}>
+          {keyFacts.map(([label, value]) => (
+            <div key={label} className={`rounded-md border border-atlas-border px-2.5 py-2 ${innervatedBy.length > 1 ? '' : 'odd:last:col-span-2'}`}>
+              <FactLabel>{label}</FactLabel>
+              <dd className="text-atlas-ink leading-relaxed space-y-1">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {lead && (
+        <dl className="rounded-md border border-atlas-ochre/45 bg-atlas-ochre/10 px-2.5 py-2 text-xs">
+          <FactLabel>{FIELD_LABELS[lead]}</FactLabel>
+          <dd className="text-atlas-ink leading-relaxed space-y-1">{text(lead)}</dd>
+        </dl>
+      )}
 
       {(rec.type === 'bone' || rec.type === 'cartilage') && <LandmarkList {...landmarks} bases={rec.meshes} />}
 
@@ -945,236 +1008,53 @@ export const FactsPanel: React.FC<FactsPanelProps> = ({
         </div>
       )}
 
-      {/* Structured clinical table */}
-      <dl className="divide-y divide-atlas-border border-t border-b border-atlas-border text-xs">
-        {continuationOf.length > 0 && (
-          <div className="grid grid-cols-12 gap-2 py-2.5">
-            <dt className="col-span-4 font-medium text-atlas-muted">Origin</dt>
-            <dd className="col-span-8 text-atlas-ink leading-relaxed space-y-1">
-              {continuationOf.map(({ targetRecord, fact }) => (
-                <div key={targetRecord.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectStructure(targetRecord.id)}
-                    className="font-medium text-atlas-ochreLink underline decoration-atlas-ochre/60 underline-offset-2 hover:text-atlas-ink"
-                  >
-                    {targetRecord.name}
-                  </button>
-                  {fact.note ? <span className="text-atlas-muted"> — {fact.note}</span> : null}
-                </div>
-              ))}
-            </dd>
-          </div>
-        )}
+      {(rows.length > 0 || rowsAfterEnds.length > 0 || hasEnds) && (
+        <dl className="divide-y divide-atlas-border border-t border-b border-atlas-border text-xs">
+          {rows.map(([label, value]) => <FactRow key={label} label={label}>{value}</FactRow>)}
+          {hasEnds && (
+            <div className="grid grid-cols-2 gap-3">
+              <FactRow label={FIELD_LABELS.origin}>{text('origin')}</FactRow>
+              <FactRow label={FIELD_LABELS.insertion}>{text('insertion')}</FactRow>
+            </div>
+          )}
+          {rowsAfterEnds.map(([label, value]) => <FactRow key={label} label={label}>{value}</FactRow>)}
+        </dl>
+      )}
 
-        {arteryBranches.length > 0 && (
-          <div className="grid grid-cols-12 gap-2 py-2.5">
-            <dt className="col-span-4 font-medium text-atlas-muted">Continuations</dt>
-            <dd className="col-span-8 text-atlas-ink leading-relaxed flex flex-wrap gap-x-2 gap-y-1">
-              {arteryBranches.map(({ sourceRecord }, idx) => (
-                <React.Fragment key={sourceRecord.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectStructure(sourceRecord.id)}
-                    className="font-medium text-atlas-ochreLink underline decoration-atlas-ochre/60 underline-offset-2 hover:text-atlas-ink"
-                  >
-                    {sourceRecord.name}
-                  </button>
-                  {idx < arteryBranches.length - 1 ? <span className="text-atlas-muted">·</span> : null}
-                </React.Fragment>
-              ))}
-            </dd>
-          </div>
-        )}
+      {attachmentSites}
 
-        {drainsTo.length > 0 && (
-          <div className="grid grid-cols-12 gap-2 py-2.5">
-            <dt className="col-span-4 font-medium text-atlas-muted">
-              {rec.type === 'lymph' ? 'Next nodes' : 'Drains into'}
-            </dt>
-            <dd className="col-span-8 text-atlas-ink leading-relaxed space-y-1">
-              {drainsTo.map(({ targetRecord, fact }) => (
-                <div key={targetRecord.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectStructure(targetRecord.id)}
-                    className="font-medium text-atlas-ochreLink underline decoration-atlas-ochre/60 underline-offset-2 hover:text-atlas-ink"
-                  >
-                    {targetRecord.name}
-                  </button>
-                  {fact.note ? <span className="text-atlas-muted"> — {fact.note}</span> : null}
-                </div>
-              ))}
-            </dd>
-          </div>
-        )}
+      {/* Last, as it can be a long list */}
+      {uniqueSameNervePeers.length > 0 && (
+        <dl className="border-t border-b border-atlas-border text-xs">
+          <FactRow label="Same nerve">{names(uniqueSameNervePeers)}</FactRow>
+        </dl>
+      )}
 
-        {tributaries.length > 0 && (
-          <div className="grid grid-cols-12 gap-2 py-2.5">
-            <dt className="col-span-4 font-medium text-atlas-muted">
-              {rec.type === 'lymph' ? 'Receives from' : 'Tributaries'}
-            </dt>
-            <dd className="col-span-8 text-atlas-ink leading-relaxed flex flex-wrap gap-x-2 gap-y-1">
-              {tributaries.map(({ sourceRecord }, idx) => (
-                <React.Fragment key={sourceRecord.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectStructure(sourceRecord.id)}
-                    className="font-medium text-atlas-ochreLink underline decoration-atlas-ochre/60 underline-offset-2 hover:text-atlas-ink"
-                  >
-                    {sourceRecord.name}
-                  </button>
-                  {idx < tributaries.length - 1 ? <span className="text-atlas-muted">·</span> : null}
-                </React.Fragment>
-              ))}
-            </dd>
-          </div>
-        )}
-
-        {suppliedBy.length > 0 && (
-          <div className="grid grid-cols-12 gap-2 py-2.5">
-            <dt className="col-span-4 font-medium text-atlas-muted">Blood supply</dt>
-            <dd className="col-span-8 text-atlas-ink leading-relaxed space-y-1">
-              {suppliedBy.map(({ targetRecord, fact }) => (
-                <div key={targetRecord.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectStructure(targetRecord.id)}
-                    className="font-medium text-atlas-ochreLink underline decoration-atlas-ochre/60 underline-offset-2 hover:text-atlas-ink"
-                  >
-                    {targetRecord.name}
-                  </button>
-                  {fact.note ? <span className="text-atlas-muted"> — {fact.note}</span> : null}
-                </div>
-              ))}
-            </dd>
-          </div>
-        )}
-
-        {uniqueSameNervePeers.length > 0 && (
-          <div className="grid grid-cols-12 gap-2 py-2.5">
-            <dt className="col-span-4 font-medium text-atlas-muted">Same nerve</dt>
-            <dd className="col-span-8 text-atlas-ink leading-relaxed flex flex-wrap gap-x-2 gap-y-1">
-              {uniqueSameNervePeers.map((peer, idx) => (
-                <React.Fragment key={peer.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectStructure(peer.id)}
-                    className="font-medium text-atlas-ochreLink underline decoration-atlas-ochre/60 underline-offset-2 hover:text-atlas-ink"
-                  >
-                    {peer.name}
-                  </button>
-                  {idx < uniqueSameNervePeers.length - 1 ? (
-                    <span className="text-atlas-muted">·</span>
-                  ) : null}
-                </React.Fragment>
-              ))}
-            </dd>
-          </div>
-        )}
-
-        {musclesFedByArtery.length > 0 && (
-          <div className="grid grid-cols-12 gap-2 py-2.5">
-            <dt className="col-span-4 font-medium text-atlas-muted">Supplies</dt>
-            <dd className="col-span-8 text-atlas-ink leading-relaxed flex flex-wrap gap-x-2 gap-y-1">
-              {musclesFedByArtery.map(({ sourceRecord }, idx) => (
-                <React.Fragment key={sourceRecord.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectStructure(sourceRecord.id)}
-                    className="font-medium text-atlas-ochreLink underline decoration-atlas-ochre/60 underline-offset-2 hover:text-atlas-ink"
-                  >
-                    {sourceRecord.name}
-                  </button>
-                  {idx < musclesFedByArtery.length - 1 ? (
-                    <span className="text-atlas-muted">·</span>
-                  ) : null}
-                </React.Fragment>
-              ))}
-            </dd>
-          </div>
-        )}
-
-        {nervesAtRiskOnBone.length > 0 && (
-          <div className="grid grid-cols-12 gap-2 py-2.5">
-            <dt className="col-span-4 font-medium text-atlas-muted">Nerves at risk</dt>
-            <dd className="col-span-8 text-atlas-ink leading-relaxed space-y-1">
-              {nervesAtRiskOnBone.map(({ sourceRecord, fact }) => (
-                <div key={sourceRecord.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectStructure(sourceRecord.id)}
-                    className="font-medium text-atlas-ochreLink underline decoration-atlas-ochre/60 underline-offset-2 hover:text-atlas-ink"
-                  >
-                    {sourceRecord.name}
-                  </button>
-                  {fact.note ? <span className="text-atlas-muted"> — {fact.note}</span> : null}
-                </div>
-              ))}
-            </dd>
-          </div>
-        )}
-
-        {bonesAtRiskForNerve.length > 0 && (
-          <div className="grid grid-cols-12 gap-2 py-2.5">
-            <dt className="col-span-4 font-medium text-atlas-muted">Fracture risk</dt>
-            <dd className="col-span-8 text-atlas-ink leading-relaxed space-y-1">
-              {bonesAtRiskForNerve.map(({ targetRecord, fact }) => (
-                <div key={targetRecord.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectStructure(targetRecord.id)}
-                    className="font-medium text-atlas-ochreLink underline decoration-atlas-ochre/60 underline-offset-2 hover:text-atlas-ink"
-                  >
-                    {targetRecord.name}
-                  </button>
-                  {fact.note ? <span className="text-atlas-muted"> — {fact.note}</span> : null}
-                </div>
-              ))}
-            </dd>
-          </div>
-        )}
-
-        {rec.details.map((detail) => (
-          <div key={detail.field} className="grid grid-cols-12 gap-2 py-2.5">
-            <dt className="col-span-4 font-medium text-atlas-muted">{FIELD_LABELS[detail.field]}</dt>
-            <dd className="col-span-8 text-atlas-ink leading-relaxed">
-              <RichText text={detail.text} onSelectStructure={onSelectStructure} />
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      {/* Meshes grouped into this record */}
-      <div className="text-xs text-atlas-muted flex items-center gap-1.5 flex-wrap">
-        <Link2 className="w-3.5 h-3.5 shrink-0" />
-        <span>{rec.type === 'space' ? 'Highlighted parts:' : 'Model parts:'}</span>
-        {getShownMeshes(rec).map((m) => (
-          <span key={m} className="rounded bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-atlas-ink">
-            {m}
-          </span>
-        ))}
+      {/* The model's own names and the sources, put away until asked for */}
+      <div className="flex items-center gap-4 text-xs font-medium text-atlas-muted">
+        <button type="button" onClick={() => setShowParts((v) => !v)} aria-expanded={showParts} className="inline-flex items-center gap-1.5 py-1 hover:text-atlas-ink">
+          <Link2 className="w-3.5 h-3.5" />
+          {rec.type === 'space' ? 'Highlighted parts' : 'Model parts'} ({parts.length})
+        </button>
+        <button type="button" onClick={() => setShowSources((v) => !v)} aria-expanded={showSources} className="inline-flex items-center gap-1.5 py-1 hover:text-atlas-ink">
+          <BookOpen className="w-3.5 h-3.5" />
+          Sources ({uniqueSources.length})
+        </button>
       </div>
-
-      {/* Sources */}
-      <div className="space-y-2 pt-1">
-        <div className="flex items-center text-xs">
-          <button
-            type="button"
-            onClick={() => setShowSources((v) => !v)}
-            className="inline-flex items-center gap-1.5 font-medium text-atlas-muted hover:text-atlas-ink"
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            {showSources ? 'Hide sources' : `Sources (${uniqueSources.length})`}
-          </button>
+      {showParts && (
+        <div className="flex flex-wrap gap-1.5 text-xs">
+          {parts.map((m) => (
+            <span key={m} className="rounded bg-atlas-panelSoft px-1.5 py-0.5 font-mono text-atlas-ink">
+              {m}
+            </span>
+          ))}
         </div>
-
-        {showSources && (
-          <div className="rounded-lg border border-atlas-border bg-atlas-panelSoft/70 p-2.5 text-xs text-atlas-muted">
-            <SourceList sources={uniqueSources} />
-          </div>
-        )}
-      </div>
+      )}
+      {showSources && (
+        <div className="rounded-lg border border-atlas-border bg-atlas-panelSoft/70 p-2.5 text-xs text-atlas-muted">
+          <SourceList sources={uniqueSources} />
+        </div>
+      )}
     </div>
   );
 };

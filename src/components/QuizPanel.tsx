@@ -87,18 +87,18 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
   return (
     <div className="space-y-4">
       {/* Region, Mode & Structure-Type Dropdown Selectors */}
-      <div className="space-y-2 text-xs">
-        <div className="grid grid-cols-12 items-center gap-2">
-          <label htmlFor="quiz-region-filter" className="col-span-3 text-atlas-muted">
+      <div className="grid grid-cols-3 gap-1.5 text-xs">
+        <div>
+          <label htmlFor="quiz-region-filter" className="sr-only">
             Region:
           </label>
-          <div className="relative col-span-9">
+          <div className="relative">
             <select
               id="quiz-region-filter"
               value={regionFilter}
               onChange={(e) => onChangeRegionFilter(e.target.value as QuizRegionFilter)}
               style={{ WebkitAppearance: 'none', appearance: 'none' }}
-              className="w-full rounded-md border border-atlas-border bg-atlas-panel pl-2.5 pr-7 py-1.5 text-xs font-medium text-atlas-ink focus:border-atlas-ochre focus:outline-none cursor-pointer"
+              className="w-full rounded-md border border-atlas-border bg-atlas-panel pl-2 pr-6 py-1.5 text-xs font-medium text-ellipsis text-atlas-ink focus:border-atlas-ochre focus:outline-none cursor-pointer"
             >
               <option value="all">All regions</option>
               {CURATED_REGIONS.map((r) => (
@@ -114,17 +114,17 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-12 items-center gap-2">
-          <label htmlFor="quiz-mode-filter" className="col-span-3 text-atlas-muted">
+        <div>
+          <label htmlFor="quiz-mode-filter" className="sr-only">
             Mode:
           </label>
-          <div className="relative col-span-9">
+          <div className="relative">
             <select
               id="quiz-mode-filter"
               value={modeFilter}
               onChange={(e) => onChangeModeFilter(e.target.value as QuizModeFilter)}
               style={{ WebkitAppearance: 'none', appearance: 'none' }}
-              className="w-full rounded-md border border-atlas-border bg-atlas-panel pl-2.5 pr-7 py-1.5 text-xs font-medium text-atlas-ink focus:border-atlas-ochre focus:outline-none cursor-pointer"
+              className="w-full rounded-md border border-atlas-border bg-atlas-panel pl-2 pr-6 py-1.5 text-xs font-medium text-ellipsis text-atlas-ink focus:border-atlas-ochre focus:outline-none cursor-pointer"
             >
               <option value="all">All modes</option>
               <option value="find_it">Find it (click 3D body)</option>
@@ -140,19 +140,19 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-12 items-center gap-2">
-          <label htmlFor="quiz-type-filter" className="col-span-3 text-atlas-muted">
+        <div>
+          <label htmlFor="quiz-type-filter" className="sr-only">
             Type:
           </label>
-          <div className="relative col-span-9">
+          <div className="relative">
             <select
               id="quiz-type-filter"
               value={categoryFilter}
               onChange={(e) => onChangeCategoryFilter(e.target.value as QuizCategoryFilter)}
               style={{ WebkitAppearance: 'none', appearance: 'none' }}
-              className="w-full rounded-md border border-atlas-border bg-atlas-panel pl-2.5 pr-7 py-1.5 text-xs font-medium text-atlas-ink focus:border-atlas-ochre focus:outline-none cursor-pointer"
+              className="w-full rounded-md border border-atlas-border bg-atlas-panel pl-2 pr-6 py-1.5 text-xs font-medium text-ellipsis text-atlas-ink focus:border-atlas-ochre focus:outline-none cursor-pointer"
             >
-              <option value="all">All structures</option>
+              <option value="all">All types</option>
               <option value="muscle">Muscles</option>
               <option value="nerve">Nerves</option>
               <option value="vessel">Arteries &amp; veins</option>
@@ -192,7 +192,7 @@ export const QuizPanel: React.FC<QuizPanelProps> = ({
         <div className="rounded-lg border border-atlas-border bg-atlas-panelSoft/70 p-4 space-y-2 text-xs text-atlas-muted">
           <div className="font-semibold text-atlas-ink">No matching questions</div>
           <p className="leading-relaxed">
-            No questions match the current region, mode, and structure type filters. Try setting Type to &ldquo;All structures&rdquo; or Mode to &ldquo;All modes&rdquo;.
+            No questions match the current region, mode, and structure type filters. Try setting the type to &ldquo;All types&rdquo; or the mode to &ldquo;All modes&rdquo;.
           </p>
         </div>
       ) : (

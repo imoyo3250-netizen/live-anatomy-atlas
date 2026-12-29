@@ -31,7 +31,7 @@ export const CompareBar: React.FC<CompareBarProps> = ({ slice, extent, hasMri, s
   const value = Math.min(max, Math.max(min, slice.position ?? extent?.start[axis] ?? min));
   const group = 'inline-flex shrink-0 rounded-md border border-atlas-border p-0.5';
   const choice = (isOn: boolean, onColour = 'bg-atlas-ink text-atlas-panel') =>
-    `rounded px-2 py-1.5 md:py-1 font-medium transition-colors ${isOn ? onColour : 'text-atlas-muted hover:text-atlas-ink'}`;
+    `rounded px-2 py-1.5 rails:py-1 font-medium transition-colors ${isOn ? onColour : 'text-atlas-muted hover:text-atlas-ink'}`;
 
   return (
     <div
@@ -64,7 +64,7 @@ export const CompareBar: React.FC<CompareBarProps> = ({ slice, extent, hasMri, s
           );
         })}
       </div>
-      <div role="group" aria-label="Pictures" className={`${group} md:hidden`}>
+      <div role="group" aria-label="Pictures" className={`${group} rails:hidden`}>
         {(
           [
             ['model', 'Model'],
@@ -82,7 +82,7 @@ export const CompareBar: React.FC<CompareBarProps> = ({ slice, extent, hasMri, s
         onClick={() => onChange(null)}
         title="Close cross-section"
         aria-label="Close cross-section"
-        className="ml-auto md:order-last md:ml-0 inline-flex items-center rounded border border-atlas-border p-1.5 text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre"
+        className="ml-auto rails:order-last rails:ml-0 inline-flex items-center rounded border border-atlas-border p-1.5 text-atlas-muted hover:text-atlas-ink hover:border-atlas-ochre"
       >
         <X className="w-3.5 h-3.5" />
       </button>
