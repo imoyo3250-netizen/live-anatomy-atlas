@@ -11,27 +11,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        atlas: {
-          // StudyHub Zim interface palette
-          paper: '#FFFFFF',
-          canvasTop: '#FFFFFF',
-          canvasBot: '#F1F3F5',
-          panel: '#FFFFFF',
-          panelSoft: '#F5F6F7',
-          border: '#E1E4E8',
-          ink: '#111827',
-          muted: '#6B7280',
-          ochre: '#1F2937',
-          ochreLink: '#111827',
+      
+atlas: {
+  // MedStudy Hub interface colours
+  paper: '#FFFFFF',
+  canvasTop: '#FFFFFF',
+  canvasBot: '#F1F5F9',
+  panel: '#FFFFFF',
+  panelSoft: '#F5F8FC',
+  border: '#DCE5F0',
+  ink: '#111827',
+  muted: '#64748B',
 
-          // Anatomical colours: preserved
-          teal: '#0F766E',
-          artery: '#C53644',
-          vein: '#2F65AA',
-          muscle: '#B05B5C',
-          bone: '#DFD5C2',
-          nerve: '#C98508',
-        },
+  // MedStudy blue
+  ochre: '#1769AA',
+  ochreLink: '#07549A',
+
+  // Anatomical colours — keep these separate from the interface theme
+  teal: '#0F766E',
+  artery: '#C53644',
+  vein: '#2F65AA',
+  muscle: '#B05B5C',
+  bone: '#DFD5C2',
+  nerve: '#C98508',
+},
+
       },
       fontFamily: {
         serif: ['"Iowan Old Style"', '"Palatino Linotype"', 'Georgia', 'Cambria', 'serif'],
