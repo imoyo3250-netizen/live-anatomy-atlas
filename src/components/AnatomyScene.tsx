@@ -283,13 +283,12 @@ function markWhereInView(nerve: THREE.Material) {
   nerve.stencilZPass = THREE.ReplaceStencilOp;
 }
 
-function createAtlasMaterials() {
   const mkStd = (color: string, opts: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
     new THREE.MeshStandardMaterial({
       color: new THREE.Color(color),
-      roughness: 0.56,
-      metalness: 0.03,
-      side: THREE.FrontSide,
+      roughness: 0.68,
+      metalness: 0.0,
+      side: THREE.DoubleSide,
       ...opts,
     });
 
@@ -378,12 +377,18 @@ function createAtlasMaterials() {
   const primary = {} as Record<Tint, THREE.MeshStandardMaterial>;
   const related = {} as Record<Tint, THREE.MeshStandardMaterial>;
   const hoverDimmed = {} as Record<Tint, THREE.MeshStandardMaterial>;
-
-  for (const l of ALL_TINTS) {
     base[l] = mkStd(BASE_COLORS[l], {
-      roughness: l === 'bones' || l === 'ligaments' || l === 'cartilage' ? 0.65 : l === 'nerves' ? 0.36 : 0.52,
-      emissive: l === 'nerves' ? '#3D2500' : '#000000',
-      emissiveIntensity: l === 'nerves' ? 0.14 : 0,
+      roughness:
+        l === 'bones' ? 0.78 :
+        l === 'ligaments' ? 0.72 :
+        l === 'cartilage' ? 0.65 :
+        l === 'muscles' ? 0.76 :
+        l === 'organs' ? 0.7 :
+        l === 'nerves' ? 0.48 :
+        0.62,
+      metalness: 0,
+      emissive: l === 'nerves' ? '#241600' : '#000000',
+      emissiveIntensity: l === 'nerves' ? 0.08 : 0,
     });
     primary[l] = mkStd(HIGHLIGHT_COLORS[l], {
       roughness: l === 'nerves' ? 0.3 : 0.46,
@@ -2551,10 +2556,27 @@ export const AnatomyScene: React.FC<AnatomySceneProps> = ({
           if (!quizVisual.active && !selectSeveral && !e.shiftKey) onClearSelection();
         }}
       >
-        <hemisphereLight args={['#FFFDF8', '#D8CDBE', 1.15]} />
-        <directionalLight position={[2.2, 3.0, 2.6]} intensity={1.35} color="#FFF9EE" />
-        <directionalLight position={[-1.8, 1.6, -1.8]} intensity={0.65} color="#E6EEF8" />
-        <directionalLight position={[0.4, -1.2, 1.5]} intensity={0.3} color="#F2E4CC" />
+                <hemisphereLight
+          args={['#FFFFFF', '#8C98A8', 1.25]}
+        />
+
+        <directionalLight
+          position={[3, 5, 4]}
+          intensity={1.7}
+          color="#FFF8EF"
+        />
+
+        <directionalLight
+          position={[-4, 2, -3]}
+          intensity={0.85}
+          color="#DCE8FA"
+        />
+
+        <directionalLight
+          position={[0, -2, 3]}
+          intensity={0.35}
+          color="#F2DCCB"
+        />
 
         {/* Tier 1: Left Upper Limb — loads immediately first */}
         <React.Suspense fallback={null}>
