@@ -379,14 +379,18 @@ function markWhereInView(nerve: THREE.Material) {
   const hoverDimmed = {} as Record<Tint, THREE.MeshStandardMaterial>;
     base[l] = mkStd(BASE_COLORS[l], {
       roughness:
-        l === 'bones' ? 0.78 :
-        l === 'ligaments' ? 0.72 :
-        l === 'cartilage' ? 0.65 :
-        l === 'muscles' ? 0.76 :
-        l === 'organs' ? 0.7 :
-        l === 'nerves' ? 0.48 :
-        0.62,
-      metalness: 0,
+  l === 'bones' ? 0.48 :
+  l === 'ligaments' ? 0.65 :
+  l === 'cartilage' ? 0.50 :
+  l === 'muscles' ? 0.62 :
+  l === 'organs' ? 0.58 :
+  l === 'nerves' ? 0.48 :
+  l === 'arteries' ? 0.38 :
+  l === 'veins' ? 0.42 :
+  l === 'lymphatics' ? 0.45 :
+  0.55,
+
+metalness: 0,
       emissive: l === 'nerves' ? '#241600' : '#000000',
       emissiveIntensity: l === 'nerves' ? 0.08 : 0,
     });
