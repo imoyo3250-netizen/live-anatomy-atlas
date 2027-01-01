@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -9,12 +10,12 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    background-color: #f4f0e6;
-    color: #1e1c18;
+    background-color: #ffffff;
+    color: #111827;
   }
 
   :focus-visible {
-    outline: 2px solid #9c5e05;
+    outline: 2px solid #2563eb;
     outline-offset: 2px;
   }
 
@@ -27,23 +28,31 @@
 }
 
 .atlas-canvas-bg {
-  background: radial-gradient(circle at 50% 38%, #fbf9f4 0%, #f3eee3 58%, #e8e0cf 100%);
+  background: radial-gradient(
+    circle at 50% 38%,
+    #ffffff 0%,
+    #f8f9fa 58%,
+    #edf0f2 100%
+  );
 }
 
-/* Custom subtle scrollbars for side panels */
+/* Clean scrollbars */
 .atlas-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
+
 .atlas-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
+
 .atlas-scroll::-webkit-scrollbar-thumb {
-  background: #d3cab8;
+  background: #d1d5db;
   border-radius: 9999px;
 }
+
 .atlas-scroll::-webkit-scrollbar-thumb:hover {
-  background: #b8ad99;
+  background: #9ca3af;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -55,116 +64,132 @@
   }
 }
 
-/* Cross-section controls. They follow the width of the 3D view, not of the window, because the side
-   panels take a varying share of it. Narrow: one box with the body map on the left. */
+/* Cross-section controls */
 .scene-area {
   container-type: inline-size;
 }
+
 .slice-controls {
-  @apply pointer-events-auto mx-auto flex max-w-[25rem] items-center gap-2 rounded-lg border border-atlas-border bg-atlas-panel/95 p-2 shadow-sm;
+  @apply pointer-events-auto mx-auto flex max-w-[25rem] items-center gap-2 rounded-xl border border-atlas-border bg-atlas-panel/95 p-2 shadow-sm;
 }
+
 .slice-map {
   @apply w-[38px] shrink-0;
 }
+
 .slice-bar {
   @apply min-w-0 flex-1 space-y-2;
 }
+
 .slice-direction {
   @apply px-1.5;
 }
+
 .below-slice-bar,
 .below-slice-map {
   top: 142px;
 }
 
-/* Wide: the bar stays in the middle and a larger body map sits in the corner. */
+/* Wide screens */
 @container (min-width: 600px) {
   .slice-controls {
     @apply pointer-events-none relative block max-w-none border-0 bg-transparent p-0 shadow-none;
   }
+
   .slice-map,
   .slice-bar {
-    @apply pointer-events-auto rounded-lg border border-atlas-border bg-atlas-panel/95 p-2 shadow-sm;
+    @apply pointer-events-auto rounded-xl border border-atlas-border bg-atlas-panel/95 p-2 shadow-sm;
   }
+
   .slice-map {
     @apply absolute left-0 top-0 w-[82px];
   }
+
   .slice-bar {
     @apply mx-auto w-[22rem] space-y-2;
   }
+
   .slice-bar-wide {
     @apply w-[26rem];
   }
+
   .slice-direction {
     @apply px-2;
   }
+
   .below-slice-bar {
     top: 140px;
   }
+
   .below-slice-map {
     top: 204px;
   }
 }
 
-/* Small phones: tighter buttons, and on the smallest no Beta tag, so the top row fits on one line. */
+/* Small phones */
 @container (max-width: 375px) {
   .slice-bar .slice-direction,
   .slice-bar .slice-button {
     @apply px-1;
   }
 }
+
 @container (max-width: 359px) {
   .slice-bar .beta-tag {
     display: none;
   }
 }
 
-/* Very narrow, such as a tablet with both side panels open: stack the directions and leave out the map. */
+/* Very narrow layouts */
 @container (max-width: 280px) {
   .slice-directions {
     @apply flex-col;
   }
+
   .slice-controls {
     @apply px-1.5;
   }
+
   .slice-map {
     display: none;
   }
+
   .below-slice-bar,
   .below-slice-map {
     top: 226px;
   }
 }
 
-/*
- * Phones have room beside the legs, so the camera views stack there and leave the feet clear.
- * With a cross-section on they stay in a row: the view is framed to leave the bottom edge free.
- */
-@media (max-width: 767.98px) and (min-height: 501px), (max-width: 1023.98px) and (min-height: 501px) and (orientation: portrait) {
+/* Phone camera layout */
+@media (max-width: 767.98px) and (min-height: 501px),
+  (max-width: 1023.98px) and (min-height: 501px) and (orientation: portrait) {
   .camera-views {
     @apply flex-col items-stretch;
   }
 }
-/* A small window has so little between the side panels that a row would lie over the right one */
+
+/* Narrow landscape layout */
 @media (min-width: 768px) and (max-width: 899px) and (min-height: 501px) and (orientation: landscape) {
   .view-bar {
     @apply flex-col items-stretch;
   }
 }
+
 .phone-chip-row {
   scrollbar-width: none;
 }
+
 .phone-chip-row::-webkit-scrollbar {
   display: none;
 }
 
-/* The start page's quiz button stays at the bottom of the right panel while the list scrolls behind it.
-   A phone's panel is too low for that, so there it comes after the list. */
-@media (min-width: 1024px) and (min-height: 501px), (min-width: 768px) and (orientation: landscape) and (min-height: 501px) {
+/* Quiz button positioning */
+@media (min-width: 1024px) and (min-height: 501px),
+  (min-width: 768px) and (orientation: landscape) and (min-height: 501px) {
   .facts-start {
     min-height: 100%;
   }
-  /* The margins undo the panel's 1rem padding, so nothing shows beside or under the bar */
+
   .quiz-start {
     position: sticky;
     bottom: -1rem;
