@@ -791,12 +791,54 @@ const [layersBeforeInternalOrgans, setLayersBeforeInternalOrgans] =
       }
 
       if (rec) {
-        if (rec.type === 'muscle') {
-          setVisibleLayers((prev) => (prev.nerves ? prev : { ...prev, nerves: true }));
-        } else if (rec.type === 'nerve') {
-          setVisibleLayers((prev) => (prev.muscles ? prev : { ...prev, muscles: true }));
-        }
-      }
+  if (rec.type === 'muscle') {
+    setIsolated(true);
+
+    setVisibleLayers((prev) => ({
+      ...prev,
+      nerves: true,
+      bones: true,
+    }));
+
+    setShowAttachments(true);
+
+    setLayerOpacity((prev) => ({
+      ...prev,
+      muscles: 0.45,
+    }));
+
+  } else if (rec.type === 'nerve') {
+    setIsolated(true);
+    setShowAttachments(false);
+
+    setLayerOpacity((prev) => ({
+      ...prev,
+      muscles: 1,
+    }));
+
+    setVisibleLayers((prev) => ({
+      ...prev,
+      muscles: true,
+    }));
+
+  } else {
+    setIsolated(false);
+    setShowAttachments(false);
+
+    setLayerOpacity((prev) => ({
+      ...prev,
+      muscles: 1,
+    }));
+  }
+} else {
+  setIsolated(false);
+  setShowAttachments(false);
+
+  setLayerOpacity((prev) => ({
+    ...prev,
+    muscles: 1,
+  }));
+}
     },
     [
       activeTab,
