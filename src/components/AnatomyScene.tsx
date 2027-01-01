@@ -962,9 +962,10 @@ const LayerMeshBatch: React.FC<{
         } else if (isHovered) {
           material = materials.hovered;
           renderOrder = 9;
-        } else {
-          material = materials.fadedGhost;
-          renderOrder = 1;
+                } else {
+          // Keep all unrelated anatomy in its original anatomical colour
+          material = materials.base[tint];
+          renderOrder = 0;
         }
 
         if (layer === 'nerves' && highlight.xrayNerveMeshBases.has(entry.baseName)) {
