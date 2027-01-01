@@ -1,7 +1,7 @@
+
 import plugin from 'tailwindcss/plugin';
 
-// Where the page has its side panels. Everywhere else it has the phone layout: the body on top and one panel
-// below, which also suits a tablet held upright. src/index.css and src/lib/layout.ts use the same sizes.
+// Where the page has its side panels.
 const RAILS = '(min-width: 1024px), (min-width: 768px) and (orientation: landscape)';
 const PHONE = '(max-width: 767.98px), (max-width: 1023.98px) and (orientation: portrait)';
 
@@ -12,16 +12,19 @@ export default {
     extend: {
       colors: {
         atlas: {
-          paper: '#F4F0E6',
-          canvasTop: '#F8F5EE',
-          canvasBot: '#EAE3D4',
-          panel: '#FBF9F4',
-          panelSoft: '#EFEAE0',
-          border: '#D9D1C1',
-          ink: '#1E1C18',
-          muted: '#5D574C',
-          ochre: '#B47409',
-          ochreLink: '#9C5E05',
+          // StudyHub Zim interface palette
+          paper: '#FFFFFF',
+          canvasTop: '#FFFFFF',
+          canvasBot: '#F1F3F5',
+          panel: '#FFFFFF',
+          panelSoft: '#F5F6F7',
+          border: '#E1E4E8',
+          ink: '#111827',
+          muted: '#6B7280',
+          ochre: '#1F2937',
+          ochreLink: '#111827',
+
+          // Anatomical colours: preserved
           teal: '#0F766E',
           artery: '#C53644',
           vein: '#2F65AA',
