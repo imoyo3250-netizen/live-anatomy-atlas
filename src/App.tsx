@@ -1261,21 +1261,21 @@ export default function App() {
       {/* Top Header */}
       <header className="relative h-12 shrink-0 border-b border-atlas-border bg-atlas-panel px-3 sm:px-4 flex items-center justify-between gap-2 z-30">
         <div className="flex items-center gap-3 min-w-0">
-          <a
-            href="https://musi.live/"
+                  <a
+            href="https://studyhub-launcher.pages.dev/index.html"
             target="_blank"
-            rel="noopener"
+            rel="noopener noreferrer"
             className="hidden min-[680px]:inline-flex shrink-0 items-center gap-2 pr-3 border-r border-atlas-border text-base leading-6 font-semibold tracking-tight whitespace-nowrap text-atlas-ink"
           >
-            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#C26B4A]" />
-            musi.live
+            <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#1769AA]" />
+            MedStudy Hub
           </a>
           <h1 className="font-serif text-base sm:text-lg font-semibold tracking-tight truncate">
-            Live Anatomy Atlas
+          MedStudy Hub — 3D Anatomy Atlas
           </h1>
           {/* With side panels it is the title of the right one. The narrowest phones have no room for it */}
           <span className="hidden phone:min-[375px]:inline shrink-0 whitespace-nowrap rounded-full border border-atlas-ochre/60 bg-atlas-ochre/10 px-2 py-0.5 text-[11px] font-semibold leading-4 text-atlas-ochreLink">
-            MRCS Prep
+            3D Anatomy
           </span>
         </div>
 
