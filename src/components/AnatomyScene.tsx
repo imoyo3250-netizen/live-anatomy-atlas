@@ -1132,7 +1132,14 @@ const AttachmentsOverlay: React.FC<{
       const bone = obj.userData?.boneParent as string | undefined;
       obj.visible = kind !== null && (scope === 'whole-body' || (bone !== undefined && isMeshInScope(bone, scope)));
       const isMatch = !filterToMuscle || (orig ? matchingNames.has(orig) : false);
-      if (isMatch) {
+
+// When a muscle is selected, show only its own attachment markings
+if (filterToMuscle && !isMatch) {
+  obj.visible = false;
+  return;
+}
+
+if (isMatch) {
         obj.material = kind === 'insertion' ? materials.attachInsertion : materials.attachOrigin;
         obj.renderOrder = 14;
       } else {
