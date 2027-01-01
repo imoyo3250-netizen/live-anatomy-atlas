@@ -723,10 +723,16 @@ const [layersBeforeInternalOrgans, setLayersBeforeInternalOrgans] =
   };
 
   const handleClearSelection = useCallback(() => {
-    setSelection([]);
-    setSelectSeveral(false);
-    setIsolated(false);
-  }, []);
+  setSelection([]);
+  setSelectSeveral(false);
+  setIsolated(false);
+  setShowAttachments(false);
+
+  setLayerOpacity((prev) => ({
+    ...prev,
+    muscles: 1,
+  }));
+}, []);
 
   const handleRemoveFromSelection = useCallback(
     (item: SelectedItem) => {
