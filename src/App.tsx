@@ -178,6 +178,10 @@ export default function App() {
     initialUrlState.showAttachments ?? false
   );
   const [isolated, setIsolated] = useState<boolean>(initialUrlState.isolated ?? false);
+  // Saves the user's layer settings so they can restore their previous view
+const [internalOrgansMode, setInternalOrgansMode] = useState(false);
+const [layersBeforeInternalOrgans, setLayersBeforeInternalOrgans] =
+  useState<Record<LayerId, boolean> | null>(null);
   const [hiddenMeshes, setHiddenMeshes] = useState<Set<string>>(() => new Set(matchInThisBody(CARRIED.hidden ?? [])));
   const [hiddenHistory, setHiddenHistory] = useState<string[][]>(() =>
     (CARRIED.history ?? []).map(matchInThisBody).filter((step) => step.length > 0)
@@ -852,6 +856,36 @@ export default function App() {
       return next;
     });
   }, []);
+  const handleToggleInternalOrgans = () => {
+  if (internalOrgansMode) {
+    // Restore the exact layer visibility from before entering this mode
+    if (layersBeforeInternalOrgans) {
+      setVisibleLayers(layersBeforeInternalOrgans);
+    }
+    setLayersBeforeInternalOrgans(null);
+    setInternalOrgansMode(false);
+    return;
+  }
+
+  // Save the current view before changing the visible layers
+  setLayersBeforeInternalOrgans(visibleLayers);
+
+  // Show internal organs and nerves; hide muscles and other layers
+  setVisibleLayers({
+    bones: false,
+    ligaments: false,
+    cartilage: false,
+    muscles: false,
+    arteries: false,
+    veins: false,
+    nerves: true,
+    lymphatics: false,
+    organs: true,
+  });
+
+  setShowAttachments(false);
+  setInternalOrgansMode(true);
+};
 
   const handleShareView = useCallback(async () => {
     const url = buildShareableUrl({
@@ -1594,6 +1628,18 @@ export default function App() {
                       </button>
                     );
                   })}
+                  <button
+  type="button"
+  onClick={handleToggleInternalOrgans}
+  aria-pressed={internalOrgansMode}
+  className={`px-2 py-2 rails:py-1 rounded transition-colors font-semibold whitespace-nowrap ${
+    internalOrgansMode
+      ? 'bg-[#1769AA] text-white shadow-sm'
+      : 'text-[#1769AA] hover:bg-blue-50'
+  }`}
+>
+  {internalOrgansMode ? 'Exit Organ View' : 'View Organs'}
+</button>
                 </div>}
 
                 {/* Keyboard hints, where there is room and most likely a keyboard */}
